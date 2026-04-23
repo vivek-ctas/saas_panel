@@ -63,20 +63,20 @@ fuse-vertical-navigation {
 
                             .fuse-vertical-navigation-item-icon {
                                 margin-right: 0;
-                                color: black;
+                                color: var(--fuse-on-primary);
                                 font-weight: bold;
                             }
 
                             .fuse-vertical-navigation-item-title-wrapper {
                                 margin-top: 8px;
-                                color: black;
+                                color: var(--fuse-on-primary);
 
                                 .fuse-vertical-navigation-item-title {
                                     font-size: 12px;
                                     font-weight: 500;
                                     text-align: center;
                                     line-height: 16px;
-                                    color: black;
+                                    color: var(--fuse-on-primary);
                                 }
 
                                 .fuse-vertical-navigation-item-subtitle {

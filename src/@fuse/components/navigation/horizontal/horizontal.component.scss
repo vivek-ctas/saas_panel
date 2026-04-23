@@ -1,5 +1,7 @@
 /* Root navigation specific */
 fuse-horizontal-navigation {
+    background-color: var(--fuse-primary);
+    color: var(--fuse-on-primary);
 
     .fuse-horizontal-navigation-wrapper {
         display: flex;
@@ -14,7 +16,7 @@ fuse-horizontal-navigation {
                 &:hover {
 
                     .fuse-horizontal-navigation-item-wrapper {
-                        @apply bg-hover;
+                        background-color: rgba(var(--fuse-on-primary-rgb), 0.08);
                     }
                 }
             }
@@ -40,21 +42,21 @@ fuse-horizontal-navigation {
 
             .fuse-horizontal-navigation-item-active,
             .fuse-horizontal-navigation-item-active-forced {
+                .fuse-horizontal-navigation-item-wrapper {
+                    background-color: rgba(var(--fuse-on-primary-rgb), 0.12);
+                    box-shadow: inset 3px 0 0 var(--fuse-on-primary);
+                }
 
                 .fuse-horizontal-navigation-item-title {
-                    @apply text-primary #{'!important'};
+                    color: var(--fuse-on-primary) !important;
                 }
 
                 .fuse-horizontal-navigation-item-subtitle {
-                    @apply text-primary-400 #{'!important'};
-
-                    .dark & {
-                        @apply text-primary-600 #{'!important'};
-                    }
+                    color: rgba(var(--fuse-on-primary-rgb), 0.88) !important;
                 }
 
                 .fuse-horizontal-navigation-item-icon {
-                    @apply text-primary #{'!important'};
+                    color: var(--fuse-on-primary) !important;
                 }
             }
         }
@@ -66,7 +68,8 @@ fuse-horizontal-navigation {
             .fuse-horizontal-navigation-menu-active-forced {
 
                 .fuse-horizontal-navigation-item-wrapper {
-                    @apply bg-hover;
+                    background-color: rgba(var(--fuse-on-primary-rgb), 0.12);
+                    box-shadow: inset 3px 0 0 var(--fuse-on-primary);
                 }
             }
         }
@@ -80,6 +83,8 @@ fuse-horizontal-navigation {
 
 /* Menu panel specific */
 .fuse-horizontal-navigation-menu-panel {
+    background-color: var(--fuse-primary);
+    color: var(--fuse-on-primary);
 
     .fuse-horizontal-navigation-menu-item {
         height: auto;
@@ -115,21 +120,21 @@ fuse-horizontal-navigation {
 
         .fuse-horizontal-navigation-item-active,
         .fuse-horizontal-navigation-item-active-forced {
+            .fuse-horizontal-navigation-item-wrapper {
+                background-color: rgba(var(--fuse-on-primary-rgb), 0.12);
+                box-shadow: inset 3px 0 0 var(--fuse-on-primary);
+            }
 
             .fuse-horizontal-navigation-item-title {
-                @apply text-primary #{'!important'};
+                color: var(--fuse-on-primary) !important;
             }
 
             .fuse-horizontal-navigation-item-subtitle {
-                @apply text-primary-400 #{'!important'};
-
-                .dark & {
-                    @apply text-primary-600 #{'!important'};
-                }
+                color: rgba(var(--fuse-on-primary-rgb), 0.88) !important;
             }
 
             .fuse-horizontal-navigation-item-icon {
-                @apply text-primary #{'!important'};
+                color: var(--fuse-on-primary) !important;
             }
         }
     }
@@ -154,11 +159,13 @@ fuse-horizontal-navigation {
             font-size: 13px;
             font-weight: 500;
             text-decoration: none;
+            color: var(--fuse-on-primary);
 
             .fuse-horizontal-navigation-item-title-wrapper {
 
                 .fuse-horizontal-navigation-item-subtitle {
                     font-size: 12px;
+                    color: rgba(var(--fuse-on-primary-rgb), 0.72);
                 }
             }
 

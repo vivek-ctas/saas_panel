@@ -20,12 +20,12 @@ const themes = {
     // Default theme is required for theming system to work correctly!
     'default': {
         primary  : {
-            ...colors.indigo,
-            DEFAULT: colors.indigo[600]
+            ...colors.blue,
+            DEFAULT: colors.blue[900]
         },
         accent   : {
-            ...colors.slate,
-            DEFAULT: colors.slate[800]
+            ...colors.indigo,
+            DEFAULT: colors.indigo[900]
         },
         warn     : {
             ...colors.red,
