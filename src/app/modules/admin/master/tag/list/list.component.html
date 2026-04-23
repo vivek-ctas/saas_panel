@@ -1,0 +1,147 @@
+<div class="absolute inset-0 flex flex-col min-w-0 sm:overflow-hidden">
+    <mat-drawer-container class="flex-auto h-full bg-card dark:bg-transparent" (backdropClick)="onBackdropClicked()">
+        <!-- Drawer -->
+        <mat-drawer class="w-full sm:w-128 dark:bg-gray-900" [mode]="drawerMode" [opened]="false" [position]="'end'"
+            [disableClose]="true" #matDrawer>
+            <router-outlet></router-outlet>
+        </mat-drawer>
+
+        <mat-drawer-content class="flex flex-col">
+            <!-- Main -->
+            <div class="flex flex-col flex-auto overflow-hidden">
+                <!-- Header -->
+                <div
+                    class="relative flex flex-0 flex-col border-b px-0 py-2 sm:flex-row sm:items-center sm:justify-between md:px-8">
+                    <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
+                        <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
+                            <mat-icon class="icon-size-7 mb-0 mr-1 text-black" [svgIcon]="'heroicons_solid:tag'">
+                            </mat-icon>
+                        </a>
+                        Tags
+                    </div>
+                    <!-- Actions -->
+                    <div class="flex flex-shrink-0 items-center sm:mt-2 md:mt-2 mt-2 mb-2">
+                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-72 -mb-5 mr-2">
+                            <mat-icon class="icon-size-5" matPrefix [svgIcon]="'heroicons_solid:search'"></mat-icon>
+                            <input matInput [formControl]="searchInputControl" maxlength="50" [autocomplete]="'off'"
+                                [placeholder]="'Search here...'" />
+                        </mat-form-field>
+                        <form [formGroup]="tagStatusfromGroup">
+                            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-40 -mb-5">
+                                <mat-select [formControlName]="'status'" placeholder="Select status">
+                                    <mat-option [value]="3">All</mat-option>
+                                    <mat-option [value]="1">Activated</mat-option>
+                                    <mat-option [value]="0">Deactivated</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </form>
+                        <button type="button" mat-mini-fab (click)="refresh()"
+                            class="rounded-none flex sm:items-center flex-col sm:flex-row lg:justify-center ml-3"
+                            matTooltip="Refresh">
+                            <mat-icon class="icon-size-6" svgIcon="mat_outline:refresh">
+                            </mat-icon>
+                        </button>
+                        <button type="button"
+                            class="flex sm:items-center flex-col sm:flex-row min-w-20 lg:justify-center ml-3 bg-emerald-800 text-white font-semibold"
+                            mat-flat-button (click)="openDrawer('')">
+                            <mat-icon [svgIcon]="'heroicons_outline:plus'"></mat-icon>
+                            <span class="ml-2 mr-1">Add</span>
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- Main -->
+                <div class="flex flex-auto overflow-hidden">
+                    <!-- User list -->
+                    <div class="flex flex-col flex-auto  overflow-auto sm:overflow-y-auto">
+                        <div class="grid overflow-auto">
+                            <button type="button" id="gotoTop" style="border: none"></button>
+                        </div>
+
+                        <div class="grid overflow-auto mb-13">
+                            <!-- Header -->
+                            <div class="tag-setting-grid z-10 sticky top-0 grid gap-1 py-2 px-2 md:px-2 shadow
+                            text-sm
+                            font-semibold
+                            text-secondary
+                            bg-gray-50
+                            dark:bg-black dark:bg-opacity-5" matSort matSortDisableClear>
+                                <div *ngFor="let header of headers" [id]="header.key">
+                                    <span *ngIf="header.key !== 'image'"
+                                        [mat-sort-header]="header.sortKey || header.key">
+                                        {{ header.label }}
+                                    </span>
+                                    <span *ngIf="header.key === 'image'">
+                                        {{ header.label }}
+                                    </span>
+                                </div>
+                                <div>Action</div>
+                            </div>
+                            <ng-container *ngIf="tagFormInput | async as tagList">
+                                <ng-container *ngIf="tagList.length > 0; else noTags">
+                                    <ng-container *ngFor="
+                let tags of tagList;
+                trackBy: trackByFn;
+                let i = index">
+                                        <div
+                                            class="tag-setting-grid grid items-center gap-1 py-2 px-2 md:px-2 border-b">
+                                            <div class="font-semibold text-sm">
+                                                {{tags.createdAt| date : 'dd-MM-yyyy, HH:mm '||'-'}}</div>
+                                            <div class="truncate" [matTooltip]="tags.tag">
+                                                {{tags.tag||'-'}}
+                                            </div>
+                                            <div class="truncate" [matTooltip]="tags.description">
+                                                {{tags.description||'-'}}
+                                            </div>
+                                            <div class="font-semibold text-sm">{{tags.updatedAt|
+                                                date:'dd-MM-yyyy,HH:mm '||'-'}}
+                                            </div>
+
+                                            <div class="flex items-center gap-2 ">
+                                                <mat-slide-toggle class="custom-toggle"
+                                                    [checked]="getStatus(tags.status)"
+                                                    (change)="toggleCompleted($event,tags._id)">
+                                                </mat-slide-toggle>
+                                                <button type="button" class="h-8 w-8   flex items-center justify-center"
+                                                    (click)="openDrawer(tags._id)">
+                                                    <mat-icon class="icon-size-5 text-green-800" svgIcon="feather:edit"
+                                                        title="Edit"></mat-icon>
+                                                </button>
+                                                <button type="button"
+                                                    class="h-8 w-8 text-red-600  flex items-center justify-center"
+                                                    (click)="deleteSelectedTag(tags._id)">
+                                                    <span class="inline-flex items-center justify-center">
+                                                        <mat-icon class="icon-size-5 text-red-600"
+                                                            [svgIcon]="'heroicons_solid:trash'"
+                                                            title="Delete"></mat-icon>
+                                                    </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </ng-container>
+                            </ng-container>
+                        </div>
+                        <ng-container *ngIf="tagFormInput | async as bannerList">
+                            <mat-paginator
+                                class="sm:absolute mt-auto sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                                [ngClass]="{
+                        'pointer-events-none': isLoading
+                      }" [length]="pagination.totalItems" [pageSize]="pagination.size"
+                                [pageSizeOptions]="[5, 10, 25, 100]" [pageIndex]="pagination.page - 1"
+                                [showFirstLastButtons]="true"></mat-paginator>
+                        </ng-container>
+
+                        <ng-template #noTags>
+                            <div class="p-8 sm:p-16 border-t text-4xl font-semibold tracking-tight text-center">
+                                <mat-icon class="icon-size-10" [svgIcon]="'heroicons_outline:tag'"></mat-icon>
+                                <p>Oops! There are no Tags found.</p>
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        </mat-drawer-content>
+    </mat-drawer-container>
+</div>

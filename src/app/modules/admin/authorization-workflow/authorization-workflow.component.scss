@@ -1,0 +1,60 @@
+.Divmain {
+    display: flex;
+    margin: 0.8rem;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.popCountry {
+    margin: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.image {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid #696666;
+}
+
+
+.AllCountry {
+    margin-top: 4px;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 6px;
+}
+
+.checkbox {
+    margin-bottom: 8px;
+}
+
+::ng-deep .mat-step-icon {
+    background-color: #154119 !important;
+}
+
+::ng-deep .mat-step-header{
+    background-color: #f8fbf8 !important;
+}
+
+
+// #014E45
+// #8DDE96
+// #B8DCEB
+// #FDEE9A
+// #F8B3B3
+// #FFFFFF
+// #BBE3CD
+// #E8E8E8
+// #76FC84

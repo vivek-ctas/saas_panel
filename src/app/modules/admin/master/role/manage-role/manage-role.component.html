@@ -1,0 +1,120 @@
+<div class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden overflow-auto">
+	<!-- Header -->
+	<div
+		class="relative flex flex-col sm:flex-row flex-0 border-b sm:items-center sm:justify-between py-4 px-4  bg-card dark:bg-gray">
+		<!-- Loader -->
+		<!-- <div class="absolute inset-x-0 " *ngIf="isLoading">
+            <mat-progress-bar [mode]="'indeterminate'"></mat-progress-bar>
+        </div> -->
+		<!-- Title -->
+		<div class="text-4xl font-extrabold tracking-tight">
+			Role Details
+		</div>
+		<button type="button" class="ml-4" mat-flat-button [color]="'accent'" (click)="goBack()">
+			<mat-icon [svgIcon]="'heroicons_outline:arrow-sm-left'"></mat-icon>
+			<span class="ml-2 mr-1">Go To Role List</span>
+		</button>
+	</div>
+
+	<!-- Main -->
+	<div class="flex-auto p-3 sm:p-2 overflow-auto ">
+		<div class="max-w-[100%] mx-10">
+			<button type="button" type="button" id="gotoTop" style="border: none"></button>
+			<form class="
+                    flex flex-col
+                    bg-card
+                    shadow
+                    rounded
+                    overflow-hidden
+                " [formGroup]="roleFormGroup" (keydown)="onKeydown($event)">
+				<div class="bg-gray-50 dark:bg-gray-700 p-3 border-b">
+					<p class="text-lg font-medium">
+						{{ roleId ? 'Update Role Details' : 'Add Role Details' }}
+					</p>
+				</div>
+				<div class="flex flex-col p-4">
+					<mat-form-field class="fuse-mat-dense flex-auto" [floatLabel]="'always'">
+						<mat-label>Role Name</mat-label>
+						<input matInput [formControlName]="'role_name'" placeholder="Role name" maxlength="50" />
+						<mat-error *ngIf="roleFormGroup.get('role_name').hasError('required')">
+							Role name is required!
+						</mat-error>
+					</mat-form-field>
+
+					<ng-container *ngFor="let section of featurList | async; trackBy: trackByFn">
+						<div class="border-b border-gray-200 py-3">
+							<div class="">
+								<div class="flex justify-start items-center permission-group mb-2">
+									<!-- [ngClass]="{'border-b-2': isSectionHavePermision(section)}" -->
+									<div class="flex items-center  border-gray-300">
+										<mat-checkbox [id]="'section_' + section._id"
+											[checked]="isSectionSelected(section)"
+											(change)="toggleSection($event, section)" class="mr-2">
+											<span class="font-bold text-lg">{{ section.name | titlecase }}</span>
+										</mat-checkbox>
+									</div>
+									<div class="ml-8 flex justify-start items-center  border rounded px-5 space-x-5"
+										*ngIf="section.features?.length">
+										<span class="font-semibold text-sky-900  ">Feature List</span>
+										<div class="flex space-x-5 ">
+											<div *ngFor="let feature of section.features" class="flex items-center  ">
+												<span [id]="feature._id" *ngIf="feature?.name && feature._id"
+													class="permission-feature">
+													<mat-icon class="text-gray-800 text-sm ml-1">
+														play_arrow
+													</mat-icon>
+													<span>{{ feature?.name||'' }}</span>
+
+													<mat-icon *ngIf="feature.description"
+														class="text-gray-400 text-sm ml-1 cursor-help"
+														[matTooltip]="feature.description" matTooltipPosition="right">
+														info
+													</mat-icon>
+												</span>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="grid place-content-center" style="grid-template-columns: 500px 1fr;">
+									<div class="flex gap-4 items-center justify-start">
+										<ng-container *ngIf="isSectionHavePermision(section)">
+											<span class="font-medium text-lg text-gray-600 ml-10">Permissions</span>
+											<div *ngFor="let feature of ['view','update','delete','add']"
+												class="flex items-center py-1 font-semibold text-lg text-gray-600">
+												<mat-checkbox [checked]="isPermissionMatrixSelected(section,feature)"
+													(click)="togglePermissionMatrix(
+														sectionPermissions?.[section._id]?.[feature],section,
+														feature)" class="permission-feature">
+													<span>{{ feature|titlecase }}</span>
+
+													<mat-icon *ngIf="feature.description"
+														class="text-gray-400 text-sm ml-1 cursor-help"
+														[matTooltip]="feature.description" matTooltipPosition="right">
+														info
+													</mat-icon>
+												</mat-checkbox>
+											</div>
+										</ng-container>
+									</div>
+								</div>
+							</div>
+
+
+						</div>
+					</ng-container>
+
+				</div>
+
+				<div class="flex justify-between  border-t w-full p-3 bg-gray-50">
+					<button type="button" class="ml-4" mat-flat-button [color]="'warn'" (click)="goBack()">
+						Cancel
+					</button>
+					<button type="submit" mat-flat-button [color]="'primary'"
+						[disabled]="roleFormGroup.invalid  || !isFormValid()" (click)="addRole()">
+						Save
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

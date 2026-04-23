@@ -1,0 +1,315 @@
+<div class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden bg-card dark:bg-transparent">
+    <!-- Header -->
+    <div
+        class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-0 py-2 md:px-8 flex-wrap ">
+        <!-- Title -->
+        <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
+            <mat-icon class="icon-size-7 mb-0 mr-1 text-black " [svgIcon]="'mat_solid:verified'">
+            </mat-icon>
+            <span class="">Amazon Compliance Settings</span>
+        </div>
+    </div>
+
+    <div class="flex flex-auto overflow-hidden ">
+        <div class="flex flex-col flex-auto max-w-1/2 overflow-hidden sm:overflow-y-auto border">
+
+            <div class="xl:block lg:flex-0">
+                <div
+                    class="relative gap-2 flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-6  md:px-4 border-b">
+                    <!-- Title -->
+                    <div class="text-2xl font-extrabold lg:mr-auto" style="margin-right: 229px">
+                        ASIN
+                    </div>
+                    <!-- Actions -->
+                    <div
+                        class=" flex shrink-0 justify-center items-center mt-5 my-auto gap-0.5 lg:gap-1 sm:mt-0 sm:ml-4">
+                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript fuse-mat-rounded mt-3 w-50 mr-4">
+                            <mat-icon class="icon-size-5" matPrefix [svgIcon]="'heroicons_solid:search'"></mat-icon>
+                            <input matInput [formControl]="searchInputControl" [autocomplete]="'off'"
+                                [placeholder]="'Search here...'" />
+                        </mat-form-field>
+                        <button class="flex sm:items-center flex-col sm:flex-row min-w-20 lg:justify-center"
+                            mat-flat-button [color]="'primary'" (click)="addUpdateAsin('')">
+                            <mat-icon [svgIcon]="'heroicons_outline:plus'"></mat-icon>
+                            <span class="ml-2 mr-1">Add</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="grid">
+                <!-- Header -->
+                <div class="banned-asin-grid z-10 sticky top-0 grid gap-2 py-2 px-1 md:px-2 shadow text-md font-semibold text-secondary bg-gray-50 dark:bg-black dark:bg-opacity-5"
+                    matSort matSortDisableClear (matSortChange)="sortData($event,'asin')">
+                    <div [mat-sort-header]="'asin'">Banned Asin</div>
+                    <div [mat-sort-header]="'comment'">Comment</div>
+                    <div [mat-sort-header]="'createdAt'">Created At</div>
+                    <div>Action</div>
+                </div>
+                <!-- Rows -->
+                <ng-container *ngIf="(asin_list| async) as asin_list">
+                    <ng-container *ngIf="asin_list.length > 0; else noProductsNew">
+                        <ng-container *ngFor="let list of asin_list; trackBy: trackByFn">
+                            <div class="banned-asin-grid grid items-center gap-2 py-1 px-1 md:px-2 border-b">
+                                <!-- isbn -->
+                                <div class="truncate">
+                                    <div
+                                        class="truncate cursor-pointer text-center text-md font-semibold bg-gray-200  py-0.5 my-2">
+                                        {{list.asin || '-' }}
+                                        <button [cdkCopyToClipboard]="list.asin"
+                                            class="text-secondary text-md font-serif">
+                                            <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-3 mr-0.5">
+                                            </mat-icon>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Name -->
+                                <div class="truncate" [matTooltip]="list.comment">
+                                    {{list.comment || '-' }}
+                                </div>
+
+                                <div class=" text-sm font-semibold">
+                                    {{list.createdAt|date:'dd/MM/YYYY HH:mm'}}
+                                </div>
+                                <div class="flex items-start">
+                                    <button (click)="addUpdateAsin(list._id)">
+                                        <mat-icon class="ml-1.5 icon-size-4 text-green-500" svgIcon="feather:edit"
+                                            title="Edit"></mat-icon>
+                                    </button>
+                                    <button (click)="deleteAsin(list._id)">
+                                        <span class="inline-flex items-center">
+                                            <mat-icon class="ml-1.5 icon-size-4 text-red-400"
+                                                [svgIcon]="'heroicons_solid:trash'" title="Delete"></mat-icon>
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </ng-container>
+                </ng-container>
+            </div>
+
+            <ng-container *ngIf="asin_list | async as asin_list">
+                <mat-paginator
+                    class="sm:absolute sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                    [ngClass]="{
+                    'pointer-events-none': isLoading
+                }" [length]="pagination?.length" [pageSize]="pagination?.size" [pageSizeOptions]="[5, 10, 25, 100]"
+                    [pageIndex]="pagination?.page - 1" [showFirstLastButtons]="true"
+                    (page)="pageChangeEvent($event,'asin')"></mat-paginator>
+            </ng-container>
+
+            <ng-template #noProductsNew>
+                <div class="p-8 sm:p-16 border-t text-4xl font-semibold tracking-tight text-center">
+                    <span *ngIf="isLoading">
+                        Please wait...
+                    </span>
+                    <span *ngIf="!isLoading">
+                        There are no asin!
+                    </span>
+                </div>
+            </ng-template>
+        </div>
+        <div class="flex flex-col flex-auto max-w-1/2 overflow-hidden sm:overflow-y-auto">
+
+            <div class="xl:block lg:flex-0 border-t">
+                <div
+                    class="relative gap-2 flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between border-b px-6 md:px-4">
+                    <div class="text-2xl font-extrabold lg:mr-auto" style="margin-right: 229px">
+                        Keyword
+                    </div>
+                    <div class=" flex shrink-0 justify-center items-center mt-5 gap-0.5 lg:gap-1 sm:mt-0 sm:ml-4">
+                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript fuse-mat-rounded w-50 mr-4 mt-3">
+                            <mat-icon class="icon-size-5" matPrefix [svgIcon]="'heroicons_solid:search'"></mat-icon>
+                            <input matInput [formControl]="searchInput1Control" [autocomplete]="'off'"
+                                [placeholder]="'Search here...'" />
+                        </mat-form-field>
+                        <!-- <button class="ml-4" mat-flat-button [color]="'warn'" (click)="downloadFile()">
+                            <mat-icon [svgIcon]="'heroicons_outline:arrow-sm-up'"></mat-icon>
+                            <span class="ml-2 mr-1">Download Sample File</span>
+                        </button>
+                        <button class="ml-4" mat-flat-button [color]="'accent'" (click)="selectFile.click()">
+                            <mat-icon [svgIcon]="'heroicons_outline:arrow-sm-down'"></mat-icon>
+                            <span class="ml-2 mr-1">Import</span>
+                            <router-outlet></router-outlet>
+                        </button>
+                        <input class="upload" name="image" type="file" hidden #selectFile
+                            (change)="onFileUpload($event)" /> -->
+                        <button class="flex sm:items-center flex-col sm:flex-row min-w-20 lg:justify-center"
+                            mat-flat-button [color]="'primary'" (click)="addUpdateKeyword('')">
+                            <mat-icon [svgIcon]="'heroicons_outline:plus'"></mat-icon>
+                            <span class="ml-2 mr-1">Add</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="grid">
+                <div class="banned-keyword-grid z-10 sticky top-0 grid  gap-2 py-2 px-1  md:px-2 shadow text-md font-semibold text-secondary bg-gray-50 dark:bg-black dark:bg-opacity-5"
+                    matSort matSortDisableClear (matSortChange)="sortData($event,'keyword')">
+                    <div [mat-sort-header]="'asin'">Keywords</div>
+                    <div [mat-sort-header]="'comment'">Comment</div>
+                    <div [mat-sort-header]="'createdAt'">Created At</div>
+                    <div>Action</div>
+                </div>
+                <ng-container *ngIf="(keyword_list| async) as keywords">
+                    <ng-container *ngIf="keywords.length > 0; else noProductsOld">
+                        <ng-container *ngFor="let keyword of keywords; trackBy: trackByFn">
+                            <div class="banned-keyword-grid grid items-center  gap-2 py-1 px-1  md:px-2 border-b ">
+                                <div class="truncate">
+                                    {{keyword.keyword}}
+                                </div>
+                                <div class="truncate">
+                                    {{keyword.comment}}
+                                </div>
+                                <div class="text-sm font-semibold">
+                                    {{keyword.createdAt|date:'dd/MM/YYYY HH:mm'}}
+                                </div>
+                                <div class="flex">
+                                    <button (click)="addUpdateKeyword(keyword._id)">
+                                        <mat-icon class="ml-1.5 icon-size-4 text-green-600" svgIcon="feather:edit"
+                                            title="Edit"></mat-icon>
+                                    </button>
+                                    <button (click)="deleteKeyword(keyword._id)">
+                                        <span class="inline-flex items-center">
+                                            <mat-icon class="ml-1.5 icon-size-4 text-red-400"
+                                                [svgIcon]="'heroicons_solid:trash'" title="Delete"></mat-icon>
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </ng-container>
+                </ng-container>
+            </div>
+
+            <ng-container *ngIf="keyword_list | async as productList">
+                <mat-paginator #_paginatorOld="matPaginator"
+                    class="sm:absolute sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                    [ngClass]="{
+                    'pointer-events-none': isLoading
+                }" [length]="keywordPagination?.length" [pageSize]="keywordPagination?.size"
+                    [pageSizeOptions]="[5, 10, 25, 100]" [pageIndex]="keywordPagination?.page - 1"
+                    [showFirstLastButtons]="true" (page)="pageChangeEvent($event,'keyword')"></mat-paginator>
+            </ng-container>
+
+            <ng-template #noProductsOld>
+                <div class="p-8 sm:p-16 text-4xl font-semibold tracking-tight text-center">
+                    <span *ngIf="isLoading">
+                        Please wait...
+                    </span>
+                    <span *ngIf="!isLoading">
+                        There are no keywords!
+                    </span>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</div>
+
+<ng-template #asinTemplate>
+    <div class="flex flex-col max-w-240 md:min-w-160 -m-6">
+        <!-- Header -->
+        <div class="flex flex-0 items-center justify-between h-16 pr-3 sm:pr-5 pl-6 sm:pl-8 bg-primary text-on-primary">
+            <div class="text-lg font-medium"> {{
+                !selectedAsinId ? "Add" : "Update"
+                }} Asin</div>
+            <button mat-icon-button [tabIndex]="-1" (click)="closeDialog()">
+                <mat-icon class="text-current" [svgIcon]="'heroicons_outline:x'"></mat-icon>
+            </button>
+        </div>
+
+        <!-- Area Update form -->
+        <form class="flex flex-col flex-auto p-6 sm:p-8 overflow-y-auto" [formGroup]="asinForm">
+            <div *ngIf="selectedAsinId" class="bg-gray-100 p-3 mb-3 font-bold">
+                {{ asinForm.get('asin').value }}
+            </div>
+            <div
+                class="flex items-start bg-yellow-100 border-l-4 border-yellow-500 text-yellow-900 p-4 mb-2 rounded-md shadow-md">
+                <mat-icon class="mr-3 text-yellow-700">warning</mat-icon>
+                <div>
+                    <p class="font-semibold text-md ">Please Note</p>
+                    <p class="text-sm">
+                        Once you add the ASIN, all associated products will stop selling. Please proceed with caution.
+                    </p>
+                </div>
+            </div>
+
+            <mat-form-field *ngIf="!selectedAsinId">
+                <mat-label>Asin</mat-label>
+                <input matInput type="text" formControlName="asin" placeholder="EX:B00000J1EE">
+                <mat-error>Asin is required!</mat-error>
+            </mat-form-field>
+            <div *ngIf="!selectedAsinId" class="text-green-700 py-2">Insert multiple asin at one time like (Asin1,
+                Asin2)
+            </div>
+
+            <mat-form-field>
+                <mat-label>Comment</mat-label>
+                <textarea matInput type="text" formControlName="comment" placeholder="Comment"></textarea>
+                <mat-error>Comment is required!</mat-error>
+            </mat-form-field>
+            <!-- Add action -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mt-4 sm:mt-6">
+                <div class="flex items-center mt-4 sm:mt-0">
+                    <button class="order-first sm:order-last" mat-flat-button [color]="'primary'" (click)="createAsin()"
+                        *ngIf="!selectedAsinId">
+                        Add
+                    </button>
+                    <button class="order-first sm:order-last" mat-flat-button [color]="'primary'" (click)="updateAsin()"
+                        *ngIf="selectedAsinId">
+                        Update
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</ng-template>
+
+<ng-template #keywordTemplate>
+    <div class="flex flex-col max-w-240 md:min-w-160 -m-6">
+        <!-- Header -->
+        <div class="flex flex-0 items-center justify-between h-16 pr-3 sm:pr-5 pl-6 sm:pl-8 bg-primary text-on-primary">
+            <div class="text-lg font-medium"> {{
+                !selectedKeywordId ? "Add" : "Update"
+                }} Keyword</div>
+            <button mat-icon-button [tabIndex]="-1" (click)="closeDialog()">
+                <mat-icon class="text-current" [svgIcon]="'heroicons_outline:x'"></mat-icon>
+            </button>
+        </div>
+
+        <!-- Area Update form -->
+        <form class="flex flex-col flex-auto p-6 sm:p-8 overflow-y-auto" [formGroup]="keywordForm">
+            <!-- Url -->
+            <div *ngIf="selectedKeywordId" class="bg-gray-100 p-3 mb-3 font-bold">
+                {{ keywordForm.get('keyword').value }}
+            </div>
+
+            <mat-form-field *ngIf="!selectedKeywordId">
+                <mat-label>Keyword</mat-label>
+                <input matInput type="text" formControlName="keyword" placeholder="Keyword">
+                <mat-error>Keyword is required!</mat-error>
+            </mat-form-field>
+            <div *ngIf="!selectedKeywordId" class="text-green-700 py-2">Insert multiple keyword at one time like
+                (Keyword1,Keyword2)</div>
+
+            <mat-form-field>
+                <mat-label>Comment</mat-label>
+                <textarea matInput type="text" formControlName="comment" placeholder="Comment"></textarea>
+                <mat-error>Comment is required!</mat-error>
+            </mat-form-field>
+            <!-- Add action -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mt-4 sm:mt-6">
+                <div class="flex items-center mt-4 sm:mt-0">
+                    <button class="order-first sm:order-last" mat-flat-button [color]="'primary'"
+                        (click)="createKeyword()" *ngIf="!selectedKeywordId">
+                        Add
+                    </button>
+                    <button class="order-first sm:order-last" mat-flat-button [color]="'primary'"
+                        (click)="updateKeyword()" *ngIf="selectedKeywordId">
+                        Update
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</ng-template>

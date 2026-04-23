@@ -1,0 +1,173 @@
+<div class="
+        sm:absolute sm:inset-0
+        flex flex-col flex-auto
+        min-w-0
+        sm:overflow-hidden
+        bg-card
+        dark:bg-transparent
+    ">
+	<!-- Header -->
+	<div class="
+	    relative
+	    flex flex-col
+	    sm:flex-row
+	    flex-0
+	    sm:items-center sm:justify-between
+	    py-2
+	    px-4
+	    border-b
+	    gap-4
+	">
+		<!-- Loader -->
+		<!-- <div class="absolute inset-x-0 bottom-0" *ngIf="isLoading">
+	        <mat-progress-bar [mode]="'indeterminate'"></mat-progress-bar>
+	    </div> -->
+
+		<!-- Title -->
+		<div class="text-2xl sm:text-4xl font-extrabold tracking-tight flex items-center gap-2">
+			<mat-icon class="icon-size-5 sm:icon-size-7 text-black" [svgIcon]="'heroicons_outline:lock-open'"
+				[matTooltip]="tooltip"></mat-icon>
+			<span>Role List</span>
+		</div>
+
+		<!-- Actions -->
+		<div class="flex flex-col sm:flex-row items-center mt-4 sm:mt-0 sm:ml-4 gap-4">
+			<!-- Search -->
+			<mat-form-field class="fuse-mat-dense custom-field fuse-mat-no-subscript w-full sm:w-72">
+				<mat-icon matPrefix [svgIcon]="'heroicons_outline:search'"></mat-icon>
+				<input matInput [formControl]="searchInputControl" maxlength="50" [autocomplete]="'off'"
+					[placeholder]="'Search role'" />
+			</mat-form-field>
+			<!-- Status filter -->
+			<mat-form-field class="fuse-mat-dense custom-field fuse-mat-no-subscript w-full sm:w-50">
+				<mat-select [formControl]="roleSearchFromGroup.get('status')" placeholder="Select status">
+					<mat-option [value]="3"> All Status</mat-option>
+					<mat-option [value]="1"> Activated </mat-option>
+					<mat-option [value]="0"> Deactivated </mat-option>
+				</mat-select>
+			</mat-form-field>
+			<!-- Refresh Button -->
+			<button type="button" mat-mini-fab (click)="refresh()" class="mb-0 min-w-8 min-h-8 h-7 mt-0"
+				matTooltip="Refresh">
+				<mat-icon class="icon-size-4" svgIcon="mat_outline:refresh"></mat-icon>
+			</button>
+			<!-- Add Role Button -->
+			<button type="button" class="sm:ml-0" mat-flat-button [color]="'primary'" (click)="addRole()"
+				*ngIf="isSuperAdmin || canAdd">
+				<mat-icon [svgIcon]="'heroicons_outline:plus'"></mat-icon>
+				<span class="ml-2 mr-1">Add</span>
+			</button>
+		</div>
+	</div>
+
+	<!-- Main -->
+	<div class="flex flex-auto overflow-auto mb-4">
+		<!-- Role list -->
+		<div class="
+                flex flex-col flex-auto
+                every-list-mb
+                overflow-auto
+                sm:overflow-y-auto
+            ">
+			<ng-container *ngIf="roleFormInput | async as roles">
+				<ng-container *ngIf="roles.length > 0; else noRecord">
+					<div class="">
+						<!-- Header -->
+						<div class="z-10 sticky top-0 grid gap-2 py-3 px-3 md:px-3 shadow text-md font-semibold bg-gray-50 dark:bg-black dark:bg-opacity-5
+                            " [ngClass]="{'role-grid' : isSuperAdmin || canUpdate,
+							'role-restricted' :!isSuperAdmin &&  !canUpdate &&canDelete,
+							'role-no-control' :!isSuperAdmin && !canUpdate&& !canDelete
+						}" matSort matSortDisableClear>
+							<div [mat-sort-header]="'createdAt'"> Creation Date </div>
+							<div [mat-sort-header]="'role_name'">Role Name</div>
+							<div> Section List </div>
+							<div [mat-sort-header]="'updatedAt'"> Updated Date </div>
+							<div [mat-sort-header]="'status'" *ngIf="isSuperAdmin ||canUpdate"> Status</div>
+							<div *ngIf="isSuperAdmin || canUpdate||canDelete">Action</div>
+						</div>
+						<!-- Rows -->
+						<ng-container *ngIf="roleFormInput | async as roles">
+							<ng-container *ngFor="let type of roles; trackBy: trackByFn">
+								<div class="  grid items-center gap-2 py-1 px-3 md:px-3 border-b
+                                    " [ngClass]="{'role-grid' : isSuperAdmin || (canUpdate ),
+									'role-restricted' :!isSuperAdmin && !canUpdate && canDelete,
+									'role-no-control' :!isSuperAdmin && !canUpdate && !canDelete
+								}">
+									<!-- Role -->
+									<div class="font-semibold text-sm">{{type.createdAt| date:'dd-MM-yyyy HH:mm'||'-'}}
+									</div>
+									<div class="truncate font-semibold" [matTooltip]="type.role_name">
+										{{ type.role_name | titlecase }}
+									</div>
+									<div class="truncate flex flex-row flex-wrap gap-3 py-0.5">
+										<div class="flex flex-col gap-5"
+											*ngFor="let res of type.sections; let j = index">
+											<div class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium 
+											bg-emerald-100 text-emerald-800 border border-emerald-300 
+											shadow-sm shadow-emerald-300">
+												{{ res | titlecase }}
+											</div>
+										</div>
+									</div>
+									<div class="font-semibold text-sm">{{type.updatedAt| date:'dd-MM-yyyy HH:mm'||'-'}}
+									</div>
+									<div *ngIf="isSuperAdmin || canUpdate">
+										<span class="inline-flex items-center">
+											<mat-slide-toggle [checked]="type.status === 1 ?true :false"
+												*ngIf="isSuperAdmin || (canUpdate)"
+												(change)=" toggleRoleStatus(type._id, $event)" [color]="'primary'">
+											</mat-slide-toggle>
+										</span>
+									</div>
+
+									<!-- Action button -->
+									<div class="flex" *ngIf="isSuperAdmin || canUpdate||canDelete">
+										<button type="button" class="min-w-10 min-h-7 h-7 leading-6"
+											[routerLink]="['./edit',type._id]" *ngIf="isSuperAdmin || (canUpdate)">
+											<mat-icon class="ml-1.5 icon-size-5 text-green-400" svgIcon="feather:edit"
+												title="Edit"></mat-icon>
+										</button>
+										<button type="button" (click)="deleteSelectedRole(type._id)"
+											*ngIf="isSuperAdmin || (canDelete)">
+											<span class="inline-flex items-center">
+												<mat-icon class="
+                                                ml-1.5
+                                                icon-size-5
+                                                text-red-400
+                                            " [svgIcon]="
+                                                'heroicons_solid:trash'
+                                            "></mat-icon>
+											</span>
+										</button>
+									</div>
+								</div>
+							</ng-container>
+						</ng-container>
+					</div>
+				</ng-container>
+			</ng-container>
+			<ng-container *ngIf="roleFormInput | async as roles">
+				<mat-paginator
+					class="sm:absolute sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+					[ngClass]="{
+                                'pointer-events-none': isLoading
+                            }" [length]="pagination.length" [pageSize]="pagination.size"
+					[pageSizeOptions]="[5, 10, 25, 100]" [pageIndex]="pagination.page - 1"
+					[showFirstLastButtons]="true"></mat-paginator>
+			</ng-container>
+			<ng-template #noRecord>
+				<div class="
+                        p-8
+                        sm:p-16
+                        border-t
+                        text-4xl
+                        font-semibold
+                        tracking-tight
+                        text-center
+                    ">
+					There are no role record!
+				</div>
+			</ng-template>
+		</div>
+	</div>
+</div>

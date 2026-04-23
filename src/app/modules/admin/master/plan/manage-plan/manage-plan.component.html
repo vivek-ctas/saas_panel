@@ -1,0 +1,215 @@
+<div class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden overflow-auto">
+	<!-- Header -->
+	<div
+		class="relative flex flex-col sm:flex-row flex-0 border-b sm:items-center sm:justify-between py-2 px-2  bg-card dark:bg-gray">
+		<!-- Loader -->
+		<!-- <div class="absolute inset-x-0 " *ngIf="isLoading">
+            <mat-progress-bar [mode]="'indeterminate'"></mat-progress-bar>
+        </div> -->
+		<!-- Title -->
+		<div class="text-4xl font-extrabold tracking-tight">
+			Plan Details
+		</div>
+		<button type="button" class="ml-4" mat-flat-button [color]="'accent'" (click)="goBack()">
+			<mat-icon [svgIcon]="'heroicons_outline:arrow-sm-left'"></mat-icon>
+			<span class="ml-2 mr-1">Go To Plan List</span>
+		</button>
+	</div>
+
+	<!-- Main -->
+	<!-- Enhanced template with complete custom plan implementation -->
+	<div class="flex-auto p-2 sm:p-2 overflow-auto ">
+		<div class="max-w-[100%] mx-10">
+			<button type="button" type="button" id="gotoTop" style="border: none"></button>
+			<form class="
+                flex flex-col
+                bg-card
+                shadow
+                rounded
+                overflow-hidden
+            " [formGroup]="planFormGroup" (keydown)="onKeydown($event)">
+				<div class="bg-gray-50 dark:bg-gray-700 p-3 border-b">
+					<p class="text-lg font-medium">
+						{{ planId ? 'Update Plan Details' : 'Add Plan Details' }}
+					</p>
+				</div>
+				<div class="flex flex-col p-4">
+					<div class="flex flex-wrap justify-start items-center gap-3 ">
+						<mat-form-field class="fuse-mat-dense w-full sm:w-1/5 md:w-1/3 lg:w-1/6"
+							[floatLabel]="'always'">
+							<mat-label>Plan Name</mat-label>
+							<input matInput [formControlName]="'name'" placeholder="Plan name" maxlength="50" />
+							<mat-error *ngIf="planFormGroup.get('name').hasError('required')">
+								Plan name is required!
+							</mat-error>
+						</mat-form-field>
+						<mat-form-field class="fuse-mat-dense w-full sm:w-1/5 md:w-1/3 lg:w-1/6"
+							[floatLabel]="'always'">
+							<mat-label>Currency Code</mat-label>
+							<mat-select matInput [formControlName]="'currency'" placeholder="Currency Code"
+								maxlength="50">
+								<ng-container *ngIf="currencyList">
+									<mat-option class="w-full" [value]="curr.code+'|'+curr?.id"
+										*ngFor="let curr of currencyList">
+										{{curr.code |uppercase}} - ({{curr?.country|titlecase}})
+									</mat-option>
+								</ng-container>
+							</mat-select>
+							<mat-error *ngIf="planFormGroup.get('currency').hasError('required')">
+								Currency Code is required!
+							</mat-error>
+						</mat-form-field>
+						<mat-form-field class="fuse-mat-dense w-full sm:w-1/5 md:w-1/3 lg:w-1/6 "
+							[floatLabel]="'always'">
+							<mat-label>Interval</mat-label>
+							<mat-select matInput [formControlName]="'interval'" placeholder="Interval of Plan"
+								maxlength="50">
+								<mat-option [value]="period" *ngFor="let period of['day', 'week', 'month', 'year']">
+									{{period}}
+								</mat-option>
+							</mat-select>
+							<mat-error *ngIf="planFormGroup.get('interval').hasError('required')">
+								Interval is required!
+							</mat-error>
+						</mat-form-field>
+						<mat-form-field class="fuse-mat-dense w-full sm:w-1/5 md:w-1/3 lg:w-1/6 "
+							[floatLabel]="'always'">
+							<mat-label>Time period</mat-label>
+							<input matInput [formControlName]="'interval_count'" placeholder="No of days,month,year"
+								maxlength="50" />
+							<mat-error *ngIf="planFormGroup.get('interval_count').hasError('required')">
+								Time period is required!
+							</mat-error>
+						</mat-form-field>
+						<mat-form-field class="fuse-mat-dense w-full sm:w-1/5 md:w-1/3 lg:w-1/6 "
+							[floatLabel]="'always'">
+							<mat-label>Price in cents</mat-label>
+							<input matInput [formControlName]="'price_cents'" placeholder="Price" maxlength="50"
+								min="100" />
+							<mat-error *ngIf="planFormGroup.get('price_cents').hasError('required')">
+								Price is required!
+							</mat-error>
+							<mat-error *ngIf="planFormGroup.get('price_cents').hasError('min')">
+								Price value must be greater then 100
+							</mat-error>
+						</mat-form-field>
+						<div class="fuse-mat-dense w-full sm:w-1/5 md:w-1/3 lg:w-2/3 ">
+							<mat-checkbox class="permission-feature w-1/2 text-clip"
+								[formControlName]="'is_custom_plan'">
+								<span>Is this plan is custom plan?</span>
+							</mat-checkbox>
+						</div>
+					</div>
+
+					<ng-container *ngFor="let section of featurList | async; trackBy: trackByFn">
+						<div class="border-b border-gray-200 py-3">
+							<div class="">
+								<div class="flex justify-start items-center permission-group mb-2">
+									<div class="flex items-center  border-gray-300">
+										<span class="font-bold text-lg">{{( section.name | titlecase )||'' }}</span>
+									</div>
+								</div>
+								<div>
+									<div class="grid gap-2 grid-cols-2 items-start justify-start"
+										>
+										<ng-container>
+											<div *ngFor="let feature of section.features"
+												class="flex  justify-start items-start py-1 font-semibold text-lg text-gray-600 gap-2 border-l-2 border-emerald-800 pl-3 mb-3" [ngClass]="{'flex-col':is_custom_plan}">
+
+												<!-- Feature Enable/Disable Checkbox -->
+												<div class="flex flex-row justify-center items-center min-w-1/3">
+													<mat-checkbox class="permission-feature flex-1 text-clip"
+														[checked]="isFeatureEnabled(feature._id)"
+														(change)="toggleFeature(feature._id, $event.checked, section._id)">
+														<span class="text-base">{{ feature?.name || '' }}</span>
+													</mat-checkbox>
+												</div>
+
+												<!-- Usage Input for Non-Custom Plans -->
+												<ng-container *ngIf="!is_custom_plan && isFeatureEnabled(feature._id)">
+													<div class=" -mt-px flex flex-row justify-start items-center w-auto">
+														<span class="text-md text-center flex-shrink-0 -mt-3">Usage
+															Limit:</span>
+														<mat-form-field class="mt-0.5 fuse-mat-dense  ml-3"
+															[floatLabel]="'always'">
+															<input matInput type="number"
+																[formControl]="usageLimitFormGroup.get(feature._id)"
+																placeholder="Usage limit" maxlength="50" />
+															<mat-error
+																*ngIf="usageLimitFormGroup.get(feature._id)?.hasError('required')">
+																Usage is required!
+															</mat-error>
+															<mat-error
+																*ngIf="usageLimitFormGroup.get(feature._id)?.hasError('min')">
+																Usage value must be greater than 0
+															</mat-error>
+														</mat-form-field>
+													</div>
+												</ng-container>
+
+												<!-- Custom Plan: Usage Limit Checkbox and Input -->
+												<ng-container *ngIf="is_custom_plan && isFeatureEnabled(feature._id)">
+													<div class="flex flex-row  mt-2 bg-gray-50  rounded-md w-full">
+														<!-- Usage Limit Checkbox -->
+														<div
+															class="flex flex-col justify-center items-start w-2/3 flex-1">
+															<mat-checkbox class="permission-feature  text-clip"
+																[checked]="hasUsageLimit(feature._id)"
+																(change)="toggleUsageLimit(feature._id, $event.checked)">
+																<span class="text-sm text-gray-700">Has usage
+																	limit?</span>
+															</mat-checkbox>
+															<!-- Unlimited Usage Info -->
+															<div *ngIf="!hasUsageLimit(feature._id)"
+																class="text-xs text-green-600 mt-1 italic">
+																✓ Unlimited usage for this feature
+															</div>
+														</div>
+
+														<!-- Usage Limit Input (shown only if checkbox is checked) -->
+														<div *ngIf="hasUsageLimit(feature._id)"
+															class="flex flex-row justify-start items-start flex-1 mt-2">
+															<span class="text-sm text-gray-600 flex-shrink-0 mt-2">Usage
+																Limit:</span>
+															<mat-form-field class="fuse-mat-dense flex-1 ml-3"
+																[floatLabel]="'always'">
+																<input matInput type="number"
+																	[formControl]="usageLimitFormGroup.get(feature._id)"
+																	placeholder="Set usage limit" maxlength="50"
+																	min="1" />
+																<mat-error
+																	*ngIf="usageLimitFormGroup.get(feature._id)?.hasError('required')">
+																	Usage limit is required!
+																</mat-error>
+																<mat-error
+																	*ngIf="usageLimitFormGroup.get(feature._id)?.hasError('min')">
+																	Usage limit must be greater than 0
+																</mat-error>
+															</mat-form-field>
+														</div>
+
+
+													</div>
+												</ng-container>
+											</div>
+										</ng-container>
+									</div>
+								</div>
+							</div>
+						</div>
+					</ng-container>
+				</div>
+
+				<div class="flex justify-between border-t w-full p-3 bg-gray-50">
+					<button type="button" class="ml-4" mat-flat-button [color]="'warn'" (click)="goBack()">
+						Cancel
+					</button>
+					<button type="submit" mat-flat-button [color]="'primary'"
+						[disabled]="planFormGroup.invalid || !isFormValid()" (click)="addPlan()">
+						Save
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

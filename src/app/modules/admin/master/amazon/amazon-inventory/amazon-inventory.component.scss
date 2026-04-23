@@ -1,0 +1,114 @@
+.inventory-grid {
+    grid-template-columns:10px 40px 80px 60px 200px 120px 120px 100px 100px 100px 70px 80px 70px minmax(250px,auto)
+    35px 35px 37px 50px 70px 30px;
+
+    @screen sm {
+        grid-template-columns:10px 40px 80px 60px 200px 120px 120px 100px 100px 100px 70px 80px 70px minmax(250px,auto)
+        35px 35px 37px 50px 70px 30px;
+    }
+
+    @screen md {
+        grid-template-columns:10px 40px 80px 60px 200px 120px 120px 100px 100px 100px 70px 80px 70px minmax(250px,auto)
+        35px 35px 37px 50px 70px 30px;
+    }
+
+    @screen lg {
+        grid-template-columns:10px 40px 80px 60px 200px 120px 120px 100px 100px 100px 70px 80px 70px minmax(250px,auto)
+ 35px 35px 37px 50px 70px 30px;
+    }
+}
+
+::ng-deep .custom-field .mat-mdc-form-field-subscript-wrapper {
+    height: 0px;
+}
+
+::ng-deep .mat-sort-header-container {
+    justify-content: center;
+}
+
+.mat-mdc-tab-body-content {
+    padding: 24px;
+}
+
+.bg-custom {
+    background-color: rgb(8 78 62 / 89%);
+    /* Apply RGB with opacity 0.8 */
+    /* Apply RGB with opacity */
+}
+
+// // off switch thumb css
+// ::ng-deep [aria-checked="false"] .mdc-switch__icons {
+//     background-color: #ef4444 !important;
+//     border-radius: 50%;
+// }
+// // on switch thumb css
+// ::ng-deep [aria-checked="true"] .mdc-switch__icons {
+//     background-color: #3a7a60 !important;
+//     border-radius: 50%;
+// }
+// // off switch track css
+// ::ng-deep .mdc-switch:enabled .mdc-switch__track::before {
+//     background-color: #fabdbd !important;
+// }
+// // on switch track css
+// ::ng-deep .mdc-switch:enabled .mdc-switch__track::after {
+//     background-color: #c8ffc1 !important;
+// }
+.border-left {
+    border-left: 2px solid #d8d7d7;
+}
+
+.border-btm {
+    border-bottom: 2px solid #d8d7d7;
+}
+
+.border-top {
+    border-top: 2px solid #d8d7d7;
+}
+
+.border-right {
+    border-right: 2px solid #d8d7d7;
+}
+
+.itemAmz {
+    background-color: #e8f0f0;
+}
+
+.itemAbebooks {
+    background-color: #f8e1c0;
+}
+
+.itemKaufland {
+    background-color: #f3dde9;
+}
+
+.itemEbay {
+    background-color: #ccf3c9;
+}
+
+.itemWorten {
+    background-color: #f7977f;
+}
+
+::ng-deep .custom-field-mb .mat-form-field.mat-form-field-appearance-fill .mat-form-field-wrapper {
+    margin-bottom: -1.25em !important;
+    height: 8px;
+}
+
+.mat-accordion .mat-expansion-panel {
+    margin-bottom: 10px;
+}
+
+// .custom-dialog .mat-mdc-dialog-container .mdc-dialog__surface {
+//     border-radius: 0 !important;
+//     /* Removes border radius */
+//     padding: 0 !important;
+//     /* Removes padding */
+// }
+
+::ng-deep .custom-dialog .mat-mdc-dialog-container .mdc-dialog__surface {
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    /* Optional: Removes default shadow */
+}

@@ -1,0 +1,138 @@
+<div class="flex flex-col w-full h-full bg-gray-50 dark:bg-gray-900">
+
+    <!-- Top Section: Image and Key Details -->
+    <div class="flex flex-row items-center justify-between p-4 bg-gradient-to-r from-[#8DDE96] to-[#014E45] shadow-lg"
+        *ngIf="!isLoading">
+
+        <!-- Product Image -->
+        <div
+            class="flex items-center justify-center w-24 h-24 sm:w-32 sm:h-32 overflow-hidden rounded-lg bg-white ring-4 ring-[#76FC84] shadow-lg">
+            <img class="object-contain w-full h-full" *ngIf="productData && productData?.main_image_url; else noImage"
+                [src]="productData.main_image_url" alt="Product Image">
+            <ng-template #noImage>
+                <img class="object-contain w-full h-full" src="../../../../../../assets/images/no-image-icon.png"
+                    alt="No Image Available" />
+            </ng-template>
+        </div>
+
+        <!-- Product Title, Brand, and Type -->
+        <div class="ml-4 text-white flex-grow max-w-60">
+            <!-- Title -->
+            <div class="truncate text-lg sm:text-2xl font-semibold max-w-10 sm:max-w-lg"
+                [matTooltip]="productData.title">
+                {{ productData?.title || '-' }}
+            </div>
+
+
+            <!-- Brand -->
+            <p class="text-md sm:text-lg mt-1 flex items-center">
+                <mat-icon class="mr-2 text-white icon-size-5" [svgIcon]="'heroicons_outline:tag'"></mat-icon>
+                <span>{{ productData?.brand || '-' }}</span>
+            </p>
+
+            <!-- Product Type -->
+            <p class="text-sm sm:text-md mt-1 flex items-center">
+                <mat-icon class="mr-2 text-white icon-size-5"
+                    [svgIcon]="'heroicons_outline:globe'"></mat-icon>
+                <span>{{ productData?.contry_of_origin || '-' }}</span>
+            </p>
+        </div>
+
+        <!-- Close Button -->
+        <div class="relative">
+            <button mat-icon-button [matTooltip]="'Close'" [routerLink]="['../']" (click)="closeDrawer()"
+                class="absolute top-2 right-2">
+                <mat-icon class="text-white text-2xl" [svgIcon]="'heroicons_outline:x'"></mat-icon>
+            </button>
+        </div>
+    </div>
+
+    <!-- Product Details Section -->
+    <div class="relative flex flex-col items-center p-4 sm:p-6 bg-white dark:bg-gray-900 overflow-auto">
+        <div class="w-full max-w-3xl">
+
+            <!-- Product Attributes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                <div class="flex items-center">
+                    <mat-icon class="text-gray-500 mr-2 icon-size-5" [svgIcon]="'heroicons_outline:cash'"></mat-icon>
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Price</h3>
+                        <p class="text-lg font-semibold text-gray-800 dark:text-white">
+                            {{ productData?.master_price || '-' }}
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <mat-icon class="text-gray-500 mr-2 icon-size-5"
+                        [svgIcon]="'heroicons_outline:shopping-cart'"></mat-icon>
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Stock</h3>
+                        <p class="text-lg font-semibold text-gray-800 dark:text-white">
+                            {{ productData?.master_stock || '-' }}
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <mat-icon class="text-gray-500 mr-2 icon-size-5" [svgIcon]="'heroicons_outline:tag'"></mat-icon>
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">ASIN</h3>
+                        <p class="text-lg font-semibold text-gray-800 dark:text-white">
+                            {{ productData?.asin || '-' }}
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <mat-icon class="text-gray-500 mr-2 icon-size-5"
+                        [svgIcon]="'heroicons_outline:archive'"></mat-icon>
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">SKU</h3>
+                        <p class="text-lg font-semibold text-gray-800 dark:text-white">
+                            {{ productData?.sku || '-' }}
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <mat-icon class="text-gray-500 mr-2 icon-size-5" [svgIcon]="'mat_outline:store'"></mat-icon>
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">EAN</h3>
+                        <p class="text-lg font-semibold text-gray-800 dark:text-white">
+                            {{ productData?.ean || '-' }}
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <mat-icon class="text-gray-500 mr-2 icon-size-5"
+                        [svgIcon]="'heroicons_outline:color-swatch'"></mat-icon>
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Color</h3>
+                        <p class="text-lg font-semibold text-gray-800 dark:text-white">
+                            {{ productData?.color || '-' }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="mt-6">
+                <h2 class="text-lg font-medium text-gray-800 dark:text-white"> <mat-icon
+                        class="mr-2 icon-size-5">description</mat-icon>Description
+                </h2>
+                <p class="text-gray-600 dark:text-gray-400 mt-2">
+                    {{ productData?.description || 'No description available.' }}
+                </p>
+            </div>
+
+            <!-- Bullet Points -->
+            <div *ngIf="productData?.bullet_points?.length > 0" class="mt-6">
+                <h2 class="text-lg font-medium text-gray-800 dark:text-white"> <mat-icon
+                        class="mr-2 icon-size-5">star</mat-icon>Key
+                    Features</h2>
+                <ul class="mt-2 space-y-1">
+                    <li *ngFor="let point of productData.bullet_points" class="text-gray-600 dark:text-gray-400">
+                        • {{ point }}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

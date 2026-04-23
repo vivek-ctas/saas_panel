@@ -1,0 +1,70 @@
+<div class="flex flex-col flex-auto">
+    <form class="flex flex-col space-y-6" [formGroup]="tagFormGroup" (keydown)="onKeydown($event)">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-4 p-4 bg-gray-100 border-b border-gray-300 rounded-t-lg">
+            <div>
+                <h2 class="text-xl font-bold text-gray-800">{{ tagId !== 'add' ? 'Update' : 'Add' }} Tag</h2>
+                <!-- Conditional Subtitle -->
+                <p class="text-sm text-gray-600">
+                    {{ tagId !== 'add' ? 'You are updating an existing Tag.' : 'You can add a new Tag here.' }}
+                </p>
+            </div>
+            <button type="button" mat-icon-button [routerLink]="['../']" (click)="closeDrawer()">
+                <mat-icon [svgIcon]="'heroicons_outline:x'"></mat-icon>
+            </button>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <!-- Form Fields -->
+        <div class="grid grid-cols-1 gap-4 p-3 pt-4 sm:p-8 sm:pt-5">
+            <!-- Tag Name Input -->
+            <mat-form-field class="w-full" [floatLabel]="'always'">
+                <mat-label>Tag Name</mat-label>
+                <input type="text" matInput [formControlName]="'tag'" maxlength="70" placeholder="Tag Name" />
+                <!-- Error messages for 'tag' -->
+                <mat-error *ngIf="tagFormGroup.get('tag').hasError('required')">
+                    Tag Name is required!
+                </mat-error>
+                <mat-error *ngIf="tagFormGroup.get('tag').hasError('minlength')">
+                    Tag Name must be at least 3 characters long.
+                </mat-error>
+                <mat-error *ngIf="tagFormGroup.get('tag').hasError('maxlength')">
+                    Tag Name cannot exceed 70 characters.
+                </mat-error>
+                <!-- Icon on the right side -->
+                <mat-icon matSuffix>edit</mat-icon>
+            </mat-form-field>
+
+            <!-- Description Input -->
+            <mat-form-field class="w-full" [floatLabel]="'always'">
+                <mat-label>Description</mat-label>
+                <textarea rows="4" matInput [formControlName]="'description'" maxlength="255"
+                    placeholder="Tag description">
+                </textarea>
+                <!-- Error messages for 'description' -->
+                <mat-error *ngIf="tagFormGroup.get('description').hasError('required')">
+                    Description is required!
+                </mat-error>
+                <mat-error *ngIf="tagFormGroup.get('description').hasError('minlength')">
+                    Description must be at least 10 characters long.
+                </mat-error>
+                <mat-error *ngIf="tagFormGroup.get('description').hasError('maxlength')">
+                    Description cannot exceed 255 characters.
+                </mat-error>
+                <!-- Icon on the right side -->
+                <mat-icon matSuffix>edit</mat-icon>
+            </mat-form-field>
+
+
+        </div>
+
+        <!-- Save Button -->
+        <div class="flex justify-end mt-6 mr-4">
+            <button type="submit" mat-flat-button class="bg-emerald-800 text-white font-semibold px-4 py-2"
+                (click)="addUpdatePortal()" [disabled]="btnDisabled">
+                {{ tagId !== 'add' ? 'Update' : 'Save' }}
+            </button>
+        </div>
+    </form>
+</div>

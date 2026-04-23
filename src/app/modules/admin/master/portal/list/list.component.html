@@ -1,0 +1,163 @@
+<div class="absolute inset-0 flex flex-col min-w-0 sm:overflow-hidden">
+    <mat-drawer-container class="flex-auto h-full bg-card dark:bg-transparent" (backdropClick)="onBackdropClicked()">
+        <!-- Drawer -->
+        <mat-drawer class="w-full sm:w-128 dark:bg-gray-900" [mode]="drawerMode" [opened]="false" [position]="'end'"
+            [disableClose]="true" #matDrawer>
+            <router-outlet></router-outlet>
+        </mat-drawer>
+
+        <mat-drawer-content class="flex flex-col">
+            <!-- Main -->
+            <div class="flex flex-col flex-auto overflow-hidden">
+                <!-- Header -->
+                <div class="relative
+                        flex flex-col
+                        sm:flex-row
+                        flex-0
+                        sm:items-center sm:justify-between
+                        py-0      
+                        px-2
+                        border-b">
+                    <div class="text-4xl font-extrabold tracking-tight">
+                        <a class="z-20 w-8 h-8 min-h-8" (click)="$event.preventDefault()" mat-icon-button
+                            [matTooltip]="tooltip">
+                            <mat-icon class="icon-size-5" [svgIcon]="'heroicons_solid:tag'">
+                            </mat-icon>
+                        </a>
+                        Shops
+                    </div>
+                    <!-- Actions -->
+                    <div class="flex flex-shrink-0 items-center sm:mt-2 md:mt-2 mt-2 mb-2">
+                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-72 -mb-5 mr-2">
+                            <mat-icon class="icon-size-5" matPrefix [svgIcon]="'heroicons_solid:search'"></mat-icon>
+                            <input matInput [formControl]="searchInputControl" maxlength="50" [autocomplete]="'off'"
+                                [placeholder]="'Search here...'" />
+                        </mat-form-field>
+                        <form [formGroup]="protalStatusfromGroup">
+                            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-40 -mb-5">
+                                <mat-select [formControlName]="'status'" placeholder="Select status">
+                                    <mat-option [value]="3">All</mat-option>
+                                    <mat-option [value]="1">Activated</mat-option>
+                                    <mat-option [value]="0">Deactivated</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </form>
+                        <button type="button" mat-mini-fab (click)="refresh()"
+                            class="rounded flex sm:items-center flex-col sm:flex-row lg:justify-center ml-3"
+                            matTooltip="Refresh">
+                            <mat-icon class="icon-size-6" svgIcon="mat_outline:refresh">
+                            </mat-icon>
+                        </button>
+                        <button type="button"
+                            class="flex sm:items-center flex-col sm:flex-row min-w-20 lg:justify-center ml-3 bg-emerald-800 text-white font-semibold"
+                            mat-flat-button (click)="openDrawer('')">
+                            <mat-icon [svgIcon]="'heroicons_outline:plus'"></mat-icon>
+                            <span class="ml-2 mr-1">Add</span>
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- Main -->
+                <div class="flex flex-auto overflow-hidden">
+                    <!-- User list -->
+                    <div class="flex flex-col flex-auto  overflow-auto sm:overflow-y-auto">
+                        <div class="grid overflow-auto">
+                            <button type="button" id="gotoTop" style="border: none"></button>
+                        </div>
+
+                        <div class="grid overflow-auto mb-13">
+                            <!-- Header -->
+                            <div class="user-grid z-10 sticky top-0 grid gap-1 py-1 px-2 md:px-2 shadow
+                            text-md
+                            font-semibold
+                            text-secondary
+                            bg-gray-50
+                            dark:bg-black dark:bg-opacity-5" matSort matSortDisableClear>
+                                <div *ngFor="let header of headers" [id]="header.key">
+                                    <span *ngIf="header.key !== 'image'"
+                                        [mat-sort-header]="header.sortKey || header.key">
+                                        {{ header.label }}
+                                    </span>
+                                    <span *ngIf="header.key === 'image'">
+                                        {{ header.label }}
+                                    </span>
+                                </div>
+                                <div>Action</div>
+                            </div>
+                            <ng-container *ngIf="portalFormInput | async as portalList">
+                                <ng-container *ngIf="portalList.length > 0; else noPortal">
+                                    <ng-container *ngFor="
+                let portal of portalList;
+                trackBy: trackByFn;
+                let i = index">
+                                        <div class="overflow-auto  user-grid grid items-center gap-1 py-1 px-2 md:px-2 border-b">
+                                            <div class="font-semibold text-sm">
+                                                {{portal.createdAt| date : 'dd-MM-yyyy, HH:mm'||'-'}}</div>
+                                            <td class="py-1">
+                                                <div class="h-fit w-fit">
+                                                    <button type="button" imageViewer="{{portal.image_url}}"
+                                                        class="relative rounded overflow-hidden ">
+                                                        <img class="max-w-10 h-10 object-contain"
+                                                            *ngIf="portal.image_url && portal.image_url !== '' && portal.image_url !== 'undefined'; else noImage"
+                                                            src="{{portal.image_url}}" alt="portal image"
+                                                            onerror="this.onerror=null;this.src='../../../../../../assets/images/no-image-icon.png';">
+                                                    </button>
+                                                    <ng-template #noImage>
+                                                        <img class="w-10 h-10"
+                                                            src="../../../../../../assets/images/no-image-icon.png"
+                                                            alt="Shop image">
+                                                    </ng-template>
+                                                </div>
+                                            </td>
+                                            <div class="truncate" [matTooltip]="portal.portal_name">
+                                                {{portal.portal_name||'-'}}
+                                            </div>
+                                            <div class="truncate" [matTooltip]="portal.portal_number">
+                                                {{portal.portal_number||'-'}}
+                                            </div>
+                                            <div class="font-semibold text-sm">{{portal.updatedAt|
+                                                date:'dd-MM-yyyy,h:mm'||'-'}}
+                                            </div>
+
+                                            <div class="">
+                                                <mat-slide-toggle class="mt-8 sm:mt-0 sm:ml-auto" [color]="'primary'"
+                                                    [checked]="getStatus(portal.status)"
+                                                    (change)="toggleCompleted($event,portal._id)">
+                                                </mat-slide-toggle>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <button type="button"
+                                                    class="h-8 w-8 leading-6  p-2 flex items-center justify-center"
+                                                    (click)="openDrawer(portal._id)">
+                                                    <mat-icon class="icon-size-6 text-emerald-900" svgIcon="feather:edit"
+                                                        title="Edit"></mat-icon>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </ng-container>
+                            </ng-container>
+                        </div>
+                      
+
+                        <ng-template #noPortal>
+                            <div class="p-8 sm:p-16 border-t text-4xl font-semibold tracking-tight text-center">
+                                <mat-icon class="icon-size-10" [svgIcon]="'heroicons_outline:tag'"></mat-icon>
+                                <p>Oops! There are no Shops found.</p>
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+            <ng-container *ngIf="portalFormInput | async as bannerList">
+                <mat-paginator
+                    class=" mt-auto sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                    [ngClass]="{
+            'pointer-events-none': isLoading
+          }" [length]="pagination.length" [pageSize]="pagination.size" [pageSizeOptions]="[5, 10, 25, 100]"
+                    [pageIndex]="pagination.page - 1" [showFirstLastButtons]="true"></mat-paginator>
+            </ng-container>
+        </mat-drawer-content>
+    </mat-drawer-container>
+</div>

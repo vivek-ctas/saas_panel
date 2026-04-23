@@ -1,0 +1,77 @@
+.grid-container,
+.grid-container-update,
+.grid-conteiner-update-generic,
+.grid-conteiner-generic {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: auto;
+    // max-width: 81vw;
+    min-height: 15px;
+    background-color: #f1f1f1;
+
+    .grid-header,
+    .grid-row {
+        display: contents;
+    }
+
+    .first-column-header,
+    .column-header {
+        text-align: start;
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        font-weight: bold;
+        // border: 1px solid #ccc;
+        min-height: 40px;
+        min-width: 300px;
+        width: 100%;
+    }
+
+    .first-column-header span,
+    .first-column span {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+    }
+
+    .first-column {
+        display: grid;
+        grid-template-columns: repeat(var(--dynamic-cols, 1), 300px);
+        gap: 5px;
+        min-width: 300px;
+    }
+
+    .column {
+        min-height: 40px;
+        text-align: center;
+        display: flex;
+        align-items: start;
+        justify-content: start;
+        flex-direction: column;
+    }
+}
+
+.grid-container {
+    grid-template-columns: auto repeat(6, minmax(300px, 450px));
+
+}
+
+.grid-container-update {
+    grid-template-columns: 80px auto repeat(6, minmax(300px, 450px));
+}
+
+.grid-conteiner-update-generic {
+    grid-template-columns: 80px auto repeat(4, minmax(300px, 450px));
+}
+
+.grid-conteiner-generic {
+    grid-template-columns: auto repeat(4, minmax(300px, 450px));
+}
+
+::ng-deep .column mat-form-field >div.mat-mdc-form-field-subscript-wrapper.mat-mdc-form-field-bottom-align {
+    display: none;
+}
+

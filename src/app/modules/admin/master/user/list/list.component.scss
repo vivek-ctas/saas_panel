@@ -1,0 +1,37 @@
+.seller-grid {
+    display: grid;
+    grid-template-columns: auto 210px 190px 190px 120px;
+    padding-inline: 15px;
+    padding-block: 5px;
+    
+    @screen sm {
+        grid-template-columns: auto 210px 190px 190px 120px;
+    }
+
+    @screen md {
+        grid-template-columns: auto 210px 190px 190px 120px;
+    }
+
+    @screen lg {
+        grid-template-columns: auto 210px 190px 190px 120px;
+    }
+}
+
+.seller-no-update-control {
+    display: grid;
+    grid-template-columns: auto 210px 190px 190px ;
+    padding-inline: 15px;
+    padding-block: 5px;
+    
+    @screen sm {
+        grid-template-columns: auto 210px 190px 190px ;
+    }
+
+    @screen md {
+        grid-template-columns: auto 210px 190px 190px ;
+    }
+
+    @screen lg {
+        grid-template-columns: auto 210px 190px 190px ;
+    }
+}
