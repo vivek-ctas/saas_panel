@@ -1,33 +1,89 @@
 <div
     class="flex flex-col sm:flex-row items-center md:items-start sm:justify-center md:justify-start flex-auto min-w-0 m-4 p-4 rounded-lg">
+
+    <!-- Left Panel -->
     <div
-        class="relative hidden md:flex flex-auto items-center justify-center w-1/2 h-full p-16 lg:px-28 overflow-hidden bg-[#BBE3CD] dark:border-l rounded-lg">
+        class="relative hidden md:flex flex-auto items-center justify-center w-1/2 h-full p-16 lg:px-28 overflow-hidden dark:border-l rounded-2xl bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700">
+
         <!-- Background - @formatter:off -->
+
         <!-- Rings -->
         <svg class="absolute inset-0 pointer-events-none" viewBox="0 0 960 540" width="100%" height="100%"
             preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-            <g class="bg-[#BBE3CD] opacity-25" fill="none" stroke="currentColor" stroke-width="100">
+            <g class="opacity-10" fill="none" stroke="white" stroke-width="100">
                 <circle r="234" cx="196" cy="23"></circle>
                 <circle r="234" cx="790" cy="491"></circle>
             </g>
         </svg>
+
+        <!-- Glowing orb top-left accent -->
+        <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-white opacity-25 blur-3xl"></div>
+
+        <!-- Main centered light burst -->
+        <div
+            class="absolute bottom-0 right-0 w-full h-full rounded-full bg-white opacity-30 blur-3xl translate-x-1/4 translate-y-1/4">
+        </div>
+
+        <!-- Glowing orb bottom-right accent -->
+        <div class="absolute -bottom-16 -right-16 w-72 h-72 rounded-full bg-primary-200 opacity-40 blur-2xl"></div>
+
         <!-- Dots -->
-        <svg class="absolute -top-16 -right-16 bg-[#BBE3CD]" viewBox="0 0 220 192" width="220" height="192" fill="none">
+        <svg class="absolute -top-16 -right-16 opacity-20" viewBox="0 0 220 192" width="220" height="192" fill="none">
             <defs>
                 <pattern id="837c3e70-6c3a-44e6-8854-cc48c737b659" x="0" y="0" width="20" height="20"
                     patternUnits="userSpaceOnUse">
-                    <rect x="0" y="0" width="4" height="4" fill="currentColor"></rect>
+                    <rect x="0" y="0" width="4" height="4" fill="white"></rect>
                 </pattern>
             </defs>
             <rect width="220" height="192" fill="url(#837c3e70-6c3a-44e6-8854-cc48c737b659)"></rect>
         </svg>
+
+        <!-- Dots bottom-left -->
+        <svg class="absolute -bottom-10 -left-10 opacity-10" viewBox="0 0 220 192" width="160" height="140" fill="none">
+            <defs>
+                <pattern id="dots-bl" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <rect x="0" y="0" width="4" height="4" fill="white"></rect>
+                </pattern>
+            </defs>
+            <rect width="220" height="192" fill="url(#dots-bl)"></rect>
+        </svg>
+
+        <!-- Diagonal shimmer line -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl">
+            <div
+                class="absolute top-0 left-0 w-full h-px opacity-30 bg-gradient-to-r from-transparent via-white to-transparent">
+            </div>
+            <div
+                class="absolute bottom-0 left-0 w-full h-px opacity-20 bg-gradient-to-r from-transparent via-white to-transparent">
+            </div>
+        </div>
+
         <!-- @formatter:on -->
+
         <!-- Content -->
         <div class="z-10 relative w-full max-w-2xl">
-            <div class="text-7xl font-bold leading-none text-[#1A3D2F]">
-                <div>Ecom Sync Central</div>
+
+            <!-- Brand badge -->
+            <div
+                class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full border border-white/25 bg-white/[.12] backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                <span class="text-sm font-medium text-white tracking-wide opacity-90">Next-Gen Commerce Platform</span>
             </div>
-            <div class="mt-4 text-xl text-gray-700">
+
+            <!-- Title -->
+            <div class="text-6xl lg:text-7xl font-extrabold leading-none text-white drop-shadow-lg">
+                <div class="leading-tight">Ecom Sync Central</div>
+            </div>
+
+            <!-- Divider accent -->
+            <div class="mt-6 flex items-center gap-3">
+                <div class="h-1 w-12 rounded-full bg-white opacity-80"></div>
+                <div class="h-1 w-4 rounded-full bg-white opacity-40"></div>
+                <div class="h-1 w-2 rounded-full bg-white opacity-20"></div>
+            </div>
+
+            <!-- Description -->
+            <div class="mt-5 text-lg leading-relaxed text-white space-y-3">
                 <p>Streamline your marketplace management with tools to oversee multiple channels, optimize listings,
                     and boost
                     sales performance.</p>
@@ -35,39 +91,55 @@
                     forecasting to
                     keep your operations seamless.</p>
             </div>
-            <!-- <div class="mt-6 text-lg tracking-tight leading-6 text-gray-400">
-                Fuse helps developers to build organized and well coded dashboards full of beautiful and rich modules.
-                Join us and start building your application today.
-            </div> -->
-            <!-- <div class="flex items-center mt-8">
-                <div class="flex flex-0 items-center -space-x-1.5">
-                    <img class="flex-0 w-10 h-10 rounded-full ring-4 ring-offset-1 ring-gray-800 ring-offset-gray-800 object-cover"
-                        src="assets/images/avatars/female-18.jpg">
-                    <img class="flex-0 w-10 h-10 rounded-full ring-4 ring-offset-1 ring-gray-800 ring-offset-gray-800 object-cover"
-                        src="assets/images/avatars/female-11.jpg">
-                    <img class="flex-0 w-10 h-10 rounded-full ring-4 ring-offset-1 ring-gray-800 ring-offset-gray-800 object-cover"
-                        src="assets/images/avatars/male-09.jpg">
-                    <img class="flex-0 w-10 h-10 rounded-full ring-4 ring-offset-1 ring-gray-800 ring-offset-gray-800 object-cover"
-                        src="assets/images/avatars/male-16.jpg">
+
+            <!-- Floating glassmorphism stat cards -->
+            <div class="mt-10 flex flex-wrap gap-4">
+                <div
+                    class="flex items-center gap-3 px-5 py-3 rounded-xl border border-white/20 bg-white/[.12] backdrop-blur-lg shadow-lg">
+                    <div class="flex items-center justify-center w-9 h-9 rounded-lg bg-white/20">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-base font-bold text-white">Real-time Sync</div>
+                        <div class="text-xs text-white/70">Live stock updates</div>
+                    </div>
                 </div>
-                <div class="ml-4 font-medium tracking-tight text-gray-400">More than 17k people joined us, it's your
-                    turn</div>
-            </div> -->
+                <div
+                    class="flex items-center gap-3 px-5 py-3 rounded-xl border border-white/20 bg-white/[.12] backdrop-blur-lg shadow-lg">
+                    <div class="flex items-center justify-center w-9 h-9 rounded-lg bg-white/20">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-base font-bold text-white">Multi-Channel</div>
+                        <div class="text-xs text-white/70">Unified dashboard</div>
+                    </div>
+                </div>
+            </div>
+
+
         </div>
     </div>
+
+    <!-- Right Panel -->
     <div
-        class="md:flex md:items-center md:justify-center w-full sm:w-auto md:h-full md:w-1/2 py-8 px-4 sm:p-12 md:p-16 sm:rounded-2xl md:rounded-lg sm:shadow md:shadow-none sm:bg-card">
+        class="md:flex md:items-center md:justify-center w-full sm:w-auto md:h-full md:w-1/2 py-8 px-4 sm:p-12 md:p-16 sm:rounded-2xl md:rounded-2xl sm:shadow md:shadow-none bg-gradient-to-br from-white to-primary-50">
         <div class="w-full max-w-80 sm:w-80 mx-auto sm:mx-0">
+
             <!-- Logo -->
             <div class="w-60">
                 <img src="assets/image_logo.png">
             </div>
 
             <!-- Title -->
-            <div class="mt-5 text-4xl font-extrabold tracking-tight leading-tight">Sign in</div>
+            <div class="mt-5 text-4xl font-extrabold tracking-tight leading-tight text-primary-900">Sign in</div>
             <div class="flex items-baseline mt-0.5 font-medium">
-                <div>Don't have an account?</div>
-                <a class="ml-1 text-emerald-900 hover:underline" [routerLink]="['/sign-up']">Sign up
+                <div class="text-gray-500">Don't have an account?</div>
+                <a class="ml-1 font-semibold text-primary-600 hover:underline" [routerLink]="['/sign-up']">Sign up
                 </a>
             </div>
 
@@ -114,14 +186,15 @@
                     <!-- <mat-checkbox class="-ml-2" [color]="'primary'" [formControlName]="'rememberMe'">
                         Remember me
                     </mat-checkbox> -->
-                    <a class="text-md font-medium text-emerald-900 hover:underline"
+                    <a class="text-md font-semibold text-primary-900 hover:underline hover:opacity-80 transition-opacity"
                         [routerLink]="['/forgot-password']">Forgot password?
                     </a>
                 </div>
 
                 <!-- Submit button -->
-                <button class="fuse-mat-button-large w-full mt-6 bg-emerald-950 text-white" mat-flat-button
-                    [disabled]="signInForm.disabled" (click)="signInSeller()">
+                <button
+                    class="fuse-mat-button-large w-full mt-6 !text-white font-semibold tracking-wide rounded-xl bg-gradient-to-br from-primary-900 to-primary-500 shadow-lg shadow-primary-500/40 hover:brightness-110 transition-all"
+                    mat-flat-button [disabled]="signInForm.disabled" (click)="signInSeller()">
                     <span *ngIf="!signInForm.disabled">
                         Sign in
                     </span>
@@ -151,4 +224,5 @@
             </form>
         </div>
     </div>
+
 </div>
