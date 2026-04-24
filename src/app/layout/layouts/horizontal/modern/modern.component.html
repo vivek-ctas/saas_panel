@@ -16,7 +16,7 @@
 </ng-container>
 
 <!-- Wrapper -->
-<div class="flex flex-col flex-auto w-full min-w-0">
+<div class="modern-layout flex flex-col flex-auto w-full min-w-0 bg-default">
     <fuse-alert [appearance]="'outline'" [dismissible]="true" [dismissed]="true" [name]="'alert_success'"
         [type]="'success'" *ngIf="alertMessage">
         <span fuseAlertTitle>Success</span>
@@ -29,19 +29,11 @@
         {{ alertMessage }}
     </fuse-alert>
     <!-- Header -->
-    <div
-        class="relative flex flex-0 items-center w-full h-8 sm:h-10 px-4 md:px-6 z-49 shadow dark:shadow-none dark:border-b bg-card dark:bg-transparent print:hidden">
+    <div class="modern-layout__header relative flex flex-0 items-center w-full min-h-14 px-4 md:px-6 z-49 print:hidden">
         <ng-container *ngIf="!isScreenSmall">
-            <!-- Logo -->
-            <!-- <div class="flex items-center mx-2 w-50 lg:mr-8">
-                <div class="hidden lg:flex">
-                    <img class="dark:hidden w-full" src="assets/images/logo/logo-dark.svg" />
-                    <img class="hidden dark:flex w-full" src="assets/icons/footer-logo.svg" />
-                </div>
-                <img class="flex lg:hidden w-8" src="assets/images/logo/logo.svg" />
-            </div> -->
             <!-- Horizontal navigation -->
-            <fuse-horizontal-navigation class="mr-2" [name]="'mainNavigation'" [navigation]="navigation.horizontal">
+            <fuse-horizontal-navigation class="modern-layout__nav mr-4 flex-1" [name]="'mainNavigation'"
+                [navigation]="navigation.horizontal">
             </fuse-horizontal-navigation>
         </ng-container>
         <!-- Navigation toggle button -->
@@ -51,7 +43,11 @@
             </button>
         </ng-container>
         <!-- Components -->
-        <div class="flex items-center pl-2 space-x-0.5 sm:space-x-2">
+        <div class="flex items-center ml-auto pl-2 space-x-1 sm:space-x-2">
+            <!-- <div class="modern-layout__search hidden lg:flex">
+                <input type="text" placeholder="Search Orders, Customers, Inventory, PO, Containers..." />
+                <mat-icon class="modern-layout__action" [svgIcon]="'heroicons_outline:search'"></mat-icon>
+            </div> -->
             <fuse-fullscreen class="hidden md:block"></fuse-fullscreen>
             <user></user>
         </div>

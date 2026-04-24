@@ -64,7 +64,9 @@
     }
 
     /* Set the background and foreground colors */
-    body, .dark, .light {
+    body,
+    .dark,
+    .light {
         @apply text-default bg-default #{'!important'};
     }
 
@@ -133,7 +135,9 @@
             font-size: 12px !important;
         }
 
-        body, .dark, .light {
+        body,
+        .dark,
+        .light {
             background: none !important;
         }
     }

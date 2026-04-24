@@ -2,3 +2,39 @@
 /*  @ Import/write your custom styles here.
 /*  @ Styles from this file will override 'vendors.scss' and Fuse's base styles.
 /* ----------------------------------------------------------------------------------------------------- */
+
+:root {
+    --brand-primary: #1e3a8a;
+    --brand-secondary: #312e81;
+}
+
+/* Common Primary Button */
+.btn-primary {
+    @apply inline-flex items-center justify-center bg-primary-900 text-white font-semibold px-5 py-3 rounded-lg shadow-lg shadow-primary-200 transition hover:brightness-110;
+}
+
+/* Optional full width */
+.btn-full {
+    @apply w-full;
+}
+
+/* Optional equal width in flex */
+.btn-flex {
+    @apply flex-1;
+}
+
+
+/* Common Primary Delete Button */
+.cancel-btn-primary {
+    @apply inline-flex items-center justify-center bg-red-700 text-white font-semibold px-5 py-3 rounded-lg shadow-lg shadow-primary-200 transition hover:brightness-110;
+}
+
+/* Optional full width */
+.cancel-btn-full {
+    @apply w-full;
+}
+
+/* Optional equal width in flex */
+.cancel-btn-flex {
+    @apply flex-1;
+}

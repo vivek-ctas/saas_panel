@@ -66,14 +66,14 @@ fuse-vertical-navigation {
 
                             .fuse-vertical-navigation-item-icon {
                                 margin: 0;
-                                color: black;
+                                color: var(--fuse-on-primary);
                             }
 
                             .fuse-vertical-navigation-item-arrow,
                             .fuse-vertical-navigation-item-badge-content,
                             .fuse-vertical-navigation-item-title-wrapper {
                                 display: none;
-                                color: black;
+                                color: var(--fuse-on-primary);
                             }
                         }
                     }

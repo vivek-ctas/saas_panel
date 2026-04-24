@@ -3,7 +3,7 @@
     <span class="relative">
         <img class="w-10 h-10 rounded-full" *ngIf="showAvatar && user.avatar" [src]="user.avatar">
         <mat-icon *ngIf="!showAvatar || !user.avatar" [svgIcon]="'heroicons_solid:user-circle'"
-            class="text-emerald-700 w-8 h-10"></mat-icon>
+            class="text-primary w-8 h-10"></mat-icon>
         <span class="absolute right-0 bottom-0 w-2 h-2 rounded-full" [ngClass]="{'mr-px mb-px': !showAvatar || !user.avatar,
                           'bg-green-500': user.status === 'online',
                           'bg-amber-500': user.status === 'away',
@@ -21,12 +21,12 @@
     </button>
     <mat-divider class="my-2"></mat-divider>
     <button mat-menu-item (click)="goToProfile()" class="hover:bg-gray-100">
-        <mat-icon [svgIcon]="'heroicons_solid:user-circle'" class="text-emerald-800"></mat-icon>
+        <mat-icon [svgIcon]="'heroicons_solid:user-circle'" class="text-primary"></mat-icon>
         <span class="">Profile</span>
     </button>
     <mat-divider class="my-2"></mat-divider>
     <button mat-menu-item (click)="signOut()" class="hover:bg-gray-100">
-        <mat-icon [svgIcon]="'heroicons_solid:logout'" class="text-emerald-800"></mat-icon>
+        <mat-icon [svgIcon]="'heroicons_solid:logout'" class="text-primary"></mat-icon>
         <span class="">Sign out</span>
     </button>
 </mat-menu>

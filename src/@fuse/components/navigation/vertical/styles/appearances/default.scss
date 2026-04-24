@@ -16,6 +16,8 @@ fuse-vertical-navigation {
     min-height: 100vh;
     max-height: 100vh;
     z-index: 200;
+    background-color: var(--fuse-primary);
+    color: var(--fuse-on-primary);
 
     /* ----------------------------------------------------------------------------------------------------- */
     /* @ Navigation Drawer
@@ -235,14 +237,14 @@ fuse-vertical-navigation {
 
                 .fuse-vertical-navigation-item-icon {
                     margin-right: 16px;
-                    color: black;
+                    color: var(--fuse-on-primary);
                 }
 
                 .fuse-vertical-navigation-item-title-wrapper {
                     .fuse-vertical-navigation-item-subtitle {
                         font-size: 11px;
                         line-height: 1.5;
-                        color: black;
+                        color: rgba(var(--fuse-on-primary-rgb), 0.88);
                     }
                 }
 
@@ -390,7 +392,7 @@ fuse-vertical-navigation {
                 .fuse-vertical-navigation-item-badge,
                 .fuse-vertical-navigation-item-icon {
                     display: none !important;
-                    color: black;
+                    color: var(--fuse-on-primary);
                 }
 
                 .fuse-vertical-navigation-item-title-wrapper {
@@ -399,7 +401,7 @@ fuse-vertical-navigation {
                         font-weight: 600;
                         letter-spacing: 0.05em;
                         text-transform: uppercase;
-                        color: black;
+                        color: rgba(var(--fuse-on-primary-rgb), 0.72);
                     }
                 }
             }
@@ -459,18 +461,18 @@ fuse-vertical-navigation-group-item {
 
             .fuse-vertical-navigation-item-icon {
                 @apply text-current opacity-100;
-                color: black;
+                color: var(--fuse-on-primary);
             }
 
             .fuse-vertical-navigation-item-title-wrapper {
                 .fuse-vertical-navigation-item-title {
                     @apply text-current opacity-80;
-                    color: black;
+                    color: var(--fuse-on-primary);
                 }
 
                 .fuse-vertical-navigation-item-subtitle {
                     @apply text-current opacity-50;
-                    color: black;
+                    color: rgba(var(--fuse-on-primary-rgb), 0.88);
                 }
             }
         }
@@ -487,20 +489,26 @@ fuse-vertical-navigation-collapsable-item {
             &:not(.fuse-vertical-navigation-item-disabled) {
                 &.fuse-vertical-navigation-item-active,
                 &.fuse-vertical-navigation-item-active-forced {
-                    @apply bg-emerald-900 bg-opacity-5 dark:bg-emerald-950 dark:bg-opacity-80;
+                    background-color: rgba(var(--fuse-on-primary-rgb), 0.12);
+                    box-shadow: inset 3px 0 0 var(--fuse-on-primary);
 
                     .fuse-vertical-navigation-item-icon {
-                        @apply opacity-100 text-emerald-300;
+                        @apply opacity-100;
+                        color: var(--fuse-on-primary);
                     }
 
                     .fuse-vertical-navigation-item-title {
                         @apply opacity-100;
-                        color: white;
+                        color: var(--fuse-on-primary);
                     }
 
                     .fuse-vertical-navigation-item-subtitle {
                         @apply opacity-100;
-                        color: white;
+                        color: var(--fuse-on-primary);
+                    }
+
+                    .fuse-vertical-navigation-item-arrow {
+                        color: var(--fuse-on-primary);
                     }
                 }
             }
@@ -510,20 +518,22 @@ fuse-vertical-navigation-collapsable-item {
                     .fuse-vertical-navigation-item-active
                 ):not(.fuse-vertical-navigation-item-disabled) {
                 &:hover {
-                    @apply bg-green-800 bg-opacity-5 dark:bg-green-600 dark:bg-opacity-20;
+                    background-color: rgba(var(--fuse-on-primary-rgb), 0.08);
 
                     .fuse-vertical-navigation-item-icon {
                         @apply opacity-100;
-                        color: black;
+                        color: var(--fuse-on-primary);
                     }
 
                     .fuse-vertical-navigation-item-title,
                     .fuse-vertical-navigation-item-arrow {
                         @apply opacity-100;
+                        color: var(--fuse-on-primary);
                     }
 
                     .fuse-vertical-navigation-item-subtitle {
                         @apply opacity-100;
+                        color: rgba(var(--fuse-on-primary-rgb), 0.88);
                     }
                 }
             }
@@ -539,13 +549,13 @@ fuse-vertical-navigation-collapsable-item {
             .fuse-vertical-navigation-item {
                 .fuse-vertical-navigation-item-icon {
                     @apply opacity-100;
-                    color: black;
+                    color: var(--fuse-on-primary);
                 }
 
                 .fuse-vertical-navigation-item-title,
                 .fuse-vertical-navigation-item-arrow {
                     @apply opacity-100;
-                    color: black;
+                    color: var(--fuse-on-primary);
                 }
 
                 .fuse-vertical-navigation-item-subtitle {
@@ -562,7 +572,8 @@ fuse-vertical-navigation-group-item {
         .fuse-vertical-navigation-item {
             .fuse-vertical-navigation-item-title-wrapper {
                 .fuse-vertical-navigation-item-title {
-                    @apply opacity-100 text-black dark:text-black;
+                    @apply opacity-100;
+                    color: rgba(var(--fuse-on-primary-rgb), 0.72);
                 }
             }
         }

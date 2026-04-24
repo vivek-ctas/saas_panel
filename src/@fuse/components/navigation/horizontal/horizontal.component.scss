@@ -15,6 +15,7 @@ fuse-horizontal-navigation {
 
                     .fuse-horizontal-navigation-item-wrapper {
                         @apply bg-hover;
+                        background-color: white;
                     }
                 }
             }
@@ -24,12 +25,12 @@ fuse-horizontal-navigation {
                 overflow: hidden;
 
                 .fuse-horizontal-navigation-item {
-                    padding: 0 16px;
+                    padding: 0 10px;
                     cursor: pointer;
                     user-select: none;
 
                     .fuse-horizontal-navigation-item-icon {
-                        margin-right: 12px;
+                        margin-right: 10px;
                     }
                 }
             }
@@ -40,21 +41,20 @@ fuse-horizontal-navigation {
 
             .fuse-horizontal-navigation-item-active,
             .fuse-horizontal-navigation-item-active-forced {
-
                 .fuse-horizontal-navigation-item-title {
-                    @apply text-primary #{'!important'};
+                    @apply text-primary;
                 }
 
                 .fuse-horizontal-navigation-item-subtitle {
-                    @apply text-primary-400 #{'!important'};
+                    @apply text-primary-400;
 
                     .dark & {
-                        @apply text-primary-600 #{'!important'};
+                        @apply text-primary-600;
                     }
                 }
 
                 .fuse-horizontal-navigation-item-icon {
-                    @apply text-primary #{'!important'};
+                    @apply text-primary;
                 }
             }
         }
@@ -115,23 +115,23 @@ fuse-horizontal-navigation {
 
         .fuse-horizontal-navigation-item-active,
         .fuse-horizontal-navigation-item-active-forced {
-
             .fuse-horizontal-navigation-item-title {
-                @apply text-primary #{'!important'};
+                @apply text-primary;
             }
 
             .fuse-horizontal-navigation-item-subtitle {
-                @apply text-primary-400 #{'!important'};
+                @apply text-primary-400;
 
                 .dark & {
-                    @apply text-primary-600 #{'!important'};
+                    @apply text-primary-600;
                 }
             }
 
             .fuse-horizontal-navigation-item-icon {
-                @apply text-primary #{'!important'};
+                @apply text-primary;
             }
         }
+
     }
 
     .fuse-horizontal-navigation-item-wrapper {

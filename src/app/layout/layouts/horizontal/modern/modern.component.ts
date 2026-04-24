@@ -13,6 +13,7 @@ import { AlertService } from 'app/core/alert/alert.service';
 @Component({
     selector: 'modern-layout',
     templateUrl: './modern.component.html',
+    styleUrls: ['./modern.component.scss'],
     encapsulation: ViewEncapsulation.None,
 })
 export class ModernLayoutComponent implements OnInit, OnDestroy {

@@ -10,6 +10,7 @@ import { UserService } from 'app/core/user/user.service';
 @Component({
     selector: 'auth-sign-up',
     templateUrl: './sign-up.component.html',
+    styleUrls: ['./sign-up.component.scss'],
     encapsulation: ViewEncapsulation.None,
     animations: fuseAnimations
 })
