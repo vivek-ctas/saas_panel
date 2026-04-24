@@ -1,228 +1,122 @@
 <div
     class="flex flex-col sm:flex-row items-center md:items-start sm:justify-center md:justify-start flex-auto min-w-0 m-4 p-4 rounded-lg">
 
-    <!-- Left Panel -->
-    <div
-        class="relative hidden md:flex flex-auto items-center justify-center w-1/2 h-full p-16 lg:px-28 overflow-hidden dark:border-l rounded-2xl bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700">
-
-        <!-- Background - @formatter:off -->
-
-        <!-- Rings -->
-        <svg class="absolute inset-0 pointer-events-none" viewBox="0 0 960 540" width="100%" height="100%"
-            preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-            <g class="opacity-10" fill="none" stroke="white" stroke-width="100">
-                <circle r="234" cx="196" cy="23"></circle>
-                <circle r="234" cx="790" cy="491"></circle>
-            </g>
-        </svg>
-
-        <!-- Glowing orb top-left accent -->
-        <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-white opacity-25 blur-3xl"></div>
-
-        <!-- Main centered light burst -->
-        <div
-            class="absolute bottom-0 right-0 w-full h-full rounded-full bg-white opacity-30 blur-3xl translate-x-1/4 translate-y-1/4">
-        </div>
-
-        <!-- Glowing orb bottom-right accent -->
-        <div class="absolute -bottom-16 -right-16 w-72 h-72 rounded-full bg-primary-200 opacity-40 blur-2xl"></div>
-
-        <!-- Dots -->
-        <svg class="absolute -top-16 -right-16 opacity-20" viewBox="0 0 220 192" width="220" height="192" fill="none">
-            <defs>
-                <pattern id="837c3e70-6c3a-44e6-8854-cc48c737b659" x="0" y="0" width="20" height="20"
-                    patternUnits="userSpaceOnUse">
-                    <rect x="0" y="0" width="4" height="4" fill="white"></rect>
-                </pattern>
-            </defs>
-            <rect width="220" height="192" fill="url(#837c3e70-6c3a-44e6-8854-cc48c737b659)"></rect>
-        </svg>
-
-        <!-- Dots bottom-left -->
-        <svg class="absolute -bottom-10 -left-10 opacity-10" viewBox="0 0 220 192" width="160" height="140" fill="none">
-            <defs>
-                <pattern id="dots-bl" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <rect x="0" y="0" width="4" height="4" fill="white"></rect>
-                </pattern>
-            </defs>
-            <rect width="220" height="192" fill="url(#dots-bl)"></rect>
-        </svg>
-
-        <!-- Diagonal shimmer line -->
-        <div class="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl">
-            <div
-                class="absolute top-0 left-0 w-full h-px opacity-30 bg-gradient-to-r from-transparent via-white to-transparent">
-            </div>
-            <div
-                class="absolute bottom-0 left-0 w-full h-px opacity-20 bg-gradient-to-r from-transparent via-white to-transparent">
-            </div>
-        </div>
-
-        <!-- @formatter:on -->
-
-        <!-- Content -->
-        <div class="z-10 relative w-full max-w-2xl">
-
-            <!-- Brand badge -->
-            <div
-                class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full border border-white/25 bg-white/[.12] backdrop-blur-md">
-                <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-                <span class="text-sm font-medium text-white tracking-wide opacity-90">Next-Gen Commerce Platform</span>
+    <div class="auth-ref-shell w-full">
+        <section class="auth-ref-form-panel">
+            <div class="auth-ref-brand">
+                <img src="assets/image_logo.png" alt="Logo">
             </div>
 
-            <!-- Title -->
-            <div class="text-6xl lg:text-7xl font-extrabold leading-none text-white drop-shadow-lg">
-                <div class="leading-tight">Ecom Sync Central</div>
-            </div>
-
-            <!-- Divider accent -->
-            <div class="mt-6 flex items-center gap-3">
-                <div class="h-1 w-12 rounded-full bg-white opacity-80"></div>
-                <div class="h-1 w-4 rounded-full bg-white opacity-40"></div>
-                <div class="h-1 w-2 rounded-full bg-white opacity-20"></div>
-            </div>
-
-            <!-- Description -->
-            <div class="mt-5 text-lg leading-relaxed text-white space-y-3">
-                <p>Streamline your marketplace management with tools to oversee multiple channels, optimize listings,
-                    and boost
-                    sales performance.</p>
-                <p>Efficient inventory management ensures real-time stock tracking, automated alerts, and accurate
-                    forecasting to
-                    keep your operations seamless.</p>
-            </div>
-
-            <!-- Floating glassmorphism stat cards -->
-            <div class="mt-10 flex flex-wrap gap-4">
-                <div
-                    class="flex items-center gap-3 px-5 py-3 rounded-xl border border-white/20 bg-white/[.12] backdrop-blur-lg shadow-lg">
-                    <div class="flex items-center justify-center w-9 h-9 rounded-lg bg-white/20">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                        </svg>
+            <div class="auth-ref-form-wrap">
+                <div class="auth-ref-form-intro">
+                    <div class="auth-ref-icon-badge">
+                        <mat-icon [svgIcon]="'heroicons_solid:lock-closed'"></mat-icon>
                     </div>
-                    <div>
-                        <div class="text-base font-bold text-white">Real-time Sync</div>
-                        <div class="text-xs text-white/70">Live stock updates</div>
+
+                    <div class="auth-ref-heading text-4xl font-extrabold tracking-tight text-primary-900">Sign in</div>
+                    <div class="auth-ref-subline flex items-baseline justify-center gap-1 font-medium">
+                        <div class="text-gray-500">Don't have an account?</div>
+                        <a class="font-semibold text-primary-600 hover:underline" [routerLink]="['/sign-up']">Sign
+                            up</a>
                     </div>
                 </div>
-                <div
-                    class="flex items-center gap-3 px-5 py-3 rounded-xl border border-white/20 bg-white/[.12] backdrop-blur-lg shadow-lg">
-                    <div class="flex items-center justify-center w-9 h-9 rounded-lg bg-white/20">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                        </svg>
+
+                <fuse-alert class="auth-ref-alert block" *ngIf="showAlert" [appearance]="'outline'" [showIcon]="false"
+                    [type]="alert.type" [@shake]="alert.type === 'error'">
+                    {{ alert.message }}
+                </fuse-alert>
+
+                <form class="auth-ref-form" [formGroup]="signInForm" #signInNgForm="ngForm">
+                    <mat-form-field class="auth-ref-field w-full" [appearance]="'outline'"
+                        [subscriptSizing]="'dynamic'">
+                        <mat-label>Email address</mat-label>
+                        <input id="email" matInput [formControlName]="'email'">
+                        <mat-error *ngIf="signInForm.get('email').hasError('required')">
+                            Email address is required
+                        </mat-error>
+                        <mat-error *ngIf="signInForm.get('email').hasError('email')">
+                            Please enter a valid email address
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field class="auth-ref-field w-full" [appearance]="'outline'"
+                        [subscriptSizing]="'dynamic'">
+                        <mat-label>Password</mat-label>
+                        <input id="password" matInput type="password" [formControlName]="'password'" #passwordField>
+                        <button mat-icon-button type="button"
+                            (click)="passwordField.type === 'password' ? passwordField.type = 'text' : passwordField.type = 'password'"
+                            matSuffix>
+                            <mat-icon class="icon-size-5" *ngIf="passwordField.type === 'password'"
+                                [svgIcon]="'heroicons_solid:eye'"></mat-icon>
+                            <mat-icon class="icon-size-5" *ngIf="passwordField.type === 'text'"
+                                [svgIcon]="'heroicons_solid:eye-off'"></mat-icon>
+                        </button>
+                        <mat-error>
+                            Password is required
+                        </mat-error>
+                    </mat-form-field>
+
+                    <div class="auth-ref-actions">
+                        <a class="font-semibold text-primary-700 hover:underline"
+                            [routerLink]="['/forgot-password']">Forgot
+                            password?</a>
                     </div>
-                    <div>
-                        <div class="text-base font-bold text-white">Multi-Channel</div>
-                        <div class="text-xs text-white/70">Unified dashboard</div>
+
+                    <button class="auth-ref-submit fuse-mat-button-large w-full !text-white" mat-flat-button
+                        [disabled]="signInForm.disabled" (click)="signInSeller()">
+                        <span *ngIf="!signInForm.disabled">Sign in</span>
+                        <mat-progress-spinner *ngIf="signInForm.disabled" [diameter]="24"
+                            [mode]="'indeterminate'"></mat-progress-spinner>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section class="auth-ref-visual-panel">
+            <div class="auth-ref-visual-card">
+                <div class="auth-ref-visual-title">Ctas Marketplace</div>
+
+                <div class="auth-ref-orbit-scene">
+                    <div class="auth-ref-orbit auth-ref-orbit--outer animate-spin-slow"></div>
+                    <div class="auth-ref-orbit auth-ref-orbit--mid animate-spin-slow"></div>
+                    <div class="auth-ref-orbit auth-ref-orbit--inner animate-spin-slow"></div>
+
+                    <div class="auth-ref-core animate-pulse">
+                        <img src="assets/logo.png" alt="Logo">
+                    </div>
+                    <div class="auth-ref-node auth-ref-node--top animate-pulse">
+                        <mat-icon [svgIcon]="'heroicons_solid:globe-alt'"></mat-icon>
+                    </div>
+                    <div class="auth-ref-node auth-ref-node--left animate-pulse">
+                        <mat-icon [svgIcon]="'heroicons_solid:shopping-bag'"></mat-icon>
+                    </div>
+                    <div class="auth-ref-node auth-ref-node--right animate-pulse">
+                        <mat-icon [svgIcon]="'heroicons_solid:chat-alt'"></mat-icon>
+                    </div>
+                    <div class="auth-ref-node auth-ref-node--bottom animate-pulse">
+                        <mat-icon [svgIcon]="'heroicons_solid:chart-bar'"></mat-icon>
+                    </div>
+                    <div class="auth-ref-node auth-ref-node--lower-left animate-pulse">
+                        <mat-icon [svgIcon]="'heroicons_solid:cog'"></mat-icon>
+                    </div>
+                    <div class="auth-ref-node auth-ref-node--lower-right animate-pulse">
+                        <mat-icon [svgIcon]="'heroicons_solid:device-tablet'"></mat-icon>
+                    </div>
+                </div>
+
+                <div class="auth-ref-copy">
+                    <div class="auth-ref-copy-title">Ctas Marketplace</div>
+                    <div class="auth-ref-copy-text">
+                        Streamline your marketplace management with tools to oversee multiple channels, optimize
+                        listings,
+                        and boost sales performance.
+                    </div>
+                    <div class="auth-ref-copy-text">
+                        Efficient inventory management ensures real-time stock tracking, automated alerts, and accurate
+                        forecasting to keep your operations seamless.
                     </div>
                 </div>
             </div>
-
-
-        </div>
+        </section>
     </div>
-
-    <!-- Right Panel -->
-    <div
-        class="md:flex md:items-center md:justify-center w-full sm:w-auto md:h-full md:w-1/2 py-8 px-4 sm:p-12 md:p-16 sm:rounded-2xl md:rounded-2xl sm:shadow md:shadow-none bg-gradient-to-br from-white to-primary-50">
-        <div class="w-full max-w-80 sm:w-80 mx-auto sm:mx-0">
-
-            <!-- Logo -->
-            <div class="w-60">
-                <img src="assets/image_logo.png">
-            </div>
-
-            <!-- Title -->
-            <div class="mt-5 text-4xl font-extrabold tracking-tight leading-tight text-primary-900">Sign in</div>
-            <div class="flex items-baseline mt-0.5 font-medium">
-                <div class="text-gray-500">Don't have an account?</div>
-                <a class="ml-1 font-semibold text-primary-600 hover:underline" [routerLink]="['/sign-up']">Sign up
-                </a>
-            </div>
-
-            <!-- Alert -->
-            <fuse-alert class="ml-30" *ngIf="showAlert" [appearance]="'outline'" [showIcon]="false" [type]="alert.type"
-                [@shake]="alert.type === 'error'">
-                {{ alert.message }}
-            </fuse-alert>
-
-            <!-- Sign in form -->
-            <form class="mt-8" [formGroup]="signInForm" #signInNgForm="ngForm">
-
-                <!-- Email field -->
-                <mat-form-field class="w-full">
-                    <mat-label>Email address</mat-label>
-                    <input id="email" matInput [formControlName]="'email'">
-                    <mat-error *ngIf="signInForm.get('email').hasError('required')">
-                        Email address is required
-                    </mat-error>
-                    <mat-error *ngIf="signInForm.get('email').hasError('email')">
-                        Please enter a valid email address
-                    </mat-error>
-                </mat-form-field>
-
-                <!-- Password field -->
-                <mat-form-field class="w-full">
-                    <mat-label>Password</mat-label>
-                    <input id="password" matInput type="password" [formControlName]="'password'" #passwordField>
-                    <button mat-icon-button type="button"
-                        (click)="passwordField.type === 'password' ? passwordField.type = 'text' : passwordField.type = 'password'"
-                        matSuffix>
-                        <mat-icon class="icon-size-5" *ngIf="passwordField.type === 'password'"
-                            [svgIcon]="'heroicons_solid:eye'"></mat-icon>
-                        <mat-icon class="icon-size-5" *ngIf="passwordField.type === 'text'"
-                            [svgIcon]="'heroicons_solid:eye-off'"></mat-icon>
-                    </button>
-                    <mat-error>
-                        Password is required
-                    </mat-error>
-                </mat-form-field>
-
-                <!-- Actions -->
-                <div class="inline-flex items-center justify-between w-full mt-1.5">
-                    <!-- <mat-checkbox class="-ml-2" [color]="'primary'" [formControlName]="'rememberMe'">
-                        Remember me
-                    </mat-checkbox> -->
-                    <a class="text-md font-semibold text-primary-900 hover:underline hover:opacity-80 transition-opacity"
-                        [routerLink]="['/forgot-password']">Forgot password?
-                    </a>
-                </div>
-
-                <!-- Submit button -->
-                <button
-                    class="fuse-mat-button-large w-full mt-6 !text-white font-semibold tracking-wide rounded-xl bg-gradient-to-br from-primary-900 to-primary-500 shadow-lg shadow-primary-500/40 hover:brightness-110 transition-all"
-                    mat-flat-button [disabled]="signInForm.disabled" (click)="signInSeller()">
-                    <span *ngIf="!signInForm.disabled">
-                        Sign in
-                    </span>
-                    <mat-progress-spinner *ngIf="signInForm.disabled" [diameter]="24"
-                        [mode]="'indeterminate'"></mat-progress-spinner>
-                </button>
-
-                <!-- Separator -->
-                <!-- <div class="flex items-center mt-8">
-                    <div class="flex-auto mt-px border-t"></div>
-                    <div class="mx-2 text-secondary">Or continue with</div>
-                    <div class="flex-auto mt-px border-t"></div>
-                </div> -->
-
-                <!-- Single sign-on buttons -->
-                <!-- <div class="flex items-center mt-8 space-x-4">
-                    <button class="flex-auto" type="button" mat-stroked-button>
-                        <mat-icon class="icon-size-5" [svgIcon]="'feather:facebook'"></mat-icon>
-                    </button>
-                    <button class="flex-auto" type="button" mat-stroked-button>
-                        <mat-icon class="icon-size-5" [svgIcon]="'feather:twitter'"></mat-icon>
-                    </button>
-                    <button class="flex-auto" type="button" mat-stroked-button>
-                        <mat-icon class="icon-size-5" [svgIcon]="'feather:github'"></mat-icon>
-                    </button>
-                </div> -->
-            </form>
-        </div>
-    </div>
-
 </div>

@@ -12,6 +12,7 @@ import { FuseUtilsService } from '@fuse/services/utils';
 @Component({
     selector: 'auth-reset-password',
     templateUrl: './reset-password.component.html',
+    styleUrls: ['./reset-password.component.scss'],
     encapsulation: ViewEncapsulation.None,
     animations: fuseAnimations
 })

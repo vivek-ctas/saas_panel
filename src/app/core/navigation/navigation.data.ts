@@ -5,7 +5,7 @@ export const defaultNavigation: FuseNavigationItem[] = [
     {
         id: 'dashboard',
         title: 'Dashboard',
-        subtitle: 'Daily updates',
+        // subtitle: 'Daily updates',
         type: 'basic',
         icon: 'heroicons_solid:home',
         link: '/dashboard'
@@ -13,7 +13,7 @@ export const defaultNavigation: FuseNavigationItem[] = [
     {
         id: 'catalog',
         title: 'My Catalog',
-        subtitle: 'Manage Catalog',
+        // subtitle: 'Manage Catalog',
         type: 'basic',
         icon: 'heroicons_solid:archive',
         link: '/master/master-catalog'
@@ -21,7 +21,7 @@ export const defaultNavigation: FuseNavigationItem[] = [
     {
         id: 'authorization-workflow',
         title: 'Authorization Workflow',
-        subtitle: 'Amz auto-authorization',
+        // subtitle: 'Amz auto-authorization',
         type: 'basic',
         icon: 'heroicons_solid:user',
         link: '/authorization-workflow'
@@ -29,7 +29,7 @@ export const defaultNavigation: FuseNavigationItem[] = [
     {
         id: 'shop',
         title: 'Shop',
-        subtitle: 'Manage Shops',
+        // subtitle: 'Manage Shops',
         type: 'basic',
         icon: 'heroicons_solid:newspaper',
         link: '/master/portal'
@@ -37,7 +37,7 @@ export const defaultNavigation: FuseNavigationItem[] = [
     {
         id: 'manage-seller',
         title: 'Seller',
-        subtitle: 'Manage and oversee sellers',
+        // subtitle: 'Manage and oversee sellers',
         type: 'basic',
         icon: 'heroicons_solid:user-group',
         link: '/master/seller',
@@ -45,7 +45,7 @@ export const defaultNavigation: FuseNavigationItem[] = [
     {
         id: 'manage-user',
         title: 'User',
-        subtitle: 'Manage premises users',
+        // subtitle: 'Manage premises users',
         type: 'basic',
         icon: 'heroicons_solid:users',
         link: '/master/user',
@@ -53,7 +53,7 @@ export const defaultNavigation: FuseNavigationItem[] = [
     {
         id: 'manage-role',
         title: 'Roles',
-        subtitle: 'Manage roles',
+        // subtitle: 'Manage roles',
         type: 'basic',
         icon: 'heroicons_outline:lock-open',
         link: '/master/manage-role',
@@ -61,7 +61,7 @@ export const defaultNavigation: FuseNavigationItem[] = [
     {
         id: 'manage-plan',
         title: 'Plans',
-        subtitle: 'Manage plans',
+        // subtitle: 'Manage plans',
         type: 'basic',
         icon: 'heroicons_outline:lock-open',
         link: '/master/manage-plan',
@@ -99,7 +99,7 @@ export const defaultNavigation: FuseNavigationItem[] = [
     {
         id: 'tag-setting',
         title: 'Tag Setting ',
-        subtitle: 'Manage Tags for inventory items',
+        // subtitle: 'Manage Tags for inventory items',
         type: 'basic',
         icon: 'heroicons_solid:tag',
         link: '/master/tag-setting',
@@ -107,7 +107,7 @@ export const defaultNavigation: FuseNavigationItem[] = [
     {
         id: 'general-setting',
         title: 'General Setting',
-        subtitle: 'Manage portal settings',
+        // subtitle: 'Manage portal settings',
         type: 'basic',
         icon: 'mat_outline:settings',
         link: '/master/general-setting',
@@ -115,7 +115,7 @@ export const defaultNavigation: FuseNavigationItem[] = [
     {
         id: 'system-log',
         title: 'System Log',
-        subtitle: 'View system log',
+        // subtitle: 'View system log',
         type: 'basic',
         icon: 'heroicons_outline:book-open',
         link: '/master/system-logs',
