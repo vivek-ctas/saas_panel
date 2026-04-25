@@ -10,53 +10,45 @@
             <!-- Main -->
             <div class="flex flex-col flex-auto overflow-hidden">
                 <!-- Header -->
-                <div class="relative
-                        flex flex-col
-                        sm:flex-row
-                        flex-0
-                        sm:items-center sm:justify-between
-                        py-0      
-                        px-2
-                        border-b">
-                    <div class="text-4xl font-extrabold tracking-tight">
-                        <a class="z-20 w-8 h-8 min-h-8" (click)="$event.preventDefault()" mat-icon-button
-                            [matTooltip]="tooltip">
-                            <mat-icon class="icon-size-5" [svgIcon]="'heroicons_solid:tag'">
-                            </mat-icon>
-                        </a>
-                        Shops
+                <div class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between py-1 px-4 sm:px-6 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary">
+                            <mat-icon class="icon-size-6" svgIcon="heroicons_solid:shopping-cart"></mat-icon>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Shops</h1>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Manage your shop listings</p>
+                        </div>
                     </div>
                     <!-- Actions -->
-                    <div class="flex flex-shrink-0 items-center sm:mt-2 md:mt-2 mt-2 mb-2">
-                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-72 -mb-5 mr-2">
-                            <mat-icon class="icon-size-5" matPrefix [svgIcon]="'heroicons_solid:search'"></mat-icon>
+                    <div class="flex flex-wrap items-center gap-1 sm:mt-0">
+                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-64 mt-2">
+                            <mat-icon class="icon-size-5 text-gray-400" matPrefix [svgIcon]="'heroicons_solid:search'"></mat-icon>
                             <input matInput [formControl]="searchInputControl" maxlength="50" [autocomplete]="'off'"
-                                [placeholder]="'Search here...'" />
+                                [placeholder]="'Search shops...'" />
                         </mat-form-field>
-                        <form [formGroup]="protalStatusfromGroup">
-                            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-40 -mb-5">
-                                <mat-select [formControlName]="'status'" placeholder="Select status">
-                                    <mat-option [value]="3">All</mat-option>
-                                    <mat-option [value]="1">Activated</mat-option>
-                                    <mat-option [value]="0">Deactivated</mat-option>
+                        <form [formGroup]="protalStatusfromGroup" class="mt-2">
+                            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36">
+                                <mat-select [formControlName]="'status'" placeholder="Filter by status">
+                                    <mat-option [value]="3">All Status</mat-option>
+                                    <mat-option [value]="1">Active</mat-option>
+                                    <mat-option [value]="0">Inactive</mat-option>
                                 </mat-select>
                             </mat-form-field>
                         </form>
-                        <button type="button" mat-mini-fab (click)="refresh()"
-                            class="rounded flex sm:items-center flex-col sm:flex-row lg:justify-center ml-3"
-                            matTooltip="Refresh">
-                            <mat-icon class="icon-size-6" svgIcon="mat_outline:refresh">
-                            </mat-icon>
+                        <button type="button" mat-icon-button (click)="refresh()"
+                            class="text-gray-600 hover:text-primary hover:bg-primary/10 transition-colors -mt-3"
+                            matTooltip="Refresh data">
+                            <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
                         </button>
                         <button type="button"
-                            class="flex sm:items-center flex-col sm:flex-row min-w-20 lg:justify-center ml-3 bg-emerald-800 text-white font-semibold"
+                            class="flex items-center gap-2 px-4 py-2 -mt-3 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
                             mat-flat-button (click)="openDrawer('')">
-                            <mat-icon [svgIcon]="'heroicons_outline:plus'"></mat-icon>
-                            <span class="ml-2 mr-1">Add</span>
+                            <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
+                            <span>Add Shop</span>
                         </button>
                     </div>
                 </div>
-
 
                 <!-- Main -->
                 <div class="flex flex-auto overflow-hidden">
@@ -68,14 +60,9 @@
 
                         <div class="grid overflow-auto mb-13">
                             <!-- Header -->
-                            <div class="user-grid z-10 sticky top-0 grid gap-1 py-1 px-2 md:px-2 shadow
-                            text-md
-                            font-semibold
-                            text-secondary
-                            bg-gray-50
-                            dark:bg-black dark:bg-opacity-5" matSort matSortDisableClear>
-                                <div *ngFor="let header of headers" [id]="header.key">
-                                    <span *ngIf="header.key !== 'image'"
+                            <div class="user-grid z-10 sticky top-0 grid gap-4 py-1 px-4 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-50/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700" matSort matSortDisableClear>
+                                <div *ngFor="let header of headers" [id]="header.key" class="flex items-center">
+                                    <span *ngIf="header.key !== 'image'" class="flex items-center gap-1"
                                         [mat-sort-header]="header.sortKey || header.key">
                                         {{ header.label }}
                                     </span>
@@ -83,7 +70,7 @@
                                         {{ header.label }}
                                     </span>
                                 </div>
-                                <div>Action</div>
+                                <div class="text-center">Actions</div>
                             </div>
                             <ng-container *ngIf="portalFormInput | async as portalList">
                                 <ng-container *ngIf="portalList.length > 0; else noPortal">
@@ -91,47 +78,45 @@
                 let portal of portalList;
                 trackBy: trackByFn;
                 let i = index">
-                                        <div class="overflow-auto  user-grid grid items-center gap-1 py-1 px-2 md:px-2 border-b">
-                                            <div class="font-semibold text-sm">
+                                        <div class="user-grid grid items-center gap-4 py-1 px-4 sm:px-6 border-b border-gray-100 dark:border-gray-800 hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors duration-200 group">
+                                            <div class="text-sm text-gray-600 dark:text-gray-400">
                                                 {{portal.createdAt| date : 'dd-MM-yyyy, HH:mm'||'-'}}</div>
-                                            <td class="py-1">
-                                                <div class="h-fit w-fit">
-                                                    <button type="button" imageViewer="{{portal.image_url}}"
-                                                        class="relative rounded overflow-hidden ">
-                                                        <img class="max-w-10 h-10 object-contain"
-                                                            *ngIf="portal.image_url && portal.image_url !== '' && portal.image_url !== 'undefined'; else noImage"
+                                            <div class="flex items-center justify-center pr-10">
+                                                <button type="button" imageViewer="{{portal.image_url}}"
+                                                    class="relative rounded-lg overflow-hidden w-8 h-8 bg-gray-100 dark:bg-gray-800 flex items-center justify-center ring-2 ring-transparent group-hover:ring-primary/20 transition-all">
+                                                    <ng-container *ngIf="portal.image_url && portal.image_url !== '' && portal.image_url !== 'undefined'; else noImageBlock">
+                                                        <img class="w-full h-full object-contain"
                                                             src="{{portal.image_url}}" alt="portal image"
                                                             onerror="this.onerror=null;this.src='../../../../../../assets/images/no-image-icon.png';">
-                                                    </button>
-                                                    <ng-template #noImage>
-                                                        <img class="w-10 h-10"
-                                                            src="../../../../../../assets/images/no-image-icon.png"
-                                                            alt="Shop image">
+                                                    </ng-container>
+                                                    <ng-template #noImageBlock>
+                                                        <mat-icon class="text-gray-400 icon-size-6" [svgIcon]="'heroicons_outline:building-storefront'"></mat-icon>
                                                     </ng-template>
-                                                </div>
-                                            </td>
-                                            <div class="truncate" [matTooltip]="portal.portal_name">
+                                                </button>
+                                            </div>
+                                            <div class="truncate font-medium text-gray-900 dark:text-white" [matTooltip]="portal.portal_name">
                                                 {{portal.portal_name||'-'}}
                                             </div>
-                                            <div class="truncate" [matTooltip]="portal.portal_number">
+                                            <div class="truncate text-sm text-gray-600 dark:text-gray-400" [matTooltip]="portal.portal_number">
                                                 {{portal.portal_number||'-'}}
                                             </div>
-                                            <div class="font-semibold text-sm">{{portal.updatedAt|
-                                                date:'dd-MM-yyyy,h:mm'||'-'}}
+                                            <div class="text-sm text-gray-600 dark:text-gray-400">{{portal.updatedAt|
+                                                date:'dd-MM-yyyy, HH:mm'||'-'}}
                                             </div>
 
-                                            <div class="">
-                                                <mat-slide-toggle class="mt-8 sm:mt-0 sm:ml-auto" [color]="'primary'"
+                                            <div class="flex justify-center">
+                                                <mat-slide-toggle [color]="'primary'"
                                                     [checked]="getStatus(portal.status)"
-                                                    (change)="toggleCompleted($event,portal._id)">
+                                                    (change)="toggleCompleted($event,portal._id)"
+                                                    class="scale-90">
                                                 </mat-slide-toggle>
                                             </div>
-                                            <div class="flex items-center gap-2">
-                                                <button type="button"
-                                                    class="h-8 w-8 leading-6  p-2 flex items-center justify-center"
-                                                    (click)="openDrawer(portal._id)">
-                                                    <mat-icon class="icon-size-6 text-emerald-900" svgIcon="feather:edit"
-                                                        title="Edit"></mat-icon>
+                                            <div class="flex items-center justify-center gap-1">
+                                                <button type="button" mat-icon-button
+                                                    class="text-gray-500 hover:text-primary hover:bg-primary/10 transition-all"
+                                                    (click)="openDrawer(portal._id)"
+                                                    matTooltip="Edit shop">
+                                                    <mat-icon class="icon-size-5" svgIcon="heroicons_outline:pencil"></mat-icon>
                                                 </button>
                                             </div>
                                         </div>
@@ -139,12 +124,14 @@
                                 </ng-container>
                             </ng-container>
                         </div>
-                      
 
                         <ng-template #noPortal>
-                            <div class="p-8 sm:p-16 border-t text-4xl font-semibold tracking-tight text-center">
-                                <mat-icon class="icon-size-10" [svgIcon]="'heroicons_outline:tag'"></mat-icon>
-                                <p>Oops! There are no Shops found.</p>
+                            <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
+                                <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                                    <mat-icon class="icon-size-12 text-primary" [svgIcon]="'heroicons_outline:shop'"></mat-icon>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No shops found</h3>
+                                <p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by adding your first shop to manage your inventory.</p>
                             </div>
                         </ng-template>
                     </div>
@@ -152,11 +139,13 @@
             </div>
             <ng-container *ngIf="portalFormInput | async as bannerList">
                 <mat-paginator
-                    class=" mt-auto sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
-                    [ngClass]="{
-            'pointer-events-none': isLoading
-          }" [length]="pagination.length" [pageSize]="pagination.size" [pageSizeOptions]="[5, 10, 25, 100]"
-                    [pageIndex]="pagination.page - 1" [showFirstLastButtons]="true"></mat-paginator>
+                    class="mt-auto sm:inset-x-0 sm:bottom-0 border-t border-gray-200 dark:border-gray-700 z-10 bg-white dark:bg-gray-800"
+                    [ngClass]="{'pointer-events-none': isLoading}" 
+                    [length]="pagination.length" 
+                    [pageSize]="pagination.size" 
+                    [pageSizeOptions]="[5, 10, 25, 100]"
+                    [pageIndex]="pagination.page - 1" 
+                    [showFirstLastButtons]="true"></mat-paginator>
             </ng-container>
         </mat-drawer-content>
     </mat-drawer-container>
