@@ -1,13 +1,16 @@
-<div class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden bg-white dark:bg-gray-800 shadow-sm">
+<div
+	class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden bg-white dark:bg-gray-800 shadow-sm">
 	<!-- Header -->
-	<div class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between py-3 px-4 sm:px-6 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+	<div
+		class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between py-3 px-4 sm:px-6 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
 		<div class="flex items-center gap-3">
 			<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary">
 				<mat-icon class="icon-size-6" [svgIcon]="'heroicons_solid:credit-card'"></mat-icon>
 			</div>
 			<div>
 				<h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Plan List</h1>
-				<p class="text-sm text-gray-500 dark:text-gray-400">{{pagination?.length | i18nPlural: {'=0' : 'No plans', '=1' : '1 plan', 'other': pagination?.length + ' plans'} }}</p>
+				<!-- <p class="text-sm text-gray-500 dark:text-gray-400">{{pagination?.length | i18nPlural: {'=0' : 'No plans', '=1' : '1 plan', 'other': pagination?.length + ' plans'} }}</p>
+			 -->
 			</div>
 		</div>
 
@@ -31,13 +34,14 @@
 				</mat-form-field>
 			</form>
 			<!-- Refresh Button -->
-			<button type="button" mat-icon-button (click)="refresh()"
-				class="text-gray-600 hover:text-primary hover:bg-primary/10 transition-colors -mt-2"
-				matTooltip="Refresh data">
+			<button type="button" mat-mini-fab (click)="refresh()"
+				class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn -mt-3"
+				matTooltip="Refresh">
 				<mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
 			</button>
 			<!-- Add Plan Button -->
-			<button type="button" class="flex items-center gap-2 px-4 py-2 -mt-2 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
+			<button type="button"
+				class="flex items-center gap-2 px-4 py-2 -mt-3 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
 				mat-flat-button (click)="addPlan()" *ngIf="isSuperAdmin || canAdd">
 				<mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
 				<span>Add Plan</span>
@@ -46,7 +50,7 @@
 	</div>
 
 	<!-- Main -->
-	<div class="flex flex-auto overflow-auto mb-4">
+	<div class="flex flex-auto overflow-auto mb-4 -mt-3">
 		<!-- Role list -->
 		<div class="
                 flex flex-col flex-auto
@@ -68,7 +72,8 @@
 							<div class="flex items-center">Section List</div>
 							<div class="flex items-center">Features</div>
 							<div class="flex items-center" [mat-sort-header]="'updatedAt'">Updated Date</div>
-							<div class="flex items-center" [mat-sort-header]="'status'" *ngIf="isSuperAdmin ||canUpdate">Status</div>
+							<div class="flex items-center" [mat-sort-header]="'status'"
+								*ngIf="isSuperAdmin ||canUpdate">Status</div>
 							<div class="flex items-center" *ngIf="isSuperAdmin || canUpdate||canDelete">Action</div>
 						</div>
 						<!-- Rows -->
@@ -80,7 +85,8 @@
 									'role-no-control' :!isSuperAdmin && !canUpdate && !canDelete
 								}">
 									<!-- plan -->
-									<div class="font-semibold text-sm">{{type.createdAt| date:'dd-MM-yyyy HH:mm'||'-'}}
+									<div class="font-semibold text-sm">{{type.createdAt| date:'dd-MM-yyyy
+										HH:mm'||'-'}}
 									</div>
 									<div class="truncate font-semibold" [matTooltip]="type.name">
 										{{ type.name | titlecase }}
@@ -88,16 +94,19 @@
 									<div class="truncate flex flex-row flex-wrap gap-3 py-0.5">
 										<div class="flex flex-col gap-5"
 											*ngFor="let res of type.sections; let j = index">
-											<div class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
+											<div
+												class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
 												{{ res | titlecase }}
 											</div>
 										</div>
 									</div>
-									<button mat-icon-button class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all" 
+									<button mat-icon-button
+										class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
 										(click)="CategoryDialogOpen(type?.permissions||[])" matTooltip="View features">
 										<mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:eye'"></mat-icon>
 									</button>
-									<div class="font-semibold text-sm">{{type.updatedAt| date:'dd-MM-yyyy HH:mm'||'-'}}
+									<div class="font-semibold text-sm">{{type.updatedAt| date:'dd-MM-yyyy
+										HH:mm'||'-'}}
 									</div>
 									<div *ngIf="isSuperAdmin || canUpdate">
 										<span class="inline-flex items-center">
@@ -110,13 +119,19 @@
 
 									<!-- Action button -->
 									<div class="flex" *ngIf="isSuperAdmin || canUpdate||canDelete">
-										<button type="button" mat-icon-button class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
-											[routerLink]="['./edit',type._id]" *ngIf="isSuperAdmin || (canUpdate)" matTooltip="Edit plan">
-											<mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:pencil'"></mat-icon>
+										<button type="button" mat-icon-button
+											class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
+											[routerLink]="['./edit',type._id]" *ngIf="isSuperAdmin || (canUpdate)"
+											matTooltip="Edit plan">
+											<mat-icon class="icon-size-5"
+												[svgIcon]="'heroicons_outline:pencil'"></mat-icon>
 										</button>
-										<button type="button" mat-icon-button class="text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all"
-											(click)="deleteSelectedPlan(type._id)" *ngIf="isSuperAdmin || (canDelete)" matTooltip="Delete plan">
-											<mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:trash'"></mat-icon>
+										<button type="button" mat-icon-button
+											class="text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all"
+											(click)="deleteSelectedPlan(type._id)" *ngIf="isSuperAdmin || (canDelete)"
+											matTooltip="Delete plan">
+											<mat-icon class="icon-size-5"
+												[svgIcon]="'heroicons_outline:trash'"></mat-icon>
 										</button>
 									</div>
 								</div>
@@ -137,10 +152,12 @@
 			<ng-template #noRecord>
 				<div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
 					<div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-						<mat-icon class="icon-size-12 text-primary" [svgIcon]="'heroicons_outline:credit-card'"></mat-icon>
+						<mat-icon class="icon-size-12 text-primary"
+							[svgIcon]="'heroicons_outline:credit-card'"></mat-icon>
 					</div>
 					<h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No plans found</h3>
-					<p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by adding your first plan to the system.</p>
+					<p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by adding your first plan to
+						the system.</p>
 				</div>
 			</ng-template>
 		</div>
@@ -150,12 +167,14 @@
 <ng-template #featurePopup>
 	<div class="flex flex-col max-w-240 md:min-w-160 -m-6">
 		<!-- Header -->
-		<div class="flex flex-0 items-center justify-between h-14 pr-4 sm:pr-6 pl-6 sm:pl-8 bg-primary text-white border-b border-gray-200 dark:border-gray-700">
+		<div
+			class="flex flex-0 items-center justify-between h-14 pr-4 sm:pr-6 pl-6 sm:pl-8 bg-primary text-white border-b border-gray-200 dark:border-gray-700">
 			<div class="text-lg font-semibold flex items-center gap-2">
 				<mat-icon class="icon-size-5">list</mat-icon>
 				<span>Features</span>
 			</div>
-			<button type="button" mat-icon-button (click)="closeDialog()" class="text-white hover:bg-white/10 transition-colors">
+			<button type="button" mat-icon-button (click)="closeDialog()"
+				class="text-white hover:bg-white/10 transition-colors">
 				<mat-icon [svgIcon]="'heroicons_outline:x'"></mat-icon>
 			</button>
 		</div>
@@ -165,9 +184,13 @@
 			<div class="grid gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-2 place-content-center">
 				<ng-container *ngIf="popupFeatureList.length > 0">
 					<ng-container *ngFor="let link of popupFeatureList">
-						<div class="border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-3 bg-gray-50 dark:bg-gray-900 flex justify-between items-center hover:bg-primary/5 transition-colors">
-							<span class="truncate !max-w-[70%] cursor-pointer font-medium text-gray-700 dark:text-gray-300" [matTooltip]="link?.feature_name||''">{{link.feature_name | titlecase }}</span>
-							<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">{{link?.limit||0}}</span>
+						<div
+							class="border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-3 bg-gray-50 dark:bg-gray-900 flex justify-between items-center hover:bg-primary/5 transition-colors">
+							<span
+								class="truncate !max-w-[70%] cursor-pointer font-medium text-gray-700 dark:text-gray-300"
+								[matTooltip]="link?.feature_name||''">{{link.feature_name | titlecase }}</span>
+							<span
+								class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">{{link?.limit||0}}</span>
 						</div>
 					</ng-container>
 				</ng-container>

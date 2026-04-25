@@ -1,13 +1,16 @@
-<div class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden bg-white dark:bg-gray-800 shadow-sm">
+<div
+    class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden bg-white dark:bg-gray-800 shadow-sm">
     <!-- Header -->
-    <div class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between py-3 px-4 sm:px-6 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+    <div
+        class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between py-3 px-4 sm:px-6 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
         <div class="flex items-center gap-3">
             <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary">
                 <mat-icon class="icon-size-6" [svgIcon]="'heroicons_solid:information-circle'"></mat-icon>
             </div>
             <div>
                 <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">System Log</h1>
-                <p class="text-sm text-gray-500 dark:text-gray-400">{{pagination?.length | i18nPlural: {'=0' : 'No logs', '=1' : '1 log', 'other': pagination?.length + ' logs'} }}</p>
+                <!-- <p class="text-sm text-gray-500 dark:text-gray-400">{{pagination?.length | i18nPlural: {'=0' : 'No
+                    logs', '=1' : '1 log', 'other': pagination?.length + ' logs'} }}</p> -->
             </div>
         </div>
 
@@ -52,12 +55,14 @@
                 <input matInput [formControl]="searchInputControl" [autocomplete]="'off'"
                     [placeholder]="'Search logs...'" />
             </mat-form-field>
-            <button type="button" mat-icon-button (click)="refresh()"
-                class="text-gray-600 hover:text-primary hover:bg-primary/10 transition-colors -mt-2"
-                matTooltip="Refresh data">
+            <!-- Refresh Button -->
+            <button type="button" mat-mini-fab (click)="refresh()"
+                class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn -mt-2"
+                matTooltip="Refresh">
                 <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
             </button>
-            <button type="button" class="flex items-center gap-2 px-4 py-2 -mt-2 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
+            <button type="button"
+                class="flex items-center gap-2 px-4 py-2 -mt-2 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
                 mat-flat-button (click)="exportexcel()">
                 <mat-icon class="icon-size-5" svgIcon="mat_solid:download"></mat-icon>
                 <span>Export</span>
@@ -66,7 +71,7 @@
     </div>
 
     <!-- Main -->
-    <div class="flex flex-auto overflow-hidden">
+    <div class="flex flex-auto overflow-hidden -mt-2">
         <div class="
                     flex flex-col flex-auto
                     sm:mb-18
@@ -104,8 +109,10 @@
                                     {{ systemLog.createdAt | date : "dd-MM-yyyy, HH:mm" ||'-' }}
                                 </div>
                                 <div class="flex">
-                                    <button mat-icon-button class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
-                                        (click)="openDialog(systemLog._id,systemLog.key,systemLog.operation)" matTooltip="View details">
+                                    <button mat-icon-button
+                                        class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
+                                        (click)="openDialog(systemLog._id,systemLog.key,systemLog.operation)"
+                                        matTooltip="View details">
                                         <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:eye'"></mat-icon>
                                     </button>
                                 </div>
@@ -126,10 +133,12 @@
             <ng-template #noSystemLog>
                 <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
                     <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                        <mat-icon class="icon-size-12 text-primary" [svgIcon]="'heroicons_outline:clipboard-document-list'"></mat-icon>
+                        <mat-icon class="icon-size-12 text-primary"
+                            [svgIcon]="'heroicons_outline:clipboard-document-list'"></mat-icon>
                     </div>
                     <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No logs found</h3>
-                    <p class="text-gray-500 dark:text-gray-400 max-w-sm">System logs will appear here once operations are recorded.</p>
+                    <p class="text-gray-500 dark:text-gray-400 max-w-sm">System logs will appear here once operations
+                        are recorded.</p>
                 </div>
             </ng-template>
         </div>
@@ -138,7 +147,8 @@
 
 <ng-template #viewDataTemplate>
     <div class="flex flex-col max-w-240 md:min-w-160 -m-6 overflow-hidden">
-        <div class="flex flex-0 items-center justify-between h-14 pr-4 sm:pr-6 pl-6 sm:pl-8 bg-primary text-white border-b border-gray-200 dark:border-gray-700">
+        <div
+            class="flex flex-0 items-center justify-between h-14 pr-4 sm:pr-6 pl-6 sm:pl-8 bg-primary text-white border-b border-gray-200 dark:border-gray-700">
             <div class="text-lg font-semibold flex items-center gap-2">
                 <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:information-circle'"></mat-icon>
                 <span>{{ data?.first_name || ''}} {{data?.last_name ||'' }}</span>
@@ -156,23 +166,24 @@
                 <span class="sr-only">Loading...</span>
             </div>
         </ng-container>
-        <div class="mt-2 p-3 max-h-100 max-w-200 overflow-auto" *ngIf="data?.operation!=='UPDATE'&& data?.operation!=='BULK_UPDATE'">
+        <div class="mt-2 p-3 max-h-100 max-w-200 overflow-auto"
+            *ngIf="data?.operation!=='UPDATE'&& data?.operation!=='BULK_UPDATE'">
             <ng-container *ngIf="data?.operation_data?.length">
-            <ng-container *ngFor="let item of data?.operation_data[0] | keyvalue">
-                <div class="text-lg flex flex-row"
-                    *ngIf="item.value && item.key !== '_id' && item.key !== '__v' && item.key !== 'seller_id' && item.key !== 'password' ">
-                    <div class="flex flex-col w-2/3 font-semibold">
-                        {{ item.key }} :
-                    </div>
-                    <div class="flex flex-col w-full">
-                        {{getNestedKeyValuePairs(item.value)}}</div>
+                <ng-container *ngFor="let item of data?.operation_data[0] | keyvalue">
+                    <div class="text-lg flex flex-row"
+                        *ngIf="item.value && item.key !== '_id' && item.key !== '__v' && item.key !== 'seller_id' && item.key !== 'password' ">
+                        <div class="flex flex-col w-2/3 font-semibold">
+                            {{ item.key }} :
+                        </div>
+                        <div class="flex flex-col w-full">
+                            {{getNestedKeyValuePairs(item.value)}}</div>
 
-                </div>
-                <div class="w-25 h-1 mt-1 border-t-2"
-                    *ngIf="item.value && item.key !== '_id' && item.key !== '__v' && item.key !== 'seller_id' && item.key !== 'password'">
-                </div>
+                    </div>
+                    <div class="w-25 h-1 mt-1 border-t-2"
+                        *ngIf="item.value && item.key !== '_id' && item.key !== '__v' && item.key !== 'seller_id' && item.key !== 'password'">
+                    </div>
+                </ng-container>
             </ng-container>
-        </ng-container>
         </div>
 
         <div class="text-lg p-3 max-w-200 max-h-100 overflow-auto"
@@ -269,9 +280,11 @@
             </table>
         </div>
     </div>
-        <div class="flex flex-col sm:flex-row sm:items-center justify-end p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
-            <button class="px-6 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary-600 transition-colors" mat-flat-button (click)="closeDialog()">
-                OK
-            </button>
-        </div>
+    <div
+        class="flex flex-col sm:flex-row sm:items-center justify-end p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+        <button class="px-6 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary-600 transition-colors"
+            mat-flat-button (click)="closeDialog()">
+            OK
+        </button>
+    </div>
 </ng-template>

@@ -14,33 +14,38 @@
             <div class="flex-auto">
 
                 <!-- Header -->
-                <div class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between py-3 px-4 sm:px-6 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+                <div
+                    class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between py-2 px-4 sm:px-6 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
                     <div class="flex items-center gap-3">
                         <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary">
                             <mat-icon class="icon-size-6" [svgIcon]="'heroicons_solid:user-group'"></mat-icon>
                         </div>
                         <div>
-                            <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Premises Users</h1>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">
+                            <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Premises Users
+                            </h1>
+                            <!-- <p class="text-sm text-gray-500 dark:text-gray-400">
                                 {{sellersCount | i18nPlural: {
                                 '=0' : 'No users',
                                 '=1' : '1 user',
                                 'other': sellersCount + ' users'
                                 } }}
-                            </p>
+                            </p> -->
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 mt-3 sm:mt-0">
                         <!-- Search -->
-                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript mt-2 min-w-48">
-                            <mat-icon class="icon-size-5 text-gray-400" matPrefix [svgIcon]="'heroicons_solid:search'"></mat-icon>
-                            <input matInput [formControl]="searchInputControl" [autocomplete]="'off'" [placeholder]="'Search User'">
+                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-48 mt-2">
+                            <mat-icon class="icon-size-5 text-gray-400" matPrefix
+                                [svgIcon]="'heroicons_solid:search'"></mat-icon>
+                            <input matInput [formControl]="searchInputControl" [autocomplete]="'off'"
+                                [placeholder]="'Search User'">
                         </mat-form-field>
 
                         <!-- Seller Status Dropdown -->
                         <form [formGroup]="sellerStatusfromGroup" class="flex-shrink-0 mt-2">
                             <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36">
-                                <mat-icon svgIcon="heroicons_outline:funnel" class="icon-size-5 text-gray-400" matPrefix></mat-icon>
+                                <mat-icon svgIcon="heroicons_outline:funnel" class="icon-size-5 text-gray-400"
+                                    matPrefix></mat-icon>
                                 <mat-select [formControlName]="'status'" placeholder="Status">
                                     <mat-option [value]="3">All</mat-option>
                                     <mat-option [value]="1">Activated</mat-option>
@@ -50,15 +55,15 @@
                         </form>
 
                         <!-- Refresh Button -->
-                        <button type="button" mat-icon-button (click)="refresh()"
-                            class="text-gray-600 hover:text-primary hover:bg-primary/10 transition-colors -mt-2"
+                        <button type="button" mat-mini-fab (click)="refresh()"
+                            class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn -mt-2"
                             matTooltip="Refresh">
                             <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
                         </button>
 
                         <!-- Add Contact Button -->
                         <button *ngIf="canAdd" type="button" [routerLink]="['./add']"
-                            class="flex items-center gap-2 px-4 py-2 -mt-2 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
+                            class="flex items-center gap-2 px-4 py-1 -mt-2 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
                             mat-flat-button>
                             <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
                             <span>Add</span>
@@ -66,9 +71,9 @@
                     </div>
                 </div>
                 <!-- sellers list -->
-                <div class="relative ">
+                <div class="relative -mt-2">
                     <div class="divide-y-2">
-                        <div class="py-1 px-4 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
+                        <div class="py-1 px-4 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 dark:border-gray-700"
                             [ngClass]="{'seller-no-update-control':!canUpdate ,'seller-grid':canUpdate}" matSort
                             matSortDisableClear>
                             <ng-container *ngFor="let header of headers;let i =index">
@@ -117,7 +122,8 @@
                                             <button [cdkCopyToClipboard]="
                                             contact?.email||''
                                         " *ngIf="contact?.email">
-                                                <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors">
+                                                <mat-icon svgIcon="mat_outline:content_copy"
+                                                    class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors">
                                                 </mat-icon>
                                             </button>
                                         </div>
@@ -128,12 +134,14 @@
                                             <button [cdkCopyToClipboard]="
                                             contact?.contact_no||''
                                         " *ngIf="contact?.contact_no">
-                                                <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors">
+                                                <mat-icon svgIcon="mat_outline:content_copy"
+                                                    class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors">
                                                 </mat-icon>
                                             </button>
                                         </div>
                                         <div class="flex justify-start items-center">
-                                            <span *ngIf="contact?.role" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
+                                            <span *ngIf="contact?.role"
+                                                class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
                                                 {{contact.role}}
                                             </span>
                                             <span *ngIf="!contact?.role" class="text-sm text-gray-400">-</span>
@@ -158,10 +166,12 @@
                     <ng-template #nosellers>
                         <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
                             <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                                <mat-icon class="icon-size-12 text-primary" [svgIcon]="'heroicons_outline:users'"></mat-icon>
+                                <mat-icon class="icon-size-12 text-primary"
+                                    [svgIcon]="'heroicons_outline:users'"></mat-icon>
                             </div>
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No users found</h3>
-                            <p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by adding your first user to the system.</p>
+                            <p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by adding your first user
+                                to the system.</p>
                         </div>
                     </ng-template>
                 </div>
