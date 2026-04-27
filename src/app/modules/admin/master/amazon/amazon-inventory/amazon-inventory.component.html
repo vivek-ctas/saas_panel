@@ -2,7 +2,7 @@
     <!-- Header -->
     <div class="xl:block lg:flex-0">
         <div
-            class="relative flex flex-0 flex-col border-b px-0 py-2 sm:flex-row sm:items-center sm:justify-between md:px-8">
+            class="relative flex flex-0 flex-col border-b px-0 py-2 sm:flex-row sm:items-center sm:justify-between md:px-2">
             <!-- Title Section -->
             <div class="font-extrabold tracking-tight flex items-center mb-4 sm:mb-0">
                 <a class="z-20 w-8 h-8 min-h-8 flex items-center justify-center mr-2" (click)="$event.preventDefault()"
@@ -27,7 +27,7 @@
                 </div>
             </div>
             <!-- Actions -->
-            <div class="flex flex-wrap justify-end items-center gap-2 w-full lg:w-auto">
+            <div class="flex flex-wrap justify-end items-center gap-1 w-full lg:w-auto">
                 <!-- Search -->
                 <mat-form-field
                     class="custom-field fuse-mat-dense fuse-mat-no-subscript min-w-[200px] max-w-[260px] sm:w-auto lg:mr-2 flex-grow">
@@ -53,38 +53,44 @@
                     class="rounded-md flex items-center justify-center min-w-8 min-h-8 w-8 h-8 hover:bg-gray-300 ml-3">
                     <mat-icon class="icon-size-6" svgIcon="mat_outline:refresh"></mat-icon>
                 </button>
-                <!-- Upload Inventory File -->
-                <button *ngIf="sellerSetting && sellerSetting.amz_status === 1" mat-mini-fab
-                    [matTooltip]="'Import Inventory File'" (click)="OpenImportPopup(ImportFileTemplate, 'import')"
-                    class="bg-gray-500 hover:bg-emerald-900 text-white rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center ml-3">
-                    <mat-icon [svgIcon]="'mat_outline:upload_file'"></mat-icon>
+                <!-- Actions Menu -->
+                <button mat-icon-button [matMenuTriggerFor]="actionsMenu" matTooltip="More Actions" class="ml-3">
+                    <mat-icon [svgIcon]="'heroicons_outline:dots-vertical'"></mat-icon>
                 </button>
-                <!-- Add Inventory File -->
-                <button *ngIf="sellerSetting && sellerSetting.amz_status === 1" mat-mini-fab
-                    [matTooltip]="'Download Sample File'" (click)="OpenSampleFilePopup(SampleFileTemplate, 'sample')"
-                    class="bg-gray-500 hover:bg-emerald-900 text-white rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center ml-3">
-                    <mat-icon [svgIcon]="'heroicons_outline:document-download'"></mat-icon>
-                </button>
-                <!-- Add Inventory Button -->
-                <button *ngIf="sellerSetting && sellerSetting.amz_status === 1" mat-mini-fab
-                    [matTooltip]="'Add Inventory Details'" (click)="OpenAddProductPopup({})"
-                    class="bg-emerald-800 hover:bg-emerald-900 text-white rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center ml-3">
-                    <mat-icon [svgIcon]="'heroicons_outline:plus'"></mat-icon>
-                </button>
-                <!-- download -->
-                <button mat-mini-fab [matTooltip]="'Download inventory'" (click)="downloadInventory()"
-                    class="rounded-md flex items-center justify-center min-w-8 min-h-8 w-8 h-8 hover:bg-primary-700 ml-3 bg-primary-500">
-                    <mat-icon class="icon-size-6" [svgIcon]="'mat_solid:download'"></mat-icon>
-                </button>
-                <!-- upload -->
-                <button mat-mini-fab [matTooltip]="'Upload inventory and sync file'" (click)="refresh()"
-                    class="rounded-md flex items-center justify-center min-w-8 min-h-8 w-8 h-8 hover:bg-indigo-800 ml-3 bg-indigo-500"
-                    (click)="openDialog()">
-                    <mat-icon class="icon-size-6" [svgIcon]="'mat_solid:upload'"></mat-icon>
-                </button>
-                <button mat-icon-button (click)="dispalyFilter()" matBadgeColor="primary" matTooltip="Filter">
-                    <mat-icon class="icon-size-6" svgIcon="mat_outline:filter_alt"></mat-icon>
-                </button>
+                <mat-menu #actionsMenu="matMenu" class="!shadow-2xl">
+                    <!-- Import Inventory File -->
+                    <button *ngIf="sellerSetting && sellerSetting.amz_status === 1" mat-menu-item
+                        (click)="OpenImportPopup(ImportFileTemplate, 'import')">
+                        <mat-icon [svgIcon]="'mat_outline:upload_file'" class="text-gray-600"></mat-icon>
+                        <span>Import Inventory File</span>
+                    </button>
+                    <!-- Download Sample File -->
+                    <button *ngIf="sellerSetting && sellerSetting.amz_status === 1" mat-menu-item
+                        (click)="OpenSampleFilePopup(SampleFileTemplate, 'sample')">
+                        <mat-icon [svgIcon]="'heroicons_outline:document-download'" class="text-gray-600"></mat-icon>
+                        <span>Download Sample File</span>
+                    </button>
+                    <!-- Add Inventory -->
+                    <button *ngIf="sellerSetting && sellerSetting.amz_status === 1" mat-menu-item (click)="OpenAddProductPopup({})">
+                        <mat-icon [svgIcon]="'heroicons_outline:plus'" class="text-emerald-600"></mat-icon>
+                        <span>Add Inventory Details</span>
+                    </button>
+                    <!-- Download Inventory -->
+                    <button mat-menu-item (click)="downloadInventory()">
+                        <mat-icon [svgIcon]="'mat_solid:download'" class="text-primary-500"></mat-icon>
+                        <span>Download Inventory</span>
+                    </button>
+                    <!-- Upload & Sync -->
+                    <button mat-menu-item (click)="openDialog()">
+                        <mat-icon [svgIcon]="'mat_solid:upload'" class="text-indigo-500"></mat-icon>
+                        <span>Upload & Sync File</span>
+                    </button>
+                    <!-- Filter -->
+                    <button mat-menu-item (click)="dispalyFilter()">
+                        <mat-icon svgIcon="mat_outline:filter_alt" class="text-gray-600"></mat-icon>
+                        <span>Filter</span>
+                    </button>
+                </mat-menu>
             </div>
         </div>
     </div>
@@ -181,7 +187,7 @@
     <div class="flex flex-auto overflow-auto">
         <div class="flex flex-col flex-auto overflow-hidden sm:overflow-y-auto">
             <div class="grid overflow-auto">
-                <div class="inventory-grid z-10 sticky top-0 grid gap-1 py-2 px-1 md:px-2 shadow text-sm font-semibold text-secondary bg-gray-50 dark:bg-black dark:bg-opacity-5"
+                <div class="inventory-grid z-10 sticky top-0 grid gap-1 py-1 px-1 md:px-2 shadow text-sm font-semibold text-secondary bg-gray-100 dark:bg-black dark:bg-opacity-5"
                     matSort matSortDisableClear (matSortChange)="sortData($event)">
                     <div></div>
                     <div class="text-sm font-semibold">
@@ -256,7 +262,7 @@
                                     </ng-container>
                                 </div>
 
-                                <div class="text-sm font-semibold">
+                                <div class="text-xs font-semibold">
                                     {{
                                     inventory.createdAt
                                     ? (inventory.createdAt
@@ -310,10 +316,10 @@
                                 </div>
 
                                 <div class="flex flex-col">
-                                    <div class="truncate items-start px-1 py-0 text-yellow-600 bg-yellow-50 font-semibold"
+                                    <div class="truncate items-start px-1 py-0 text-yellow-600 bg-yellow-100 font-semibold"
                                         *ngIf="inventory.asin">
                                         {{ inventory.marketplace_id }}
-                                        <div class="text-center text-md mx-auto truncate">
+                                        <div class="text-center text-xs mx-auto truncate">
                                             <a [href]="
                                                     marketplaceData?.amazonLink +
                                                     inventory.asin
@@ -323,7 +329,7 @@
                                             <button [cdkCopyToClipboard]="
                                                     inventory.asin
                                                 ">
-                                                <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-4 ml-0.5">
+                                                <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-3 ml-0.5">
                                                 </mat-icon>
                                             </button>
                                         </div>
@@ -334,22 +340,22 @@
                                 </div>
 
                                 <div class="flex flex-col">
-                                    <div class="items-start px-1 py-0 text-lime-900 font-semibold bg-lime-50 mx-auto"
+                                    <div class="items-start px-1 py-0 text-lime-900 font-semibold bg-lime-100 mx-auto"
                                         *ngIf="inventory.sku">
-                                        <div class="text-center text-md">
+                                        <div class="text-center text-xs">
                                             <span class="mx-auto truncate">{{
                                                 inventory.sku
                                                 }}</span>
                                             <button [cdkCopyToClipboard]="
                                                     inventory.sku
                                                 ">
-                                                <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-4 ml-0.5">
+                                                <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-3 ml-0.5">
                                                 </mat-icon>
                                             </button>
                                         </div>
                                     </div>
                                     <!-- Fallback when SKU is not available -->
-                                    <div *ngIf="!inventory.sku" class="text-center text-md mx-auto truncate">
+                                    <div *ngIf="!inventory.sku" class="text-center text-xs mx-auto truncate">
                                         -
                                     </div>
                                 </div>
@@ -360,7 +366,7 @@
                                     }">
                                     <!-- 'arshil' -->
                                     <mat-form-field
-                                        class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-22 items-center">
+                                        class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-22 items-center text-sm">
                                         <input matInput type="number" [disabled]="
                                                 inventory.is_banned ||
                                                 (inventory?.varients &&
@@ -383,7 +389,7 @@
                                             i === amzInventoryList.length - 1
                                     }">
                                     <mat-form-field
-                                        class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-22 items-center">
+                                        class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-22 items-center text-sm">
                                         <input matInput type="number" [value]="inventory.stock || 0"
                                             id="amz_stock_{{ inventory._id }}" [disabled]="
                                                 inventory.is_banned ||
@@ -406,7 +412,7 @@
                                             i === amzInventoryList.length - 1
                                     }">
                                     <mat-form-field
-                                        class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-22 items-center">
+                                        class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-22 items-center text-sm">
                                         <input matInput type="number" [value]="inventory.price || 0"
                                             id="amz_price_{{ inventory._id }}" [disabled]="
                                                 inventory.is_banned ||
@@ -424,7 +430,7 @@
                                 </div>
                                 <div class="truncate font-semibold text-center"
                                     [matTooltip]="inventory.amz_product_type">
-                                    <span class="px-2.5 py-0.5 rounded-full text-md" [ngClass]="{
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs" [ngClass]="{
                                             'bg-[#BBE3CD] text-[#1A3D2F]':
                                                 inventory.amz_product_type ===
                                                 'retail',
@@ -441,7 +447,7 @@
                                     <div *ngIf="
                                             inventory.amz_product_type ===
                                             'white_label'
-                                        ">
+                                        " class="text-xs">
                                         <!-- Show processing status -->
                                         <ng-container *ngIf="
                                                 [4, 5, 6, 0].includes(
@@ -473,7 +479,7 @@
                                     </div>
                                 </div>
 
-                                <div class="truncate font-semibold flex items-center justify-center text-sm">
+                                <div class="truncate font-semibold flex items-center justify-center text-xs">
                                     <!-- <span
                                         class="px-2.5 py-0.5 bg-blue-600 text-white rounded-full text-md flex items-center justify-center"> -->
                                     <mat-icon class="mr-1 icon-size-4" *ngIf="inventory.import_from">
@@ -499,7 +505,7 @@
                                 </div>
 
                                 <div class="truncate font-semibold text-center">
-                                    <span class="truncate mx-auto px-2 py-0.5 font-semibold transition-all duration-200"
+                                    <span class="truncate mx-auto px-2 py-0.5 font-semibold transition-all duration-200 text-xs"
                                         [ngClass]="{
                                             'bg-pink-200 text-pink-800':
                                                 inventory.amz_fullfillment_by &&
@@ -511,7 +517,7 @@
                                         }}
                                     </span>
                                 </div>
-                                <div class="truncate italic text-gray-700 text-center" [matTooltip]="
+                                <div class="truncate italic text-gray-700 text-center text-sm" [matTooltip]="
                                         stripHtml(getVarientDescription(inventory))
                                     ">
                                     {{
@@ -608,7 +614,7 @@
                                         </mat-icon>
                                     </button>
                                 </div>
-                                <div class="text-sm font-semibold text-center">
+                                <div class="text-xs font-semibold text-center">
                                     {{
                                     inventory.updatedAt
                                     ? (inventory.updatedAt
@@ -836,57 +842,35 @@
 </ng-template>
 
 <ng-template #SampleFileTemplate>
-    <div class="flex flex-col max-w-3xl w-full mx-auto rounded-lg shadow-lg bg-white">
+    <div class="flex flex-col max-w-lg w-full mx-auto rounded-lg shadow-md bg-white">
         <!-- Header -->
-        <div
-            class="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-green-600 to-emerald-800 text-white rounded-t-lg">
+        <div class="flex items-center justify-between px-4 py-3 bg-primary text-white rounded-t-lg">
             <div class="flex items-center gap-2">
-                <mat-icon class="text-white text-xl">insert_drive_file</mat-icon>
-                <h2 class="text-lg font-semibold">Download Sample File</h2>
+                <mat-icon class="text-white">insert_drive_file</mat-icon>
+                <h2 class="text-base font-semibold">Download Sample File</h2>
             </div>
             <button mat-icon-button (click)="closeUpdateDialog()">
                 <mat-icon class="text-white">close</mat-icon>
             </button>
         </div>
 
-        <!-- Instructions -->
-        <div class="p-6 bg-gray-100 text-gray-700 border-b border-gray-300">
-            <p class="text-md font-medium">
-                Please select the correct product type and file format before
-                downloading the sample file. Ensure all details are filled
-                correctly before bulk uploading.
-            </p>
-        </div>
-
         <!-- Content -->
-        <mat-dialog-content class="p-6 space-y-6">
+        <mat-dialog-content class="p-4 space-y-4">
             <!-- Product Type Selection -->
             <div>
-                <p class="text-md font-semibold text-gray-800">
-                    Select Product Type:
-                </p>
-                <mat-radio-group [(ngModel)]="selectedCategory" class="flex flex-wrap gap-4" [ngModelOptions]="{standalone: true}">
-                    <mat-radio-button value="retail"
-                        class="text-sm text-gray-700 hover:text-emerald-700">Retail</mat-radio-button>
-                    <mat-radio-button value="whitelabel"
-                        class="text-sm text-gray-700 hover:text-emerald-700">Whitelabel</mat-radio-button>
+                <p class="text-sm font-medium text-gray-800 mb-2">Select Product Type:</p>
+                <mat-radio-group [(ngModel)]="selectedCategory" class="flex flex-wrap gap-3" [ngModelOptions]="{standalone: true}">
+                    <mat-radio-button value="retail" class="text-sm text-gray-700">Retail</mat-radio-button>
+                    <mat-radio-button value="whitelabel" class="text-sm text-gray-700">Whitelabel</mat-radio-button>
                 </mat-radio-group>
-                <p class="text-sm text-gray-500 mt-1">
-                    Choose "Retail" for direct sales or "Whitelabel" for custom
-                    branding.
-                </p>
             </div>
 
             <!-- File Type Selection (Only for Retail) -->
             <div *ngIf="selectedCategory === 'retail'">
-                <p class="text-md font-semibold text-gray-800">
-                    Select File Type:
-                </p>
-                <mat-radio-group [(ngModel)]="selectedFileType" class="flex flex-wrap gap-4">
-                    <mat-radio-button value="csv"
-                        class="text-sm text-gray-700 hover:text-emerald-700">CSV</mat-radio-button>
-                    <mat-radio-button value="excel"
-                        class="text-sm text-gray-700 hover:text-emerald-700">Excel</mat-radio-button>
+                <p class="text-sm font-medium text-gray-800 mb-2">Select File Type:</p>
+                <mat-radio-group [(ngModel)]="selectedFileType" class="flex flex-wrap gap-3">
+                    <mat-radio-button value="csv" class="text-sm text-gray-700">CSV</mat-radio-button>
+                    <mat-radio-button value="excel" class="text-sm text-gray-700">Excel</mat-radio-button>
                 </mat-radio-group>
                 <p class="text-sm text-gray-500 mt-1">
                     Choose CSV for lightweight files or Excel for structured
@@ -909,22 +893,18 @@
                         <li class="font-bold">(2) Durable and long-lasting</li>
                     </ul>
                 </div>
-                <p class="text-md font-semibold text-gray-800">
-                    Select Amazon Product Type:
-                </p>
-                <mat-form-field class="w-full">
-                    <mat-label>Amazon Product Type</mat-label>
+                <p class="text-sm font-medium text-gray-800 mb-2">Select Amazon Product Type:</p>
+                <mat-form-field class="w-full fuse-mat-dense">
+                    <mat-label>Select Amazon Product Type</mat-label>
                     <mat-select [(ngModel)]="selectProductType" [ngModelOptions]="{standalone: true}">
                         <mat-option>
-                            <ngx-mat-select-search placeholderLabel="Search product type" (keyup)="
-                                    filterProductTypeDataForSingleProducts(
-                                        $event.target.value
-                                    )
+                            <ngx-mat-select-search placeholderLabel="Search..." (keyup)="
+                                    filterProductTypeDataForSingleProducts($event.target.value)
                                 " noEntriesFoundLabel="'No product type found'">
-                            </ngx-mat-select-search></mat-option>
-                        <mat-option *ngFor="
-                                let productType of singleProductsVars.filteredProductTypeList
-                            " [value]="productType.productType">
+                            </ngx-mat-select-search>
+                        </mat-option>
+                        <mat-option *ngFor="let productType of singleProductsVars.filteredProductTypeList"
+                            [value]="productType.productType">
                             {{ productType.displayName }}
                         </mat-option>
                     </mat-select>
@@ -936,14 +916,12 @@
         </mat-dialog-content>
 
         <!-- Footer -->
-        <mat-dialog-actions class="flex justify-end px-6 py-4 bg-gray-100 rounded-b-lg">
-            <button mat-button (click)="closeUpdateDialog()"
-                class="px-4 py-2 text-gray-700 font-medium hover:bg-gray-200 rounded-lg transition">
+        <mat-dialog-actions class="flex justify-end px-4 py-3 bg-gray-50 rounded-b-lg gap-2">
+            <button mat-stroked-button (click)="closeUpdateDialog()" class="px-3 py-1">
                 Cancel
             </button>
-            <button mat-button (click)="!disableDownload ? downloadFile() : null"
-                class="px-4 py-2 bg-emerald-700 text-white font-medium hover:bg-emerald-600 rounded-lg transition"
-                [disabled]="disableDownload">
+            <button mat-flat-button color="primary" (click)="!disableDownload ? downloadFile() : null"
+                [disabled]="disableDownload" class="px-3 py-1">
                 Download
             </button>
         </mat-dialog-actions>
@@ -951,10 +929,9 @@
 </ng-template>
 
 <ng-template #ImportFileTemplate>
-    <div class="flex flex-col -m-6 rounded-lg shadow-2xl min-w-200 md:max-w-280">
+    <div class="flex flex-col -m-6 rounded-lg shadow-xl max-w-3xl w-[600px]">
         <!-- Header -->
-        <div
-            class="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-green-600 to-emerald-800 text-white rounded-t-lg">
+        <div class="flex items-center justify-between px-6 py-4 bg-primary text-white rounded-t-lg">
             <div class="flex items-center gap-2">
                 <mat-icon class="text-white text-xl">insert_drive_file</mat-icon>
                 <h2 class="text-lg font-semibold">Import Inventory File</h2>
@@ -964,153 +941,89 @@
             </button>
         </div>
 
-        <div class="p-4 bg-gray-50 border border-gray-300 text-gray-800 rounded-lg m-4"
+        <div class="p-4 bg-gray-50 border border-gray-200 text-gray-800 rounded m-4"
             *ngIf="sellerSetting && sellerSetting.amz_status === 0">
-            <p class="text-md font-medium">
-                Amazon integration is currently disabled. To enable this
-                feature, please configure your Amazon settings.
-            </p>
-            <a (click)="navigateToSettings()" class="text-emerald-900 font-semibold hover:underline cursor-pointer">
+            <p class="text-sm">Amazon integration is disabled. Configure settings to enable.</p>
+            <a (click)="navigateToSettings()" class="text-primary font-medium hover:underline cursor-pointer text-sm">
                 Go to Amazon Settings
             </a>
         </div>
 
         <!-- Body Section -->
-        <div class="p-2" *ngIf="sellerSetting && sellerSetting.amz_status === 1">
-            <mat-tab-group class="shadow-md overflow-hidden bg-white dark:bg-gray-900">
-                <!-- Amazon Tab -->
-                <mat-tab>
-                    <ng-template mat-tab-label>
-                        <div class="flex items-center space-x-1">
-                            <img src="assets/amazon-white.jpg" alt="Amazon Logo" class="h-5 w-auto" />
-                            <span class="text-sm font-medium text-gray-700 dark:text-gray-200">Amazon</span>
-                        </div>
-                    </ng-template>
-
-                    <!-- Details Section -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-1">
-                        <!-- Fulfillment -->
-                        <div class="flex flex-col items-center bg-gray-100 dark:bg-gray-800 p-2">
-                            <mat-label>Fulfillment By</mat-label>
-                            <mat-form-field class="fuse-mat-dense -mb-5 w-44" [floatLabel]="'always'">
-                                <mat-select [formControl]="fulfillmentControl">
-                                    <mat-option [value]="'FBM'">FBM</mat-option>
-                                    <mat-option [value]="'FBA'">FBA</mat-option>
-                                </mat-select>
-                            </mat-form-field>
-                        </div>
-
-                        <!-- Product Type -->
-                        <div class="flex flex-col items-center bg-gray-100 dark:bg-gray-800 p-2">
-                            <mat-label>Product Type</mat-label>
-                            <mat-form-field class="fuse-mat-dense status-color -mb-5 w-44" [floatLabel]="'always'">
-                                <mat-select [formControl]="productTypeControl">
-                                    <mat-option [value]="'retail'">Retail</mat-option>
-                                    <mat-option [value]="'white_label'">White Label</mat-option>
-                                </mat-select>
-                            </mat-form-field>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-1">
-                        <div class="flex flex-col items-center bg-gray-100 dark:bg-gray-800 p-2">
-                            <mat-label>Margin Mode</mat-label>
-                            <mat-radio-group [formControl]="amzMarginModeControl" class="flex flex-row flex-wrap gap-2"
-                                [ngModelOptions]="{ standalone: true }">
-                                <mat-radio-button value="FIX" class="flex items-center gap-2">
-                                    <span class="mx-1"> Fixed </span>
-                                </mat-radio-button>
-                                <mat-radio-button value="PERCENTAGE" class="flex items-center gap-2">
-                                    <span class="mx-1"> Percentage </span>
-                                </mat-radio-button>
-                            </mat-radio-group>
-                        </div>
-                        <!-- Margin -->
-                        <div class="flex flex-col items-center bg-gray-100 dark:bg-gray-800 p-2">
-                            <mat-label>Margin</mat-label>
-                            <mat-form-field class="fuse-mat-dense w-40" [floatLabel]="'always'">
-                                <input matInput [formControl]="amzMarginControl" type="number" placeholder="Margin"
-                                    [ngModelOptions]="{ standalone: true }" (wheel)="stopScrollingWheel($event)" min="0"
-                                    (keydown.enter)="$event.preventDefault()" />
-                            </mat-form-field>
-                        </div>
-                    </div>
-                </mat-tab>
-            </mat-tab-group>
-            <div
-                class="flex items-start bg-yellow-100 border-l-4 border-yellow-500 text-yellow-900 p-4 mt-2 rounded-md shadow-md">
-                <mat-icon class="mr-3 text-yellow-700">warning</mat-icon>
-                <div>
-                    <p class="font-semibold text-md">Important Notice</p>
-                    <p class="text-sm">
-                        Your products will be synced with prices in
-                        <span class="font-bold">{{ marketplaceData?.currencyCode }} ({{
-                            marketplaceData?.currency
-                            }})</span>. Please ensure your pricing is correctly adjusted.
-                    </p>
+        <div class="p-5" *ngIf="sellerSetting && sellerSetting.amz_status === 1">
+            <!-- Settings Grid -->
+            <div class="grid grid-cols-2 gap-4">
+                <!-- Fulfillment -->
+                <div class="flex flex-col bg-gray-50 p-3 rounded">
+                    <span class="text-sm font-medium text-gray-700 mb-2">Fulfillment By</span>
+                    <mat-form-field class="fuse-mat-dense -mb-4 w-full">
+                        <mat-select [formControl]="fulfillmentControl">
+                            <mat-option [value]="'FBM'">FBM</mat-option>
+                            <mat-option [value]="'FBA'">FBA</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <!-- Product Type -->
+                <div class="flex flex-col bg-gray-50 p-3 rounded">
+                    <span class="text-sm font-medium text-gray-700 mb-2">Product Type</span>
+                    <mat-form-field class="fuse-mat-dense -mb-4 w-full">
+                        <mat-select [formControl]="productTypeControl">
+                            <mat-option [value]="'retail'">Retail</mat-option>
+                            <mat-option [value]="'white_label'">White Label</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <!-- Margin Mode -->
+                <div class="flex flex-col bg-gray-50 p-3 rounded">
+                    <span class="text-sm font-medium text-gray-700 mb-2">Margin Mode</span>
+                    <mat-radio-group [formControl]="amzMarginModeControl" class="flex gap-4">
+                        <mat-radio-button value="FIX">Fixed</mat-radio-button>
+                        <mat-radio-button value="PERCENTAGE">Percentage</mat-radio-button>
+                    </mat-radio-group>
+                </div>
+                <!-- Margin -->
+                <div class="flex flex-col bg-gray-50 p-3 rounded">
+                    <span class="text-sm font-medium text-gray-700 mb-2">Margin</span>
+                    <mat-form-field class="fuse-mat-dense -mb-4 w-full">
+                        <input matInput [formControl]="amzMarginControl" type="number" placeholder="Enter margin"
+                            min="0" (wheel)="stopScrollingWheel($event)" (keydown.enter)="$event.preventDefault()" />
+                    </mat-form-field>
                 </div>
             </div>
 
-            <p class="text-lg font-semibold text-gray-700 dark:text-gray-200 mt-3 text-center">
-                Additional File Setting
-                <!-- (Please first select marketplace) -->
-            </p>
+            <!-- Warning -->
+            <div class="flex items-center bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800 p-3 mt-4 rounded">
+                <mat-icon class="mr-2 text-yellow-600">warning</mat-icon>
+                <span class="text-sm">Prices will be synced in <strong>{{ marketplaceData?.currencyCode }} ({{ marketplaceData?.currency }})</strong></span>
+            </div>
 
-            <!-- Box 2: File Format -->
-            <div class="p-3 border border-gray-200 rounded-md shadow-sm dark:border-gray-700 dark:bg-gray-800">
+            <!-- File Settings -->
+            <div class="mt-4 p-4 border border-gray-200 rounded bg-gray-50">
+                <p class="text-sm font-semibold text-gray-700 mb-3">File Settings</p>
                 <div *ngIf="productTypeControl.value === 'retail'">
-                    <p class="text-md font-semibold text-gray-700 dark:text-gray-200 mb-3">
-                        File Format
-                    </p>
-                    <mat-label>Select File Format</mat-label>
-                    <mat-radio-group [formControl]="fileFormatControl" class="flex flex-row gap-2">
-                        <mat-radio-button value="csv" class="flex items-center gap-2">
-                            CSV
-                        </mat-radio-button>
-                        <mat-radio-button value="excel" class="flex items-center gap-2">
-                            Excel (.xlsx)
-                        </mat-radio-button>
+                    <mat-label class="text-sm text-gray-600">Select File Format</mat-label>
+                    <mat-radio-group [formControl]="fileFormatControl" class="flex gap-4 mt-2">
+                        <mat-radio-button value="csv">CSV</mat-radio-button>
+                        <mat-radio-button value="excel">Excel (.xlsx)</mat-radio-button>
                     </mat-radio-group>
                 </div>
                 <div *ngIf="productTypeControl.value === 'white_label'">
-                    <div
-                        class="flex items-start bg-blue-100 border-l-4 border-blue-500 text-blue-900 p-4 m-2 rounded-md shadow-md">
-                        <mat-icon class="mr-3 text-blue-700">info</mat-icon>
-                        <div>
-                            <p class="font-semibold text-md">
-                                Fill data carefully
-                            </p>
-                            <p class="text-sm">
-                                To add multiple bullet points, separate each
-                                bullet point using
-                                <span class="font-bold">|||</span>. <br />
-                                for example if you want to add two diffrent
-                                bullet points then you can use like this
-                                <code class="p-1 font-bold">bullet1 ||| bullet2</code>
-                                so it will be consideres as
-                                <code class="font-bold p-1">(1) bullet1</code>
-                                and
-                                <code class="font-bold p-1">(2) bullet2</code>
-                            </p>
-                        </div>
+                    <div class="flex items-start bg-blue-50 border-l-4 border-blue-400 text-blue-800 p-3 mb-3 rounded text-sm">
+                        <mat-icon class="mr-2 text-blue-600 text-sm">info</mat-icon>
+                        <span>Bullet points: use ||| to separate (e.g., bullet1|||bullet2)</span>
                     </div>
-                    <p class="text-md font-semibold text-gray-700 dark:text-gray-200 mb-3">
-                        Amazon Product Type
-                    </p>
-                    <mat-form-field class="fuse-mat-dense min-w-50 status-color -mb-5" [floatLabel]="'always'">
+                    <mat-form-field class="fuse-mat-dense w-full -mb-4">
                         <mat-label>Select Amazon Product Type</mat-label>
                         <mat-select (openedChange)="triggerEvent()" [(ngModel)]="isProductType"
-                            [ngModelOptions]="{ standalone: true }" placeholder="Select product type">
+                            [ngModelOptions]="{ standalone: true }">
                             <mat-option>
                                 <ngx-mat-select-search placeholderLabel="Search product type" (keyup)="
-                                        filterProductTypeDataForSingleProducts(
-                                            $event.target.value
-                                        )
+                                        filterProductTypeDataForSingleProducts($event.target.value)
                                     " noEntriesFoundLabel="'No product type found'">
                                 </ngx-mat-select-search>
                             </mat-option>
-                            <mat-option *ngFor="
-                                    let productType of singleProductsVars.filteredProductTypeList
-                                " [value]="productType.productType">
+                            <mat-option *ngFor="let productType of singleProductsVars.filteredProductTypeList"
+                                [value]="productType.productType">
                                 {{ productType.productType }}
                             </mat-option>
                         </mat-select>
@@ -1118,37 +1031,25 @@
                 </div>
             </div>
 
-            <!-- File Upload Section -->
-            <div class="text-center mt-4">
-                <button mat-flat-button
-                    class="bg-emerald-800 hover:bg-blue-900 text-white font-medium rounded-lg px-4 py-2"
-                    (click)="selectFile.click()">
-                    <mat-icon svgIcon="heroicons_outline:upload" class="mr-1"></mat-icon>
-                    Upload File
+            <!-- File Upload -->
+            <div class="text-center mt-5">
+                <button mat-flat-button color="primary" (click)="selectFile.click()">
+                    <mat-icon>upload</mat-icon> Upload File
                 </button>
                 <input type="file" hidden #selectFile (change)="onFileUploadWL($event)" />
-
-                <div *ngIf="fileNM" class="mt-3 text-sm text-emerald-900 bg-green-100 px-2 py-1 rounded-md">
-                    <strong>Uploaded File:</strong> {{ fileNM }}
+                <div *ngIf="fileNM" class="mt-2 text-sm text-primary bg-primary-50 px-3 py-1 rounded inline-block">
+                    <strong>File:</strong> {{ fileNM }}
                 </div>
                 <mat-error *ngIf="!fileNM" class="text-sm text-red-500 mt-2">
-                    Please upload a file to proceed.
+                    Please upload a file to proceed
                 </mat-error>
             </div>
 
             <!-- Action Buttons -->
-            <div class="flex justify-end space-x-3 mt-4">
-                <button mat-button (click)="closeUpdateDialog()" class="text-gray-600 hover:text-gray-900">
-                    Cancel
-                </button>
-                <button mat-flat-button
-                    class="bg-emerald-800 hover:bg-emerald-900 text-white font-medium rounded-lg px-4 py-2"
-                    [disabled]="!fileNM || isDisableFlow" (click)="
-                        importInventoryFile(
-                            sellerSetting,
-                            selectedMarketplaceId
-                        )
-                    ">
+            <div class="flex justify-end gap-3 mt-5">
+                <button mat-stroked-button (click)="closeUpdateDialog()">Cancel</button>
+                <button mat-flat-button color="primary" [disabled]="!fileNM || isDisableFlow"
+                    (click)="importInventoryFile(sellerSetting, selectedMarketplaceId)">
                     Confirm and Process
                 </button>
             </div>
@@ -1785,7 +1686,7 @@
                                             <button [cdkCopyToClipboard]="
                                                     varient.asin
                                                 ">
-                                                <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-4 ml-0.5">
+                                                <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-3 ml-0.5">
                                                 </mat-icon>
                                             </button>
                                         </div>
@@ -1805,7 +1706,7 @@
                                             <button [cdkCopyToClipboard]="
                                                     varient.sku
                                                 ">
-                                                <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-4 ml-0.5">
+                                                <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-3 ml-0.5">
                                                 </mat-icon>
                                             </button>
                                         </div>

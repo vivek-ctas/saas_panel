@@ -307,6 +307,7 @@ export class AmazonInventoryComponent
         this.getSettingBySeller();
         this._amazonService.selectedMarketplaceId$.subscribe((id) => {
             this.selectedMarketplaceId = id;
+            console.log('selectedMarketplaceId', this.selectedMarketplaceId);
             this.tmpQry['marketplaceId'] = this.selectedMarketplaceId || '';
             this.getMarketplaceById(this.selectedMarketplaceId);
             if (this.selectedMarketplaceId) {
@@ -524,6 +525,7 @@ export class AmazonInventoryComponent
         this.fetchAmazonInventoryBySeller(this.userInfo.id);
     }
     getMarketplaceById(marketplaceId: string): any {
+        console.log('marketplaceId', marketplaceId);
         this.marketplaceData =
             this.allMarketplaces.find(m => m.id === marketplaceId) || {};
         return this.marketplaceData;

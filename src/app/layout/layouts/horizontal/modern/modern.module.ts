@@ -16,6 +16,8 @@ import { UserModule } from 'app/layout/common/user/user.module';
 import { SharedModule } from 'app/shared/shared.module';
 import { ModernLayoutComponent } from 'app/layout/layouts/horizontal/modern/modern.component';
 import { FuseAlertModule } from '@fuse/components/alert';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
 
 @NgModule({
     declarations: [
@@ -37,6 +39,8 @@ import { FuseAlertModule } from '@fuse/components/alert';
         ShortcutsModule,
         UserModule,
         SharedModule,
+        MatFormFieldModule,
+        MatSelectModule,
         FuseAlertModule
     ],
     exports: [

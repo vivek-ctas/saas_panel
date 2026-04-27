@@ -43,13 +43,31 @@
             </button>
         </ng-container>
         <!-- Components -->
-        <div class="flex items-center ml-auto pl-2 space-x-1 sm:space-x-2">
-            <!-- <div class="modern-layout__search hidden lg:flex">
-                <input type="text" placeholder="Search Orders, Customers, Inventory, PO, Containers..." />
-                <mat-icon class="modern-layout__action" [svgIcon]="'heroicons_outline:search'"></mat-icon>
-            </div> -->
+        <div class="flex items-center ml-auto pl-2 space-x-0.5 sm:space-x-2">
+            <mat-form-field class="flex fuse-mat-dense min-w-[240px] mt-4" [floatLabel]="'always'"
+                *ngIf="storeDetails && (currentUrl.includes('amazon-inventory') || currentUrl.includes('amazon/compliance'))">
+                <mat-select autocomplete="off" placeholder="Select Account" [(value)]="selectedMarketplace"
+                    (selectionChange)="onMarketplaceSelect($event.value)">
+                    <ng-container *ngFor="let store of storeDetails">
+                        <!-- Parent Option -->
+                        <mat-optgroup [label]="store.store_name">
+                            <!-- Child Options -->
+                            <mat-option *ngFor="let marketplace of getMarketplaces(store.marketplace_ids)"
+                                [value]="marketplace.id">
+                                <div class="flex items-center">
+                                    <img class="rounded-full mr-2"
+                                        [src]="'assets/images/flags/' + marketplace.countryCode + '.svg'"
+                                        [alt]="marketplace.countryCode" style="width: 20px; height: 20px;" />
+                                    <span>{{ marketplace.countryName }} ({{ marketplace.countryCode }})</span>
+                                </div>
+                            </mat-option>
+                        </mat-optgroup>
+                    </ng-container>
+                </mat-select>
+            </mat-form-field>
             <fuse-fullscreen class="hidden md:block"></fuse-fullscreen>
-            <user></user>
+            <messages></messages>
+            <user [showAvatar]="false"></user>
         </div>
     </div>
 

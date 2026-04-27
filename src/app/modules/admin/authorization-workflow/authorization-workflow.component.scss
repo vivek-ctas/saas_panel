@@ -26,7 +26,12 @@
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    border: 2px solid #696666;
+    border: 2px solid #e5e7eb;
+    transition: all 0.2s ease;
+}
+
+.AllCountry:hover .image {
+    border-color: var(--fuse-primary);
 }
 
 
@@ -41,20 +46,17 @@
 }
 
 ::ng-deep .mat-step-icon {
-    background-color: #154119 !important;
+    background-color: var(--fuse-primary) !important;
 }
 
 ::ng-deep .mat-step-header{
-    background-color: #f8fbf8 !important;
+    background-color: rgba(var(--fuse-primary-rgb), 0.05) !important;
+}
+
+::ng-deep .mat-step-header:hover {
+    background-color: rgba(var(--fuse-primary-rgb), 0.1) !important;
 }
 
 
-// #014E45
-// #8DDE96
-// #B8DCEB
-// #FDEE9A
-// #F8B3B3
-// #FFFFFF
-// #BBE3CD
-// #E8E8E8
-// #76FC84
+// Primary Brand Colors
+// Using CSS variables for consistent theming
