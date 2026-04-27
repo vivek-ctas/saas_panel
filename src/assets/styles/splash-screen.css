@@ -1,16 +1,4 @@
 body fuse-splash-screen {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: #bbe3cd;
-    color: #f9fafb;
-    z-index: 999999;
     pointer-events: none;
     opacity: 1;
     visibility: visible;
@@ -18,59 +6,35 @@ body fuse-splash-screen {
 }
 
 body fuse-splash-screen img {
-    width: 120px;
-    max-width: 120px;
+    animation: splash-logo-entrance 600ms ease-out;
 }
 
-body fuse-splash-screen .spinner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 40px;
-    width: 56px;
+/* Primary color based loader bar animation */
+body fuse-splash-screen .splash-loader-bar {
+    background-color: var(--fuse-primary);
+    animation: splash-loader-progress 2s ease-in-out infinite;
 }
 
-body fuse-splash-screen .spinner > div {
-    width: 12px;
-    height: 12px;
-    background-color: rgb(2 44 34);
-    border-radius: 100%;
-    display: inline-block;
-    -webkit-animation: fuse-bouncedelay 1s infinite ease-in-out both;
-    animation: fuse-bouncedelay 1s infinite ease-in-out both;
-}
-
-body fuse-splash-screen .spinner .bounce1 {
-    -webkit-animation-delay: -0.32s;
-    animation-delay: -0.32s;
-}
-
-body fuse-splash-screen .spinner .bounce2 {
-    -webkit-animation-delay: -0.16s;
-    animation-delay: -0.16s;
-}
-
-@-webkit-keyframes fuse-bouncedelay {
-    0%,
-    80%,
+@keyframes splash-logo-entrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
     100% {
-        -webkit-transform: scale(0);
-    }
-    40% {
-        -webkit-transform: scale(1);
-    }
-}
-
-@keyframes fuse-bouncedelay {
-    0%,
-    80%,
-    100% {
-        -webkit-transform: scale(0);
-        transform: scale(0);
-    }
-    40% {
-        -webkit-transform: scale(1);
+        opacity: 1;
         transform: scale(1);
+    }
+}
+
+@keyframes splash-loader-progress {
+    0% {
+        transform: translateX(-100%);
+    }
+    50% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(100%);
     }
 }
 

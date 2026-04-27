@@ -19,7 +19,7 @@
 }
 // on switch thumb css
 ::ng-deep [aria-checked="true"] .mdc-switch__icons {
-    background-color: #3a7a60 !important;
+    background-color: var(--fuse-primary) !important;
     border-radius: 50%;
 }
 // off switch track css
@@ -28,7 +28,7 @@
 }
 // on switch track css
 ::ng-deep .mdc-switch:enabled .mdc-switch__track::after {
-    background-color: #c8ffc1 !important;
+    background-color: var(--fuse-primary-100) !important;
 }
 
 ::ng-deep .mat-mdc-select-panel {

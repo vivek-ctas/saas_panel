@@ -77,6 +77,7 @@ export const defaultNavigation: FuseNavigationItem[] = [
     {
         id: 'amazon',
         title: 'Amazon',
+        icon: 'heroicons_solid:chart-bar',
         type: 'collapsable',
         imageurl: 'assets/amazon-white.jpg',
         children: [
