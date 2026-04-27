@@ -10,7 +10,7 @@
             <!-- Header -->
             <div class="xl:block lg:flex-0">
                 <div
-                    class="relative flex flex-0 flex-col border-b px-0 py-2 sm:flex-row sm:items-center sm:justify-between md:px-8">
+                    class="relative flex flex-0 flex-col border-b px-0 py-0.5 sm:flex-row sm:items-center sm:justify-between md:px-8">
                     <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
                         <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
                             <mat-icon class="icon-size-7 mb-0 mr-1 text-black"
@@ -67,7 +67,7 @@
                     <div
                         class="pt-0 xl:pt-1 pb-1 flex flex-col lg:flex-row lg:items-center w-full lg:w-auto sm:mt-0 md:mt-0 lg:ml-4 flex-wrap gap-2">
                         <!-- Search and Filter -->
-                        <div class="flex sm:w-full min-w-50 lg:w-100 lg:w-92 gap-2 items-center">
+                        <div class="flex sm:w-full min-w-50 lg:w-100 lg:w-92 items-center">
                             <mat-form-field class="custom-field fuse-mat-dense fuse-mat-no-subscript flex-1 mr-2">
                                 <mat-icon class="icon- _mat-animation-noopable" matPrefix
                                     [svgIcon]="'heroicons_solid:search'"></mat-icon>
@@ -98,37 +98,33 @@
                                 <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
                             </button>
 
-                            <button
-                                class="bg-emerald-800 text-white font-semibold rounded-md lg:inline-block search-bar-btn h-8 flex items-center justify-center"
-                                mat-flat-button (click)="OpenImportPopup(ImportFileTemplate)">
-                                <a mat-button class="text-white">
-                                    <mat-icon [svgIcon]="'heroicons_outline:save'"></mat-icon>
-                                    <span class="ml-2 hidden sm:inline-block">Import File</span>
-                                </a>
+                            <!-- Import Button -->
+                            <button class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-md 
+         hidden lg:inline-flex items-center justify-center h-9 px-3 transition" mat-flat-button
+                                (click)="OpenImportPopup(ImportFileTemplate)">
+                                <mat-icon svgIcon="heroicons_outline:arrow-up" class="icon-size-4"></mat-icon>
+                                <span class="ml-2">Import File</span>
                             </button>
 
-                            <button
-                                class="bg-emerald-800 text-white font-semibold lg:hidden rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center"
-                                mat-mini-fab (click)="OpenImportPopup(ImportFileTemplate)">
-                                <mat-icon [svgIcon]="'heroicons_outline:save'"></mat-icon>
+                            <!-- Import Button -->
+                            <button class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-md 
+         lg:hidden w-9 h-9 flex items-center justify-center transition" mat-mini-fab
+                                (click)="OpenImportPopup(ImportFileTemplate)">
+                                <mat-icon svgIcon="heroicons_outline:arrow-up" class="icon-size-4"></mat-icon>
                             </button>
 
-                            <!-- Sample File Button - Small screens (visible only on small) -->
-                            <button
-                                class="bg-emerald-800 rounded-md lg:hidden min-w-8 min-h-8 w-8 h-8 flex items-center justify-center"
-                                mat-mini-fab (click)="downloadSampleFile()">
-                                <mat-icon [svgIcon]="
-                                        'heroicons_outline:document-download'
-                                    "></mat-icon>
+                            <!-- Sample File Button -->
+                            <button class="bg-amber-500 hover:bg-amber-600 text-white rounded-md 
+         lg:hidden w-9 h-9 flex items-center justify-center transition" mat-mini-fab (click)="downloadSampleFile()">
+                                <mat-icon svgIcon="heroicons_outline:download" class="icon-size-4"></mat-icon>
                             </button>
 
-                            <button
-                                class="bg-black text-white font-semibold rounded-md lg:inline-block search-bar-btn h-8 flex items-center justify-center"
-                                mat-flat-button (click)="exportexcel()">
-                                <a mat-button class="text-white">
-                                    <mat-icon [svgIcon]="'heroicons_outline:save'"></mat-icon>
-                                    <span class="ml-2 hidden sm:inline-block">Export File</span>
-                                </a>
+                            <!-- Export Button -->
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md 
+         hidden lg:inline-flex items-center justify-center h-9 px-3 transition" mat-flat-button
+                                (click)="exportexcel()">
+                                <mat-icon svgIcon="heroicons_outline:arrow-down" class="icon-size-4"></mat-icon>
+                                <span class="ml-2">Export File</span>
                             </button>
                         </div>
                     </div>
@@ -138,7 +134,7 @@
             <div class="flex flex-auto overflow-auto">
                 <div class="flex flex-col flex-auto overflow-hidden sm:overflow-y-auto">
                     <div class="grid overflow-auto">
-                        <div class="inventory-grid items-center z-10 sticky top-0 grid gap-1 py-2 px-1 md:px-2 shadow text-sm font-semibold text-secondary bg-gray-50 dark:bg-black dark:bg-opacity-5"
+                        <div class="inventory-grid items-center z-10 sticky top-0 grid gap-1 py-0.5 px-1 md:px-2 shadow text-sm font-semibold text-secondary bg-gray-100 dark:bg-black dark:bg-opacity-5"
                             matSort matSortDisableClear>
                             <div class="text-sm font-semibold">
                                 <mat-checkbox class="block" matTooltip="select all for add tag"
@@ -173,7 +169,7 @@
                                         trackBy: trackByFn;
                                         let i = index
                                     ">
-                                    <div class="inventory-grid grid items-center gap-1 py-1 px-2 md:px-2 border-b">
+                                    <div class="inventory-grid grid items-center gap-1 py-0.5 px-2 md:px-2 border-b">
                                         <div class="text-sm font-semibold">
                                             <mat-checkbox class="block" [checked]="
                                                     selectedItems.has(
@@ -187,7 +183,7 @@
                                                 ">
                                             </mat-checkbox>
                                         </div>
-                                        <div class="text-sm font-semibold">
+                                        <div class="text-xs font-semibold">
                                             {{
                                             inventory.createdAt
                                             ? (inventory.createdAt
@@ -237,11 +233,9 @@
                                                 inventory.title;
                                                 else noTitle
                                             " class="cursor-pointer">
-                                            <div class="truncate text-sm font-semibold text-emerald-900 cursor-pointer"
-                                                [matTooltip]="inventory.title" [routerLink]="[
-                                                    './',
-                                                    inventory._id
-                                                ]">
+                                            <div class="truncate text-sm font-semibold text-emerald-900 cursor-pointer 
+         underline underline-offset-2 decoration-emerald-800" [matTooltip]="inventory.title"
+                                                [routerLink]="['./', inventory._id]">
                                                 {{ inventory.title || "-" }}
                                             </div>
                                             <div class="truncate font-serif text-sm font-semibold text-primary cursor-text"
@@ -252,7 +246,11 @@
                                         <ng-template #noTitle>
                                             <div>-</div>
                                         </ng-template>
-                                        <div class="truncate text-amber-700 text-center text-sm font-semibold uppercase"
+                                        <div class="truncate text-xs font-semibold text-amber-700 
+                                        bg-amber-50 dark:bg-amber-900/20 
+                                        border border-amber-200 dark:border-amber-700
+                                        px-3 py-1 rounded-full text-center inline-block 
+                                        hover:bg-amber-100 dark:hover:bg-amber-900/40 transition"
                                             [matTooltip]="inventory.brand">
                                             {{ inventory.brand || "-" }}
                                         </div>
@@ -277,7 +275,7 @@
                                         </div>
 
                                         <div class="flex flex-col">
-                                            <div class="items-start px-1 py-0 bg-pink-50 text-pink-900 font-semibold"
+                                            <div class="items-start px-1 py-0 bg-pink-100 text-pink-900 font-semibold"
                                                 *ngIf="inventory.ean">
                                                 <div class="text-center text-sm mx-auto truncate">
                                                     <ng-container>
@@ -322,7 +320,7 @@
                                                 -
                                             </span>
                                         </div>
-                                        <div class="py-1 px-0 text-center border-left bg-[#BBE3CD] items-center"
+                                        <div class="py-1 px-0 text-center border-left bg-purple-100 items-center"
                                             [ngClass]="{
                                                 'border-top': i === 0,
                                                 'border-btm':
@@ -349,7 +347,7 @@
                                                              if(this.value < 0) this.value = 0;" />
                                             </mat-form-field>
                                         </div>
-                                        <div class="py-1 px-0 text-center border-right bg-[#BBE3CD] items-center"
+                                        <div class="py-1 px-0 text-center border-right bg-purple-100 items-center"
                                             [ngClass]="{
                                                 'border-top': i === 0,
                                                 'border-btm':
@@ -357,7 +355,7 @@
                                                     inventoryList.length - 1
                                             }">
                                             <mat-form-field
-                                                class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-36 items-center">
+                                                class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-26 items-center !min-h-[30px]">
                                                 <input matInput type="number" [value]="
                                                         inventory.master_price ||
                                                         0
@@ -406,13 +404,15 @@
                                                 -
                                             </div>
                                         </ng-template>
-                                        <div class="mx-auto px-2 py-0.5 font-semibold bg-sky-800 text-white">
-                                            {{
-                                            inventory.contry_of_origin ||
-                                            "-"
-                                            }}
+                                        <div class="flex items-center justify-center">
+                                            <span
+                                                class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-primary/10 text-primary border border-primary/20">
+                                                <mat-icon class="icon-size-4 mr-1.5"
+                                                    svgIcon="heroicons_solid:globe"></mat-icon>
+                                                {{inventory.contry_of_origin || "-"}}
+                                            </span>
                                         </div>
-                                        <div class="text-sm font-semibold">
+                                        <div class="text-xs px-0.5 font-semibold">
                                             {{
                                             inventory.updatedAt
                                             ? (inventory.updatedAt
@@ -481,9 +481,14 @@
                     </ng-container>
 
                     <ng-template #noInventory>
-                        <div class="p-8 sm:p-16 border-t text-4xl font-semibold tracking-tight text-center">
-                            <mat-icon class="icon-size-10" [svgIcon]="'heroicons_outline:archive'"></mat-icon>
-                            <p>Oops! No catalog data is currently available.</p>
+                        <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
+                            <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                                <mat-icon class="icon-size-12 text-primary"
+                                    [svgIcon]="'heroicons_outline:archive-box'"></mat-icon>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No products found</h3>
+                            <p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by importing your first
+                                products to the catalog.</p>
                         </div>
                     </ng-template>
                 </div>
@@ -493,30 +498,29 @@
 </div>
 
 <ng-template #addTagsToProduct>
-    <div class="flex flex-col -m-6 rounded-lg shadow-2xl">
+    <div class="flex flex-col -m-6">
         <!-- Header -->
         <div
-            class="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-sky-600 to-blue-800 text-white rounded-t-lg shadow">
-            <mat-icon class="text-white text-xl" svgIcon="heroicons_outline:document-import"></mat-icon>
-            <h2 class="text-lg font-bold flex-1 text-center">Add tags</h2>
-            <button mat-icon-button (click)="closeDialog()">
+            class="flex flex-0 items-center justify-between h-14 pr-4 sm:pr-6 pl-6 sm:pl-8 bg-primary text-white border-b border-gray-200 dark:border-gray-700">
+            <div class="text-lg font-semibold flex items-center gap-2">
+                <mat-icon class="icon-size-5" svgIcon="heroicons_outline:tag"></mat-icon>
+                <span>Add Tags</span>
+            </div>
+            <button mat-icon-button (click)="closeDialog()" class="text-white hover:bg-white/10 transition-colors">
                 <mat-icon [svgIcon]="'heroicons_outline:x'"></mat-icon>
             </button>
         </div>
-        <div class="p-4 bg-gray-50 border border-gray-300 text-gray-800 rounded-lg m-4 mb-1">
-            <p class="text-md font-medium break-before-all">
-                Note: Please Select The Tag for add to all the products you have
-                been search
-            </p>
-            <p>
-                Please Select The Tag carefully as it can override existing tags
-                of any product it is already have one
-            </p>
-        </div>
-
-        <div class="p-4 text-primary rounded-lg m-4 mt-2">
-            <mat-form-field class="fuse-mat-dense w-full min-w-[165px] status-color -mb-5" [floatLabel]="'always'">
-                <mat-label> Tags</mat-label>
+        <div class="p-6">
+            <div class="p-4 bg-primary/5 border border-primary/20 rounded-lg mb-4">
+                <p class="text-sm font-medium text-gray-800 dark:text-gray-200">
+                    <mat-icon class="icon-size-4 inline text-primary mr-1"
+                        svgIcon="heroicons_outline:information-circle"></mat-icon>
+                    Note: Select tags to add to all searched products. This will override existing tags on products that
+                    already have them.
+                </p>
+            </div>
+            <mat-form-field class="fuse-mat-dense w-full" [floatLabel]="'always'">
+                <mat-label>Tags</mat-label>
                 <mat-select [(ngModel)]="tagId" [ngModelOptions]="{ standalone: true }" autocomplete="off"
                     (openedChange)="triggerEvent()" placeholder="Select Tags">
                     <ng-container *ngIf="!taglistLoader">
@@ -532,14 +536,16 @@
                 </mat-select>
             </mat-form-field>
         </div>
-        <div class="p-4 border text-gray-800 rounded-lg flex justify-end mt-2 gap-3">
-            <button mat-flat-button class="bg-gray-600 hover:bg-gray-700 text-white font-medium rounded-full px-4 py-2"
+        <div class="p-4 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
+            <button mat-flat-button
+                class="px-4 py-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 transition-colors"
                 (click)="closeDialog()">
-                cancel
+                Cancel
             </button>
-            <button mat-flat-button class="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-full px-4 py-2"
+            <button mat-flat-button
+                class="px-4 py-2 bg-primary text-white font-medium hover:bg-primary-600 transition-colors"
                 (click)="onSubmitTagForm()">
-                <mat-icon svgIcon="heroicons_outline:upload" class="mr-1"></mat-icon>
+                <mat-icon svgIcon="heroicons_outline:check" class="mr-1 icon-size-4"></mat-icon>
                 Submit
             </button>
         </div>
@@ -549,12 +555,15 @@
 <ng-template #ImportFileTemplate>
     <div class="flex flex-col -m-6 rounded-lg shadow-2xl min-w-160 max-w-300 md:max-w-280 bg-white">
         <!-- Header -->
-        <div class="flex flex-0 items-center justify-between h-16 pr-3 sm:pr-5 pl-6 sm:pl-8 bg-primary text-on-primary">
-            <mat-icon class="icon-size-6 text-white" svgIcon="heroicons_outline:save" title="Check now">
-            </mat-icon>
-            <div class="text-lg font-medium">Import Product Catalog</div>
-            <button mat-icon-button (click)="closePopup()" [tabIndex]="-1">
-                <mat-icon class="text-current" [svgIcon]="'heroicons_outline:x'"></mat-icon>
+        <div
+            class="flex flex-0 items-center justify-between h-14 pr-4 sm:pr-6 pl-6 sm:pl-8 bg-primary text-white border-b border-gray-200 dark:border-gray-700">
+            <div class="flex items-center gap-2">
+                <mat-icon class="icon-size-5" svgIcon="heroicons_outline:arrow-up"></mat-icon>
+                <span class="text-lg font-semibold">Import Product Catalog</span>
+            </div>
+            <button mat-icon-button (click)="closePopup()" [tabIndex]="-1"
+                class="text-white hover:bg-white/10 transition-colors">
+                <mat-icon [svgIcon]="'heroicons_outline:x'"></mat-icon>
             </button>
         </div>
 
@@ -573,57 +582,58 @@
                     upload it to add products in bulk.
                 </p>
             </div>
-            <p class="text-sm text-red-500 m-1">
-                ◙ Please add a valid image URL (e.g.,
-                https://example.com/image.jpg).
-            </p>
-            <p class="text-sm text-red-500 m-1 pb-2">
-                ◙ To add multiple bullet points, separate each bullet point
-                using |||. for example if you want to add two diffrent
-                bullet points then you can use like this
-                <code class="bg-gray-100 p-1">bullet1 ||| bullet2</code>
-                so it will be consideres as
-                <code class="bg-gray-100 p-1">(1) bullet1</code>
-                and
-                <code class="bg-gray-100 p-1">(2) bullet2</code>
-            </p>
-            <p class="text-sm text-red-500 m-1 pb-2">
-                ◙ To add multiple images, separate each image URL using
-                <code class="bg-gray-100 p-1">,</code>. For example, if you want to add two different images, you can
-                format them like this:
-                <code class="bg-gray-100 p-1">https://image1.com , https://image2.com</code>.
-                This will be recognized as two separate image URLs.
-            </p>
-            <p class="text-sm text-red-500 m-1 pb-2">
-                ◙ Add the country code (e.g., IN - India, US - United States) in the Country of Origin field for
-                consistency and accuracy.
-            </p>
+            <div class="space-y-2 text-sm">
+                <p class="flex items-start gap-2 text-amber-600 dark:text-amber-400">
+                   <mat-icon svgIcon="heroicons_outline:exclamation-circle" class="icon-size-5"></mat-icon>
+                    <span>Please add a valid image URL (e.g., https://example.com/image.jpg).</span>
+                </p>
+                <p class="flex items-start gap-2 text-amber-600 dark:text-amber-400">
+                   <mat-icon svgIcon="heroicons_outline:exclamation-circle" class="icon-size-5"></mat-icon>
+                    <span>To add multiple bullet points, separate each using |||. Example: <code
+                            class="bg-gray-100 dark:bg-gray-800 px-1 rounded">bullet1 ||| bullet2</code></span>
+                </p>
+                <p class="flex items-start gap-2 text-amber-600 dark:text-amber-400">
+                   <mat-icon svgIcon="heroicons_outline:exclamation-circle" class="icon-size-5"></mat-icon>
+                    <span>To add multiple images, separate URLs with <code
+                            class="bg-gray-100 dark:bg-gray-800 px-1 rounded">,</code></span>
+                </p>
+                <p class="flex items-start gap-2 text-amber-600 dark:text-amber-400">
+                   <mat-icon svgIcon="heroicons_outline:exclamation-circle" class="icon-size-5"></mat-icon>
+                    <span>Add country code (e.g., IN - India, US - United States) in the Country of Origin field.</span>
+                </p>
+            </div>
             <!-- File Upload Section -->
             <div class="text-center">
-
-                <button mat-flat-button class="bg-primary text-white font-medium rounded px-4 py-2"
+                <button mat-flat-button
+                    class="bg-primary text-white font-medium rounded-lg px-6 py-2 shadow-md hover:shadow-lg transition-all"
                     (click)="selectFile.click()">
-                    <mat-icon svgIcon="heroicons_outline:upload" class="mr-1"></mat-icon>
+                    <mat-icon svgIcon="heroicons_outline:arrow-up-tray" class="mr-2"></mat-icon>
                     Upload File
                 </button>
                 <input type="file" hidden #selectFile (change)="onFileUpload($event)" />
 
-                <div *ngIf="fileNM" class="mt-3 mx-auto text-emerald-900 bg-green-100 px-3 py-2 rounded-md">
-                    <strong>Uploaded File:</strong> {{ fileNM }}
+                <div *ngIf="fileNM"
+                    class="mt-3 mx-auto inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-lg">
+                    <mat-icon class="icon-size-5" svgIcon="heroicons_outline:check-circle"></mat-icon>
+                    <span class="font-medium">{{ fileNM }}</span>
                 </div>
-                <mat-error *ngIf="!fileNM" class="text-red-500 mt-2">
+                <mat-error *ngIf="!fileNM" class="text-red-500 mt-2 text-sm">
                     Please upload a valid file to proceed.
                 </mat-error>
             </div>
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex justify-end space-x-3 p-4 border-t">
-            <button mat-button (click)="closeDialog()" class="text-gray-600 hover:text-gray-900">
+        <div
+            class="flex justify-end gap-3 p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+            <button mat-flat-button (click)="closeDialog()"
+                class="px-4 py-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 transition-colors">
                 Cancel
             </button>
-            <button mat-button class="bg-primary text-white font-medium px-4 py-2" [disabled]="!fileNM || isDisableFlow"
-                (click)="importInventoryFile()">
+            <button mat-flat-button
+                class="px-4 py-2 bg-primary text-white font-medium hover:bg-primary-600 transition-colors"
+                [disabled]="!fileNM || isDisableFlow" (click)="importInventoryFile()">
+                <mat-icon class="icon-size-4 mr-1" svgIcon="heroicons_outline:check"></mat-icon>
                 Confirm & Process
             </button>
         </div>
@@ -632,22 +642,22 @@
 
 <ng-template #bulletPoint>
     <div class="flex flex-col max-w-240 max-h-128 md:min-w-160 -m-6">
-        <div class="flex flex-col bg-card shadow rounded overflow-hidden">
-            <div
-                class="flex items-center justify-between h-14 pr-2 sm:pr-8 pl-3 sm:pl-8 bg-gray-700 text-white font-semibold rounded-t-lg shadow-lg">
-                <!-- Title Section -->
-                <div class="flex flex-col">
-                    <p class="text-lg font-medium">Bullet Points</p>
-                </div>
-                <button mat-icon-button class="rounded-full p-2 transition" (click)="closePopup()">
-                    <mat-icon [svgIcon]="'heroicons_outline:x'" class="text-white"></mat-icon>
-                </button>
+        <div
+            class="flex flex-0 items-center justify-between h-14 pr-4 sm:pr-6 pl-6 sm:pl-8 bg-primary text-white border-b border-gray-200 dark:border-gray-700">
+            <div class="flex items-center gap-2">
+                <mat-icon>menu</mat-icon>
+                <span class="text-lg font-semibold">Bullet Points</span>
             </div>
-            <div class="p-4 overflow-auto">
-                <div *ngFor="let bullet of bulletPoints" class="grid" style="grid-template-columns: 30px 1fr">
-                    <span class="font-bold text-lg text-black" *ngIf="bullet">-></span><span>{{ bullet }}</span>
-                    <br />
-                </div>
+            <button mat-icon-button (click)="closePopup()" class="text-white hover:bg-white/10 transition-colors">
+                <mat-icon [svgIcon]="'heroicons_outline:x'"></mat-icon>
+            </button>
+        </div>
+        <div class="p-6 overflow-auto bg-white dark:bg-gray-800">
+            <div *ngFor="let bullet of bulletPoints"
+                class="flex items-start gap-3 py-2 border-b border-gray-100 dark:border-gray-700 last:border-b-0">
+                <mat-icon class="icon-size-5 text-primary flex-shrink-0 mt-0.5"
+                    svgIcon="heroicons_outline:check"></mat-icon>
+                <span class="text-gray-700 dark:text-gray-300">{{ bullet }}</span>
             </div>
         </div>
     </div>
@@ -669,7 +679,7 @@
                 <div *ngFor="let bullet of selectedKeywords" class="grid" style="grid-template-columns: 30px 1fr">
                     <span class="font-bold text-lg text-black" *ngIf="bullet">-></span><span>{{ bullet }}</span>
                     <br />
-                </div>
+        </div>
             </div>
         </div>
     </div>

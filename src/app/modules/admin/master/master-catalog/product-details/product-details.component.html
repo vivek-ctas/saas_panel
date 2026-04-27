@@ -1,138 +1,172 @@
 <div class="flex flex-col w-full h-full bg-gray-50 dark:bg-gray-900">
 
+    <!-- Header -->
+    <div class="flex flex-0 items-center justify-between h-14 px-4 sm:px-6 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm"
+        *ngIf="!isLoading">
+        <div class="flex items-center gap-3">
+            <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary">
+              <mat-icon class="icon-size-6" svgIcon="heroicons_solid:archive"></mat-icon>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold text-gray-900 dark:text-white">Product Details</h1>
+                <p class="text-sm text-gray-500 dark:text-gray-400">View product information</p>
+            </div>
+        </div>
+        <button mat-icon-button [matTooltip]="'Close'" [routerLink]="['../']" (click)="closeDrawer()"
+            class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+            <mat-icon class="icon-size-6" [svgIcon]="'heroicons_outline:x'"></mat-icon>
+        </button>
+    </div>
+
     <!-- Top Section: Image and Key Details -->
-    <div class="flex flex-row items-center justify-between p-4 bg-gradient-to-r from-[#8DDE96] to-[#014E45] shadow-lg"
+    <div class="flex flex-row items-center gap-4 p-4 sm:p-6 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700"
         *ngIf="!isLoading">
 
         <!-- Product Image -->
-        <div
-            class="flex items-center justify-center w-24 h-24 sm:w-32 sm:h-32 overflow-hidden rounded-lg bg-white ring-4 ring-[#76FC84] shadow-lg">
-            <img class="object-contain w-full h-full" *ngIf="productData && productData?.main_image_url; else noImage"
-                [src]="productData.main_image_url" alt="Product Image">
-            <ng-template #noImage>
-                <img class="object-contain w-full h-full" src="../../../../../../assets/images/no-image-icon.png"
-                    alt="No Image Available" />
-            </ng-template>
+        <div class="flex-shrink-0">
+            <div class="flex items-center justify-center w-24 h-24 sm:w-32 sm:h-32 overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-700 ring-2 ring-primary/20 shadow-md">
+                <img class="object-contain w-full h-full p-2" *ngIf="productData && productData?.main_image_url; else noImage"
+                    [src]="productData.main_image_url" alt="Product Image">
+                <ng-template #noImage>
+                    <img class="object-contain w-full h-full p-4 opacity-50" src="../../../../../../assets/images/no-image-icon.png"
+                        alt="No Image Available" />
+                </ng-template>
+            </div>
         </div>
 
         <!-- Product Title, Brand, and Type -->
-        <div class="ml-4 text-white flex-grow max-w-60">
+        <div class="flex-grow min-w-0">
             <!-- Title -->
-            <div class="truncate text-lg sm:text-2xl font-semibold max-w-10 sm:max-w-lg"
+            <div class="truncate text-lg sm:text-xl font-bold text-gray-900 dark:text-white"
                 [matTooltip]="productData.title">
                 {{ productData?.title || '-' }}
             </div>
 
-
             <!-- Brand -->
-            <p class="text-md sm:text-lg mt-1 flex items-center">
-                <mat-icon class="mr-2 text-white icon-size-5" [svgIcon]="'heroicons_outline:tag'"></mat-icon>
-                <span>{{ productData?.brand || '-' }}</span>
+            <p class="text-sm sm:text-base mt-2 flex items-center text-gray-600 dark:text-gray-400">
+                <mat-icon class="mr-2 text-primary icon-size-5" [svgIcon]="'heroicons_outline:tag'"></mat-icon>
+                <span class="font-medium">{{ productData?.brand || '-' }}</span>
             </p>
 
-            <!-- Product Type -->
-            <p class="text-sm sm:text-md mt-1 flex items-center">
-                <mat-icon class="mr-2 text-white icon-size-5"
-                    [svgIcon]="'heroicons_outline:globe'"></mat-icon>
+            <!-- Country -->
+            <p class="text-sm sm:text-base mt-1 flex items-center text-gray-600 dark:text-gray-400">
+                <mat-icon class="mr-2 text-primary icon-size-5" [svgIcon]="'heroicons_outline:globe-alt'"></mat-icon>
                 <span>{{ productData?.contry_of_origin || '-' }}</span>
             </p>
-        </div>
-
-        <!-- Close Button -->
-        <div class="relative">
-            <button mat-icon-button [matTooltip]="'Close'" [routerLink]="['../']" (click)="closeDrawer()"
-                class="absolute top-2 right-2">
-                <mat-icon class="text-white text-2xl" [svgIcon]="'heroicons_outline:x'"></mat-icon>
-            </button>
         </div>
     </div>
 
     <!-- Product Details Section -->
-    <div class="relative flex flex-col items-center p-4 sm:p-6 bg-white dark:bg-gray-900 overflow-auto">
-        <div class="w-full max-w-3xl">
-
-            <!-- Product Attributes -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-                <div class="flex items-center">
-                    <mat-icon class="text-gray-500 mr-2 icon-size-5" [svgIcon]="'heroicons_outline:cash'"></mat-icon>
+    <div class="flex flex-col p-4 sm:p-6 overflow-auto">
+        <!-- Product Attributes Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/10 text-primary">
+                        <mat-icon class="icon-size-5" svgIcon="heroicons_solid:currency-rupee"></mat-icon>
+                    </div>
                     <div>
-                        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Price</h3>
-                        <p class="text-lg font-semibold text-gray-800 dark:text-white">
+                        <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">Price</p>
+                        <p class="text-lg font-bold text-gray-900 dark:text-white">
                             {{ productData?.master_price || '-' }}
                         </p>
                     </div>
                 </div>
-                <div class="flex items-center">
-                    <mat-icon class="text-gray-500 mr-2 icon-size-5"
-                        [svgIcon]="'heroicons_outline:shopping-cart'"></mat-icon>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400">
+                        <mat-icon class="icon-size-5" svgIcon="heroicons_solid:cube"></mat-icon>
+                    </div>
                     <div>
-                        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Stock</h3>
-                        <p class="text-lg font-semibold text-gray-800 dark:text-white">
+                        <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">Stock</p>
+                        <p class="text-lg font-bold text-gray-900 dark:text-white">
                             {{ productData?.master_stock || '-' }}
                         </p>
                     </div>
                 </div>
-                <div class="flex items-center">
-                    <mat-icon class="text-gray-500 mr-2 icon-size-5" [svgIcon]="'heroicons_outline:tag'"></mat-icon>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400">
+                        <mat-icon class="icon-size-5" [svgIcon]="'heroicons_solid:finger-print'"></mat-icon>
+                    </div>
                     <div>
-                        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">ASIN</h3>
-                        <p class="text-lg font-semibold text-gray-800 dark:text-white">
+                        <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">ASIN</p>
+                        <p class="text-sm font-semibold text-gray-900 dark:text-white truncate max-w-[120px]">
                             {{ productData?.asin || '-' }}
                         </p>
                     </div>
                 </div>
-                <div class="flex items-center">
-                    <mat-icon class="text-gray-500 mr-2 icon-size-5"
-                        [svgIcon]="'heroicons_outline:archive'"></mat-icon>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">
+                        <mat-icon class="icon-size-5" svgIcon="heroicons_solid:hashtag"></mat-icon>
+                    </div>
                     <div>
-                        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">SKU</h3>
-                        <p class="text-lg font-semibold text-gray-800 dark:text-white">
+                        <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">SKU</p>
+                        <p class="text-sm font-semibold text-gray-900 dark:text-white truncate max-w-[120px]">
                             {{ productData?.sku || '-' }}
                         </p>
                     </div>
                 </div>
-                <div class="flex items-center">
-                    <mat-icon class="text-gray-500 mr-2 icon-size-5" [svgIcon]="'mat_outline:store'"></mat-icon>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400">
+                        <mat-icon class="icon-size-5" svgIcon="mat_outline:qr_code"></mat-icon>
+                    </div>
                     <div>
-                        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">EAN</h3>
-                        <p class="text-lg font-semibold text-gray-800 dark:text-white">
+                        <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">EAN</p>
+                        <p class="text-sm font-semibold text-gray-900 dark:text-white truncate max-w-[120px]">
                             {{ productData?.ean || '-' }}
                         </p>
                     </div>
                 </div>
-                <div class="flex items-center">
-                    <mat-icon class="text-gray-500 mr-2 icon-size-5"
-                        [svgIcon]="'heroicons_outline:color-swatch'"></mat-icon>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-pink-100 text-pink-600 dark:bg-pink-900/30 dark:text-pink-400">
+                        <mat-icon class="icon-size-5">palette</mat-icon>
+                    </div>
                     <div>
-                        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">Color</h3>
-                        <p class="text-lg font-semibold text-gray-800 dark:text-white">
+                        <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">Color</p>
+                        <p class="text-lg font-bold text-gray-900 dark:text-white">
                             {{ productData?.color || '-' }}
                         </p>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Description -->
-            <div class="mt-6">
-                <h2 class="text-lg font-medium text-gray-800 dark:text-white"> <mat-icon
-                        class="mr-2 icon-size-5">description</mat-icon>Description
-                </h2>
-                <p class="text-gray-600 dark:text-gray-400 mt-2">
-                    {{ productData?.description || 'No description available.' }}
-                </p>
+        <!-- Description -->
+        <div class="mt-6 bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+            <div class="flex items-center gap-2 mb-3">
+                <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10 text-primary">
+                    <mat-icon class="icon-size-4" svgIcon="heroicons_solid:document-text"></mat-icon>
+                </div>
+                <h2 class="text-base font-semibold text-gray-900 dark:text-white">Description</h2>
             </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                {{ productData?.description || 'No description available.' }}
+            </p>
+        </div>
 
-            <!-- Bullet Points -->
-            <div *ngIf="productData?.bullet_points?.length > 0" class="mt-6">
-                <h2 class="text-lg font-medium text-gray-800 dark:text-white"> <mat-icon
-                        class="mr-2 icon-size-5">star</mat-icon>Key
-                    Features</h2>
-                <ul class="mt-2 space-y-1">
-                    <li *ngFor="let point of productData.bullet_points" class="text-gray-600 dark:text-gray-400">
-                        • {{ point }}
-                    </li>
-                </ul>
+        <!-- Bullet Points -->
+        <div *ngIf="productData?.bullet_points?.length > 0" class="mt-6 bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+            <div class="flex items-center gap-2 mb-4">
+                <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400">
+                    <mat-icon class="icon-size-4" svgIcon="heroicons_solid:star"></mat-icon>
+                </div>
+                <h2 class="text-base font-semibold text-gray-900 dark:text-white">Key Features</h2>
             </div>
+            <ul class="space-y-3">
+                <li *ngFor="let point of productData.bullet_points" class="flex items-start gap-3">
+                    <mat-icon class="icon-size-5 text-primary flex-shrink-0 mt-0.5" svgIcon="heroicons_solid:check-circle"></mat-icon>
+                    <span class="text-sm text-gray-600 dark:text-gray-400">{{ point }}</span>
+                </li>
+            </ul>
         </div>
     </div>
 </div>
