@@ -11,218 +11,227 @@
         <mat-drawer-content class="flex flex-col">
 
             <!-- Main -->
-            <div class="flex-auto w-full">
+            <div class="flex flex-col flex-auto overflow-hidden">
                 <!-- Header -->
-                <div class="flex w-full flex-wrap  justify-between py-2 px-3 md:px-3 border-b">
-                    <!-- Title -->
-                    <div class="flex justify-between items-start w-full">
-                        <div class="min-w-[200px]">
-                            <div class="text-3xl font-extrabold tracking-tight leading-none">Sellers <span
-                                    class="ml-0.5 text-md font-medium text-secondary">
-                                    <ng-container *ngIf="sellersCount > 0">
-                                        {{sellersCount}}
-                                    </ng-container>
-                                    {{sellersCount | i18nPlural: {
-                                    '=0' : 'No sellers',
-                                    '=1' : 'seller',
-                                    'other': 'sellers'
-                                    } }}
-                                </span>
-                            </div>
+                <div
+                    class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between py-3 px-4 sm:px-6 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary">
+                            <mat-icon class="icon-size-6" [svgIcon]="'heroicons_solid:users'"></mat-icon>
                         </div>
-                        <div class="flex flex-wrap items-center  ">
-                            <!-- Search -->
-                            <div class="w-auto">
-                                <form class="custom-field-mb p-0 w-full" [formGroup]="sellerStatusfromGroup">
-                                    <div class="flex flex-wrap w-full items-center space-x-2">
-                                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript">
-                                            <mat-icon class="icon-size-5" matPrefix
-                                                [svgIcon]="'heroicons_solid:search'"></mat-icon>
-                                            <input matInput [formControl]="searchInputControl" [autocomplete]="'off'"
-                                                [placeholder]="'Search seller'">
-                                        </mat-form-field>
-                                        <mat-form-field class="fuse-mat-dense min-w-[50px]">
-                                            <mat-icon svgIcon="heroicons_outline:shopping-cart" class="icon-size-5"
-                                                matPrefix></mat-icon>
-
-                                            <mat-select formControlName="shops" placeholder="select shops" multiple>
-                                                <!-- <mat-option (click)="toggleAllSelectFilter()" [value]="''" >All</mat-option > -->
-                                                <ng-container *ngIf="portalList &&portalList.length">
-                                                    <mat-option *ngFor="let portal of portalList"
-                                                        [value]="portal?._id||portal?.id">{{portal.portal_name}}</mat-option>
-                                                </ng-container>
-
-
-                                            </mat-select>
-                                        </mat-form-field>
-                                        <mat-form-field class="fuse-mat-dense min-w-[50px] ">
-                                            <mat-icon svgIcon="wrench-screwdriver" class="icon-size-5"
-                                                matPrefix></mat-icon>
-                                            <mat-select [formControlName]="'status'" placeholder="Select status">
-                                                <mat-option [value]="3">All</mat-option>
-                                                <mat-option [value]="1">Activated</mat-option>
-                                                <mat-option [value]="0">Deactivated</mat-option>
-                                            </mat-select>
-                                        </mat-form-field>
-                                    </div>
-                                </form>
-                            </div>
-                            <!-- Refresh Button -->
-                            <button type="button" mat-mini-fab (click)="refresh()"
-                                class=" flex-shrink-0 rounded flex sm:items-center flex-col sm:flex-row lg:justify-center ml-3 "
-                                matTooltip="Refresh">
-                                <mat-icon class="icon-size-6" svgIcon="mat_outline:refresh"></mat-icon>
-                            </button>
-
-                            <!-- Add Contact Button -->
-                            <button class="bg-emerald-900 text-white flex-shrink-0 rounded flex sm:items-center flex-col sm:flex-row lg:justify-center ml-3 
-                             " *ngIf="canAdd" mat-mini-fab [routerLink]="['./add']">
-                                <mat-icon [svgIcon]="'heroicons_outline:plus'"></mat-icon>
-                            </button>
-                            <button type="button" mat-mini-fab (click)="showFilter=!showFilter"
-                                class=" flex-shrink-0  bg-emerald-700 rounded flex sm:items-center flex-col sm:flex-row lg:justify-center ml-3 "
-                                matTooltip="Refresh">
-                                <mat-icon class="icon-size-6" svgIcon="mat_outline:filter_alt"></mat-icon>
-                            </button>
+                        <div>
+                            <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Sellers</h1>
+                            <!-- <p class="text-sm text-gray-500 dark:text-gray-400">
+                                {{sellersCount | i18nPlural: {'=0' : 'No sellers', '=1' : '1 seller', 'other':
+                                sellersCount + ' sellers'} }}
+                            </p> -->
                         </div>
                     </div>
-
-                    <!-- Main actions -->
-                    <div class="flex justify-end flex-wrap items-center mt-2 w-full" *ngIf="showFilter">
+                    <div class="flex flex-wrap items-center gap-2 mt-1 sm:mt-0">
                         <!-- Search -->
-                        <div class="w-auto">
-                            <form class="custom-field-mb  transition-all p-0 w-full"
-                                [formGroup]="sellerStatusfromGroup">
-                                <div class="flex flex-wrap w-full items-center space-x-2">
-                                    <mat-form-field class="fuse-mat-dense min-w-[180px]">
-                                        <input matInput formControlName="minProduct" min="0" max="1000000"
-                                            [placeholder]="'Min Product'">
-                                    </mat-form-field>
-                                    <mat-form-field class="fuse-mat-dense min-w-[180px]">
-                                        <input matInput formControlName="maxProduct" min="0" max="1000000"
-                                            [placeholder]="'Max products'">
-                                    </mat-form-field>
-                                    <mat-form-field class="fuse-mat-dense min-w-[180px]">
-                                        <input matInput formControlName="eqProduct" min="0" max="1000000"
-                                            [placeholder]="'Search by Product Count'">
-                                    </mat-form-field>
-                                    <mat-form-field class="fuse-mat-dense min-w-[180px]">
-                                        <input matInput formControlName="minOrder" min="0" max="1000000"
-                                            [placeholder]="'Min Orders'">
-                                    </mat-form-field>
-                                    <mat-form-field class="fuse-mat-dense min-w-[180px]">
-                                        <input matInput formControlName="maxOrder" min="0" max="1000000"
-                                            [placeholder]="'Max Orders'">
-                                    </mat-form-field>
-                                    <mat-form-field class="fuse-mat-dense min-w-[180px]">
-                                        <input matInput formControlName="eqOrder" min="0" max="1000000"
-                                            [placeholder]="'Search by Orders Count'">
-                                    </mat-form-field>
-                                </div>
-                            </form>
-                        </div>
+                        <form class="flex flex-wrap items-center gap-2" [formGroup]="sellerStatusfromGroup">
+                            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-48">
+                                <mat-icon class="icon-size-5 text-gray-400" matPrefix
+                                    [svgIcon]="'heroicons_solid:search'"></mat-icon>
+                                <input matInput [formControl]="searchInputControl" [autocomplete]="'off'"
+                                    [placeholder]="'Search sellers...'">
+                            </mat-form-field>
+                            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36">
+                                <mat-icon svgIcon="heroicons_outline:building-storefront"
+                                    class="icon-size-5 text-gray-400" matPrefix></mat-icon>
+                                <mat-select formControlName="shops" placeholder="All Shops" multiple>
+                                    <ng-container *ngIf="portalList && portalList.length">
+                                        <mat-option *ngFor="let portal of portalList"
+                                            [value]="portal?._id||portal?.id">{{portal.portal_name}}</mat-option>
+                                    </ng-container>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-32">
+                                <mat-icon svgIcon="heroicons_outline:funnel" class="icon-size-5 text-gray-400 -mt-2"
+                                    matPrefix></mat-icon>
+                                <mat-select [formControlName]="'status'" placeholder="Status">
+                                    <mat-option [value]="3">All</mat-option>
+                                    <mat-option [value]="1">Active</mat-option>
+                                    <mat-option [value]="0">Inactive</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </form>
+                        <!-- Refresh Button -->
+                        <button type="button" mat-mini-fab (click)="refresh()"
+                            class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn -mt-1"
+                            matTooltip="Refresh">
+                            <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
+                        </button>
+                        <button type="button" mat-mini-fab (click)="showFilter=!showFilter" class="rounded-md
+                            min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn -mt-1"
+                            matTooltip="Toggle filters">
+                            <mat-icon class="icon-size-5" svgIcon="mat_outline:filter_alt"></mat-icon>
+                        </button>
+                        <button *ngIf="canAdd" type="button" [routerLink]="['./add']"
+                            class="flex items-center gap-2 px-4 py-2 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
+                            mat-flat-button>
+                            <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
+                            <span>Add Seller</span>
+                        </button>
                     </div>
                 </div>
 
-                <!-- sellers list -->
-                <div class="relative ">
-                    <div class="divide-y-2">
-                        <div class="seller-grid-1" matSort matSortDisableClear>
-                            <ng-container *ngFor="let header of headers;let i =index">
-                                <ng-container *ngIf="header?.sortBy;else noHeader">
-                                    <div class="font-medium leading-5 truncate" [mat-sort-header]="
-                                    header.sortBy
-                                ">{{header.key}}</div>
+                <!-- Filter Panel -->
+                <div class="flex flex-wrap items-center gap-2 p-4 bg-gray-50/80 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700"
+                    *ngIf="showFilter">
+                    <form class="flex flex-wrap items-center gap-2" [formGroup]="sellerStatusfromGroup">
+                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-32">
+                            <input matInput formControlName="minProduct" min="0" max="1000000"
+                                [placeholder]="'Min Products'">
+                        </mat-form-field>
+                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-32">
+                            <input matInput formControlName="maxProduct" min="0" max="1000000"
+                                [placeholder]="'Max Products'">
+                        </mat-form-field>
+                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36">
+                            <input matInput formControlName="eqProduct" min="0" max="1000000"
+                                [placeholder]="'Exact Products'">
+                        </mat-form-field>
+                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-32">
+                            <input matInput formControlName="minOrder" min="0" max="1000000"
+                                [placeholder]="'Min Orders'">
+                        </mat-form-field>
+                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-32">
+                            <input matInput formControlName="maxOrder" min="0" max="1000000"
+                                [placeholder]="'Max Orders'">
+                        </mat-form-field>
+                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36">
+                            <input matInput formControlName="eqOrder" min="0" max="1000000"
+                                [placeholder]="'Exact Orders'">
+                        </mat-form-field>
+                    </form>
+                </div>
+
+                <!-- Sellers list -->
+                <div class="flex-1 overflow-auto">
+                    <div class="min-w-full">
+                        <!-- Table Header -->
+                        <div class="seller-grid-1 sticky top-0 z-10 py-1 px-4 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
+                            matSort matSortDisableClear>
+                            <ng-container *ngFor="let header of headers; let i = index">
+                                <ng-container *ngIf="header?.sortBy; else noHeader">
+                                    <div class="flex items-center" [mat-sort-header]="header.sortBy">{{header.key}}
+                                    </div>
                                 </ng-container>
                                 <ng-template #noHeader>
-                                    <div class="font-medium leading-5 truncate">{{header.key}}</div>
+                                    <div class="flex items-center">{{header.key}}</div>
                                 </ng-template>
                             </ng-container>
                         </div>
+
+                        <!-- Table Rows -->
                         <ng-container *ngIf="sellerFormInput | async as sellers">
                             <ng-container *ngIf="sellers.length; else nosellers">
                                 <ng-container *ngFor="let contact of sellers; let i = index; trackBy: trackByFn">
-                                    <div class="seller-grid-1"
-                                        [ngClass]="{'hover:bg-gray-100 dark:hover:bg-hover': !selectedSeller || selectedSeller._id !== contact._id,
-                                                'bg-primary-50 dark:bg-hover': selectedSeller && selectedSeller._id === contact._id}">
-                                        <div class="z-20 flex items-center py-1 ">
+                                    <div class="seller-grid-1 py-1 px-4 sm:px-6 border-b border-gray-100 dark:border-gray-800 transition-colors duration-200 group"
+                                        [ngClass]="{'hover:bg-primary/5 dark:hover:bg-primary/10': !selectedSeller || selectedSeller._id !== contact._id,
+                                                'bg-primary/10 dark:bg-primary/20': selectedSeller && selectedSeller._id === contact._id}">
+
+                                        <!-- Seller Name & Avatar -->
+                                        <div class="flex items-center gap-3">
                                             <div
-                                                class="flex flex-0 items-center justify-center w-10 h-10 rounded-full overflow-hidden">
+                                                class="flex items-center justify-center w-8 h-8 rounded-full overflow-hidden bg-gray-100 dark:bg-gray-800 ring-2 ring-transparent group-hover:ring-primary/20 transition-all">
                                                 <ng-container *ngIf="contact.avatar; else noImage">
                                                     <img class="object-cover w-full h-full"
                                                         [src]="imgPath + contact.avatar" alt="Seller avatar" />
                                                 </ng-container>
-
                                                 <ng-template #noImage>
-                                                    <img class="object-cover w-full h-full"
-                                                        [src]="contact.profileImgUrl" alt="Seller avatar" />
+                                                    <ng-container *ngIf="contact.profileImgUrl; else defaultAvatar">
+                                                        <img class="object-cover w-full h-full"
+                                                            [src]="contact.profileImgUrl" alt="Seller avatar" />
+                                                    </ng-container>
+                                                    <ng-template #defaultAvatar>
+                                                        <div
+                                                            class="w-full h-full flex items-center justify-center bg-primary/10 text-primary">
+                                                            <mat-icon class="icon-size-5"
+                                                                [svgIcon]="'heroicons_outline:user'"></mat-icon>
+                                                        </div>
+                                                    </ng-template>
                                                 </ng-template>
                                             </div>
-                                            <div class="min-w-0 ml-4 cursor-pointer truncate"
-                                                [routerLink]="['./', contact._id]">
-                                                <div class="font-medium leading-5 truncate">{{contact.first_name+'
-                                                    '+contact.last_name }}</div>
-
+                                            <div class="min-w-0 cursor-pointer" [routerLink]="['./', contact._id]">
+                                                <div class="font-medium text-gray-900 dark:text-white truncate">
+                                                    {{contact.first_name + ' ' + contact.last_name}}</div>
                                             </div>
                                         </div>
-                                        <div
-                                            class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center ">
-                                            <span class="!max-w-[80%] truncate">{{contact?.email ||''}}
-                                            </span>
-                                            <button [cdkCopyToClipboard]="
-                                            contact?.email||''
-                                        " *ngIf="contact?.email">
-                                                <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-3 ml-0.5">
-                                                </mat-icon>
-                                            </button>
-                                        </div>
-                                        <div
-                                            class="leading-5 truncate text-purple-800 font-semibold flex justify-start items-center space-x-1">
-                                            <span class="!max-w-[80%] truncate">{{contact?.contact_no ||''}}
-                                            </span>
-                                            <button [cdkCopyToClipboard]="
-                                            contact?.contact_no||''
-                                        " *ngIf="contact?.contact_no">
-                                                <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-3 ml-0.5">
-                                                </mat-icon>
-                                            </button>
-                                        </div>
-                                        <div class="flex justify-start items-center">
-                                            <span class="rounded  px-2 py-1 shadow-md border " [ngClass]="{
-                                                    'border-orange-500 text-emerald-950':
-                                                    contact?.order_count<10,
-                                                    'border-emerald-500 text-emerald-950':
-                                                    contact?.order_count>=10}">{{contact?.order_count
-                                                ||
-                                                0}}</span>
-                                        </div>
-                                        <div class="flex justify-start items-center"> <span
-                                                class="rounded text-center  px-2 py-1 shadow-md " [ngClass]="{
-                                                    'bg-yellow-300/80  text-emerald-950':
-                                                    contact?.product_count<1,'bg-emerald-300 text-emerald-950':
-                                                    contact?.product_count>0 &&contact?.product_count<10,
-                                                    'bg-emerald-700 text-emerald-50':
-                                                    contact?.product_count>10}">{{contact?.product_count||0}}</span>
-                                        </div>
-                                        <div class="flex justify-start items-center">
 
+                                        <!-- Email -->
+                                        <div class="flex items-center gap-1">
+                                            <span
+                                                class="text-sm text-gray-600 dark:text-gray-400 truncate">{{contact?.email
+                                                || '-'}}</span>
+                                            <button *ngIf="contact?.email" mat-icon-button
+                                                class="w-6 h-6 flex items-center justify-center text-gray-400 hover:text-primary transition-colors"
+                                                [cdkCopyToClipboard]="contact?.email" matTooltip="Copy email">
+                                                <mat-icon svgIcon="mat_outline:content_copy"
+                                                    class="icon-size-4"></mat-icon>
+                                            </button>
+                                        </div>
+
+                                        <!-- Phone -->
+                                        <div class="flex items-center gap-1">
+                                            <span
+                                                class="text-sm text-gray-600 dark:text-gray-400 truncate">{{contact?.contact_no
+                                                || '-'}}</span>
+                                            <button *ngIf="contact?.contact_no" mat-icon-button
+                                                class="w-6 h-6 flex items-center justify-center text-gray-400 hover:text-primary transition-colors"
+                                                [cdkCopyToClipboard]="contact?.contact_no" matTooltip="Copy phone">
+                                                <mat-icon svgIcon="mat_outline:content_copy"
+                                                    class="icon-size-4"></mat-icon>
+                                            </button>
+                                        </div>
+
+                                        <!-- Orders Count -->
+                                        <div class="flex items-center">
+                                            <span
+                                                class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium"
+                                                [ngClass]="{
+                                                'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400': contact?.order_count < 10,
+                                                'bg-primary/10 text-primary dark:bg-primary/20': contact?.order_count >= 10}">
+                                                {{contact?.order_count || 0}}
+                                            </span>
+                                        </div>
+
+                                        <!-- Products Count -->
+                                        <div class="flex items-center">
+                                            <span
+                                                class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium"
+                                                [ngClass]="{
+                                                'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400': contact?.product_count < 1,
+                                                'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400': contact?.product_count >= 1 && contact?.product_count < 10,
+                                                'bg-primary/10 text-primary dark:bg-primary/20': contact?.product_count >= 10}">
+                                                {{contact?.product_count || 0}}
+                                            </span>
+                                        </div>
+
+                                        <!-- Shop Portal -->
+                                        <div class="flex items-center">
                                             <ng-container *ngIf="contact?.portal_image">
-                                                <img class="object-contain max-w-6 h-10" [src]="contact.portal_image"
-                                                    alt="Seller avatar" />
+                                                <img class="object-contain w-8 h-8 rounded" [src]="contact.portal_image"
+                                                    alt="Shop" />
+                                            </ng-container>
+                                            <ng-container *ngIf="!contact?.portal_image">
+                                                <span class="text-sm text-gray-400">-</span>
                                             </ng-container>
                                         </div>
-                                        <div class="flex justify-start items-center gap-3">
-                                            <div class="flex justify-start items-center gap-5">
-                                                <mat-slide-toggle class="mt-2 sm:mt-0 sm:ml-auto" [color]="'primary'"
-                                                    *ngIf="canUpdate" [checked]="getStatus(contact.status)"
-                                                    (change)="toggleSellerStatus(contact, $event)">
-                                                </mat-slide-toggle>
-                                                <mat-icon class="text-emerald-600 cursor-pointer"
-                                                    (click)="openInNewTab(contact._id)">
-                                                    visibility
-                                                </mat-icon>
 
-                                            </div>
+                                        <!-- Actions -->
+                                        <div class="flex items-center justify-end gap-2">
+                                            <mat-slide-toggle *ngIf="canUpdate" [color]="'primary'"
+                                                [checked]="getStatus(contact.status)"
+                                                (change)="toggleSellerStatus(contact, $event)" class="scale-90">
+                                            </mat-slide-toggle>
+                                            <button mat-icon-button
+                                                class="text-gray-500 hover:text-primary hover:bg-primary/10 transition-all"
+                                                (click)="openInNewTab(contact._id)" matTooltip="View seller">
+                                                <mat-icon class="icon-size-5"
+                                                    [svgIcon]="'heroicons_outline:eye'"></mat-icon>
+                                            </button>
                                         </div>
                                     </div>
                                 </ng-container>
@@ -232,28 +241,28 @@
 
                     <!-- No sellers -->
                     <ng-template #nosellers>
-                        <div class="p-8 sm:p-16 border-t text-4xl font-semibold tracking-tight text-center">
-                            <!-- Replace the icon with a new Heroicon -->
-                            <mat-icon class="icon-size-10" [svgIcon]="'heroicons_outline:users'"></mat-icon>
-                            <p>No sellers found at the moment.</p>
+                        <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
+                            <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                                <mat-icon class="icon-size-12 text-primary"
+                                    [svgIcon]="'heroicons_outline:users'"></mat-icon>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No sellers found</h3>
+                            <p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by adding your first seller
+                                to manage your marketplace.</p>
                         </div>
                     </ng-template>
                 </div>
+
+                <!-- Pagination -->
                 <ng-container *ngIf="sellerFormInput | async as sellers">
                     <ng-container *ngIf="sellers.length">
-                        <div class="overflow-auto">
-                            <div
-                                class="sm:absolute sm:inset-x-0 sm:bottom-0 flex flex-col sm:flex-row justify-between border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent">
-                                <div class="flex flex-wrap sm:pr-3 sm:pl-2 items-center font-semibold text-secondary">
-                                    <mat-paginator [ngClass]="{
-                                        'pointer-events-none': isLoading
-                                    }" [length]="pagination?.length" [pageSize]="pagination?.size"
-                                        [pageSizeOptions]="[5, 10, 25, 100]" [pageIndex]="pagination?.page - 1"
-                                        [showFirstLastButtons]="true"></mat-paginator>
-                                </div>
-                            </div>
-                        </div>
+                        <mat-paginator
+                            class="border-t border-gray-200 dark:border-gray-700 z-10 bg-white dark:bg-gray-800"
+                            [ngClass]="{'pointer-events-none': isLoading}" [length]="pagination?.length"
+                            [pageSize]="pagination?.size" [pageSizeOptions]="[5, 10, 25, 100]"
+                            [pageIndex]="pagination?.page - 1" [showFirstLastButtons]="true"></mat-paginator>
                     </ng-container>
+
                 </ng-container>
             </div>
         </mat-drawer-content>

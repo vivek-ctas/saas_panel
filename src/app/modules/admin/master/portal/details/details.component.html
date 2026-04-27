@@ -1,37 +1,38 @@
-<div class="flex flex-col flex-auto">
-    <form class="flex flex-col space-y-6" [formGroup]="portalFormGroup" (keydown)="onKeydown($event)">
+<div class="flex flex-col flex-auto h-full bg-white dark:bg-gray-900">
+    <form class="flex flex-col h-full" [formGroup]="portalFormGroup" (keydown)="onKeydown($event)">
         <!-- Header -->
-        <div class="flex items-center justify-between mb-4 p-4 bg-gray-100 border-b border-gray-300 rounded-t-lg">
-            <div>
-                <h2 class="text-xl font-bold text-gray-800">{{ portalId !== 'add' ? 'Update' : 'Add' }} Shops</h2>
-                <!-- Conditional Subtitle -->
-                <p class="text-sm text-gray-600">
-                    {{ portalId !== 'add' ? 'You are updating an existing Shop.' : 'You can add a new Shop here.' }}
-                </p>
+        <div class="flex items-center justify-between p-4 sm:p-6 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+            <div class="flex items-center gap-3">
+                <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary">
+                    <mat-icon class="icon-size-6" [svgIcon]="portalId !== 'add' ? 'heroicons_outline:pencil-square' : 'heroicons_outline:plus-circle'"></mat-icon>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white">{{ portalId !== 'add' ? 'Update' : 'Add' }} Shop</h2>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">
+                        {{ portalId !== 'add' ? 'Update existing shop details.' : 'Create a new shop entry.' }}
+                    </p>
+                </div>
             </div>
-            <button type="button" mat-icon-button [routerLink]="['../']" (click)="closeDrawer()">
-                <mat-icon [svgIcon]="'heroicons_outline:x'"></mat-icon>
+            <button type="button" mat-icon-button class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200" [routerLink]="['../']" (click)="closeDrawer()">
+             <mat-icon [svgIcon]="'heroicons_outline:x'"></mat-icon>
             </button>
         </div>
 
-        <mat-divider></mat-divider>
-
         <!-- Form Fields -->
-        <div class="grid grid-cols-1 gap-4 p-3 pt-4 sm:p-8 sm:pt-5">
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
             <!-- Portal Name Input -->
-            <mat-form-field class="w-full" [floatLabel]="'always'">
-                <mat-label>Shop Name</mat-label>
+            <mat-form-field class="w-full fuse-mat-dense" [floatLabel]="'always'">
+                <mat-label class="font-medium">Shop Name</mat-label>
                 <input type="text" matInput [formControlName]="'portal_name'" maxlength="40"
-                    placeholder="Shop Name" />
+                    placeholder="Enter shop name" />
                 <mat-error>Shop Name is required!</mat-error>
-                <!-- Icon on the right side -->
-                <mat-icon matSuffix>edit</mat-icon>
+                <mat-icon matSuffix class="text-gray-400">edit</mat-icon>
             </mat-form-field>
 
             <!-- Image URL Input -->
-            <mat-form-field class="w-full" [floatLabel]="'always'">
-                <mat-label>Image URL</mat-label>
-                <input type="text" matInput [formControlName]="'image_url'" placeholder="Image URL" maxlength="200" />
+            <mat-form-field class="w-full fuse-mat-dense" [floatLabel]="'always'">
+                <mat-label class="font-medium">Image URL</mat-label>
+                <input type="text" matInput [formControlName]="'image_url'" placeholder="https://example.com/image.png" maxlength="200" />
                 <mat-error *ngIf="portalFormGroup.get('image_url').hasError('required')">
                     Image URL is required
                 </mat-error>
@@ -39,14 +40,13 @@
                     *ngIf="portalFormGroup.get('image_url').hasError('invalidUrl') && !portalFormGroup.get('image_url').hasError('required')">
                     Enter a valid URL, e.g., https://example.com
                 </mat-error>
-                <!-- Icon on the right side -->
-                <mat-icon matSuffix>link</mat-icon>
+                <mat-icon matSuffix class="text-gray-400">link</mat-icon>
             </mat-form-field>
 
             <!-- Portal Number Input -->
-            <mat-form-field class="w-full" [floatLabel]="'always'">
-                <mat-label>Shop Number</mat-label>
-                <input type="number" matInput min="1" [formControlName]="'portal_number'" placeholder="Shop Number"
+            <mat-form-field class="w-full fuse-mat-dense" [floatLabel]="'always'">
+                <mat-label class="font-medium">Shop Number</mat-label>
+                <input type="number" matInput min="1" [formControlName]="'portal_number'" placeholder="Enter shop number"
                     (wheel)="stopScrollingWheel($event)" (input)="onPortalNumberInput($event)" />
                 <mat-error *ngIf="portalFormGroup.get('portal_number').hasError('required')">
                     Shop Number is required
@@ -54,16 +54,21 @@
                 <mat-error *ngIf="portalFormGroup.get('portal_number').hasError('min')">
                     Shop Number cannot be less than 0
                 </mat-error>
-                <!-- Icon on the right side -->
-                <mat-icon matSuffix>123</mat-icon>
+                <mat-icon matSuffix class="text-gray-400">tag</mat-icon>
             </mat-form-field>
         </div>
 
         <!-- Save Button -->
-        <div class="flex justify-end mt-6 mr-4">
-            <button type="submit" mat-flat-button class="bg-emerald-800 text-white font-semibold px-4 py-2"
+        <div class="flex justify-end gap-3 p-4 sm:p-6 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+            <button type="button" mat-stroked-button class="px-4 py-2" [routerLink]="['../']" (click)="closeDrawer()">
+                Cancel
+            </button>
+            <button type="submit" mat-flat-button class="px-6 py-2 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                 (click)="addUpdatePortal()" [disabled]="btnDisabled">
-                {{ portalId !== 'add' ? 'Update' : 'Save' }}
+                <div class="flex items-center gap-2">
+                    <mat-icon class="icon-size-5" [svgIcon]="portalId !== 'add' ? 'heroicons_outline:check' : 'heroicons_outline:plus'"></mat-icon>
+                    <span>{{ portalId !== 'add' ? 'Update' : 'Save' }}</span>
+                </div>
             </button>
         </div>
     </form>
