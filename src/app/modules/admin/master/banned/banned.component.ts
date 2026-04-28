@@ -62,11 +62,12 @@ export class BannedComponent implements OnInit {
         this._amazonService.selectedMarketplaceId$.subscribe((id) => {
             this.selectedMarketplaceId = id;
             this.filterQry['marketplaceId'] = this.selectedMarketplaceId;
-            if (this.selectedMarketplaceId) {
-                this.asinList();
-                this.keywordList();
-            }
+            this.asinList();
+            this.keywordList();
         });
+        // Initial load to ensure data loads on page load
+        this.asinList();
+        this.keywordList();
         this.removeConfirm = this._formBuilder.group({
             title: 'Remove ASIN from banned',
             message: 'Are you sure you want to release the ASIN to sync and remove from banned?',

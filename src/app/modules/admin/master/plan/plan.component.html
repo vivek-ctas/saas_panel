@@ -132,10 +132,10 @@
 												[svgIcon]="'heroicons_outline:pencil'"></mat-icon>
 										</button>
 										<button type="button" mat-icon-button
-											class="text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all"
+											class="hover:text-red-500 hover:bg-red-50 transition-all"
 											(click)="deleteSelectedPlan(type._id)" *ngIf="isSuperAdmin || (canDelete)"
 											matTooltip="Delete plan">
-											<mat-icon class="icon-size-5"
+											<mat-icon class="icon-size-5 text-red-700 hover:text-red-800"
 												[svgIcon]="'heroicons_outline:trash'"></mat-icon>
 										</button>
 									</div>
