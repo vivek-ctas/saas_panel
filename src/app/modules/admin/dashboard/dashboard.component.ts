@@ -572,9 +572,9 @@ export class DashboardComponent implements OnInit {
                   enabled: true, // Enables sparkline for smaller charts
                 },
               },
-              colors: ['#38BDF8'], // Chart color
+              colors: ['#0EA5E9'], // Chart color
               fill: {
-                colors: ['#38BDF8'], // Fill color for the area chart
+                colors: ['#0EA5E9'], // Sky-400l color for the area chart
                 opacity: 0.5, // Opacity of the fill
               },
               series: [
@@ -763,7 +763,7 @@ export class DashboardComponent implements OnInit {
         this.chartOptions6.series[0] = { data: [] };
         this.chartOptions6.series[0].data = [...stockCounts || []];
         this.chartOptions6.xaxis.categories = [...brands || []];
-        this.chartOptions6.colors = ['#93C5FD']; // Blue-300
+        this.chartOptions6.colors = ['#0EA5E9']; // Sky-500 premium
         this.isLoadingBrandsBarChart = false;
         this._changeDetectorRef.markForCheck();
       },
@@ -785,7 +785,7 @@ export class DashboardComponent implements OnInit {
         this.chartOptions7.series[0] = { data: [] };
         this.chartOptions7.series[0].data = [...(stockCounts || [])];
         this.chartOptions7.xaxis.categories = [...brands || []];
-        this.chartOptions7.colors = ['#DBEAFE']; // Blue-100 for contrast
+        this.chartOptions7.colors = ['#7DD3FC']; // Sky-300 for contrast
         this.isLoadingBrandsBarChart2 = false;
         this._changeDetectorRef.markForCheck();
       },
@@ -1242,24 +1242,24 @@ export class DashboardComponent implements OnInit {
           enabled: false,
         },
       },
-      colors: ['#93C5FD'], // Blue-300 bar color
+      colors: ['#0EA5E9'], // Sky-500 premium bar color
       dataLabels: {
         enabled: true, // Enable data labels
         formatter: (val: number): string => `${val}`, // Format for data labels
         style: {
-          colors: ['#1E40AF']
+          colors: ['#0369A1']
         }
       },
       fill: {
-        colors: ['#93C5FD'], // Blue-300 fill
+        colors: ['#0EA5E9'], // Sky-500 fill
         type: 'gradient',
         gradient: {
           shade: 'light',
           type: 'vertical',
           shadeIntensity: 0.5,
-          gradientToColors: ['#BFDBFE'], // Blue-200 lighter
+          gradientToColors: ['#38BDF8'], // Sky-400 lighter
           inverseColors: false,
-          opacityFrom: 1,
+          opacityFrom: 0.9,
           opacityTo: 1,
           stops: [0, 100]
         }
