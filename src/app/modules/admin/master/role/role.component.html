@@ -123,17 +123,17 @@
 									<!-- Action button -->
 									<div class="flex" *ngIf="isSuperAdmin || canUpdate||canDelete">
 										<button type="button" mat-icon-button
-											class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
+											class="hover:bg-primary/10 transition-all"
 											[routerLink]="['./edit',type._id]" *ngIf="isSuperAdmin || (canUpdate)"
 											matTooltip="Edit role">
 											<mat-icon class="icon-size-5"
 												[svgIcon]="'heroicons_outline:pencil'"></mat-icon>
 										</button>
 										<button type="button" mat-icon-button
-											class="text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all"
+											class="hover:bg-red-50 transition-all"
 											(click)="deleteSelectedRole(type._id)" *ngIf="isSuperAdmin || (canDelete)"
 											matTooltip="Delete role">
-											<mat-icon class="icon-size-5"
+											<mat-icon class="icon-size-5 text-red-700 hover:text-red-800"
 												[svgIcon]="'heroicons_outline:trash'"></mat-icon>
 										</button>
 									</div>

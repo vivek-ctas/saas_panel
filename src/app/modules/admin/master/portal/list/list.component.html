@@ -14,10 +14,10 @@
                     class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-1 sm:px-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
                     <div class="flex items-center gap-3">
                         <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
-                        <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
-                            <mat-icon class="icon-size-7 mb-0 mr-1 text-black"
-                                [svgIcon]="'heroicons_solid:shopping-cart'"></mat-icon>
-                        </a>
+                            <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
+                                <mat-icon class="icon-size-7 mb-0 mr-1 text-black"
+                                    [svgIcon]="'heroicons_solid:shopping-cart'"></mat-icon>
+                            </a>
                         </div>
                         <div>
                             <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Shops</h1>
@@ -140,7 +140,8 @@
                             <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
                                 <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                                     <mat-icon class="icon-size-12 text-primary"
-                                        [svgIcon]="'heroicons_outline:shop'"></mat-icon>
+                                        [svgIcon]="'heroicons_outline:shopping-cart'">
+                                    </mat-icon>
                                 </div>
                                 <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No shops found</h3>
                                 <p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by adding your first
