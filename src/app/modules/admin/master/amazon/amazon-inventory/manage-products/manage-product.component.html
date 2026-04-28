@@ -44,7 +44,7 @@
                             svgIcon="mat_outline:arrow_back"
                         >
                         </mat-icon>
-                        <span> Go back</span>
+                        <span class=""> Go back</span>
                     </button>
                 </p>
                 <p class="text-sm mt-1">
@@ -2079,13 +2079,14 @@
                             class="flex justify-end w-full gap-3 items-center nonmendetory-input py-3"
                         >
                             <button
-                                mat-flat-button
-                                class="rounded-full text-xl mx-1 px-5 py-2"
-                                [color]="'accent'"
+                            
+                        mat-flat-button
+                        class="text-white bg-black space-x-3"
+                                
                                 (click)="goToUpdatePreviousTab()"
                                 [disabled]="isFirstTabDisable"
                             >
-                                <span>Go Back</span>
+                                <span class="text-md">Back</span>
                                 <mat-icon
                                     class="text-2xl icon-size-6"
                                     svgIcon="mat_outline:arrow_back"
