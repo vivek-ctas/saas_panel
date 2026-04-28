@@ -33,6 +33,7 @@ export class UserListComponent implements OnInit, OnDestroy {
     contactsTableColumns: string[] = ['name', 'email', 'phoneNumber', 'job'];
     drawerMode: 'side' | 'over';
     searchInputControl: FormControl = new FormControl();
+    tooltip = Constants.userDetails;
     pagination: Pagination;
     sellerFormInput: Observable<User[]>;
     pageLimit: number = Constants.pageLimit;

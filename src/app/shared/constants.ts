@@ -5,6 +5,9 @@ export class Constants {
   public static sellerDetails =
     'This module displays a list of sellers with detailed information accessible by the admin.';
 
+  public static userDetails =
+    'This module displays a list of premises users with detailed information accessible by the admin.';
+
   public static portalDetails =
     'This module displays a list of shops with detailed information, including creation date, Shop name, number, status, and more.';
 

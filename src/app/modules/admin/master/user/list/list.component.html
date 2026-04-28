@@ -11,14 +11,16 @@
         <mat-drawer-content class="flex flex-col">
 
             <!-- Main -->
-            <div class="flex-auto">
-
+            <div class="flex flex-col flex-auto overflow-hidden">
                 <!-- Header -->
                 <div
-                    class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between py-2 px-4 sm:px-6 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+                    class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-1 sm:px-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
                     <div class="flex items-center gap-3">
-                        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary">
-                            <mat-icon class="icon-size-6" [svgIcon]="'heroicons_solid:user-group'"></mat-icon>
+                        <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
+                        <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
+                            <mat-icon class="icon-size-7 mb-0 mr-1 text-black"
+                                [svgIcon]="'heroicons_solid:user-group'"></mat-icon>
+                        </a>
                         </div>
                         <div>
                             <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Premises Users
@@ -32,9 +34,9 @@
                             </p> -->
                         </div>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2 mt-3 sm:mt-0">
+                    <div class="flex flex-wrap items-center gap-2 sm:mt-0">
                         <!-- Search -->
-                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-48 mt-2">
+                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-48 -mb-3">
                             <mat-icon class="icon-size-5 text-gray-400" matPrefix
                                 [svgIcon]="'heroicons_solid:search'"></mat-icon>
                             <input matInput [formControl]="searchInputControl" [autocomplete]="'off'"
@@ -42,8 +44,8 @@
                         </mat-form-field>
 
                         <!-- Seller Status Dropdown -->
-                        <form [formGroup]="sellerStatusfromGroup" class="flex-shrink-0 mt-2">
-                            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36">
+                        <form [formGroup]="sellerStatusfromGroup" class="flex-shrink-0">
+                            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36 -mb-3">
                                 <mat-icon svgIcon="heroicons_outline:funnel" class="icon-size-5 text-gray-400"
                                     matPrefix></mat-icon>
                                 <mat-select [formControlName]="'status'" placeholder="Status">
@@ -56,14 +58,14 @@
 
                         <!-- Refresh Button -->
                         <button type="button" mat-mini-fab (click)="refresh()"
-                            class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn -mt-2"
+                            class="rounded-md min-w-8 min-h-8 w-8 h-8 -mt-2 flex items-center justify-center search-bar-btn"
                             matTooltip="Refresh">
                             <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
                         </button>
 
                         <!-- Add Contact Button -->
                         <button *ngIf="canAdd" type="button" [routerLink]="['./add']"
-                            class="flex items-center gap-2 px-4 py-1 -mt-2 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
+                            class="flex items-center gap-2 px-4 -mt-2 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
                             mat-flat-button>
                             <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
                             <span>Add</span>
@@ -97,7 +99,7 @@
                                                 'seller-grid':canUpdate}">
                                         <div class="z-20 flex items-center py-1 ">
                                             <div
-                                                class="flex flex-0 items-center justify-center w-10 h-10 rounded-full overflow-hidden">
+                                                class="flex flex-0 items-center justify-center w-8 h-8 rounded-full overflow-hidden">
                                                 <ng-container *ngIf="contact.avatar; else noImage">
                                                     <img class="object-cover w-full h-full"
                                                         [src]="imgPath + contact.avatar" alt="User avatar" />

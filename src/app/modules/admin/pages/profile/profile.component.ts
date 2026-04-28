@@ -74,10 +74,11 @@ export class ProfileComponent implements OnInit, OnDestroy {
     getUserData(): void {
         const userInfo: any = this._localService.getItem('user');
         this.userProfileFormGroup.patchValue(userInfo);
-        this.selectedImage = userInfo.avatar ? userInfo.avatar : null;
+        this.selectedImage = userInfo.profileImgUrl && userInfo.profileImgUrl.length > 0 ? userInfo.profileImgUrl : (userInfo.avatar && userInfo.avatar.length > 0 ? userInfo.avatar : '');
         if (userInfo.role_id) {
             this.isSuperAdmin = false;
         }
+        this._changeDetectorRef.markForCheck();
     }
 
     ngOnDestroy(): void {

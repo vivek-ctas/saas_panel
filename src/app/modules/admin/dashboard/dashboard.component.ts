@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { DashbordService } from 'app/core/dashbord/dashbord.service';
 import { LocalStorageService } from 'app/core/local/local-storage.service';
 import { Subject } from 'rxjs';
-import { ApexAxisChartSeries, ApexChart, ApexDataLabels, ApexFill, ApexLegend, ApexOptions, ApexPlotOptions, ApexResponsive, ApexTitleSubtitle, ApexXAxis, ChartComponent } from 'ng-apexcharts';
+import { ApexAxisChartSeries, ApexChart, ApexDataLabels, ApexFill, ApexLegend, ApexOptions, ApexPlotOptions, ApexResponsive, ApexTitleSubtitle, ApexXAxis, ApexYAxis, ChartComponent } from 'ng-apexcharts';
 import { AmazonService } from 'app/core/amazon/amazon.service';
 import { ActivatedRoute } from '@angular/router';
 import { environment } from 'environments/environment';
@@ -18,10 +18,12 @@ export type ChartOptions = {
   plotOptions?: ApexPlotOptions; // Optional for pie charts
   responsive: ApexResponsive[];
   xaxis?: ApexXAxis; // Optional for pie charts
+  yaxis?: ApexYAxis; // Optional for bar charts
   legend: ApexLegend;
   fill?: ApexFill;
   title?: ApexTitleSubtitle; // Optional if not using a title
   labels?: string[]; // Add this property
+  colors?: any; // Chart colors
 };
 
 export type ChartOptions2 = {
@@ -31,6 +33,7 @@ export type ChartOptions2 = {
   plotOptions?: ApexPlotOptions; // Optional for pie charts
   responsive: ApexResponsive[];
   xaxis?: ApexXAxis; // Optional for pie charts
+  yaxis?: ApexYAxis; // Optional for bar charts
   legend: ApexLegend;
   fill?: ApexFill;
   title?: ApexTitleSubtitle; // Optional if not using a title
@@ -190,14 +193,45 @@ export class DashboardComponent implements OnInit {
         offsetY: 40,
       },
     };
-    /* For Bar-chart */
+    /* For Fulfillment Type Chart - Red-Orange Theme */
     this.chartOptions = {
-      series: [], // Data will be set dynamically
+      series: [{
+        name: 'Count',
+        data: []
+      }],
       chart: {
-        type: 'donut',
-        height: 350,
+        type: 'bar',
+        height: 280,
+        toolbar: {
+          show: false
+        }
       },
-      labels: [], // Categories for the pie chart
+      colors: ['#EF4444', '#F97316'], // Red-Orange shades
+      plotOptions: {
+        bar: {
+          horizontal: false,
+          columnWidth: '25%',
+          borderRadius: 4,
+          borderRadiusApplication: 'end'
+        }
+      },
+      dataLabels: {
+        enabled: true,
+        formatter: (val: number): string => `${val}`
+      },
+      xaxis: {
+        categories: [],
+        labels: {
+          style: {
+            fontSize: '12px'
+          }
+        }
+      },
+      yaxis: {
+        labels: {
+          formatter: (val: number): string => `${val}`
+        }
+      },
       responsive: [
         {
           breakpoint: 480,
@@ -212,18 +246,24 @@ export class DashboardComponent implements OnInit {
         },
       ],
       legend: {
-        position: 'right',
-        offsetY: 40,
+        show: false
       },
     };
-    /* For Bar-chart */
+    /* For Product Type Chart - Emerald Theme */
     this.chartOptions2 = {
       series: [], // Data will be set dynamically
       chart: {
         type: 'donut',
-        height: 350,
+        height: 280,
       },
-      colors: ['#FF5733', '#33FF57',],
+      colors: ['#22C55E', '#84CC16'], // Green-Lime shades
+      plotOptions: {
+        pie: {
+          donut: {
+            size: '55%' // Thinner ring
+          }
+        }
+      },
       labels: [], // Categories for the pie chart
       responsive: [
         {
@@ -307,31 +347,60 @@ export class DashboardComponent implements OnInit {
         opacity: 1
       }
     };
+    /* For Total Products Chart - Yellow-Gold Theme */
     this.chartOptions5 = {
-      series: [], // Data will be set dynamically
+      series: [{
+        name: 'Products',
+        data: []
+      }],
       chart: {
-        type: 'donut',
-        height: 350,
+        type: 'bar',
+        height: 280,
+        toolbar: {
+          show: false
+        }
       },
-      labels: [], // Categories for the pie chart
-      colors: ['#1E90FF', '#FF6347'],
+      colors: ['#EAB308', '#F59E0B'], // Yellow-Gold shades
+      plotOptions: {
+        bar: {
+          horizontal: true,
+          columnWidth: '8%',
+          borderRadius: 4,
+          borderRadiusApplication: 'end'
+        }
+      },
+      dataLabels: {
+        enabled: true,
+        formatter: (val: number): string => `${val}`
+      },
+      xaxis: {
+        categories: [],
+        labels: {
+          style: {
+            fontSize: '12px'
+          }
+        }
+      },
+      yaxis: {
+        labels: {
+          style: {
+            fontSize: '12px'
+          }
+        }
+      },
       responsive: [
         {
           breakpoint: 480,
           options: {
             chart: {
               width: 300,
-            },
-            legend: {
-              position: 'bottom',
-            },
+            }
           },
         },
       ],
       legend: {
-        position: 'right',
-        offsetY: 40,
-      },
+        show: false
+      }
     };
     this.chartOptions6 = {
       series: [{
@@ -341,6 +410,7 @@ export class DashboardComponent implements OnInit {
         type: 'bar',
         height: 350
       },
+      colors: ['#1e3a8a'],
       plotOptions: {
         bar: {
           borderRadius: 4,
@@ -366,7 +436,7 @@ export class DashboardComponent implements OnInit {
         type: 'bar',
         height: 350
       },
-      colors: ['#00796B'],
+      colors: ['#1e3a8a'],
       plotOptions: {
         bar: {
           borderRadius: 4,
@@ -502,9 +572,9 @@ export class DashboardComponent implements OnInit {
                   enabled: true, // Enables sparkline for smaller charts
                 },
               },
-              colors: ['#38BDF8'], // Chart color
+              colors: ['#0EA5E9'], // Chart color
               fill: {
-                colors: ['#38BDF8'], // Fill color for the area chart
+                colors: ['#0EA5E9'], // Sky-400l color for the area chart
                 opacity: 0.5, // Opacity of the fill
               },
               series: [
@@ -693,6 +763,7 @@ export class DashboardComponent implements OnInit {
         this.chartOptions6.series[0] = { data: [] };
         this.chartOptions6.series[0].data = [...stockCounts || []];
         this.chartOptions6.xaxis.categories = [...brands || []];
+        this.chartOptions6.colors = ['#0EA5E9']; // Sky-500 premium
         this.isLoadingBrandsBarChart = false;
         this._changeDetectorRef.markForCheck();
       },
@@ -714,6 +785,7 @@ export class DashboardComponent implements OnInit {
         this.chartOptions7.series[0] = { data: [] };
         this.chartOptions7.series[0].data = [...(stockCounts || [])];
         this.chartOptions7.xaxis.categories = [...brands || []];
+        this.chartOptions7.colors = ['#7DD3FC']; // Sky-300 for contrast
         this.isLoadingBrandsBarChart2 = false;
         this._changeDetectorRef.markForCheck();
       },
@@ -849,11 +921,17 @@ export class DashboardComponent implements OnInit {
     this._dashboardService.getSellerInventoryDashboardData(sellerInfo.id).subscribe(
       (response: any) => {
         this.totalSellerWiseInventoryCounts = response.data;
-        this.chartOptions5.series = [
-          this.totalSellerWiseInventoryCounts.inStockInventory,
-          this.totalSellerWiseInventoryCounts.outOFStockInventory,
-        ];
-        this.chartOptions5.labels = ['In Stock', 'Out of Stock'];
+        this.chartOptions5.series = [{
+          name: 'Products',
+          data: [
+            this.totalSellerWiseInventoryCounts.inStockInventory,
+            this.totalSellerWiseInventoryCounts.outOFStockInventory
+          ]
+        }];
+        this.chartOptions5.colors = ['#EAB308', '#F59E0B']; // Yellow-Gold
+        this.chartOptions5.xaxis = {
+          categories: ['In Stock', 'Out of Stock']
+        };
         this.isLoadingBrandsBarChart5 = false;
         this.isLoadingSellerWiseInventoryCount = false;
       },
@@ -887,7 +965,7 @@ export class DashboardComponent implements OnInit {
   }
 
   processChartData(fullfillmentData: any[]): void {
-    const labels = ['FBM', 'FBA']; // Categories for pie chart
+    const labels = ['FBM', 'FBA']; // Categories for bar chart
     const seriesData = [0, 0]; // Initialize counts for FBM and FBA
 
     // Check if fullfillmentData is valid
@@ -903,15 +981,17 @@ export class DashboardComponent implements OnInit {
           seriesData[index] = Number(item.count);
         }
       });
-    } else {
-      // Handle case when fullfillmentData is empty or undefined
-      seriesData[0] = 0;
-      seriesData[1] = 0;
     }
 
-    // Update chart options with the populated data
-    this.chartOptions.series = seriesData;
-    this.chartOptions.labels = labels;
+    // Update chart options with the populated data for bar chart
+    this.chartOptions.series = [{
+      name: 'Count',
+      data: seriesData
+    }];
+    this.chartOptions.xaxis = {
+      categories: labels
+    };
+    this.chartOptions.colors = ['#EF4444', '#F97316']; // Red-Orange
 
   }
   //end
@@ -953,7 +1033,7 @@ export class DashboardComponent implements OnInit {
     // Update chart options with the populated data
     this.chartOptions2.series = seriesData;
     this.chartOptions2.labels = labels;
-    // this.chartOptions2.colors = ["#ef4444", "#22c55e"]
+    this.chartOptions2.colors = ['#22C55E', '#84CC16']; // Green-Lime
 
     // Set isLoading to false once data is processed
     this.isLoadingProductTypeChartData = false;
@@ -1162,13 +1242,27 @@ export class DashboardComponent implements OnInit {
           enabled: false,
         },
       },
-      colors: ['#818CF8'], // Bar color
+      colors: ['#0EA5E9'], // Sky-500 premium bar color
       dataLabels: {
         enabled: true, // Enable data labels
         formatter: (val: number): string => `${val}`, // Format for data labels
+        style: {
+          colors: ['#0369A1']
+        }
       },
       fill: {
-        colors: ['#312E81'], // Fill color
+        colors: ['#0EA5E9'], // Sky-500 fill
+        type: 'gradient',
+        gradient: {
+          shade: 'light',
+          type: 'vertical',
+          shadeIntensity: 0.5,
+          gradientToColors: ['#38BDF8'], // Sky-400 lighter
+          inverseColors: false,
+          opacityFrom: 0.9,
+          opacityTo: 1,
+          stops: [0, 100]
+        }
       },
       grid: {
         show: true,

@@ -47,9 +47,9 @@
                             <div class="relative">
                                 <div
                                     class="flex h-36 w-36 items-center justify-center overflow-hidden rounded-full border-4 border-card bg-primary-50 shadow-lg shadow-primary-100/60 ring-8 ring-primary-50">
-                                    <img class="h-full w-full rounded-full object-cover" *ngIf="selectedImage"
-                                        [src]="imgPath + selectedImage" alt="User profile photo" />
-                                    <mat-icon class="icon-size-24 text-primary-500" *ngIf="!selectedImage"
+                                    <img class="h-full w-full rounded-full object-cover" *ngIf="selectedImage && selectedImage.length > 0"
+                                        [src]="selectedImage.startsWith('http') ? selectedImage : imgPath + selectedImage" alt="User profile photo" />
+                                    <mat-icon class="icon-size-24 text-primary-500" *ngIf="!selectedImage || selectedImage.length === 0"
                                         [svgIcon]="'heroicons_solid:user-circle'">
                                     </mat-icon>
                                 </div>

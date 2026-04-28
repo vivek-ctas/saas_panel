@@ -1,12 +1,17 @@
 <div
     class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden bg-white dark:bg-gray-800 shadow-sm">
     <!-- Header -->
-    <div
-        class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between py-3 px-4 sm:px-6 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
-        <div class="flex items-center gap-3">
-            <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary">
-                <mat-icon class="icon-size-6" [svgIcon]="'heroicons_solid:information-circle'"></mat-icon>
-            </div>
+   <div class="flex flex-col flex-auto overflow-hidden">
+                <!-- Header -->
+                <div
+                    class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-1 sm:px-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
+                        <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
+                            <mat-icon class="icon-size-7 mb-0 mr-1 text-black"
+                                [svgIcon]="'heroicons_solid:information-circle'"></mat-icon>
+                        </a>
+                        </div>
             <div>
                 <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">System Log</h1>
                 <!-- <p class="text-sm text-gray-500 dark:text-gray-400">{{pagination?.length | i18nPlural: {'=0' : 'No
@@ -16,7 +21,7 @@
 
         <!-- Actions -->
         <div class="flex flex-wrap items-center gap-2 mt-3 sm:mt-0">
-            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-48 mt-2">
+            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-48 -mb-5">
                 <mat-icon svgIcon="heroicons_outline:funnel" class="icon-size-5 text-gray-400" matPrefix></mat-icon>
                 <mat-select placeholder="Operation" [(ngModel)]="selectedOperation"
                     (selectionChange)="onChangeFilter($event.value, 'operation')">
@@ -26,7 +31,7 @@
                     </mat-option>
                 </mat-select>
             </mat-form-field>
-            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-44 mt-2" *ngIf="isSuperAdmin">
+            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-44 -mb-5" *ngIf="isSuperAdmin">
                 <mat-icon svgIcon="heroicons_outline:user" class="icon-size-5 text-gray-400" matPrefix></mat-icon>
                 <mat-select placeholder="Updated By" [(ngModel)]="selectedOperationBy"
                     (selectionChange)="onChangeFilter($event.value, 'operation_by')">
@@ -36,7 +41,7 @@
                     </mat-option>
                 </mat-select>
             </mat-form-field>
-            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-52 mt-2">
+            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-52 -mb-5">
                 <mat-icon svgIcon="heroicons_outline:calendar" class="icon-size-5 text-gray-400" matPrefix></mat-icon>
                 <mat-date-range-input [rangePicker]="datePicker" [max]="maxDate">
                     <input matStartDate [formControl]="startDate" [autocomplete]="'off'" placeholder="Start" />
@@ -50,19 +55,19 @@
                 </button>
             </mat-form-field>
             <!-- Search -->
-            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-52 mt-3">
+            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-52 -mb-5">
                 <mat-icon class="icon-size-5 text-gray-400" matPrefix [svgIcon]="'heroicons_solid:search'"></mat-icon>
                 <input matInput [formControl]="searchInputControl" [autocomplete]="'off'"
                     [placeholder]="'Search logs...'" />
             </mat-form-field>
             <!-- Refresh Button -->
             <button type="button" mat-mini-fab (click)="refresh()"
-                class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn -mt-2"
+                class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn"
                 matTooltip="Refresh">
                 <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
             </button>
             <button type="button"
-                class="flex items-center gap-2 px-4 py-2 -mt-2 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
+                class="flex items-center gap-2 px-4 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
                 mat-flat-button (click)="exportexcel()">
                 <mat-icon class="icon-size-5" svgIcon="mat_solid:download"></mat-icon>
                 <span>Export</span>
@@ -71,7 +76,7 @@
     </div>
 
     <!-- Main -->
-    <div class="flex flex-auto overflow-hidden -mt-2">
+    <div class="flex flex-auto overflow-hidden">
         <div class="
                     flex flex-col flex-auto
                     sm:mb-18
