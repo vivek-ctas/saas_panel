@@ -36,6 +36,7 @@ export class SellersListComponent implements OnInit, OnDestroy {
     sellerStatusfromGroup: FormGroup;
     toggleSellerStatusConfirm: FormGroup;
     searchInputControl: FormControl = new FormControl();
+    tooltip = Constants.sellerDetails;
 
     sellerFormInput: Observable<User[]>;
 

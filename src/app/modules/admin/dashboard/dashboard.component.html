@@ -6,12 +6,12 @@
         <div class="flex flex-auto items-center min-w-0">
           <div class="ml-2 w-20 h-20">
 
-            <ng-container *ngIf="sellerInfo.avatar; else noImage">
-              <img class="w-full h-full rounded-full items-center p-2" [src]="imagePath+sellerInfo.avatar"
+            <ng-container *ngIf="sellerInfo.profileImgUrl && sellerInfo.profileImgUrl.length > 0; else noImage">
+              <img class="w-full h-full rounded-full items-center p-2" [src]="sellerInfo.profileImgUrl"
                 alt="sellerInfo profile photo" />
             </ng-container>
             <ng-template #noImage>
-              <img class="w-full h-full rounded-full items-center p-2" [src]="sellerInfo.profileImgUrl"
+              <img class="w-full h-full rounded-full items-center p-2" [src]="sellerInfo.avatar && sellerInfo.avatar.length > 0 ? (sellerInfo.avatar.startsWith('http') ? sellerInfo.avatar : imagePath + sellerInfo.avatar) : ''"
                 alt="sellerInfo profile photo" />
             </ng-template>
           </div>
@@ -37,11 +37,11 @@
             <!-- Profile Picture with ring -->
             <div class="relative">
               <div class="w-16 h-16 rounded-full overflow-hidden ring-3 ring-rose-100 shadow-lg bg-white">
-                <ng-container *ngIf="sellerInfo.avatar; else initials">
-                  <img alt="Profile Picture" [src]="imagePath + sellerInfo.avatar" class="w-full h-full object-cover" />
+                <ng-container *ngIf="sellerInfo.profileImgUrl && sellerInfo.profileImgUrl.length > 0; else initials">
+                  <img class="w-full h-full object-cover" [src]="sellerInfo.profileImgUrl" alt="sellerInfo profile photo" />
                 </ng-container>
                 <ng-template #initials>
-                  <img class="w-full h-full object-cover" [src]="sellerInfo.profileImgUrl" alt="sellerInfo profile photo" />
+                  <img alt="Profile Picture" [src]="sellerInfo.avatar && sellerInfo.avatar.length > 0 ? (sellerInfo.avatar.startsWith('http') ? sellerInfo.avatar : imagePath + sellerInfo.avatar) : ''" class="w-full h-full object-cover" />
                 </ng-template>
               </div>
               <div class="absolute bottom-0 right-0 w-4 h-4 bg-rose-500 rounded-full border-2 border-white shadow-md"></div>

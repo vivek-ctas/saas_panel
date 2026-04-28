@@ -11,17 +11,19 @@
             <div class="flex flex-col flex-auto overflow-hidden">
                 <!-- Header -->
                 <div
-                    class="relative flex flex-0 flex-col border-b px-0 py-2 sm:flex-row sm:items-center sm:justify-between md:px-2">
-                    <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
+                    class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-1 sm:px-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
                         <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
-                            <mat-icon class="icon-size-7 mb-0 mr-1 text-black" [svgIcon]="'heroicons_solid:tag'">
-                            </mat-icon>
+                            <mat-icon class="icon-size-7 mb-0 mr-1 text-black"
+                                [svgIcon]="'heroicons_solid:tag'"></mat-icon>
                         </a>
+                        </div>
                         Tags
                     </div>
                     <!-- Actions -->
-                    <div class="flex flex-shrink-0 items-center gap-1 sm:mt-2 md:mt-2 mt-2 mb-2">
-                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-72 -mb-5 mr-2">
+                    <div class="flex flex-wrap items-center gap-2 mt-3 sm:mt-0">
+                        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-72 -mb-5">
                             <mat-icon class="icon-size-5" matPrefix [svgIcon]="'heroicons_solid:search'"></mat-icon>
                             <input matInput [formControl]="searchInputControl" maxlength="50" [autocomplete]="'off'"
                                 [placeholder]="'Search here...'" />
