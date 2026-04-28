@@ -763,7 +763,7 @@ export class DashboardComponent implements OnInit {
         this.chartOptions6.series[0] = { data: [] };
         this.chartOptions6.series[0].data = [...stockCounts || []];
         this.chartOptions6.xaxis.categories = [...brands || []];
-        this.chartOptions6.colors = ['#1e3a8a'];
+        this.chartOptions6.colors = ['#93C5FD']; // Blue-300
         this.isLoadingBrandsBarChart = false;
         this._changeDetectorRef.markForCheck();
       },
@@ -785,7 +785,7 @@ export class DashboardComponent implements OnInit {
         this.chartOptions7.series[0] = { data: [] };
         this.chartOptions7.series[0].data = [...(stockCounts || [])];
         this.chartOptions7.xaxis.categories = [...brands || []];
-        this.chartOptions7.colors = ['#1e3a8a'];
+        this.chartOptions7.colors = ['#DBEAFE']; // Blue-100 for contrast
         this.isLoadingBrandsBarChart2 = false;
         this._changeDetectorRef.markForCheck();
       },
@@ -1242,13 +1242,27 @@ export class DashboardComponent implements OnInit {
           enabled: false,
         },
       },
-      colors: ['#818CF8'], // Bar color
+      colors: ['#93C5FD'], // Blue-300 bar color
       dataLabels: {
         enabled: true, // Enable data labels
         formatter: (val: number): string => `${val}`, // Format for data labels
+        style: {
+          colors: ['#1E40AF']
+        }
       },
       fill: {
-        colors: ['#312E81'], // Fill color
+        colors: ['#93C5FD'], // Blue-300 fill
+        type: 'gradient',
+        gradient: {
+          shade: 'light',
+          type: 'vertical',
+          shadeIntensity: 0.5,
+          gradientToColors: ['#BFDBFE'], // Blue-200 lighter
+          inverseColors: false,
+          opacityFrom: 1,
+          opacityTo: 1,
+          stops: [0, 100]
+        }
       },
       grid: {
         show: true,

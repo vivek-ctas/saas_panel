@@ -27,125 +27,176 @@
       </div>
     </div>
   </div>
-  <div *ngIf="isSuperAdmin || isPremisesUser" class="flex-auto border-t -mt-px pt-2 sm:pt-2 p-3 bg-light-emerald-50">
-    <div class="flex flex-row gap-4 bg-white rounded-lg shadow-lg">
+  <div *ngIf="isSuperAdmin || isPremisesUser" class="flex-auto border-t -mt-px pt-4 sm:pt-6 p-4">
+    <div class="flex flex-row gap-6">
       <!-- Profile Section -->
-      <div class="flex-[0.5] p-2 bg-white rounded-lg shadow-sm"> <!-- Decreased flex value -->
-        <div class="flex flex-col items-center mb-2">
-          <!-- Profile Picture -->
-          <div class="w-28 h-28 rounded-full overflow-hidden mb-2 mt-2">
-            <ng-container *ngIf="sellerInfo.avatar; else initials">
-              <img alt="Profile Picture" [src]="imagePath + sellerInfo.avatar" class="w-full h-full object-cover" />
-            </ng-container>
-            <ng-template #initials>
-              <h1 class="w-full h-full flex items-center justify-center text-3xl">
-                <img class="w-full h-full rounded-full items-center p-2" [src]="sellerInfo.profileImgUrl"
-                  alt="sellerInfo profile photo" />
-              </h1>
-            </ng-template>
+      <div class="flex-[0.5] bg-white rounded-2xl shadow-lg border border-blue-200 overflow-hidden">
+        <div class="h-20 bg-gradient-to-r from-blue-500"></div>
+        <div class="px-6 pb-6 -mt-10">
+          <div class="flex flex-col items-center">
+            <!-- Profile Picture -->
+            <div class="w-20 h-20 rounded-full overflow-hidden ring-4 ring-white shadow-lg bg-white">
+              <ng-container *ngIf="sellerInfo.avatar; else initials">
+                <img alt="Profile Picture" [src]="imagePath + sellerInfo.avatar" class="w-full h-full object-cover" />
+              </ng-container>
+              <ng-template #initials>
+                <img class="w-full h-full object-cover" [src]="sellerInfo.profileImgUrl" alt="sellerInfo profile photo" />
+              </ng-template>
+            </div>
+            <!-- Profile Details -->
+            <div class="mt-3 text-center">
+              <h1 class="text-lg font-bold text-blue-900">{{ sellerInfo.first_name }} {{ sellerInfo.last_name }}</h1>
+              <p class="text-blue-600 text-xs mt-1">{{ sellerInfo.email }}</p>
+            </div>
+            <!-- Upgrade Button -->
+            <button class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg font-medium shadow-md transition-colors duration-200">
+              Upgrade Plan
+            </button>
+            <!-- Mini stats -->
+            <div class="flex justify-center gap-4 mt-4 pt-3 border-t border-blue-100 w-full">
+              <div class="text-center">
+                <div class="text-sm font-bold text-blue-600">Pro</div>
+                <div class="text-xs text-blue-400">Plan</div>
+              </div>
+              <div class="w-px bg-blue-200"></div>
+              <div class="text-center">
+                <div class="text-sm font-bold text-blue-700">Active</div>
+                <div class="text-xs text-blue-400">Status</div>
+              </div>
+            </div>
           </div>
-          <!-- Profile Details -->
-          <div class="text-center">
-            <h1 class="text-xl font-bold">{{ sellerInfo.first_name }} {{ sellerInfo.last_name }}</h1>
-            <p class="text-emerald-700 text-sm">{{ sellerInfo.address }}</p>
-            <p class="text-emerald-700">{{ sellerInfo.email }}</p>
-          </div>
-          <!-- Upgrade Button -->
-          <button class="mt-2 bg-emerald-900 text-white px-4 py-2 hover:bg-emerald-700">
-            Upgrade To Pro
-          </button>
         </div>
       </div>
 
       <!-- Sellers Listing Section -->
-      <div class="flex-[1.5] p-4 bg-white shadow-sm"> <!-- Increased flex value -->
-        <h2 class="text-xl font-bold mb-3 text-gray-900">Sellers</h2>
-        <ng-container *ngIf="sellers.length > 0; else noSeller">
-          <div *ngFor="let seller of sellers; let i = index"
-            class="flex items-center justify-between mb-2 p-2 border border-gray-300 bg-gray-50">
-            <!-- Seller Avatar -->
-            <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center mr-2">
-              <ng-container *ngIf="!seller.avatar; else avatarImg">
-                <span class="text-2xl font-bold text-gray-900">{{ seller.first_name.charAt(0) }}</span>
-              </ng-container>
-              <ng-template #avatarImg>
-                <img alt="Seller Picture" [src]="imagePath + seller.avatar"
-                  class="w-full h-full object-cover rounded-full" />
-              </ng-template>
+      <div class="flex-[1.5] bg-white rounded-2xl shadow-lg border border-blue-200 overflow-hidden">
+        <div class="p-5 border-b border-blue-100">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center">
+                <mat-icon class="text-blue-600 text-xl">people</mat-icon>
+              </div>
+              <div>
+                <h2 class="text-lg font-bold text-blue-900">Team Members</h2>
+                <p class="text-blue-600 text-sm">{{sellers.length}} active sellers</p>
+              </div>
             </div>
-            <!-- Seller Details -->
-            <div class="flex-1">
-              <h3 class="text-md font-semibold text-gray-800">
-                <a [routerLink]="['../master/seller/', seller._id]" class="hover:underline">
-                  {{ seller.first_name }} {{ seller.last_name }}
-                </a>
-              </h3>
-              <p class="text-gray-800 text-sm">
-                <a href="mailto:{{ seller.email }}" class="hover:text-emerald-900">{{ seller.email }}</a>
-              </p>
-            </div>
-          </div>
-          <div class="flex justify-end">
-            <button class="px-4" mat-flat-button [routerLink]="['../master/seller']">
-              <span class="ml-2 mr-1">View More...</span>
-              <mat-icon [svgIcon]="'heroicons_outline:arrow-right'" class="icon-size-5"></mat-icon>
+            <button mat-flat-button [routerLink]="['../master/seller']" class="text-blue-600 hover:text-blue-700">
+              <span class="font-medium">View All</span>
+              <mat-icon [svgIcon]="'heroicons_outline:arrow-right'" class="icon-size-5 ml-1"></mat-icon>
             </button>
           </div>
-        </ng-container>
-        <!-- No Sellers Template -->
-        <ng-template #noSeller>
-          <p class="text-gray-800">No sellers found.</p>
-        </ng-template>
-        <!-- View More Link -->
-
+        </div>
+        <div class="p-5">
+          <ng-container *ngIf="sellers.length > 0; else noSeller">
+            <div class="space-y-2">
+              <div *ngFor="let seller of sellers; let i = index"
+                class="flex items-center p-3 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-100 hover:border-blue-200 transition-all duration-200 group">
+                <!-- Seller Avatar -->
+                <div class="w-10 h-10 rounded-full overflow-hidden mr-3 bg-blue-100 flex items-center justify-center">
+                  <ng-container *ngIf="!seller.avatar; else avatarImg">
+                    <span class="text-lg font-semibold text-blue-700">{{ seller.first_name.charAt(0) }}</span>
+                  </ng-container>
+                  <ng-template #avatarImg>
+                    <img alt="Seller Picture" [src]="imagePath + seller.avatar" class="w-full h-full object-cover" />
+                  </ng-template>
+                </div>
+                <!-- Seller Details -->
+                <div class="flex-1 min-w-0">
+                  <h3 class="text-sm font-semibold text-blue-900 truncate group-hover:text-blue-700 transition-colors">
+                    <a [routerLink]="['../master/seller/', seller._id]">{{ seller.first_name }} {{ seller.last_name }}</a>
+                  </h3>
+                  <p class="text-blue-600 text-xs truncate">
+                    <a href="mailto:{{ seller.email }}">{{ seller.email }}</a>
+                  </p>
+                </div>
+                <mat-icon class="text-blue-300 group-hover:text-blue-500 transition-colors text-sm">chevron_right</mat-icon>
+              </div>
+            </div>
+          </ng-container>
+          <!-- No Sellers Template -->
+          <ng-template #noSeller>
+            <div class="text-center py-8">
+              <div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-3">
+                <mat-icon class="text-blue-300 text-3xl">people</mat-icon>
+              </div>
+              <p class="text-blue-600 text-sm">No sellers found.</p>
+            </div>
+          </ng-template>
+        </div>
       </div>
 
       <!-- Stats Section -->
-      <div class="flex-1 p-4 bg-white rounded-lg shadow-sm">
-        <h2 class="text-xl font-bold mb-3 text-primary">Statistics</h2>
-        <div class="border border-gray-300 rounded-md p-2 mb-2 text-center bg-gray-50">
-          <div class=" font-medium">Total Sellers</div>
-          <div class="font-bold text-xl text-blue-600">{{numberOfSellers||0}}</div>
-        </div>
-        <div class="border border-gray-300 rounded-md p-2 mb-2 text-center bg-gray-50">
-          <div class=" font-medium">Authorised Sellers</div>
-          <div class="font-bold text-xl text-amber-600">{{authorizedSeller||0}}</div>
-        </div>
-        <div class="border border-gray-300 rounded-md p-2 mb-2 text-center bg-gray-50">
-          <div class=" font-medium">Subscriptions</div>
-          <div class="font-bold text-xl">0</div>
-        </div>
-        <!-- Seller Completion Section -->
-        <h2 class="text-xl font-bold my-3 pt-3 text-primary">Seller Completion</h2>
-        <div class="font-semibold text-gray-900">Progress</div>
-        <div class="my-2">
-          <div class="bg-gray-100 rounded-full h-2">
-            <!-- Use dynamic width based on amazonAuthorizedPercentage -->
-            <div class="bg-gray-900 h-2 rounded-full progress-bar" [style.width.%]="amazonAuthorizedPercentage">
+      <div class="flex-1 bg-white rounded-2xl shadow-lg border border-blue-200 overflow-hidden">
+        <div class="p-5 border-b border-blue-100">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center">
+              <mat-icon class="text-blue-600 text-xl">insights</mat-icon>
             </div>
+            <h2 class="text-lg font-bold text-blue-900">Statistics</h2>
           </div>
         </div>
-        <!-- Display dynamic percentage text -->
-        <div class="text-gray-900 dark:text-gray-200 font-semibold text-md">{{ amazonAuthorizedPercentage | number:
-          '1.2-2' }}%</div>
+        <div class="p-5 space-y-3">
+          <div class="flex items-center justify-between p-3 rounded-xl bg-blue-50 border border-blue-100">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center">
+                <mat-icon class="text-white text-sm">groups</mat-icon>
+              </div>
+              <span class="text-sm text-blue-700">Total Sellers</span>
+            </div>
+            <span class="text-lg font-bold text-blue-900">{{numberOfSellers||0}}</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-blue-50 border border-blue-100">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-blue-500 flex items-center justify-center">
+                <mat-icon class="text-white text-sm">verified</mat-icon>
+              </div>
+              <span class="text-sm text-blue-700">Authorised</span>
+            </div>
+            <span class="text-lg font-bold text-blue-900">{{authorizedSeller||0}}</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-blue-50 border border-blue-100">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-blue-400 flex items-center justify-center">
+                <mat-icon class="text-white text-sm">card_membership</mat-icon>
+              </div>
+              <span class="text-sm text-blue-700">Subscriptions</span>
+            </div>
+            <span class="text-lg font-bold text-blue-900">0</span>
+          </div>
+        </div>
+        <!-- Seller Completion Section -->
+        <div class="mx-5 mb-5 p-4 rounded-xl bg-blue-100 border border-blue-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-medium text-blue-800">Completion Rate</span>
+            <span class="text-sm font-bold text-blue-700">{{ amazonAuthorizedPercentage | number: '1.2-2' }}%</span>
+          </div>
+          <div class="bg-blue-200 rounded-full h-2 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-blue-500 to-blue-700 transition-all duration-500" [style.width.%]="amazonAuthorizedPercentage"></div>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- Chart Section (Sellers Overview) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full mt-3">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full mt-6">
       <!-- Sellers Overview -->
       <div *ngIf="sellerInventoryCount && sellerInventoryCount.length > 0"
-        class="sm:col-span-2 lg:col-span-3 dark:bg-gray-800 flex flex-col flex-auto bg-card shadow rounded-2xl overflow-hidden">
-        <div class="flex items-center justify-between mt-10 ml-10 mr-6 sm:mr-10">
-          <div class="flex flex-col">
-            <div
-              class="mr-4 text-2xl md:text-3xl font-semibold tracking-tight leading-7 text-gray-900 dark:text-gray-200">
-              Sellers Overview</div>
-            <div class="font-medium text-secondary dark:text-gray-400">Number of unique sellers</div>
+        class="sm:col-span-2 lg:col-span-3 bg-white rounded-2xl shadow-lg border border-blue-200 overflow-hidden">
+        <div class="p-6 border-b border-blue-100">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center">
+                <mat-icon class="text-blue-600 text-xl">bar_chart</mat-icon>
+              </div>
+              <div>
+                <div class="text-xl font-bold text-blue-900">Sellers Overview</div>
+                <div class="text-sm text-blue-600">Inventory distribution by seller</div>
+              </div>
+            </div>
           </div>
-          <div class="ml-2"></div>
         </div>
-        <div class="flex flex-col flex-auto h-80">
+        <div class="flex flex-col flex-auto h-80 p-4">
           <apx-chart class="flex-auto w-full h-full" [chart]="chartVisitors.chart" [series]="chartVisitors.series"
             [xaxis]="chartVisitors.xaxis" [tooltip]="chartVisitors.tooltip" [colors]="chartVisitors.colors"
             [dataLabels]="chartVisitors.dataLabels">
