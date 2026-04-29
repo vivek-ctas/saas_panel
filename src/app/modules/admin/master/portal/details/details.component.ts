@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/explicit-function-return-type */
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormControl, FormGroup, Validators, FormArray } from '@angular/forms';
 import { OverlayRef } from '@angular/cdk/overlay';
 import { MatDrawerToggleResult } from '@angular/material/sidenav';
 import { Subject, Subscription } from 'rxjs';
@@ -47,6 +47,8 @@ export class portalDetailsComponent implements OnInit, OnDestroy {
     private _tagsPanelOverlayRef: OverlayRef;
     private _unsubscribeAll: Subject<any> = new Subject<any>();
     private routeSubscription: Subscription;
+    dynamicFields: any[] = [];
+    showDynamicFields: boolean = false;
 
 
     /**
@@ -90,6 +92,7 @@ export class portalDetailsComponent implements OnInit, OnDestroy {
             image_url: new FormControl('', [Validators.required, urlValidator()]),
             portal_name: new FormControl('', Validators.required),
             portal_number: new FormControl('', [Validators.required, Validators.min(0)]),
+            dynamic_fields: new FormArray([])
         });
     }
 
@@ -97,6 +100,13 @@ export class portalDetailsComponent implements OnInit, OnDestroy {
         if (this.portalId && this.portalId !== 'add') {
             this._portalService.getPortalById(this.portalId).subscribe((res: any) => {
                 this.portalFormGroup.patchValue(res.data);
+                // Initialize dynamic fields if exist
+                if (res.data?.dynamic_fields && Array.isArray(res.data.dynamic_fields)) {
+                    this.dynamicFields = res.data.dynamic_fields;
+                    this.dynamicFields.forEach(field => {
+                    this.addDynamicField(field.name, field.value, field.type);
+                    });
+                }
             });
         }
     }
@@ -139,14 +149,19 @@ export class portalDetailsComponent implements OnInit, OnDestroy {
         if (!this.portalFormGroup.valid) {
             return;
         }
-        // const formData = new FormData();
-        // formData.append('image_url', this.portalFormGroup.get('image_url')?.value || '');
-        // formData.append('portal_name', this.portalFormGroup.get('portal_name')?.value || '');
-        // formData.append('portal_number', this.portalFormGroup.get('portal_number')?.value || '');
+        
+        // Get form values including dynamic fields
+        const formData = { ...this.portalFormGroup.value };
+        
+        // Include dynamic fields data if any
+        if (this.dynamicFieldsArray.length > 0) {
+            formData.dynamic_fields = this.getDynamicFieldsData();
+        }
+        
         this.btnDisabled = true;
         if (this.portalId !== '' && this.portalId !== 'add') {
             this._portalService
-                .updatePortal(this.portalId, this.portalFormGroup.value)
+                .updatePortal(this.portalId, formData)
 
                 .subscribe(
                     (newData: any) => {
@@ -156,7 +171,7 @@ export class portalDetailsComponent implements OnInit, OnDestroy {
                         this.getPortalSettings();
                         this._router.navigate(['../'], { relativeTo: this._activatedRoute, });
                         this._changeDetectorRef.markForCheck();
-                        this.btnDisabled = true;
+                        this.btnDisabled = false;
                     },
                     (error) => {
                         this._utilService.onError(error.error.message);
@@ -164,7 +179,7 @@ export class portalDetailsComponent implements OnInit, OnDestroy {
                     }
                 );
         } else {
-            this._portalService.addPortal(this.portalFormGroup.value).subscribe(
+            this._portalService.addPortal(formData).subscribe(
                 () => {
                     this._utilService.onSuccess(
                         'portal has been added successfully.');
@@ -172,7 +187,7 @@ export class portalDetailsComponent implements OnInit, OnDestroy {
                     this.getPortalSettings();
                     this._router.navigate(['../'], { relativeTo: this._activatedRoute, });
                     this._changeDetectorRef.markForCheck();
-                    this.btnDisabled = true;
+                    this.btnDisabled = false;
                 },
                 (error) => {
                     this._utilService.onError(error.error.message);
@@ -200,5 +215,38 @@ export class portalDetailsComponent implements OnInit, OnDestroy {
             event.preventDefault(); // Prevent the default form submission behavior
             this.addUpdatePortal();
         }
+    }
+
+    // Dynamic Fields Methods
+    get dynamicFieldsArray(): FormArray {
+        return this.portalFormGroup.get('dynamic_fields') as FormArray;
+    }
+
+    addDynamicField(name: string = '', value: string = '', type: string = 'text'): void {
+        const fieldGroup = new FormGroup({
+            name: new FormControl(name, Validators.required),
+            value: new FormControl(value, Validators.required),
+            type: new FormControl(type, Validators.required)
+        });
+        this.dynamicFieldsArray.push(fieldGroup);
+    }
+
+    removeDynamicField(index: number): void {
+        this.dynamicFieldsArray.removeAt(index);
+    }
+
+    toggleDynamicFields(): void {
+        this.showDynamicFields = !this.showDynamicFields;
+        if (this.showDynamicFields && this.dynamicFieldsArray.length === 0) {
+            this.addDynamicField(); // Add one empty field by default
+        }
+    }
+
+    getDynamicFieldsData(): any[] {
+        return this.dynamicFieldsArray.value.map((field: any) => ({
+            name: field.name,
+            value: field.value,
+            type: field.type
+        }));
     }
 }
