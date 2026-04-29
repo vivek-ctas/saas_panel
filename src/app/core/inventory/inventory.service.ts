@@ -106,6 +106,12 @@ export class InventoryService {
             .pipe(catchError(err => throwError(err)));
     }
 
+    addProductManually(productData: any): Observable<any> {
+        return this._masterService
+            .post(`/feed/add-product-manually`, productData)
+            .pipe(catchError(err => throwError(err)));
+    }
+
     //add inventory
     addInventory(marketplaceId: string, formData: any): Observable<Inventory> {
         return this._masterService

@@ -106,11 +106,26 @@
                                 <span class="ml-2">Import File</span>
                             </button>
 
-                            <!-- Import Button -->
+                            <!-- Manual Add Button -->
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md 
+         hidden lg:inline-flex items-center justify-center h-9 px-3 transition" mat-flat-button
+                                (click)="OpenManualAddPopup(ManualAddTemplate)">
+                                <mat-icon svgIcon="heroicons_outline:plus" class="icon-size-4"></mat-icon>
+                                <span class="ml-2">Add Product</span>
+                            </button>
+
+                            <!-- Import Button (Mobile) -->
                             <button class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-md 
          lg:hidden w-9 h-9 flex items-center justify-center transition" mat-mini-fab
                                 (click)="OpenImportPopup(ImportFileTemplate)">
                                 <mat-icon svgIcon="heroicons_outline:arrow-up" class="icon-size-4"></mat-icon>
+                            </button>
+
+                            <!-- Manual Add Button (Mobile) -->
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white rounded-md 
+         lg:hidden w-9 h-9 flex items-center justify-center transition" mat-mini-fab
+                                (click)="OpenManualAddPopup(ManualAddTemplate)">
+                                <mat-icon svgIcon="heroicons_outline:plus" class="icon-size-4"></mat-icon>
                             </button>
 
                             <!-- Sample File Button -->
@@ -721,6 +736,167 @@
                 (click)="OpenMoveProductConfirmationPopup('Reject')">
                 <mat-icon class="text-white" aria-hidden="true">thumb_down</mat-icon>
                 <span>Reject Move</span>
+            </button>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #ManualAddTemplate>
+    <div class="flex flex-col -m-6 rounded-lg shadow-2xl min-w-160 max-w-300 md:max-w-280 bg-white">
+        <!-- Header -->
+        <div
+            class="flex flex-0 items-center justify-between h-14 pr-4 sm:pr-6 pl-6 sm:pl-8 bg-primary text-white border-b border-gray-200 dark:border-gray-700">
+            <div class="flex items-center gap-2">
+                <mat-icon class="icon-size-5" svgIcon="heroicons_outline:plus"></mat-icon>
+                <span class="text-lg font-semibold">Add Product Manually</span>
+            </div>
+            <button mat-icon-button (click)="closeDialog()" [tabIndex]="-1"
+                class="text-white hover:bg-white/10 transition-colors">
+                <mat-icon [svgIcon]="'heroicons_outline:x'"></mat-icon>
+            </button>
+        </div>
+
+        <!-- Form Section -->
+        <div class="p-6 max-h-96 overflow-y-auto">
+            <form [formGroup]="manualAddForm" class="space-y-4">
+                <!-- Basic Information -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Title -->
+                    <mat-form-field class="w-full">
+                        <mat-label>Product Title</mat-label>
+                        <input matInput formControlName="title" placeholder="Enter product title">
+                        <mat-error *ngIf="manualAddForm.get('title')?.hasError('required')">
+                            Product title is required
+                        </mat-error>
+                    </mat-form-field>
+
+                    <!-- Brand -->
+                    <mat-form-field class="w-full">
+                        <mat-label>Brand</mat-label>
+                        <input matInput formControlName="brand" placeholder="Enter brand name">
+                        <mat-error *ngIf="manualAddForm.get('brand')?.hasError('required')">
+                            Brand is required
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <!-- SKU and ASIN -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- SKU -->
+                    <mat-form-field class="w-full">
+                        <mat-label>SKU</mat-label>
+                        <input matInput formControlName="sku" placeholder="Enter SKU">
+                        <mat-error *ngIf="manualAddForm.get('sku')?.hasError('required')">
+                            SKU is required
+                        </mat-error>
+                    </mat-form-field>
+
+                    <!-- ASIN -->
+                    <mat-form-field class="w-full">
+                        <mat-label>ASIN</mat-label>
+                        <input matInput formControlName="asin" placeholder="Enter ASIN">
+                    </mat-form-field>
+                </div>
+
+                <!-- Description -->
+                <mat-form-field class="w-full">
+                    <mat-label>Description</mat-label>
+                    <textarea matInput formControlName="description" 
+                        placeholder="Enter product description" rows="3"></textarea>
+                    <mat-error *ngIf="manualAddForm.get('description')?.hasError('required')">
+                        Description is required
+                    </mat-error>
+                </mat-form-field>
+
+                <!-- Main Image URL -->
+                <mat-form-field class="w-full">
+                    <mat-label>Main Image URL</mat-label>
+                    <input matInput formControlName="main_image_url" 
+                        placeholder="https://example.com/image.jpg">
+                    <mat-error *ngIf="manualAddForm.get('main_image_url')?.hasError('pattern')">
+                        Please enter a valid URL
+                    </mat-error>
+                    <mat-hint>Enter a valid image URL (e.g., https://example.com/image.jpg)</mat-hint>
+                </mat-form-field>
+
+                <!-- Additional Images -->
+                <mat-form-field class="w-full">
+                    <mat-label>Additional Images</mat-label>
+                    <input matInput formControlName="images" 
+                        placeholder="https://example.com/image1.jpg, https://example.com/image2.jpg">
+                    <mat-hint>Separate multiple image URLs with commas</mat-hint>
+                </mat-form-field>
+
+                <!-- Bullet Points -->
+                <mat-form-field class="w-full">
+                    <mat-label>Bullet Points</mat-label>
+                    <textarea matInput formControlName="bullet_points" 
+                        placeholder="Feature 1 ||| Feature 2 ||| Feature 3" rows="3"></textarea>
+                    <mat-hint>Separate each bullet point with |||</mat-hint>
+                </mat-form-field>
+
+                <!-- EAN -->
+                <mat-form-field class="w-full">
+                    <mat-label>EAN</mat-label>
+                    <input matInput formControlName="ean" placeholder="Enter EAN">
+                </mat-form-field>
+
+                <!-- Country of Origin -->
+                <mat-form-field class="w-full">
+                    <mat-label>Country of Origin</mat-label>
+                    <mat-select formControlName="contry_of_origin">
+                        <mat-option value="">Select Country</mat-option>
+                        <mat-option value="IN">IN - India</mat-option>
+                        <mat-option value="US">US - United States</mat-option>
+                        <mat-option value="UK">UK - United Kingdom</mat-option>
+                        <mat-option value="CN">CN - China</mat-option>
+                        <mat-option value="DE">DE - Germany</mat-option>
+                        <mat-option value="JP">JP - Japan</mat-option>
+                        <mat-option value="FR">FR - France</mat-option>
+                        <mat-option value="IT">IT - Italy</mat-option>
+                        <mat-option value="CA">CA - Canada</mat-option>
+                        <mat-option value="AU">AU - Australia</mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <!-- Stock and Price -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Stock -->
+                    <mat-form-field class="w-full">
+                        <mat-label>Stock</mat-label>
+                        <input matInput type="number" formControlName="master_stock" 
+                            placeholder="0" min="0">
+                        <mat-error *ngIf="manualAddForm.get('master_stock')?.hasError('min')">
+                            Stock cannot be negative
+                        </mat-error>
+                    </mat-form-field>
+
+                    <!-- Price -->
+                    <mat-form-field class="w-full">
+                        <mat-label>Price</mat-label>
+                        <input matInput type="number" formControlName="master_price" 
+                            placeholder="0.00" min="0" step="0.01">
+                        <mat-error *ngIf="manualAddForm.get('master_price')?.hasError('min')">
+                            Price cannot be negative
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </form>
+        </div>
+
+        <!-- Action Buttons -->
+        <div
+            class="flex justify-end gap-3 p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+            <button mat-flat-button (click)="closeDialog()"
+                class="px-4 py-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 transition-colors">
+                Cancel
+            </button>
+            <button mat-flat-button
+                class="px-4 py-2 bg-primary text-white font-medium hover:bg-primary-600 transition-colors"
+                [disabled]="manualAddForm.invalid || isAddingProduct" (click)="addProductManually()">
+                <mat-icon class="icon-size-4 mr-1" svgIcon="heroicons_outline:check"></mat-icon>
+                <span *ngIf="!isAddingProduct">Add Product</span>
+                <span *ngIf="isAddingProduct">Adding...</span>
             </button>
         </div>
     </div>
