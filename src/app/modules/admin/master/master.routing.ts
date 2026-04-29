@@ -23,6 +23,14 @@ const routes: Routes = [
                     ),
             },
             {
+                path: 'seller-user',
+                // canActivate: [PermissionAuthGuard],
+                loadChildren: () =>
+                    import('./seller-user/seller-user.module').then(
+                        m => m.SellerUsersModule
+                    ),
+            },
+            {
                 path: 'master-catalog',
                 loadChildren: () =>
                     import('./master-catalog/master-catalog.module').then(

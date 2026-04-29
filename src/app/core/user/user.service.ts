@@ -402,5 +402,4 @@ export class UserService {
             environment.apiBaseUrl + '/users/seller-details/' + sellerId
         );
     }
-
 }
