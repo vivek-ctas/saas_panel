@@ -101,99 +101,136 @@
 						</div>
 					</div>
 
-					<ng-container *ngFor="let section of featurList | async; trackBy: trackByFn">
-						<div class="border-b border-gray-200 py-3">
+					<!-- Shop Selection Section -->
+					<div class="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+						<div class="mb-4">
+							<h3 class="text-lg font-semibold text-blue-900 dark:text-blue-100 mb-2">Shop Selection</h3>
+							<p class="text-sm text-blue-700 dark:text-blue-300">Select shops that should be included in this plan</p>
+						</div>
+						
+						<div class="grid gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+							<ng-container *ngIf="shopList && shopList.length > 0">
+								<ng-container *ngFor="let shop of shopList; let i = index">
+									<div class="flex items-center gap-2 p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600 transition-colors">
+										<input type="checkbox" 
+											   class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500" 
+											   [id]="'shop-' + shop._id"
+											   [checked]="isShopSelected(shop._id)"
+											   (change)="toggleShopSelection(shop._id, $event)">
+										<label [for]="'shop-' + shop._id" class="flex-1 cursor-pointer select-none">
+											<div class="font-medium text-gray-900 dark:text-white">{{ shop.portal_name | titlecase }}</div>
+											<div class="text-xs text-gray-500 dark:text-gray-400">ID: {{ shop.portal_number }}</div>
+											<div class="text-xs text-blue-600 dark:text-blue-400">
+												{{ getShopDynamicFields(shop._id).length }} custom fields
+											</div>
+										</label>
+									</div>
+								</ng-container>
+							</ng-container>
+							<ng-container *ngIf="!shopList || shopList.length === 0">
+								<div class="col-span-full text-center text-gray-500 dark:text-gray-400 py-4">
+									No shops available. Please create shops first.
+								</div>
+							</ng-container>
+						</div>
+						
+						<!-- Selected Shops with Custom Fields -->
+						<div class="mt-6" *ngIf="selectedShops.length > 0">
+							<h4 class="font-semibold text-gray-900 dark:text-white mb-3">Selected Shops & Custom Fields</h4>
+							<div class="space-y-4">
+								<ng-container *ngFor="let shopId of selectedShops">
+									<ng-container *ngFor="let shop of shopList">
+										<div *ngIf="shop._id === shopId" class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-white dark:bg-gray-800">
+											<div class="flex items-center justify-between mb-3">
+												<h5 class="font-medium text-gray-900 dark:text-white">{{ shop.portal_name | titlecase }}</h5>
+												<span class="text-xs text-gray-500 dark:text-gray-400">Shop ID: {{ shop.portal_number }}</span>
+											</div>
+											
+											<!-- Custom Fields for this Shop -->
+											<div class="space-y-2">
+												<ng-container *ngIf="getShopDynamicFields(shop._id).length > 0">
+													<ng-container *ngFor="let field of getShopDynamicFields(shop._id)">
+														<div class="flex items-center justify-between py-2 px-3 bg-gray-50 dark:bg-gray-700 rounded">
+															<div class="flex items-center gap-2">
+																<span class="w-2 h-2 rounded-full" 
+																	  [ngClass]="{
+																		'bg-blue-500': field.type === 'text',
+																		'bg-green-500': field.type === 'number',
+																		'bg-purple-500': field.type === 'email',
+																		'bg-orange-500': field.type === 'url',
+																		'bg-pink-500': field.type === 'date',
+																		'bg-gray-500': field.type === 'textarea'
+																	}"></span>
+																<span class="text-sm font-medium text-gray-700 dark:text-gray-300">
+																	{{ field.name | titlecase }}
+																</span>
+															</div>
+															<div class="flex items-center gap-2">
+																<span class="text-xs text-gray-500 dark:text-gray-400">({{ field.type }})</span>
+																<span class="text-xs text-gray-400 dark:text-gray-500">{{ field.value || 'No default value' }}</span>
+															</div>
+														</div>
+													</ng-container>
+												</ng-container>
+												<ng-container *ngIf="getShopDynamicFields(shop._id).length === 0">
+													<p class="text-sm text-gray-500 dark:text-gray-400 italic">No custom fields defined for this shop</p>
+												</ng-container>
+											</div>
+										</div>
+									</ng-container>
+								</ng-container>
+							</div>
+						</div>
+					</div>
+
+					<!-- Dynamic Shop Custom Fields Only -->
+					<ng-container *ngFor="let shop of shopList; trackBy: trackByShopFn">
+						<div class="border-b border-gray-200 py-3" *ngIf="getShopDynamicFields(shop._id).length > 0">
 							<div class="">
 								<div class="flex justify-start items-center permission-group mb-2">
 									<div class="flex items-center  border-gray-300">
-										<span class="font-bold text-lg">{{( section.name | titlecase )||'' }}</span>
+										<mat-icon class="icon-size-5 mr-2" [svgIcon]="'heroicons_outline:store'"></mat-icon>
+										<span class="font-bold text-lg">{{ shop.portal_name | titlecase }}</span>
 									</div>
 								</div>
 								<div>
-									<div class="grid gap-2 grid-cols-2 items-start justify-start"
-										>
+									<div class="grid gap-2 grid-cols-1 items-start justify-start">
 										<ng-container>
-											<div *ngFor="let feature of section.features"
-												class="flex  justify-start items-start py-1 font-semibold text-lg text-gray-600 gap-2 border-l-2 border-emerald-800 pl-3 mb-3" [ngClass]="{'flex-col':is_custom_plan}">
-
-												<!-- Feature Enable/Disable Checkbox -->
-												<div class="flex flex-row justify-center items-center min-w-1/3">
-													<mat-checkbox class="permission-feature flex-1 text-clip"
-														[checked]="isFeatureEnabled(feature._id)"
-														(change)="toggleFeature(feature._id, $event.checked, section._id)">
-														<span class="text-base">{{ feature?.name || '' }}</span>
-													</mat-checkbox>
-												</div>
-
-												<!-- Usage Input for Non-Custom Plans -->
-												<ng-container *ngIf="!is_custom_plan && isFeatureEnabled(feature._id)">
-													<div class=" -mt-px flex flex-row justify-start items-center w-auto">
-														<span class="text-md text-center flex-shrink-0 -mt-3">Usage
-															Limit:</span>
-														<mat-form-field class="mt-0.5 fuse-mat-dense  ml-3"
-															[floatLabel]="'always'">
-															<input matInput type="number"
-																[formControl]="usageLimitFormGroup.get(feature._id)"
-																placeholder="Usage limit" maxlength="50" />
-															<mat-error
-																*ngIf="usageLimitFormGroup.get(feature._id)?.hasError('required')">
-																Usage is required!
-															</mat-error>
-															<mat-error
-																*ngIf="usageLimitFormGroup.get(feature._id)?.hasError('min')">
-																Usage value must be greater than 0
-															</mat-error>
-														</mat-form-field>
-													</div>
-												</ng-container>
-
-												<!-- Custom Plan: Usage Limit Checkbox and Input -->
-												<ng-container *ngIf="is_custom_plan && isFeatureEnabled(feature._id)">
-													<div class="flex flex-row  mt-2 bg-gray-50  rounded-md w-full">
-														<!-- Usage Limit Checkbox -->
-														<div
-															class="flex flex-col justify-center items-start w-2/3 flex-1">
-															<mat-checkbox class="permission-feature  text-clip"
-																[checked]="hasUsageLimit(feature._id)"
-																(change)="toggleUsageLimit(feature._id, $event.checked)">
-																<span class="text-sm text-gray-700">Has usage
-																	limit?</span>
+											<div class="flex flex-col space-y-2">
+												<!-- Custom Fields with Checkboxes -->
+												<ng-container *ngFor="let field of getShopDynamicFields(shop._id)">
+													<div class="flex items-center py-2 px-3 bg-gray-50 dark:bg-gray-700 rounded border border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-600 transition-colors">
+														<!-- Custom Field Checkbox -->
+														<div class="flex items-center min-w-1/3">
+															<mat-checkbox class="permission-feature flex-1 text-clip"
+																[checked]="isCustomFieldEnabled(shop._id, field.name)"
+																(change)="toggleCustomField(shop._id, field.name, $event.checked)">
+																<span class="text-base font-medium">{{ field.name | titlecase }}</span>
 															</mat-checkbox>
-															<!-- Unlimited Usage Info -->
-															<div *ngIf="!hasUsageLimit(feature._id)"
-																class="text-xs text-green-600 mt-1 italic">
-																✓ Unlimited usage for this feature
+														</div>
+
+														<!-- Field Type and Value Display -->
+														<div class="flex items-center gap-3 ml-4">
+															<div class="flex items-center gap-2">
+																<span class="w-2 h-2 rounded-full" 
+																	  [ngClass]="{
+																		'bg-blue-500': field.type === 'text',
+																		'bg-green-500': field.type === 'number',
+																		'bg-purple-500': field.type === 'email',
+																		'bg-orange-500': field.type === 'url',
+																		'bg-pink-500': field.type === 'date',
+																		'bg-gray-500': field.type === 'textarea'
+																	}"></span>
+																<span class="text-xs text-gray-500 dark:text-gray-400">({{ field.type }})</span>
 															</div>
+															<span class="text-xs text-gray-400 dark:text-gray-500">{{ field.value || 'No default value' }}</span>
 														</div>
-
-														<!-- Usage Limit Input (shown only if checkbox is checked) -->
-														<div *ngIf="hasUsageLimit(feature._id)"
-															class="flex flex-row justify-start items-start flex-1 mt-2">
-															<span class="text-sm text-gray-600 flex-shrink-0 mt-2">Usage
-																Limit:</span>
-															<mat-form-field class="fuse-mat-dense flex-1 ml-3"
-																[floatLabel]="'always'">
-																<input matInput type="number"
-																	[formControl]="usageLimitFormGroup.get(feature._id)"
-																	placeholder="Set usage limit" maxlength="50"
-																	min="1" />
-																<mat-error
-																	*ngIf="usageLimitFormGroup.get(feature._id)?.hasError('required')">
-																	Usage limit is required!
-																</mat-error>
-																<mat-error
-																	*ngIf="usageLimitFormGroup.get(feature._id)?.hasError('min')">
-																	Usage limit must be greater than 0
-																</mat-error>
-															</mat-form-field>
-														</div>
-
-
 													</div>
 												</ng-container>
 											</div>
 										</ng-container>
-									</div>
+
+												</div>
 								</div>
 							</div>
 						</div>

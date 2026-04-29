@@ -15,6 +15,11 @@ export interface CreatePlan {
 		is_custom_plan:boolean;
 	}
 	permissions: SectionPermission[];
+	shopData?: {
+		selectedShops: string[];
+		shopDynamicFields: { [shopId: string]: any[] };
+		selectedCustomFields: { [shopId: string]: string[] };
+	};
 }
 export interface Feature {
 	_id: string; name: string; status?: number;

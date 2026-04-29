@@ -15,6 +15,7 @@ import { RoleService } from 'app/core/manage-role/role.service';
 import { NavigationService } from 'app/core/navigation/navigation.service';
 import { Pagination } from 'app/core/pagination/pagination.types';
 import { Constants } from 'app/shared/constants';
+import { PortalService } from 'app/core/portal/portal.service';
 import { Observable, Subject, debounceTime, map, merge, switchMap, takeUntil } from 'rxjs';
 
 @Component({
@@ -48,6 +49,9 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
   premisesUser: boolean = false;
   popupFeatureList: any = [];
   permissionGuard: any = {};
+  shopList: any[] = [];
+  selectedShop: string = '';
+  showShopFilter: boolean = false;
 
   constructor(
     private _changeDetectorRef: ChangeDetectorRef,
@@ -59,6 +63,7 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
     private _alertService: AlertService,
     private _navigationService: NavigationService,
     private _matDialog: MatDialog,
+    private _portalService: PortalService
   ) {
     if (this._navigationService.isSuperAdmin || this._navigationService.isPremisesUser) {
       this.isSuperAdmin = this._navigationService.isSuperAdmin;
@@ -100,6 +105,7 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.planSearchFromGroup = this._formBuilder.group({
       status: [''],
+      shop: ['']
     });
 
     this.togglePlanStatusConfirm = this._formBuilder.group({
@@ -246,15 +252,48 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
     this.popupFeatureList = [];
   }
 
+  loadShopList(): void {
+    this._portalService.portalNameList().subscribe((data) => {
+      if (data && data?.status && data.status === 200) {
+        this.shopList = data?.data || [];
+      }
+    });
+  }
+
   CategoryDialogOpen(featureList: any[]): void {
     this._matDialog.open(this.featurePopup);
-    this.popupFeatureList =
-      (featureList &&
-        Array.isArray(featureList) &&
-        featureList.map((e) => {
-          return { feature_name: e?.feature_name || null, limit: e?.limit || null };
-        })) ||
-      [];
+    
+    // Load shops with their dynamic fields
+    this._portalService.portalNameList().subscribe((shopData) => {
+      if (shopData && shopData?.status === 200 && shopData?.data) {
+        // Load detailed shop data with dynamic fields
+        this.loadShopsWithDynamicFields(shopData.data);
+      }
+    });
+  }
+
+  toggleShopFilter(): void {
+    this.showShopFilter = !this.showShopFilter;
+  }
+
+  refresh(): void {
+    this.searchInputControl.setValue('');
+    this.planSearchFromGroup.get('status').setValue(3);
+    this.planSearchFromGroup.get('shop').setValue('');
+  }
+
+  loadShopsWithDynamicFields(shops: any[]): void {
+    // Load detailed shop data for each shop to get dynamic fields
+    const shopPromises = shops.map(shop => 
+      this._portalService.getPortalById(shop._id).toPromise()
+        .then((res: any) => res.data || { ...shop, dynamic_fields: [] })
+        .catch(err => ({ ...shop, dynamic_fields: [] }))
+    );
+
+    Promise.all(shopPromises).then(detailedShops => {
+      this.popupFeatureList = detailedShops;
+      this._changeDetectorRef.markForCheck();
+    });
   }
   addPlan(): void {
     this._router.navigate(['master/manage-plan/add']);
@@ -291,6 +330,25 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
       return Boolean(this.permissionGuard?.['add']);
     }
     return true;
+  }
+
+  isShopAssignedToPlan(planId: string, shopId: string): boolean {
+    // Check if the shop is assigned to this plan
+    // This would typically come from plan data or a mapping service
+    // For now, return false as placeholder
+    return false;
+  }
+
+  toggleShopAssignment(planId: string, shopId: string, event: any): void {
+    const isChecked = event.target.checked;
+    
+    // Update the plan-shop assignment
+    // This would typically call a service to update the assignment
+    console.log(`Toggle shop ${shopId} assignment for plan ${planId}: ${isChecked}`);
+    
+    // For now, just log the action
+    // In a real implementation, you would call a service to update the assignment
+    // this._planService.updateShopAssignment(planId, shopId, isChecked).subscribe(...)
   }
 
   deleteSelectedPlan(id: string): void {
@@ -360,14 +418,4 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
       }
     });
   }
-
-  trackByFn(index: number, item: any): any {
-    return item._id || index;
-  }
-
-  refresh() {
-    this.searchInputControl.setValue('');
-    this.planSearchFromGroup.get('status').setValue(3);
-  }
-
 }

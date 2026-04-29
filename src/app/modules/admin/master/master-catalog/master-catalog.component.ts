@@ -134,6 +134,9 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
     filterTagList: any[];
     getFileType = getFileType;
     imporsonatePageId: any;
+    // Manual Add Form Properties
+    manualAddForm: FormGroup;
+    isAddingProduct: boolean = false;
     private _unsubscribeAll: Subject<any> = new Subject<any>();
 
     constructor(
@@ -149,7 +152,23 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
         public gallery: Gallery,
         public lightbox: Lightbox,
         private _userSessionService: UserSessionsService
-    ) { }
+    ) { 
+        // Initialize manual add form
+        this.manualAddForm = this.unpublisfb.group({
+            title: ['', Validators.required],
+            brand: ['', Validators.required],
+            sku: ['', Validators.required],
+            asin: [''],
+            description: ['', Validators.required],
+            main_image_url: ['', Validators.pattern('https?://.+')],
+            images: [''],
+            bullet_points: [''],
+            ean: [''],
+            contry_of_origin: [''],
+            master_stock: [0, Validators.min(0)],
+            master_price: [0, Validators.min(0)]
+        });
+    }
     ngOnInit(): void {
         this.getTheActiveTagList();
         this.userInfo = this._userSessionService.getCurrentUser();
@@ -469,6 +488,69 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
         this.fileControl.reset();
         this._matDialogRef = this._matDialog.open(importFormTemplate, {
             hasBackdrop: true,
+        });
+    }
+
+    /**
+     * Open manual add product popup
+     */
+    OpenManualAddPopup(manualAddTemplate: TemplateRef<any>): any {
+        // Reset form
+        this.manualAddForm.reset();
+        this.isAddingProduct = false;
+        
+        this._matDialogRef = this._matDialog.open(manualAddTemplate, {
+            hasBackdrop: true,
+        });
+    }
+
+    /**
+     * Add product manually
+     */
+    addProductManually(): void {
+        if (this.manualAddForm.invalid) {
+            return;
+        }
+
+        this.isAddingProduct = true;
+
+        const formValue = this.manualAddForm.value;
+        
+        // Process the form data to match the expected format
+        const productData = {
+            title: formValue.title,
+            brand: formValue.brand,
+            sku: formValue.sku,
+            asin: formValue.asin,
+            description: formValue.description,
+            main_image_url: formValue.main_image_url,
+            images: formValue.images ? formValue.images.split(',').map((url: string) => url.trim()) : [],
+            bullet_points: formValue.bullet_points ? formValue.bullet_points.split('|||').map((point: string) => point.trim()) : [],
+            ean: formValue.ean,
+            contry_of_origin: formValue.contry_of_origin,
+            master_stock: formValue.master_stock || 0,
+            master_price: formValue.master_price || 0,
+            seller_id: this.userInfo.id,
+            import_from: 'manual'
+        };
+
+        // Call the service to add the product
+        this._inventoryService.addProductManually(productData).subscribe({
+            next: (response) => {
+                this.isAddingProduct = false;
+                this.closeDialog();
+                this.fetchInventoryBySeller(this.userInfo.id);
+                this._utilService.onSuccess('Product added successfully.');
+                this._changeDetectorRef.markForCheck();
+            },
+            error: (err) => {
+                this.isAddingProduct = false;
+                this._changeDetectorRef.markForCheck();
+                this._utilService.onError(
+                    err.error.message ||
+                    'Something went wrong while adding the product. Please try again.'
+                );
+            },
         });
     }
 
