@@ -15,10 +15,10 @@ export class NavigationService {
     isSuperAdmin: boolean = false;
     isPremisesUser: boolean = false;
     adminNavAllow = [
-        'seller', 'dashboard', 'shop', 'manage-seller', 'manage-user', 'admin-inventory', 'system-log', 'amazon-inventory', 'amazon.inventory', 'manage-role','manage-plan'
+        'seller', 'dashboard', 'shop', 'manage-seller', 'manage-user', 'admin-inventory', 'system-log', 'amazon-inventory', 'amazon.inventory', 'manage-role', 'manage-plan', 'manage-seller-user'
     ];
     userNavAllow = [
-        'dashboard', 'authorization-workflow', 'catalog', 'general-setting', 'amazon', 'amazon.inventory', 'tag-setting', 'system-log'
+        'dashboard', 'authorization-workflow','manage-seller-user', 'catalog', 'general-setting', 'amazon', 'amazon.inventory', 'tag-setting', 'system-log'
     ];
     sectionMap = {
         Sellers: ['dashboard', 'seller', 'manage-seller', 'system-log'],
@@ -81,7 +81,6 @@ export class NavigationService {
 
         if (this.isSuperAdmin || this.isPremisesUser) {
             const adminNavAllow = this.adminNavAllow;
-
             if (this.isPremisesUser && !this.isSuperAdmin) {
                 return this._roleService.getRoleById(currentUser?.role).pipe(
                     map((data: any): Navigation => {
