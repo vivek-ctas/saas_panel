@@ -259,41 +259,47 @@ export class SellersListComponent implements OnInit, OnDestroy {
     ngAfterViewInit(): void {
         // this.OpenAddProductPopup(this.addProductTemplate, 'add');
         this._paginators.changes.subscribe(() => {
-            if (this._sort && this._paginators.first) {
-                // Mark for check
-                this._changeDetectorRef.markForCheck();
-
-                // If the user changes the sort order...
-                this._sort.sortChange
-                    .pipe(takeUntil(this._unsubscribeAll))
-                    .subscribe(() => {
-                        // Reset back to the first page
-                        this._paginators.first.pageIndex = 0;
-                    });
-
-                // Get user if sort or page changes
-                merge(this._sort.sortChange, this._paginators.first.page)
-                    .pipe(
-                        switchMap(() => {
-                            this.isLoading = true;
-                            const page = this._paginators.first.pageIndex + 1;
-                            return this._userService.getUsers(
-                                page,
-                                this.pageLimit,
-                                this._sort.active,
-                                this._sort.direction,
-                                this.searchValue,
-                                this.tmpQry,
-                                this.countBasedFilter
-                            );
-                        }),
-                        map(() => {
-                            this.isLoading = false;
-                        })
-                    )
-                    .subscribe();
-            }
+            this.setupSortAndPagination();
         });
+        // Initial setup in case paginators are already available
+        this.setupSortAndPagination();
+    }
+
+    setupSortAndPagination(): void {
+        if (this._sort && this._paginators.first) {
+            // Mark for check
+            this._changeDetectorRef.markForCheck();
+
+            // If the user changes the sort order...
+            this._sort.sortChange
+                .pipe(takeUntil(this._unsubscribeAll))
+                .subscribe(() => {
+                    // Reset back to the first page
+                    this._paginators.first.pageIndex = 0;
+                });
+
+            // Get user if sort or page changes
+            merge(this._sort.sortChange, this._paginators.first.page)
+                .pipe(
+                    switchMap(() => {
+                        this.isLoading = true;
+                        const page = this._paginators.first.pageIndex + 1;
+                        return this._userService.getUsers(
+                            page,
+                            this.pageLimit,
+                            this._sort.active,
+                            this._sort.direction,
+                            this.searchValue,
+                            this.tmpQry,
+                            this.countBasedFilter
+                        );
+                    }),
+                    map(() => {
+                        this.isLoading = false;
+                    })
+                )
+                .subscribe();
+        }
     }
     getPortalList(): void {
         this._portalService.portalNameList().subscribe((data) => {
