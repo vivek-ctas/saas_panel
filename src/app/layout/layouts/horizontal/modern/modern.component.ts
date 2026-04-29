@@ -8,9 +8,14 @@ import {
 } from '@fuse/components/navigation';
 import { Navigation } from 'app/core/navigation/navigation.types';
 import { NavigationService } from 'app/core/navigation/navigation.service';
+import { User } from 'app/core/user/user.types';
+import { UserService } from 'app/core/user/user.service';
 import { AlertService } from 'app/core/alert/alert.service';
+import { environment } from 'environments/environment';
 import { AmazonService } from 'app/core/amazon/amazon.service';
 import { Constants } from 'app/shared/constants';
+import { UserSessionsService } from 'app/core/session/user-sessions.service';
+import { ClassyService } from '../../vertical/classy/classy.service';
 
 @Component({
     selector: 'modern-layout',
@@ -21,24 +26,34 @@ import { Constants } from 'app/shared/constants';
 export class ModernLayoutComponent implements OnInit, OnDestroy {
     isScreenSmall: boolean;
     navigation: Navigation;
+    userNavigation: Navigation;
+    user: User;
+    sellerDetails: User;
     alertMessage: string;
+    imgPath = environment.uploadPath;
+    filteredNavigation: Navigation;
+    filteredUserNavigation: Navigation;
+    searchTerm: string = '';
+    noResults: boolean = false;
     allMarketplaces = Constants.amazonMarketplaces;
     storeDetails: any;
     selectedMarketplace: any;
     currentUrl: string = '';
+    showDropdown: boolean = false;
     private _unsubscribeAll: Subject<any> = new Subject<any>();
-
     /**
      * Constructor
      */
     constructor(
-        private _activatedRoute: ActivatedRoute,
-        private _router: Router,
         private _alertService: AlertService,
         private _navigationService: NavigationService,
+        private _userService: UserService,
+        private _amazonService: AmazonService,
+        private router: Router,
         private _fuseMediaWatcherService: FuseMediaWatcherService,
         private _fuseNavigationService: FuseNavigationService,
-        private _amazonService: AmazonService
+        private _classyService: ClassyService,
+        private _userSessionService: UserSessionsService
     ) { }
 
     // -----------------------------------------------------------------------------------------------------
@@ -60,9 +75,8 @@ export class ModernLayoutComponent implements OnInit, OnDestroy {
      * On init
      */
     ngOnInit(): void {
-        this._router.events.subscribe(() => {
-            this.currentUrl = this._router.url;
-            console.log('Current URL:', this.currentUrl);
+        this.router.events.subscribe(() => {
+            this.currentUrl = this.router.url; // Gets the full URL
         });
 
         // Subscribe to navigation data
@@ -70,16 +84,28 @@ export class ModernLayoutComponent implements OnInit, OnDestroy {
             .pipe(takeUntil(this._unsubscribeAll))
             .subscribe((navigation: Navigation) => {
                 this.navigation = navigation;
+                this.filteredNavigation = navigation;
             });
+        // this._navigationService.userNavigation$
+        //     .pipe(takeUntil(this._unsubscribeAll))
+        //     .subscribe((navigation: Navigation) => {
+        //         this.userNavigation = navigation;
+        //         this.filteredUserNavigation = navigation;
+        //     });
 
-        this._amazonService.marketplace$.subscribe((r) => {
-            if (r && r.length) {
-                this.storeDetails[0].marketplace_ids = r.map(
-                    m => m.marketplace_name
-                );
-            }
-        });
-        this.getSellerMarketplacesById();
+
+
+        // Subscribe to the user service
+        this._userService.user$
+            .pipe(takeUntil(this._unsubscribeAll))
+            .subscribe((user: User) => {
+                this.user = user;
+                this._userSessionService.currentSellerId$.subscribe((data) => {
+                    if (data) {
+                        this.user = this._userSessionService.getCurrentUser();
+                    }
+                });
+            });
 
         this._alertService.message$
             .pipe(takeUntil(this._unsubscribeAll))
@@ -94,6 +120,18 @@ export class ModernLayoutComponent implements OnInit, OnDestroy {
                 // Check if the screen is small
                 this.isScreenSmall = !matchingAliases.includes('md');
             });
+
+        this._amazonService.marketplace$.subscribe((r) => {
+            if (r && r.length) {
+                this.storeDetails[0].marketplace_ids = r.map(
+                    m => m.marketplace_name
+                );
+            }
+        });
+        this.getSellerMarketplacesById();
+        this._classyService.user$.subscribe(() => {
+            this.getSellerMarketplacesById();
+        });
     }
 
     getMarketplaces(marketplaceIds: string[]): any {
@@ -106,30 +144,6 @@ export class ModernLayoutComponent implements OnInit, OnDestroy {
         this._amazonService.setSelectedMarketplace(selectedMarketplaceId);
     }
 
-    getSellerMarketplacesById(): any {
-        this._amazonService
-            .getMarketplaceBaseOnSeller()
-            .subscribe((data: any) => {
-                console.log('Marketplace API response:', data);
-                if (data.status === 200) {
-                    if (data.data.length > 0) {
-                        this.storeDetails = data.data;
-                        console.log('Store details loaded:', this.storeDetails);
-                        this.selectedMarketplace =
-                            localStorage.getItem('selectedMarketplaceId') ||
-                            this.storeDetails[0].marketplace_ids[0];
-                        this._amazonService.setSelectedMarketplace(
-                            this.selectedMarketplace
-                        );
-                    } else {
-                        console.log('No store data found');
-                    }
-                }
-            }, (error) => {
-                console.error('Marketplace API error:', error);
-            });
-    }
-
     /**
      * On destroy
      */
@@ -137,6 +151,52 @@ export class ModernLayoutComponent implements OnInit, OnDestroy {
         // Unsubscribe from all subscriptions
         this._unsubscribeAll.next(null);
         this._unsubscribeAll.complete();
+    }
+
+    /**
+     * Filters the navigation based on the search term
+     */
+    filterNavigation(): void {
+        const trimmedSearchTerm = this.searchTerm?.trim();
+
+        if (!trimmedSearchTerm) {
+            this.filteredNavigation = this.navigation;
+            this.noResults = false;
+            return;
+        }
+
+        const filterItems = (items: any[]): any[] =>
+            items
+                .map((item) => {
+                    const matchesTitle = item.title
+                        .toLowerCase()
+                        .includes(trimmedSearchTerm.toLowerCase());
+                    const filteredChildren = item.children
+                        ? filterItems(item.children)
+                        : [];
+                    if (matchesTitle || filteredChildren.length > 0) {
+                        return {
+                            ...item,
+                            children: filteredChildren, // Keep only matching children
+                        };
+                    }
+                    return null; // Exclude items that don't match and have no matching children
+                })
+                .filter(Boolean); // Remove null values
+        this.filteredNavigation = {
+            ...this.navigation,
+            compact: filterItems(this.navigation.compact),
+            default: filterItems(this.navigation.default),
+            futuristic: filterItems(this.navigation.futuristic),
+            horizontal: filterItems(this.navigation.horizontal),
+        };
+
+        // Check if all sections have no results
+        this.noResults =
+            this.filteredNavigation.compact.length === 0 &&
+            this.filteredNavigation.default.length === 0 &&
+            this.filteredNavigation.futuristic.length === 0 &&
+            this.filteredNavigation.horizontal.length === 0;
     }
 
     // -----------------------------------------------------------------------------------------------------
@@ -160,4 +220,30 @@ export class ModernLayoutComponent implements OnInit, OnDestroy {
             navigation.toggle();
         }
     }
+
+    // Method to clear the search input
+    clearSearch(): void {
+        this.searchTerm = '';
+        this.filterNavigation();
+        this.noResults = false;
+    }
+
+    getSellerMarketplacesById(): any {
+        this._amazonService
+            .getMarketplaceBaseOnSeller()
+            .subscribe((data: any) => {
+                if (data.status === 200) {
+                    if (data.data.length > 0) {
+                        this.storeDetails = data.data;
+                        this.selectedMarketplace =
+                            localStorage.getItem('selectedMarketplaceId') ||
+                            this.storeDetails[0].marketplace_ids[0];
+                        this._amazonService.setSelectedMarketplace(
+                            this.selectedMarketplace
+                        );
+                    }
+                }
+            });
+    }
+
 }
