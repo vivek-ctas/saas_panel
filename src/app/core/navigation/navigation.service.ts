@@ -15,7 +15,7 @@ export class NavigationService {
     isSuperAdmin: boolean = false;
     isPremisesUser: boolean = false;
     adminNavAllow = [
-        'seller', 'dashboard', 'shop', 'manage-seller', 'manage-user', 'admin-inventory', 'system-log', 'amazon-inventory', 'amazon.inventory', 'manage-role', 'manage-plan', 'manage-seller-user', 'manage-seller-role',
+        'seller', 'dashboard', 'shop', 'manage-seller', 'manage-user', 'admin-inventory', 'system-log', 'amazon-inventory', 'amazon.inventory', 'manage-role', 'manage-plan',
     ];
     userNavAllow = [
         'dashboard', 'authorization-workflow', 'manage-seller-user', 'manage-seller-role', 'catalog', 'general-setting', 'amazon', 'amazon.inventory', 'tag-setting', 'system-log'
@@ -25,7 +25,7 @@ export class NavigationService {
         Portal: ['dashboard', 'shop', 'system-log'],
         User: ['dashboard', 'manage-user', 'system-log'],
         Role: ['dashboard', 'manage-role', 'system-log'],
-        SellerRole: ['dashboard', 'manage-seller-role', 'system-log'],
+        // SellerRole: ['dashboard', 'manage-seller-role', 'system-log'],
         Plan: ['dashboard', 'manage-plan', 'system-log'],
     };
     private _navigation: ReplaySubject<Navigation> = new ReplaySubject<Navigation>(1);
