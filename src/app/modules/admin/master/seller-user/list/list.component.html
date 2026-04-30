@@ -3,7 +3,7 @@
         [opened]="false" [position]="'end'" [disableClose]="true" #matDrawer>
         <router-outlet></router-outlet>
     </mat-drawer>
-    <mat-drawer-content class="flex flex-col">
+    <mat-drawer-content class="flex flex-col bg-white dark:bg-gray-800">
         <div class="flex flex-col flex-auto overflow-hidden">
             <!-- Header -->
             <div
@@ -38,102 +38,113 @@
             </div>
 
             <!-- Sellers list -->
-            <div class="relative -mt-2">
-                <div class="divide-y-2">
-                    <div class="py-1 px-4 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 dark:border-gray-700"
-                        [ngClass]="{'seller-no-update-control':!canUpdate ,'seller-grid':canUpdate}" matSort
-                        matSortDisableClear>
-                        <ng-container *ngFor="let header of headers;let i =index">
-                            <ng-container *ngIf="header?.sortBy;else noHeader">
-                                <div class="font-medium leading-5 truncate" [mat-sort-header]="
-                                    header.sortBy
-                                ">{{header.key}}</div>
+            <div class="relative -mt-2 seller-list-table bg-white dark:bg-gray-800">
+                <div class="seller-list-scroll">
+                    <div
+                        class="divide-y divide-gray-200 dark:divide-gray-700 bg-white dark:bg-gray-800 seller-list-content">
+                        <div class="py-1 px-4 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 dark:border-gray-700 seller-list-header"
+                            [ngClass]="{'seller-no-update-control':!canUpdate ,'seller-grid':canUpdate}" matSort
+                            matSortDisableClear>
+                            <ng-container *ngFor="let header of headers;let i =index">
+                                <ng-container *ngIf="header?.sortBy;else noHeader">
+                                    <div class="font-medium leading-5 truncate" [mat-sort-header]="
+                                        header.sortBy
+                                    ">{{header.key}}</div>
+                                </ng-container>
+                                <ng-template #noHeader>
+                                    <div class="font-medium leading-5 truncate">{{header.key}}</div>
+                                </ng-template>
                             </ng-container>
-                            <ng-template #noHeader>
-                                <div class="font-medium leading-5 truncate">{{header.key}}</div>
-                            </ng-template>
+                        </div>
+                        <ng-container *ngIf="sellerFormInput | async as sellers">
+                            <ng-container *ngIf="sellers.length; else nosellers">
+                                <ng-container *ngFor="let contact of sellers; let i = index; trackBy: trackByFn">
+                                    <div class="seller-list-row bg-white border-b dark:bg-gray-800" [ngClass]="{
+                                        'hover:bg-primary/5 dark:hover:bg-primary/10': !selectedSeller || selectedSeller._id !== contact._id,
+                                                'bg-primary/10 dark:bg-primary/20': selectedSeller && selectedSeller._id === contact._id,
+                                                'seller-no-update-control':!canUpdate ,
+                                                
+                                                'seller-grid':canUpdate}">
+                                        <div class="z-20 flex items-center ">
+                                            <div
+                                                class="flex flex-0 items-center justify-center w-8 h-8 rounded-full overflow-hidden">
+                                                <ng-container *ngIf="contact.avatar; else noImage">
+                                                    <img class="object-cover w-full h-full"
+                                                        [src]="imgPath + contact.avatar" alt="User avatar" />
+                                                </ng-container>
+
+                                                <ng-template #noImage>
+                                                    <ng-container *ngIf="contact.profileImgUrl; else initialsAvatar">
+                                                        <img class="object-cover w-full h-full"
+                                                            [src]="contact.profileImgUrl" alt="User avatar" />
+                                                    </ng-container>
+                                                    <ng-template #initialsAvatar>
+                                                        <div
+                                                            class="seller-avatar-placeholder w-full h-full flex items-center justify-center rounded-full bg-primary text-white text-xs font-bold uppercase">
+                                                            {{ getInitials(contact.first_name, contact.last_name) }}
+                                                        </div>
+                                                    </ng-template>
+                                                </ng-template>
+                                            </div>
+                                            <div class="min-w-0 ml-4 cursor-pointer truncate"
+                                                [routerLink]="['./', contact._id]">
+                                                <div class="font-medium leading-5 truncate">{{contact.first_name+'
+                                                    '+contact.last_name }}</div>
+
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center ">
+                                            <span class="!max-w-[80%] truncate">{{contact?.email ||''}}
+                                            </span>
+                                            <button [cdkCopyToClipboard]="
+                                                contact?.email||''
+                                            " *ngIf="contact?.email">
+                                                <mat-icon svgIcon="mat_outline:content_copy"
+                                                    class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors">
+                                                </mat-icon>
+                                            </button>
+                                        </div>
+                                        <div
+                                            class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center space-x-1">
+                                            <span class="!max-w-[80%] truncate">{{contact?.contact_no ||''}}
+                                            </span>
+                                            <button [cdkCopyToClipboard]="
+                                                contact?.contact_no||''
+                                            " *ngIf="contact?.contact_no">
+                                                <mat-icon svgIcon="mat_outline:content_copy"
+                                                    class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors">
+                                                </mat-icon>
+                                            </button>
+                                        </div>
+                                        <div class="flex justify-start items-center">
+                                            <span *ngIf="contact?.role"
+                                                class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
+                                                {{contact.role}}
+                                            </span>
+                                            <span *ngIf="!contact?.role" class="text-sm text-gray-400">-</span>
+                                        </div>
+
+
+                                        <div class="flex justify-start items-center gap-3" *ngIf="canUpdate">
+                                            <div class="flex justify-start items-center gap-5">
+                                                <mat-slide-toggle class="mt-2 sm:mt-0 sm:ml-auto" [color]="'primary'"
+                                                    [checked]="getStatus(contact.status)"
+                                                    (change)="toggleSellerStatus(contact, $event)">
+                                                </mat-slide-toggle>
+                                            </div>
+                                            <button *ngIf="canDelete" mat-icon-button
+                                                class="text-red-400 hover:text-red-500 hover:bg-red-50 transition-all"
+                                                (click)="deleteSellerUser(contact._id)" matTooltip="Delete user">
+                                                <mat-icon class="icon-size-5 text-red-400 hover:text-red-500"
+                                                    [svgIcon]="'heroicons_outline:trash'"></mat-icon>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </ng-container>
                         </ng-container>
                     </div>
-                    <ng-container *ngIf="sellerFormInput | async as sellers">
-                        <ng-container *ngIf="sellers.length; else nosellers">
-                            <ng-container *ngFor="let contact of sellers; let i = index; trackBy: trackByFn">
-                                <div class="bg-white dark:bg-gray-800" [ngClass]="{
-                                    'hover:bg-primary/5 dark:hover:bg-primary/10': !selectedSeller || selectedSeller._id !== contact._id,
-                                            'bg-primary/10 dark:bg-primary/20': selectedSeller && selectedSeller._id === contact._id,
-                                            'seller-no-update-control':!canUpdate ,
-                                            
-                                            'seller-grid':canUpdate}">
-                                    <div class="z-20 flex items-center py-1 ">
-                                        <div
-                                            class="flex flex-0 items-center justify-center w-8 h-8 rounded-full overflow-hidden">
-                                            <ng-container *ngIf="contact.avatar; else noImage">
-                                                <img class="object-cover w-full h-full" [src]="imgPath + contact.avatar"
-                                                    alt="User avatar" />
-                                            </ng-container>
-
-                                            <ng-template #noImage>
-                                                <img class="object-cover w-full h-full" [src]="contact.profileImgUrl"
-                                                    alt="User avatar" />
-                                            </ng-template>
-                                        </div>
-                                        <div class="min-w-0 ml-4 cursor-pointer truncate"
-                                            [routerLink]="['./', contact._id]">
-                                            <div class="font-medium leading-5 truncate">{{contact.first_name+'
-                                                '+contact.last_name }}</div>
-
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center ">
-                                        <span class="!max-w-[80%] truncate">{{contact?.email ||''}}
-                                        </span>
-                                        <button [cdkCopyToClipboard]="
-                                            contact?.email||''
-                                        " *ngIf="contact?.email">
-                                            <mat-icon svgIcon="mat_outline:content_copy"
-                                                class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors">
-                                            </mat-icon>
-                                        </button>
-                                    </div>
-                                    <div
-                                        class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center space-x-1">
-                                        <span class="!max-w-[80%] truncate">{{contact?.contact_no ||''}}
-                                        </span>
-                                        <button [cdkCopyToClipboard]="
-                                            contact?.contact_no||''
-                                        " *ngIf="contact?.contact_no">
-                                            <mat-icon svgIcon="mat_outline:content_copy"
-                                                class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors">
-                                            </mat-icon>
-                                        </button>
-                                    </div>
-                                    <div class="flex justify-start items-center">
-                                        <span *ngIf="contact?.role"
-                                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
-                                            {{contact.role}}
-                                        </span>
-                                        <span *ngIf="!contact?.role" class="text-sm text-gray-400">-</span>
-                                    </div>
-
-
-                                    <div class="flex justify-start items-center gap-3" *ngIf="canUpdate">
-                                        <div class="flex justify-start items-center gap-5">
-                                            <mat-slide-toggle class="mt-2 sm:mt-0 sm:ml-auto" [color]="'primary'"
-                                                [checked]="getStatus(contact.status)"
-                                                (change)="toggleSellerStatus(contact, $event)">
-                                            </mat-slide-toggle>
-                                        </div>
-                                        <button *ngIf="canDelete" mat-icon-button
-                                            class="text-red-400 hover:text-red-500 hover:bg-red-50 transition-all"
-                                            (click)="deleteSellerUser(contact._id)" matTooltip="Delete user">
-                                            <mat-icon class="icon-size-5 text-red-400 hover:text-red-500"
-                                                [svgIcon]="'heroicons_outline:trash'"></mat-icon>
-                                        </button>
-                                    </div>
-                                </div>
-                            </ng-container>
-                        </ng-container>
-                    </ng-container>
                 </div>
 
                 <!-- No sellers -->
@@ -154,7 +165,7 @@
                 <ng-container *ngIf="sellers.length">
                     <div class="overflow-auto">
                         <div
-                            class="sm:absolute sm:inset-x-0 sm:bottom-0 flex flex-col sm:flex-row justify-between border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent">
+                            class="sm:absolute sm:inset-x-0 sm:bottom-0 flex flex-col sm:flex-row justify-between border-b sm:border-t sm:border-b-0 z-10 bg-white dark:bg-gray-800">
                             <div class="flex flex-wrap sm:pr-3 sm:pl-2 items-center font-semibold text-secondary">
                                 <mat-paginator [ngClass]="{
                                     'pointer-events-none': isLoading

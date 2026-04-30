@@ -23,3 +23,27 @@
     gap: 1rem;
     align-items: center;
 }
+
+.seller-list-table {
+    background-color: #fff;
+    min-height: 0;
+}
+
+.seller-list-header {
+    background-color: #f3f4f6;
+}
+
+.seller-list-row {
+    background-color: #fff;
+}
+
+.seller-list-scroll {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 260px);
+}
+
+.seller-list-content {
+    min-width: max-content;
+}

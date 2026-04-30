@@ -26,6 +26,13 @@ export const defaultNavigation: FuseNavigationItem[] = [
         link: '/master/seller-user',
     },
     {
+        id: 'manage-seller-role',
+        title: 'Seller Roles',
+        type: 'basic',
+        icon: 'heroicons_solid:shield-check',
+        link: '/master/seller-role',
+    },
+    {
         id: 'authorization-workflow',
         title: 'Authorization Workflow',
         // subtitle: 'Amz auto-authorization',
