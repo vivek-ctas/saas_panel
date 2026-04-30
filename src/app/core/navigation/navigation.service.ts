@@ -130,7 +130,136 @@ export class NavigationService {
                 );
             }
             else {
-                this.navigationItems = this._defaultNavigation.filter(ele => adminNavAllow.includes(ele.id));
+                // For SuperAdmin, also get role data from database
+                if (currentUser?.role) {
+                    return this._roleService.getRoleById(currentUser.role).pipe(
+                        map((data: any): Navigation => {
+                            if (data.status === 200) {
+                                this.roleData.next(data.data);
+                                const navgationSet = new Set();
+
+                                if (Array.isArray(data.data?.permissions)) {
+                                    data.data.permissions.forEach((item) => {
+                                        Array.isArray(this.sectionMap?.[item.section_name]) && this.sectionMap[item.section_name].forEach(e => navgationSet.add(e));
+                                    });
+                                }
+
+                                const adminNavAllow = [...navgationSet];
+                                this.navigationItems = this._defaultNavigation.filter(ele => adminNavAllow.includes(ele.id));
+
+                                const compact = cloneDeep(this._compactNavigation).filter((compactNavItem) => {
+                                    compactNavItem['type'] = compactNavItem.children ? 'aside' : 'basic';
+                                    let match = false;
+                                    this._defaultNavigation.forEach((defaultNavItem) => {
+                                        if (defaultNavItem.id === compactNavItem.id) {
+                                            compactNavItem.children = cloneDeep(defaultNavItem.children);
+                                            match = true;
+                                        }
+                                    });
+                                    return match;
+                                });
+
+                                const navigationItem: Navigation = {
+                                    compact,
+                                    default: cloneDeep(this.navigationItems),
+                                    futuristic: cloneDeep(this.navigationItems),
+                                    horizontal: cloneDeep(this.navigationItems),
+                                };
+                                this._navigation.next(navigationItem);
+                                return navigationItem;
+                            }
+
+                            return {
+                                compact: [],
+                                default: [],
+                                futuristic: [],
+                                horizontal: [],
+                            };
+                        })
+                    );
+                } else {
+                    // SuperAdmin with no role - set empty permissions
+                    this.roleData.next({ _id: 'super-admin', name: 'Super Admin', permissions: [] });
+
+                    this.navigationItems = this._defaultNavigation.filter(ele => adminNavAllow.includes(ele.id));
+                    const compact = this.buildCompactNavigation();
+
+                    const navigationItem: Navigation = {
+                        compact,
+                        default: cloneDeep(this.navigationItems),
+                        futuristic: cloneDeep(this.navigationItems),
+                        horizontal: cloneDeep(this.navigationItems),
+                    };
+
+                    this._navigation.next(navigationItem);
+                    return of(navigationItem);
+                }
+            }
+        } else {
+            // For normal users, also get role data from database if role exists
+            if (currentUser?.role) {
+                return this._roleService.getRoleById(currentUser.role).pipe(
+                    map((data: any): Navigation => {
+                        if (data.status === 200) {
+                            this.roleData.next(data.data);
+                        } else {
+                            // Set empty permissions if role not found
+                            this.roleData.next({ _id: currentUser.role, name: 'User', permissions: [] });
+                        }
+
+                        this.navigationItems = this._defaultNavigation.filter(ele => this.userNavAllow.includes(ele.id)).map((item) => {
+                            if (!isImpersonate) { return item; }
+
+                            const userId = currentUser?.id || '';
+                            const newItem = { ...item };
+
+                            if (newItem.link) { newItem.link = `/${userId}${newItem.link}`; }
+                            if (newItem.id) { newItem.id += `/${userId}`; }
+                            if (newItem.children?.length) {
+                                newItem.children = newItem.children.map(child => ({
+                                    ...child,
+                                    link: `/${userId}${child.link}`
+                                }));
+                            }
+
+                            return newItem;
+                        }).filter(Boolean);
+
+                        const compact = this.buildCompactNavigation();
+
+                        const navigationItem: Navigation = {
+                            compact,
+                            default: cloneDeep(this.navigationItems),
+                            futuristic: cloneDeep(this.navigationItems),
+                            horizontal: cloneDeep(this.navigationItems),
+                        };
+
+                        this._navigation.next(navigationItem);
+                        return navigationItem;
+                    })
+                );
+            } else {
+                // Normal user with no role - set empty permissions
+                this.roleData.next({ _id: 'normal-user', name: 'User', permissions: [] });
+
+                this.navigationItems = this._defaultNavigation.filter(ele => this.userNavAllow.includes(ele.id)).map((item) => {
+                    if (!isImpersonate) { return item; }
+
+                    const userId = currentUser?.id || '';
+                    const newItem = { ...item };
+
+                    if (newItem.link) { newItem.link = `/${userId}${newItem.link}`; }
+                    if (newItem.id) { newItem.id += `/${userId}`; }
+                    if (newItem.children?.length) {
+                        newItem.children = newItem.children.map(child => ({
+                            ...child,
+                            link: `/${userId}${child.link}`
+                        }));
+                    }
+
+                    return newItem;
+                }).filter(Boolean);
+
                 const compact = this.buildCompactNavigation();
 
                 const navigationItem: Navigation = {
@@ -143,36 +272,6 @@ export class NavigationService {
                 this._navigation.next(navigationItem);
                 return of(navigationItem);
             }
-        } else {
-            this.navigationItems = this._defaultNavigation.filter(ele => this.userNavAllow.includes(ele.id)).map((item) => {
-                if (!isImpersonate) { return item; }
-
-                const userId = currentUser?.id || '';
-                const newItem = { ...item };
-
-                if (newItem.link) { newItem.link = `/${userId}${newItem.link}`; }
-                if (newItem.id) { newItem.id += `/${userId}`; }
-                if (newItem.children?.length) {
-                    newItem.children = newItem.children.map(child => ({
-                        ...child,
-                        link: `/${userId}${child.link}`
-                    }));
-                }
-
-                return newItem;
-            }).filter(Boolean);
-
-            const compact = this.buildCompactNavigation();
-
-            const navigationItem: Navigation = {
-                compact,
-                default: cloneDeep(this.navigationItems),
-                futuristic: cloneDeep(this.navigationItems),
-                horizontal: cloneDeep(this.navigationItems),
-            };
-
-            this._navigation.next(navigationItem);
-            return of(navigationItem);
         }
     }
 
