@@ -11,9 +11,10 @@ import { SellerUserListComponent } from '../list/list.component';
 import { User } from 'app/core/user/user.types';
 import { PasswordValidation } from 'app/core/helpers/password-validator';
 import { environment } from 'environments/environment';
-import { RoleService } from 'app/core/manage-role/role.service';
 import { UserSessionsService } from 'app/core/session/user-sessions.service';
 import { SellerUserService } from 'app/core/user/seller-user.service';
+import { UserService } from 'app/core/user/user.service';
+import { SellerRoleService } from 'app/core/seller-role/seller-role.service';
 
 
 @Component({
@@ -23,6 +24,7 @@ import { SellerUserService } from 'app/core/user/seller-user.service';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SellerUserDetailsComponent implements OnInit, OnDestroy {
+    @ViewChild('avatarFileInput') avatarFileInput: ElementRef<HTMLInputElement>;
     editMode: boolean = false;
     tagsEditMode: boolean = false;
     sellerForm: FormGroup;
@@ -35,6 +37,7 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
     isAdd: boolean = false;
     userId: any;
     rolesList: any[] = [];
+    selectedAvatar: string = '';
     private _unsubscribeAll: Subject<any> = new Subject<any>();
     private _tagsPanelOverlayRef: OverlayRef;
 
@@ -49,9 +52,10 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
         private _utilService: FuseUtilsService,
         private _router: Router,
         private _formBuilder: FormBuilder,
-        private _roleService: RoleService,
         private _confirmationService: FuseConfirmationService,
-        private _userSessionService: UserSessionsService
+        private _userSessionService: UserSessionsService,
+        private _userService: UserService,
+        private _sellerRoleService: SellerRoleService
     ) {
     }
 
@@ -93,6 +97,7 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
                 this._sellerUserListComponent.matDrawer.open();
                 // Get the contact
                 this.seller = contact;
+                this.selectedAvatar = contact?.profileImgUrl || (contact?.avatar ? this.imgPath + contact.avatar : '');
 
                 // Toggle the edit mode off
                 this.toggleEditMode(false);
@@ -139,7 +144,7 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
      * Get all roles
      */
     getAllRoles(): void {
-        this._roleService.getRoles(1, 100, 'role_name', 'asc').subscribe({
+        this._sellerRoleService.getAllRoles().subscribe({
             next: (response) => {
                 this.rolesList = response.data || [];
                 this._changeDetectorRef.markForCheck();
@@ -175,6 +180,7 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
             avatar: data.avatar,
             status: this.normalizeStatus(data.status)
         });
+        this.selectedAvatar = data.profileImgUrl || (data.avatar ? this.imgPath + data.avatar : '');
     }
 
     /**
@@ -198,6 +204,53 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
 
         // Mark for check
         this._changeDetectorRef.markForCheck();
+    }
+
+    triggerAvatarUpload(): void {
+        this.avatarFileInput?.nativeElement?.click();
+    }
+
+    onAvatarSelected(event: Event): void {
+        const input = event.target as HTMLInputElement;
+        const file = input.files?.[0];
+
+        if (!file) {
+            return;
+        }
+
+        const allowedExtension = ['jpeg', 'jpg', 'png'];
+        const mimeType = file.type.split('/')[1]?.toLowerCase();
+        if (!allowedExtension.includes(mimeType)) {
+            this._utilService.onError('Please select only JPEG/JPG/PNG file');
+            input.value = '';
+            this._changeDetectorRef.markForCheck();
+            return;
+        }
+
+        const uploadFormData = new FormData();
+        uploadFormData.append('file', file);
+
+        this._userService.uploadImage(uploadFormData)
+            .pipe(takeUntil(this._unsubscribeAll))
+            .subscribe({
+                next: (response: any) => {
+                    const avatar = response?.picture || '';
+                    this.sellerForm.get('avatar').setValue(avatar);
+                    this.selectedAvatar = avatar ? this.imgPath + avatar : '';
+                    if (this.seller) {
+                        this.seller.avatar = avatar;
+                        this.seller.profileImgUrl = this.selectedAvatar;
+                    }
+                    input.value = '';
+                    this._utilService.onSuccess('Image uploaded successfully');
+                    this._changeDetectorRef.markForCheck();
+                },
+                error: ({ error }) => {
+                    input.value = '';
+                    this._utilService.onError(error?.message || 'Failed to upload image');
+                    this._changeDetectorRef.markForCheck();
+                }
+            });
     }
 
     /**

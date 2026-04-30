@@ -32,11 +32,12 @@
             <div class="flex items-center justify-center mb-6">
                 <div class="relative">
                     <div class="w-24 h-24 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center overflow-hidden">
-                        <img *ngIf="seller?.avatar || seller?.profileImgUrl" [src]="seller?.profileImgUrl || (imgPath + seller?.avatar)" 
+                        <img *ngIf="selectedAvatar || seller?.avatar || seller?.profileImgUrl" [src]="selectedAvatar || seller?.profileImgUrl || (imgPath + seller?.avatar)" 
                             class="w-full h-full object-cover" alt="Avatar" />
-                        <mat-icon *ngIf="!seller?.avatar && !seller?.profileImgUrl" class="icon-size-12 text-gray-400" svgIcon="heroicons_outline:user"></mat-icon>
+                        <mat-icon *ngIf="!selectedAvatar && !seller?.avatar && !seller?.profileImgUrl" class="icon-size-12 text-gray-400" svgIcon="heroicons_outline:user"></mat-icon>
                     </div>
-                    <button *ngIf="editMode || isAdd" type="button" mat-mini-fab color="primary" class="absolute bottom-0 right-0">
+                    <input #avatarFileInput type="file" accept="image/png,image/jpeg,image/jpg" hidden (change)="onAvatarSelected($event)">
+                    <button *ngIf="editMode || isAdd" type="button" mat-mini-fab color="primary" class="absolute bottom-0 right-0" (click)="triggerAvatarUpload()">
                         <mat-icon svgIcon="heroicons_outline:camera"></mat-icon>
                     </button>
                 </div>

@@ -251,17 +251,30 @@ export class SellerUserListComponent implements OnInit, OnDestroy, AfterViewInit
      * Toggle seller status
      */
     toggleSellerStatus(contact: any, event: any): void {
-        const newStatus = event.checked ? 'active' : 'inactive';
-        this._sellerUserService.updateSellerUserStatus(contact._id, newStatus)
-            .subscribe({
-                next: () => {
-                    contact.status = event.checked ? 1 : 0;
-                    this._utilService.onSuccess('Status updated successfully');
-                },
-                error: (err) => {
-                    this._utilService.onError(err?.error?.message || 'Failed to update status');
-                }
-            });
+        const dialogRef = this._confirmationService.open(this.toggleSellerStatusConfirm.value);
+        const previousStatus = this.getStatus(contact.status);
+
+        dialogRef.afterClosed().subscribe((result) => {
+            if (result === 'confirmed') {
+                const newStatus = event.checked ? 'active' : 'inactive';
+                this._sellerUserService.updateSellerUserStatus(contact._id, newStatus)
+                    .subscribe({
+                        next: () => {
+                            contact.status = event.checked ? 1 : 0;
+                            this._utilService.onSuccess('Status updated successfully');
+                            this._changeDetectorRef.markForCheck();
+                        },
+                        error: (err) => {
+                            event.source.checked = previousStatus;
+                            this._utilService.onError(err?.error?.message || 'Failed to update status');
+                            this._changeDetectorRef.markForCheck();
+                        }
+                    });
+            } else {
+                event.source.checked = previousStatus;
+                this._changeDetectorRef.markForCheck();
+            }
+        });
     }
 
     /**
@@ -269,6 +282,14 @@ export class SellerUserListComponent implements OnInit, OnDestroy, AfterViewInit
      */
     getStatus(status: string | number | boolean): boolean {
         return status === 'active' || status === 1 || status === '1' || status === true;
+    }
+
+    getInitials(firstName: string, lastName: string): string {
+        const firstInitial = firstName?.trim()?.charAt(0) || '';
+        const lastInitial = lastName?.trim()?.charAt(0) || '';
+        const initials = `${firstInitial}${lastInitial}`.trim();
+
+        return initials ? initials.toUpperCase() : 'U';
     }
 
     /**

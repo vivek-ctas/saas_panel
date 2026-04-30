@@ -15,16 +15,17 @@ export class NavigationService {
     isSuperAdmin: boolean = false;
     isPremisesUser: boolean = false;
     adminNavAllow = [
-        'seller', 'dashboard', 'shop', 'manage-seller', 'manage-user', 'admin-inventory', 'system-log', 'amazon-inventory', 'amazon.inventory', 'manage-role', 'manage-plan', 'manage-seller-user'
+        'seller', 'dashboard', 'shop', 'manage-seller', 'manage-user', 'admin-inventory', 'system-log', 'amazon-inventory', 'amazon.inventory', 'manage-role', 'manage-plan', 'manage-seller-user', 'manage-seller-role',
     ];
     userNavAllow = [
-        'dashboard', 'authorization-workflow','manage-seller-user', 'catalog', 'general-setting', 'amazon', 'amazon.inventory', 'tag-setting', 'system-log'
+        'dashboard', 'authorization-workflow', 'manage-seller-user', 'manage-seller-role', 'catalog', 'general-setting', 'amazon', 'amazon.inventory', 'tag-setting', 'system-log'
     ];
     sectionMap = {
         Sellers: ['dashboard', 'seller', 'manage-seller', 'system-log'],
         Portal: ['dashboard', 'shop', 'system-log'],
-        User:['dashboard', 'manage-user', 'system-log'],
+        User: ['dashboard', 'manage-user', 'system-log'],
         Role: ['dashboard', 'manage-role', 'system-log'],
+        SellerRole: ['dashboard', 'manage-seller-role', 'system-log'],
         Plan: ['dashboard', 'manage-plan', 'system-log'],
     };
     private _navigation: ReplaySubject<Navigation> = new ReplaySubject<Navigation>(1);
@@ -144,13 +145,13 @@ export class NavigationService {
             }
         } else {
             this.navigationItems = this._defaultNavigation.filter(ele => this.userNavAllow.includes(ele.id)).map((item) => {
-                if (!isImpersonate) {return item;}
+                if (!isImpersonate) { return item; }
 
                 const userId = currentUser?.id || '';
                 const newItem = { ...item };
 
-                if (newItem.link) {newItem.link = `/${userId}${newItem.link}`;}
-                if (newItem.id) {newItem.id += `/${userId}`;}
+                if (newItem.link) { newItem.link = `/${userId}${newItem.link}`; }
+                if (newItem.id) { newItem.id += `/${userId}`; }
                 if (newItem.children?.length) {
                     newItem.children = newItem.children.map(child => ({
                         ...child,

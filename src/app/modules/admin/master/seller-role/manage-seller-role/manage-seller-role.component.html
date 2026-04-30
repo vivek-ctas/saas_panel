@@ -1,0 +1,85 @@
+<div class="seller-role-page sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden overflow-auto">
+    <div class="page-header relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-4 py-5">
+        <div class="text-4xl font-extrabold tracking-tight">
+            Role Details
+        </div>
+
+        <button type="button" mat-flat-button class="back-button mt-4 sm:mt-0" (click)="goBack()">
+            <mat-icon [svgIcon]="'heroicons_outline:arrow-sm-left'"></mat-icon>
+            <span class="ml-2">Go To Role List</span>
+        </button>
+    </div>
+
+    <div class="flex-auto overflow-auto px-4 py-5 sm:px-6 lg:px-10">
+        <div class="max-w-[100%]">
+            <button type="button" id="gotoTop" style="border: none"></button>
+
+            <form class="seller-role-card flex flex-col overflow-hidden" [formGroup]="roleFormGroup"
+                (keydown)="onKeydown($event)">
+                <div class="seller-role-card__title">
+                    {{ roleId ? 'Update Role Details' : 'Add Role Details' }}
+                </div>
+
+                <div class="seller-role-card__body">
+                    <div class="role-name-block">
+                        <label class="field-label" for="role_name">Role Name*</label>
+                        <mat-form-field class="custom-field w-full" [floatLabel]="'never'" appearance="outline">
+                            <input id="role_name" matInput [formControlName]="'role_name'" placeholder="Role name"
+                                maxlength="50" />
+                            <mat-error *ngIf="roleFormGroup.get('role_name').hasError('required')">
+                                Role name is required!
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <ng-container *ngFor="let section of displaySections; trackBy: trackByFn">
+                        <div class="permission-row">
+                            <div class="permission-row__main">
+                                <mat-checkbox [id]="'section_' + section._id" [checked]="isSectionSelected(section)"
+                                    (change)="toggleSection($event, section)" class="section-checkbox">
+                                    <span class="section-title">{{ section.name | titlecase }}</span>
+                                </mat-checkbox>
+
+                                <div *ngIf="section.features?.length" class="feature-strip">
+                                    <span class="feature-strip__label">Feature List</span>
+
+                                    <div *ngFor="let feature of section.features" class="feature-strip__item">
+                                        <mat-icon class="feature-strip__arrow">play_arrow</mat-icon>
+                                        <span>{{ feature?.name || '' }}</span>
+                                        <mat-icon *ngIf="feature.description"
+                                            class="feature-strip__info cursor-help"
+                                            [matTooltip]="feature.description" matTooltipPosition="right">
+                                            info
+                                        </mat-icon>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div *ngIf="isSectionHavePermision(section)" class="permission-row__actions">
+                                <span class="permission-label">Permissions</span>
+
+                                <mat-checkbox *ngFor="let permission of permissionKeys"
+                                    [checked]="isPermissionMatrixSelected(section, permission)"
+                                    (click)="togglePermissionMatrix(sectionPermissions?.[section._id]?.[permission], section, permission)"
+                                    class="permission-toggle">
+                                    <span>{{ permission | titlecase }}</span>
+                                </mat-checkbox>
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+
+                <div class="seller-role-card__footer">
+                    <button type="button" mat-flat-button class="cancel-button" (click)="goBack()">
+                        Cancel
+                    </button>
+
+                    <button type="submit" mat-flat-button class="save-button"
+                        [disabled]="roleFormGroup.invalid || !isFormValid()" (click)="addRole()">
+                        Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

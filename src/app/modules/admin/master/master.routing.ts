@@ -31,6 +31,13 @@ const routes: Routes = [
                     ),
             },
             {
+                path: 'seller-role',
+                loadChildren: () =>
+                    import('./seller-role/seller-role.module').then(
+                        m => m.SellerRoleModule
+                    ),
+            },
+            {
                 path: 'master-catalog',
                 loadChildren: () =>
                     import('./master-catalog/master-catalog.module').then(
