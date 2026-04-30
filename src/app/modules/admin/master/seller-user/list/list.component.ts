@@ -54,7 +54,8 @@ export class SellerUserListComponent implements OnInit, OnDestroy, AfterViewInit
         { key: 'Contact', sortBy: 'contact_no' },
         { key: 'Role' },
         { key: 'Actions' }];
-    permissionGuard: any = {};
+    rolePermission: any = {};
+    isSuperAdmin: boolean = false;
 
     /**
      * Constructor
@@ -82,10 +83,13 @@ export class SellerUserListComponent implements OnInit, OnDestroy, AfterViewInit
      * On init
      */
     ngOnInit(): void {
+        this.isSuperAdmin = this._navigationService.isSuperAdmin;
         this._navigationService.userRoleData.subscribe((data) => {
+            this.rolePermission = {};
             if (data && data?.permissions && Array.isArray(data?.permissions) && data?.permissions.find((item: any) => item?.section_name === 'SellerUser')) {
-                this.permissionGuard = data?.permissions.find(item => item?.section_name === 'SellerUser');
+                this.rolePermission = data?.permissions.find(item => item?.section_name === 'SellerUser');
             }
+            this._changeDetectorRef.markForCheck();
         });
         this.sellerStatusfromGroup = this._formBuilder.group({
             status: [''],
@@ -330,51 +334,4 @@ export class SellerUserListComponent implements OnInit, OnDestroy, AfterViewInit
         return this._userSessionService.getCurrentUser()?.id || this._userSessionService.getLocalUser() || '';
     }
 
-    // -----------------------------------------------------------------------------------------------------
-    // @ Public methods
-    // -----------------------------------------------------------------------------------------------------
-    get canView(): boolean {
-        if (this._navigationService.isSuperAdmin) {
-            return true;
-        }
-        if (typeof this.permissionGuard === 'object' && Array.isArray(this.permissionGuard) && !Object.keys(this.permissionGuard).length) {
-            return true;
-        } else if (this.permissionGuard && 'view' in this.permissionGuard) {
-            return Boolean(this.permissionGuard?.['view']);
-        }
-        return true;
-    }
-    get canUpdate(): boolean {
-        if (this._navigationService.isSuperAdmin) {
-            return true;
-        }
-        if (typeof this.permissionGuard === 'object' && Array.isArray(this.permissionGuard) && !Object.keys(this.permissionGuard).length) {
-            return true;
-        } else if (this.permissionGuard && 'update' in this.permissionGuard) {
-            return Boolean(this.permissionGuard?.['update']);
-        }
-        return true;
-    }
-    get canDelete(): boolean {
-        if (this._navigationService.isSuperAdmin) {
-            return true;
-        }
-        if (typeof this.permissionGuard === 'object' && Array.isArray(this.permissionGuard) && !Object.keys(this.permissionGuard).length) {
-            return true;
-        } else if (this.permissionGuard && 'delete' in this.permissionGuard) {
-            return Boolean(this.permissionGuard?.['delete']);
-        }
-        return true;
-    }
-    get canAdd(): boolean {
-        if (this._navigationService.isSuperAdmin) {
-            return true;
-        }
-        if (typeof this.permissionGuard === 'object' && Array.isArray(this.permissionGuard) && !Object.keys(this.permissionGuard).length) {
-            return true;
-        } else if (this.permissionGuard && 'add' in this.permissionGuard) {
-            return Boolean(this.permissionGuard?.['add']);
-        }
-        return true;
-    }
 }

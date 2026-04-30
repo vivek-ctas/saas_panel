@@ -28,7 +28,7 @@
                             [placeholder]="'Search users...'" />
                     </mat-form-field>
                     <!-- Add Button -->
-                    <button *ngIf="canAdd" type="button" [routerLink]="['./add']"
+                    <button *ngIf="isSuperAdmin || rolePermission?.add" type="button" [routerLink]="['./add']"
                         class="flex items-center gap-2 px-4 -mt-2 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
                         mat-flat-button>
                         <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
@@ -43,7 +43,7 @@
                     <div
                         class="divide-y divide-gray-200 dark:divide-gray-700 bg-white dark:bg-gray-800 seller-list-content">
                         <div class="py-1 px-4 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 dark:border-gray-700 seller-list-header"
-                            [ngClass]="{'seller-no-update-control':!canUpdate ,'seller-grid':canUpdate}" matSort
+                            [ngClass]="{'seller-no-update-control':!(isSuperAdmin || rolePermission?.update) ,'seller-grid':(isSuperAdmin || rolePermission?.update)}" matSort
                             matSortDisableClear>
                             <ng-container *ngFor="let header of headers;let i =index">
                                 <ng-container *ngIf="header?.sortBy;else noHeader">
@@ -60,11 +60,11 @@
                             <ng-container *ngIf="sellers.length; else nosellers">
                                 <ng-container *ngFor="let contact of sellers; let i = index; trackBy: trackByFn">
                                     <div class="seller-list-row bg-white border-b dark:bg-gray-800" [ngClass]="{
-                                        'hover:bg-primary/5 dark:hover:bg-primary/10': !selectedSeller || selectedSeller._id !== contact._id,
+                                                'hover:bg-primary/5 dark:hover:bg-primary/10': !selectedSeller || selectedSeller._id !== contact._id,
                                                 'bg-primary/10 dark:bg-primary/20': selectedSeller && selectedSeller._id === contact._id,
-                                                'seller-no-update-control':!canUpdate ,
+                                                'seller-no-update-control':!(isSuperAdmin || rolePermission?.update) ,
                                                 
-                                                'seller-grid':canUpdate}">
+                                                'seller-grid':(isSuperAdmin || rolePermission?.update)}">
                                         <div class="z-20 flex items-center ">
                                             <div
                                                 class="flex flex-0 items-center justify-center w-8 h-8 rounded-full overflow-hidden">
@@ -126,14 +126,14 @@
                                         </div>
 
 
-                                        <div class="flex justify-start items-center gap-3" *ngIf="canUpdate">
+                                        <div class="flex justify-start items-center gap-3" *ngIf="isSuperAdmin || rolePermission?.update">
                                             <div class="flex justify-start items-center gap-5">
                                                 <mat-slide-toggle class="mt-2 sm:mt-0 sm:ml-auto" [color]="'primary'"
                                                     [checked]="getStatus(contact.status)"
                                                     (change)="toggleSellerStatus(contact, $event)">
                                                 </mat-slide-toggle>
                                             </div>
-                                            <button *ngIf="canDelete" mat-icon-button
+                                            <button *ngIf="isSuperAdmin || rolePermission?.delete" mat-icon-button
                                                 class="text-red-400 hover:text-red-500 hover:bg-red-50 transition-all"
                                                 (click)="deleteSellerUser(contact._id)" matTooltip="Delete user">
                                                 <mat-icon class="icon-size-5 text-red-400 hover:text-red-500"
