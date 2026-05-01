@@ -1,0 +1,245 @@
+<div
+    class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden bg-white dark:bg-gray-800 shadow-sm">
+    <!-- Header -->
+    <div class="flex flex-col flex-auto overflow-hidden">
+        <div
+            class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-1 sm:px-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+            <div class="flex items-center gap-3">
+                <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
+                    <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
+                        <mat-icon class="icon-size-7 mb-0 mr-1 text-black"
+                            [svgIcon]="'heroicons_solid:ticket'"></mat-icon>
+                    </a>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Coupon Management</h1>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-wrap items-center gap-2 mt-1 sm:mt-0">
+                <!-- Search -->
+                <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-56 -mb-5">
+                    <mat-icon class="icon-size-5 text-gray-400" matPrefix
+                        [svgIcon]="'heroicons_solid:search'"></mat-icon>
+                    <input matInput [formControl]="searchInputControl" maxlength="50" [autocomplete]="'off'"
+                        [placeholder]="'Search coupons...'" />
+                </mat-form-field>
+
+                <!-- Type Filter -->
+                <form [formGroup]="couponSearchForm" class="flex-shrink-0">
+                    <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-32 -mb-5">
+                        <mat-icon svgIcon="mat_outline:category" class="icon-size-5 text-gray-400" matPrefix></mat-icon>
+                        <mat-select formControlName="type" placeholder="Type">
+                            <mat-option value="">All Types</mat-option>
+                            <mat-option value="public">Public</mat-option>
+                            <mat-option value="private">Private</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </form>
+
+                <!-- Status Filter -->
+                <form [formGroup]="couponSearchForm" class="flex-shrink-0">
+                    <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36 -mb-5">
+                        <mat-icon svgIcon="mat_outline:filter_alt" class="icon-size-5 text-gray-400"
+                            matPrefix></mat-icon>
+                        <mat-select formControlName="status" placeholder="Status">
+                            <mat-option value="">All Status</mat-option>
+                            <mat-option value="1">Active</mat-option>
+                            <mat-option value="0">Inactive</mat-option>
+                            <mat-option value="2">Expired</mat-option>
+                            <mat-option value="3">Revoked</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </form>
+
+                <!-- Refresh Button -->
+                <button type="button" mat-mini-fab (click)="refresh()"
+                    class="rounded-md min-w-8 min-h-8 w-8 h-8 flex bg-primary-900 text-white items-center justify-center search-bar-btn"
+                    matTooltip="Refresh">
+                    <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
+                </button>
+
+                <!-- Add Coupon Button -->
+                <button type="button"
+                    class="flex items-center gap-2 px-4 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
+                    mat-flat-button (click)="addCoupon()" *ngIf="isSuperAdmin || canAdd">
+                    <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
+                    <span>Add Coupon</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex flex-auto overflow-auto mb-4 mt-2">
+            <div class="flex flex-col flex-auto every-list-mb overflow-auto sm:overflow-y-auto">
+                <ng-container *ngIf="coupons$ | async as coupons">
+                    <ng-container *ngIf="coupons.length > 0; else noRecord">
+                        <div class="">
+                            <!-- Header -->
+                            <div class="z-10 sticky top-0 grid gap-2 py-2 px-3 md:px-3 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 coupon-grid"
+                                matSort matSortDisableClear>
+                                <div class="flex items-center" [mat-sort-header]="'code'">Code</div>
+                                <div class="flex items-center">Type</div>
+                                <div class="flex items-center">Discount</div>
+                                <div class="flex items-center">Currency</div>
+                                <div class="flex items-center" [mat-sort-header]="'valid_from'">Valid From</div>
+                                <div class="flex items-center" [mat-sort-header]="'valid_until'">Valid Until</div>
+                                <div class="flex items-center">Duration</div>
+                                <div class="flex items-center">Redemptions</div>
+                                <div class="flex items-center">Plans</div>
+                                <div class="flex items-center">Sellers</div>
+                                <div class="flex items-center" [mat-sort-header]="'status'">Status</div>
+                                <div class="flex items-center">Actions</div>
+                            </div>
+
+                            <!-- Rows -->
+                            <ng-container *ngFor="let coupon of coupons; trackBy: trackByFn">
+                                <div
+                                    class="grid items-center gap-2 py-3 px-3 md:px-3 border-b hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors coupon-grid">
+                                    <!-- Code -->
+                                    <div class="font-semibold text-sm">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-primary/10 text-primary">
+                                            {{ coupon.code }}
+                                        </span>
+                                    </div>
+
+                                    <!-- Type -->
+                                    <div>
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium"
+                                            [ngClass]="coupon.type === 'public' ? 'bg-green-100 text-green-800' : 'bg-purple-100 text-purple-800'">
+                                            {{ coupon.type | titlecase }}
+                                        </span>
+                                    </div>
+
+                                    <!-- Discount -->
+                                    <div class="font-medium text-sm">
+                                        <span class="text-gray-700 dark:text-gray-300">
+                                            {{ getDiscountDisplay(coupon) }}
+                                        </span>
+                                        <span class="text-xs text-gray-500 ml-1">({{ coupon.discount_type ===
+                                            'percentage' ? 'Percentage' : 'Fixed' }})</span>
+                                    </div>
+
+                                    <!-- Currency -->
+                                    <div class="text-sm text-gray-600 dark:text-gray-400">
+                                        {{ coupon.currency }}
+                                    </div>
+
+                                    <!-- Valid From -->
+                                    <div class="text-sm text-gray-600 dark:text-gray-400">
+                                        {{ coupon.valid_from | date:'dd-MM-yyyy' }}
+                                    </div>
+
+                                    <!-- Valid Until -->
+                                    <div class="text-sm text-gray-600 dark:text-gray-400">
+                                        {{ coupon.valid_until | date:'dd-MM-yyyy' }}
+                                    </div>
+
+                                    <!-- Duration -->
+                                    <div class="text-sm text-gray-600 dark:text-gray-400">
+                                        {{ coupon.duration_months ? coupon.duration_months + ' mo' : '-' }}
+                                    </div>
+
+                                    <!-- Redemptions -->
+                                    <div class="text-sm">
+                                        <span class="font-medium">{{ coupon.current_redemptions }}</span>
+                                        <span class="text-gray-400">/</span>
+                                        <span class="text-gray-500">{{ coupon.max_redemptions || '∞' }}</span>
+                                    </div>
+
+                                    <!-- Plans -->
+                                    <div class="text-sm text-gray-600 dark:text-gray-400 truncate"
+                                        [matTooltip]="getPlansDisplay(coupon.applicable_plans)">
+                                        {{ getPlansDisplay(coupon.applicable_plans) }}
+                                    </div>
+
+                                    <!-- Sellers -->
+                                    <div class="text-sm text-gray-600 dark:text-gray-400 truncate"
+                                        [matTooltip]="getSellersDisplay(coupon.assigned_sellers)">
+                                        {{ getSellersDisplay(coupon.assigned_sellers) }}
+                                    </div>
+
+                                    <!-- Status -->
+                                    <div>
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium"
+                                            [ngClass]="{
+                                                'bg-green-100 text-green-800': coupon.status === 1,
+                                                'bg-gray-100 text-gray-800': coupon.status === 0,
+                                                'bg-orange-100 text-orange-800': coupon.status === 2,
+                                                'bg-red-100 text-red-800': coupon.status === 3
+                                            }">
+                                            {{ getStatusLabel(coupon.status) }}
+                                        </span>
+                                    </div>
+
+                                    <!-- Actions -->
+                                    <div class="flex items-center gap-1">
+                                        <!-- Edit -->
+                                        <button type="button" mat-icon-button class="hover:bg-primary/10 transition-all"
+                                            (click)="editCoupon(coupon._id)" *ngIf="isSuperAdmin || canUpdate"
+                                            matTooltip="Edit coupon">
+                                            <mat-icon class="icon-size-5"
+                                                [svgIcon]="'heroicons_outline:pencil'"></mat-icon>
+                                        </button>
+
+                                        <!-- Activate - Show when coupon is Inactive (0) or Revoked (3) -->
+                                        <button type="button" mat-icon-button class="hover:bg-green-50 transition-all"
+                                            *ngIf="(isSuperAdmin || canUpdate) && (coupon.status === 0 || coupon.status === 3)"
+                                            (click)="activateCoupon(coupon._id)" matTooltip="Activate coupon">
+                                            <mat-icon class="icon-size-5 text-green-600"
+                                                [svgIcon]="'heroicons_outline:check'"></mat-icon>
+                                        </button>
+
+                                        <!-- Revoke - Show only when coupon is Active (1) -->
+                                        <button type="button" mat-icon-button class="hover:bg-orange-50 transition-all"
+                                            *ngIf="(isSuperAdmin || canUpdate) && coupon.status === 1"
+                                            (click)="revokeCoupon(coupon._id)" matTooltip="Revoke coupon">
+                                            <mat-icon class="icon-size-5 text-orange-600"
+                                                [svgIcon]="'heroicons_outline:ban'"></mat-icon>
+                                        </button>
+
+                                        <!-- Delete -->
+                                        <button type="button" mat-icon-button class="hover:bg-red-50 transition-all"
+                                            (click)="deleteCoupon(coupon._id)" *ngIf="isSuperAdmin || canDelete"
+                                            matTooltip="Delete coupon">
+                                            <mat-icon class="icon-size-5 text-red-700 hover:text-red-800"
+                                                [svgIcon]="'heroicons_outline:trash'"></mat-icon>
+                                        </button>
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </div>
+                    </ng-container>
+                </ng-container>
+
+                <!-- Pagination -->
+                <ng-container *ngIf="coupons$ | async as coupons">
+                    <mat-paginator
+                        class="sm:absolute sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                        [ngClass]="{ 'pointer-events-none': isLoading }" [length]="pagination?.length"
+                        [pageSize]="pagination?.size" [pageSizeOptions]="[5, 10, 25, 100]"
+                        [pageIndex]="(pagination?.page || 1) - 1" [showFirstLastButtons]="true"
+                        (page)="onPageChange($event)">
+                    </mat-paginator>
+                </ng-container>
+
+                <!-- No Records Template -->
+                <ng-template #noRecord>
+                    <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
+                        <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                            <mat-icon class="icon-size-12 text-primary"
+                                [svgIcon]="'heroicons_outline:ticket'"></mat-icon>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No coupons found</h3>
+                        <p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by adding your first coupon to
+                            the system.</p>
+                    </div>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>

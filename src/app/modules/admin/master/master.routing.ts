@@ -117,6 +117,14 @@ const routes: Routes = [
                         m => m.PlanModule
                     ),
             },
+            {
+                path: 'coupon',
+                canActivate: [PermissionAuthGuard],
+                loadChildren: () =>
+                    import('./coupon/coupon.module').then(
+                        m => m.CouponModule
+                    ),
+            },
         ],
     },
 

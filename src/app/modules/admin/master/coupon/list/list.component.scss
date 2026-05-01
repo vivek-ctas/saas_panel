@@ -1,0 +1,19 @@
+.coupon-grid {
+    grid-template-columns: 100px 80px 120px 80px 110px 110px 90px 100px 140px auto 90px 160px;
+}
+
+@media (max-width: 1400px) {
+    .coupon-grid {
+        grid-template-columns: 100px 70px 110px 70px 100px 100px 80px 90px 120px auto 80px 140px;
+    }
+}
+
+@media (max-width: 1280px) {
+    .coupon-grid {
+        grid-template-columns: 100px 70px 100px 70px 90px 90px 70px 80px 100px auto 80px 130px;
+    }
+}
+
+.search-bar-btn {
+    @apply bg-gray-100 hover:bg-gray-200 text-gray-600;
+}

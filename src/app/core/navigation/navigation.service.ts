@@ -15,7 +15,7 @@ export class NavigationService {
     isSuperAdmin: boolean = false;
     isPremisesUser: boolean = false;
     adminNavAllow = [
-        'seller', 'dashboard', 'shop', 'manage-seller', 'manage-user', 'admin-inventory', 'system-log', 'amazon-inventory', 'amazon.inventory', 'manage-role', 'manage-plan',
+        'seller', 'dashboard', 'shop', 'manage-seller', 'manage-user', 'admin-inventory', 'system-log', 'amazon-inventory', 'amazon.inventory', 'manage-role', 'manage-plan', 'coupon',
     ];
     userNavAllow = [
         'dashboard', 'authorization-workflow', 'manage-seller-user', 'manage-seller-role', 'catalog', 'general-setting', 'amazon', 'amazon.inventory', 'tag-setting', 'system-log'
