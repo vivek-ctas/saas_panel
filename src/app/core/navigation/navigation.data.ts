@@ -80,6 +80,14 @@ export const defaultNavigation: FuseNavigationItem[] = [
         icon: 'heroicons_outline:lock-open',
         link: '/master/manage-plan',
     },
+    {
+        id: 'coupon',
+        title: 'Coupons',
+        // subtitle: 'Manage coupons',
+        type: 'basic',
+        icon: 'heroicons_outline:ticket',
+        link: '/master/coupon',
+    },
     // {
     //     id: 'admin-inventory',
     //     title: 'Inventory',

@@ -1,0 +1,301 @@
+<div class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden bg-white dark:bg-gray-800">
+    <!-- Header -->
+    <div
+        class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-4 py-4 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+        <div class="flex items-center gap-3">
+            <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
+                <a (click)="$event.preventDefault()" mat-icon-button>
+                    <mat-icon class="icon-size-7 mb-0 mr-1 text-black" [svgIcon]="'heroicons_solid:ticket'"></mat-icon>
+                </a>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">{{ title }}</h1>
+            </div>
+        </div>
+        <button type="button" mat-flat-button class="back-button mt-4 sm:mt-0" (click)="goBack()">
+            <mat-icon [svgIcon]="'heroicons_outline:arrow-sm-left'"></mat-icon>
+            <span class="ml-2">Back to Coupons</span>
+        </button>
+    </div>
+
+    <!-- Form -->
+    <div class="flex-auto overflow-auto px-4 py-6 sm:px-6 lg:px-10">
+        <div class="max-w-7xl mx-auto">
+            <form [formGroup]="couponForm" (keydown)="onKeydown($event)" class="flex flex-col gap-6">
+
+                <!-- Basic Information Card -->
+                <div
+                    class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+                    <div class="px-6 py-4 bg-gray-50 dark:bg-gray-700/50 border-b border-gray-200 dark:border-gray-700">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+                            <mat-icon class="icon-size-5 text-primary"
+                                svgIcon="heroicons_outline:information-circle"></mat-icon>
+                            Basic Information
+                        </h2>
+                    </div>
+                    <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Coupon Code -->
+                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
+                            <mat-label>Coupon Code*</mat-label>
+                            <input matInput formControlName="code" placeholder="e.g., SUMMER2024" maxlength="50"
+                                style="text-transform: uppercase;" />
+                            <mat-icon matPrefix class="icon-size-5 text-gray-400"
+                                svgIcon="heroicons_outline:ticket"></mat-icon>
+                            <mat-error *ngIf="couponForm.get('code').hasError('required')">
+                                Coupon code is required
+                            </mat-error>
+                            <mat-error *ngIf="couponForm.get('code').hasError('minlength')">
+                                Coupon code must be at least 3 characters
+                            </mat-error>
+                        </mat-form-field>
+
+                        <!-- Coupon Type -->
+                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
+                            <mat-label>Coupon Type*</mat-label>
+                            <mat-select formControlName="type">
+                                <mat-option *ngFor="let type of couponTypes" [value]="type.value">
+                                    {{ type.label }}
+                                </mat-option>
+                            </mat-select>
+                            <mat-icon matPrefix class="icon-size-5 text-gray-400"
+                                svgIcon="heroicons_outline:users"></mat-icon>
+                        </mat-form-field>
+
+                        <!-- Description -->
+                        <mat-form-field class="w-full md:col-span-2 fuse-mat-dense" appearance="outline">
+                            <mat-label>Description</mat-label>
+                            <textarea matInput formControlName="description" rows="2"
+                                placeholder="Enter coupon description..."></textarea>
+                            <mat-icon matPrefix class="icon-size-5 text-gray-400"
+                                svgIcon="heroicons_outline:document-text"></mat-icon>
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <!-- Discount Configuration Card -->
+                <div
+                    class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+                    <div class="px-6 py-4 bg-gray-50 dark:bg-gray-700/50 border-b border-gray-200 dark:border-gray-700">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+                            <mat-icon class="icon-size-5 text-primary" svgIcon="heroicons_outline:tag"></mat-icon>
+                            Discount Configuration
+                        </h2>
+                    </div>
+                    <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Discount Type -->
+                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
+                            <mat-label>Discount Type*</mat-label>
+                            <mat-select formControlName="discount_type">
+                                <mat-option *ngFor="let type of discountTypes" [value]="type.value">
+                                    {{ type.label }}
+                                </mat-option>
+                            </mat-select>
+                            <mat-icon matPrefix class="icon-size-5 text-gray-400"
+                                svgIcon="heroicons_outline:calculator"></mat-icon>
+                        </mat-form-field>
+
+                        <!-- Discount Value -->
+                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
+                            <mat-label>Discount Value*</mat-label>
+                            <input matInput type="number" formControlName="discount_value"
+                                [placeholder]="isPercentage ? 'e.g., 20' : 'e.g., 50'" min="0" />
+                            <mat-icon matPrefix>
+                                {{ isPercentage ? 'percent' : 'attach_money' }}
+                            </mat-icon>
+                            <span matSuffix class="text-gray-500">{{ isPercentage ? '%' : '' }}</span>
+                            <mat-error *ngIf="couponForm.get('discount_value').hasError('required')">
+                                Discount value is required
+                            </mat-error>
+                            <mat-error *ngIf="couponForm.get('discount_value').hasError('max') && isPercentage">
+                                Percentage cannot exceed 100%
+                            </mat-error>
+                        </mat-form-field>
+
+                        <!-- Currency (only for fixed amount) -->
+                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline" *ngIf="!isPercentage">
+                            <mat-label>Currency</mat-label>
+                            <mat-select formControlName="currency">
+                                <mat-option *ngFor="let currency of currencies" [value]="currency">
+                                    {{ currency }}
+                                </mat-option>
+                            </mat-select>
+                            <mat-icon matPrefix class="icon-size-5 text-gray-400"
+                                svgIcon="heroicons_outline:credit-card"></mat-icon>
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <!-- Validity Period Card -->
+                <div
+                    class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+                    <div class="px-6 py-4 bg-gray-50 dark:bg-gray-700/50 border-b border-gray-200 dark:border-gray-700">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+                            <mat-icon class="icon-size-5 text-primary" svgIcon="heroicons_outline:calendar"></mat-icon>
+                            Validity Period
+                        </h2>
+                    </div>
+                    <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Valid From -->
+                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
+                            <mat-label>Valid From*</mat-label>
+                            <input matInput [matDatepicker]="validFromPicker" formControlName="valid_from"
+                                placeholder="Choose a date">
+                            <mat-datepicker-toggle matSuffix [for]="validFromPicker"></mat-datepicker-toggle>
+                            <mat-datepicker #validFromPicker></mat-datepicker>
+                            <mat-error *ngIf="couponForm.get('valid_from').hasError('required')">
+                                Valid from date is required
+                            </mat-error>
+                        </mat-form-field>
+
+                        <!-- Valid Until -->
+                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
+                            <mat-label>Valid Until*</mat-label>
+                            <input matInput [matDatepicker]="validUntilPicker" formControlName="valid_until"
+                                placeholder="Choose a date">
+                            <mat-datepicker-toggle matSuffix [for]="validUntilPicker"></mat-datepicker-toggle>
+                            <mat-datepicker #validUntilPicker></mat-datepicker>
+                            <mat-error *ngIf="couponForm.get('valid_until').hasError('required')">
+                                Valid until date is required
+                            </mat-error>
+                        </mat-form-field>
+
+                        <!-- Duration Months -->
+                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
+                            <mat-label>Duration (Months)</mat-label>
+                            <input matInput type="number" formControlName="duration_months" placeholder="e.g., 12"
+                                min="1">
+                            <mat-icon matPrefix class="icon-size-5 text-gray-400"
+                                svgIcon="heroicons_outline:clock"></mat-icon>
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <!-- Usage Limits Card -->
+                <div
+                    class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+                    <div class="px-6 py-4 bg-gray-50 dark:bg-gray-700/50 border-b border-gray-200 dark:border-gray-700">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+                            <mat-icon class="icon-size-5 text-primary"
+                                svgIcon="heroicons_outline:adjustments"></mat-icon>
+                            Usage Limits
+                        </h2>
+                    </div>
+                    <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Max Redemptions -->
+                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
+                            <mat-label>Max Redemptions (Leave empty for unlimited)</mat-label>
+                            <input matInput type="number" formControlName="max_redemptions" placeholder="e.g., 100"
+                                min="1">
+                            <mat-icon matPrefix class="icon-size-5 text-gray-400"
+                                svgIcon="heroicons_outline:users"></mat-icon>
+                            <mat-hint>Total number of times this coupon can be used</mat-hint>
+                        </mat-form-field>
+
+                        <!-- Max Redemptions Per User -->
+                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
+                            <mat-label>Max Redemptions Per User</mat-label>
+                            <input matInput type="number" formControlName="max_redemptions_per_user"
+                                placeholder="e.g., 1" min="1">
+                            <mat-icon matPrefix class="icon-size-5 text-gray-400"
+                                svgIcon="heroicons_outline:user"></mat-icon>
+                            <mat-hint>Number of times each user can use this coupon</mat-hint>
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <!-- Applicable Plans Card -->
+                <div
+                    class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+                    <div class="px-6 py-4 bg-gray-50 dark:bg-gray-700/50 border-b border-gray-200 dark:border-gray-700">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+                            <mat-icon class="icon-size-5 text-primary"
+                                svgIcon="heroicons_outline:shopping-cart"></mat-icon>
+                            Applicable Plans
+                        </h2>
+                    </div>
+                    <div class="p-6">
+                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
+                            <mat-label>Select Plans (Leave empty for all plans)</mat-label>
+                            <mat-select formControlName="applicable_plans" multiple>
+                                <mat-option *ngFor="let plan of plans" [value]="plan._id">
+                                    {{ plan.name }}
+                                </mat-option>
+                            </mat-select>
+                            <mat-icon matPrefix class="icon-size-5 text-gray-400"
+                                svgIcon="heroicons_outline:document-text"></mat-icon>
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <!-- Assigned Sellers Card (only for private coupons) -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden"
+                    *ngIf="isPrivate">
+                    <div class="px-6 py-4 bg-gray-50 dark:bg-gray-700/50 border-b border-gray-200 dark:border-gray-700">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+                            <mat-icon class="icon-size-5 text-primary"
+                                svgIcon="heroicons_outline:user-group"></mat-icon>
+                            Assigned Sellers
+                            <span class="text-sm font-normal text-red-500">* Required for private coupons</span>
+                        </h2>
+                    </div>
+                    <div class="p-6">
+                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
+                            <mat-label>Select Sellers*</mat-label>
+                            <mat-select formControlName="assigned_sellers" multiple required>
+                                <mat-option *ngFor="let seller of sellers" [value]="seller.seller_id">
+                                    {{ seller.full_name }}
+                                </mat-option>
+                            </mat-select>
+                            <mat-icon matPrefix class="icon-size-5 text-gray-400"
+                                svgIcon="heroicons_outline:users"></mat-icon>
+                            <mat-error *ngIf="couponForm.get('assigned_sellers').hasError('required')">
+                                At least one seller is required for private coupons
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <!-- Stripe Integration Card -->
+                <div
+                    class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+                    <div class="px-6 py-4 bg-gray-50 dark:bg-gray-700/50 border-b border-gray-200 dark:border-gray-700">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+                            <mat-icon class="icon-size-5 text-primary"
+                                svgIcon="heroicons_outline:credit-card"></mat-icon>
+                            Stripe Integration
+                        </h2>
+                    </div>
+                    <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Stripe Coupon ID -->
+                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
+                            <mat-label>Stripe Coupon ID</mat-label>
+                            <input matInput formControlName="stripe_coupon_id" placeholder="e.g., coupon_123">
+                            <mat-icon matPrefix class="icon-size-5 text-gray-400"
+                                svgIcon="heroicons_outline:identification"></mat-icon>
+                        </mat-form-field>
+
+                        <!-- Stripe Promotion Code -->
+                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
+                            <mat-label>Stripe Promotion Code</mat-label>
+                            <input matInput formControlName="stripe_promotion_code" placeholder="e.g., promo_123">
+                            <mat-icon matPrefix class="icon-size-5 text-gray-400">qr_code</mat-icon>
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center justify-end gap-3 pt-4">
+                    <button type="button" mat-stroked-button color="primary" (click)="goBack()">
+                        <mat-icon class="icon-size-5 mr-2" svgIcon="heroicons_outline:x"></mat-icon>
+                        Cancel
+                    </button>
+                    <button type="submit" mat-flat-button color="primary" [disabled]="couponForm.invalid || isLoading"
+                        (click)="onSubmit()">
+                        <mat-icon class="icon-size-5 mr-2" svgIcon="heroicons_outline:check"></mat-icon>
+                        {{ isEditMode ? 'Update Coupon' : 'Create Coupon' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
