@@ -26,17 +26,7 @@
                         [placeholder]="'Search coupons...'" />
                 </mat-form-field>
 
-                <!-- Type Filter -->
-                <form [formGroup]="couponSearchForm" class="flex-shrink-0">
-                    <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-32 -mb-5">
-                        <mat-icon svgIcon="mat_outline:category" class="icon-size-5 text-gray-400" matPrefix></mat-icon>
-                        <mat-select formControlName="type" placeholder="Type">
-                            <mat-option value="">All Types</mat-option>
-                            <mat-option value="public">Public</mat-option>
-                            <mat-option value="private">Private</mat-option>
-                        </mat-select>
-                    </mat-form-field>
-                </form>
+              
 
                 <!-- Status Filter -->
                 <form [formGroup]="couponSearchForm" class="flex-shrink-0">
@@ -80,7 +70,7 @@
                             <div class="z-10 sticky top-0 grid gap-2 py-2 px-3 md:px-3 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 coupon-grid"
                                 matSort matSortDisableClear>
                                 <div class="flex items-center" [mat-sort-header]="'code'">Code</div>
-                                <div class="flex items-center">Type</div>
+                                <div class="flex items-center" [mat-sort-header]="'description'">Description</div>
                                 <div class="flex items-center">Discount</div>
                                 <div class="flex items-center">Currency</div>
                                 <div class="flex items-center" [mat-sort-header]="'valid_from'">Valid From</div>
@@ -104,12 +94,10 @@
                                         </span>
                                     </div>
 
-                                    <!-- Type -->
-                                    <div>
-                                        <span
-                                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium"
-                                            [ngClass]="coupon.type === 'public' ? 'bg-green-100 text-green-800' : 'bg-purple-100 text-purple-800'">
-                                            {{ coupon.type | titlecase }}
+                                    <!-- Description -->
+                                    <div class="font-medium text-sm">
+                                        <span class="text-gray-700 dark:text-gray-300 italic">
+                                            {{ coupon.description }}
                                         </span>
                                     </div>
 
@@ -170,7 +158,7 @@
                                     </div>
 
                                     <!-- Actions -->
-                                    <div class="flex items-center gap-1">
+                                    <div class="flex items-center">
                                         <!-- Edit -->
                                         <button type="button" mat-icon-button class="hover:bg-primary/10 transition-all"
                                             (click)="editCoupon(coupon._id)" *ngIf="isSuperAdmin || canUpdate"

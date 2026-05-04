@@ -136,7 +136,7 @@ export class CouponManageComponent implements OnInit, OnDestroy {
                         stripe_coupon_id: coupon.stripe_coupon_id,
                         stripe_promotion_code: coupon.stripe_promotion_code,
                         applicable_plans: Array.isArray(coupon.applicable_plans)
-                            ? coupon.applicable_plans.map((p: any) => typeof p === 'object' ? p._id : p)
+                            ? coupon.applicable_plans.map((p: any) => typeof p === 'object' ? (p._id || p.id) : p)
                             : [],
                         max_redemptions: coupon.max_redemptions,
                         max_redemptions_per_user: coupon.max_redemptions_per_user,
