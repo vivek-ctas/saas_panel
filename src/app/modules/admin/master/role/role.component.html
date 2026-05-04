@@ -71,7 +71,7 @@
             ">
 			<ng-container *ngIf="roleFormInput | async as roles">
 				<ng-container *ngIf="roles.length > 0; else noRecord">
-					<div class="">
+					  <div class="grid overflow-auto">
 						<!-- Header -->
 						<div class="z-10 sticky top-0 grid gap-2 py-2 px-3 md:px-3 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
 							[ngClass]="{'role-grid' : isSuperAdmin || canUpdate,
@@ -144,14 +144,23 @@
 				</ng-container>
 			</ng-container>
 			<ng-container *ngIf="roleFormInput | async as roles">
-				<mat-paginator
-					class="sm:absolute sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
-					[ngClass]="{
-                                'pointer-events-none': isLoading
-                            }" [length]="pagination.length" [pageSize]="pagination.size"
-					[pageSizeOptions]="[5, 10, 25, 100]" [pageIndex]="pagination.page - 1"
-					[showFirstLastButtons]="true"></mat-paginator>
-			</ng-container>
+				<ng-container *ngIf="roles.length">
+                    <div class="overflow-auto">
+                        <div
+                            class="sm:absolute absolute inset-x-0 bottom-0 flex-rowm:inset-x-0 sm:bottom-0 flex flex-col sm:flex-row justify-between border-b sm:border-t sm:border-b-0 z-10 bg-white dark:bg-gray-800">
+                            <div class="flex flex-wrap sm:pr-3 sm:pl-2 items-center font-semibold text-secondary">
+                                <mat-paginator [ngClass]="{
+                                    'pointer-events-none': isLoading
+                                }" [length]="pagination?.length" [pageSize]="pagination?.size"
+                                    [pageSizeOptions]="[5, 10, 25, 100]" [pageIndex]="pagination?.page - 1"
+                                    [showFirstLastButtons]="true"></mat-paginator>
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+            </ng-container>
+
+
 			<ng-template #noRecord>
 				<div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
 					<div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">

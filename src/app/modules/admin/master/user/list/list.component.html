@@ -1,4 +1,4 @@
-<div class="absolute inset-0 flex flex-col min-w-0 overflow-hidden">
+<div class="absolute inset-0 flex flex-col min-w-0 sm:overflow-hidden">
 
     <mat-drawer-container class="flex-auto h-full bg-card dark:bg-transparent" (backdropClick)="onBackdropClicked()">
 
@@ -73,8 +73,9 @@
                     </div>
                 </div>
                 <!-- sellers list -->
-                <div class="relative -mt-2">
-                    <div class="divide-y-2">
+                <div class="relative lg:-mt-2 flex flex-auto overflow-hidden">
+                    <div class="divide-y-2 flex flex-col flex-auto  overflow-auto sm:overflow-y-auto">
+                          <div class="grid overflow-auto">
                         <div class="py-1 px-4 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 dark:border-gray-700"
                             [ngClass]="{'seller-no-update-control':!canUpdate ,'seller-grid':canUpdate}" matSort
                             matSortDisableClear>
@@ -176,6 +177,7 @@
                                 to the system.</p>
                         </div>
                     </ng-template>
+                    </div>
                 </div>
                 <ng-container *ngIf="sellerFormInput | async as sellers">
                     <ng-container *ngIf="sellers.length">

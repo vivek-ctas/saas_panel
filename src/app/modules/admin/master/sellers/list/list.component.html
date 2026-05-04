@@ -1,4 +1,4 @@
-<div class="absolute inset-0 flex flex-col min-w-0 overflow-hidden">
+<div class="absolute inset-0 flex flex-col min-w-0 sm:overflow-hidden">
 
     <mat-drawer-container class="flex-auto h-full bg-card dark:bg-transparent" (backdropClick)="onBackdropClicked()">
 
@@ -10,12 +10,13 @@
 
         <mat-drawer-content class="flex flex-col">
 
-            <!-- Main -->
-          <div class="flex flex-col flex-auto overflow-hidden">
+       <!-- Main -->
+            <div class="flex flex-col flex-auto overflow-hidden">
                 <!-- Header -->
                 <div
                     class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-1 sm:px-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
                     <div class="flex items-center gap-3">
+
                         <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
                         <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
                             <mat-icon class="icon-size-7 mb-0 mr-1 text-black"
@@ -111,11 +112,12 @@
                 </div>
 
                 <!-- Sellers list -->
-                <div class="flex-1 overflow-auto">
-                    <div class="min-w-full">
+                  <div class="flex flex-auto overflow-hidden">
+                      <div class="flex flex-col flex-auto overflow-auto sm:overflow-y-auto">
+                         <div class="grid overflow-auto">
                         <!-- Table Header -->
                         <div class="seller-grid-1 sticky top-0 z-10 py-1 px-4 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
-                            matSort matSortDisableClear>
+                          matSort matSortDisableClear>
                             <ng-container *ngFor="let header of headers; let i = index">
                                 <ng-container *ngIf="header?.sortBy; else noHeader">
                                     <div class="flex items-center" [mat-sort-header]="header.sortBy">{{header.key}}
@@ -255,7 +257,7 @@
                         </div>
                     </ng-template>
                 </div>
-
+</div>
                 <!-- Pagination -->
                 <ng-container *ngIf="sellerFormInput | async as sellers">
                     <ng-container *ngIf="sellers.length">
