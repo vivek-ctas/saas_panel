@@ -19,7 +19,7 @@
 	<!-- Main -->
 	<!-- Enhanced template with complete custom plan implementation -->
 	<div class="flex-auto p-2 sm:p-2 overflow-auto ">
-		<div class="max-w-[100%] mx-10">
+		<div class="max-w-[100%] mx-2 sm:mx-4 lg:mx-10">
 			<button type="button" type="button" id="gotoTop" style="border: none"></button>
 			<form class="
                 flex flex-col
@@ -34,8 +34,8 @@
 					</p>
 				</div>
 				<div class="flex flex-col p-4">
-					<div class="flex flex-wrap justify-start items-center gap-3 ">
-						<mat-form-field class="fuse-mat-dense w-full sm:w-1/5 md:w-1/3 lg:w-1/6"
+					<div class="flex flex-col sm:flex-row flex-wrap justify-start items-start sm:items-center gap-3 ">
+						<mat-form-field class="fuse-mat-dense w-full sm:w-[48%] md:w-[31%] lg:w-1/6"
 							[floatLabel]="'always'">
 							<mat-label>Plan Name</mat-label>
 							<input matInput [formControlName]="'name'" placeholder="Plan name" maxlength="50" />
@@ -43,7 +43,7 @@
 								Plan name is required!
 							</mat-error>
 						</mat-form-field>
-						<mat-form-field class="fuse-mat-dense w-full sm:w-1/5 md:w-1/3 lg:w-1/6"
+						<mat-form-field class="fuse-mat-dense w-full sm:w-[48%] md:w-[31%] lg:w-1/6"
 							[floatLabel]="'always'">
 							<mat-label>Currency Code</mat-label>
 							<mat-select matInput [formControlName]="'currency'" placeholder="Currency Code"
@@ -59,7 +59,7 @@
 								Currency Code is required!
 							</mat-error>
 						</mat-form-field>
-						<mat-form-field class="fuse-mat-dense w-full sm:w-1/5 md:w-1/3 lg:w-1/6 "
+						<mat-form-field class="fuse-mat-dense w-full sm:w-[48%] md:w-[31%] lg:w-1/6 "
 							[floatLabel]="'always'">
 							<mat-label>Interval</mat-label>
 							<mat-select matInput [formControlName]="'interval'" placeholder="Interval of Plan"
@@ -72,7 +72,7 @@
 								Interval is required!
 							</mat-error>
 						</mat-form-field>
-						<mat-form-field class="fuse-mat-dense w-full sm:w-1/5 md:w-1/3 lg:w-1/6 "
+						<mat-form-field class="fuse-mat-dense w-full sm:w-[48%] md:w-[31%] lg:w-1/6"
 							[floatLabel]="'always'">
 							<mat-label>Time period</mat-label>
 							<input matInput [formControlName]="'interval_count'" placeholder="No of days,month,year"
@@ -81,10 +81,10 @@
 								Time period is required!
 							</mat-error>
 						</mat-form-field>
-						<mat-form-field class="fuse-mat-dense w-full sm:w-1/5 md:w-1/3 lg:w-1/6 "
+						<mat-form-field class="fuse-mat-dense w-full sm:w-[48%] md:w-[31%] lg:w-1/6 "
 							[floatLabel]="'always'">
 							<mat-label>Price in cents</mat-label>
-							<input matInput [formControlName]="'price_cents'" placeholder="Price" maxlength="50"
+							<input matInput [formControlName]="'price_cents'" placeholder="Price" maxlength="10"
 								min="100" />
 							<mat-error *ngIf="planFormGroup.get('price_cents').hasError('required')">
 								Price is required!
@@ -93,7 +93,7 @@
 								Price value must be greater then 100
 							</mat-error>
 						</mat-form-field>
-						<div class="fuse-mat-dense w-full sm:w-1/5 md:w-1/3 lg:w-2/3 ">
+						<div class="fuse-mat-dense w-full sm:w-[48%] md:w-[31%] lg:w-2/3 ">
 							<mat-checkbox class="permission-feature w-1/2 text-clip"
 								[formControlName]="'is_custom_plan'">
 								<span>Is this plan is custom plan?</span>
@@ -199,18 +199,18 @@
 											<div class="flex flex-col space-y-2">
 												<!-- Custom Fields with Checkboxes -->
 												<ng-container *ngFor="let field of getShopDynamicFields(shop._id)">
-													<div class="flex items-center py-2 px-3 bg-gray-50 dark:bg-gray-700 rounded border border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-600 transition-colors">
+													<div class="flex flex-col sm:flex-row items-start sm:items-center py-2 px-3 bg-gray-50 dark:bg-gray-700 rounded border border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-600 transition-colors gap-2 sm:gap-0">
 														<!-- Custom Field Checkbox -->
-														<div class="flex items-center min-w-1/3">
+														<div class="flex items-center w-full sm:min-w-[120px]">
 															<mat-checkbox class="permission-feature flex-1 text-clip"
-																[checked]="isCustomFieldEnabled(shop._id, field.name)"
-																(change)="toggleCustomField(shop._id, field.name, $event.checked)">
-																<span class="text-base font-medium">{{ field.name | titlecase }}</span>
-															</mat-checkbox>
+																	[checked]="isCustomFieldEnabled(shop._id, field.name)"
+																	(change)="toggleCustomField(shop._id, field.name, $event.checked)">
+																	<span class="text-base font-medium">{{ field.name | titlecase }}</span>
+																</mat-checkbox>
 														</div>
 
 														<!-- Field Type and Value Display -->
-														<div class="flex items-center gap-3 ml-4">
+														<div class="flex items-center gap-3 sm:ml-4">
 															<div class="flex items-center gap-2">
 																<span class="w-2 h-2 rounded-full" 
 																	  [ngClass]="{
@@ -229,16 +229,15 @@
 												</ng-container>
 											</div>
 										</ng-container>
-
-												</div>
+									</div>
 								</div>
 							</div>
 						</div>
 					</ng-container>
 				</div>
 
-				<div class="flex justify-between border-t w-full p-3 bg-gray-50">
-					<button type="button" class="ml-4" mat-flat-button [color]="'warn'" (click)="goBack()">
+				<div class="flex flex-col sm:flex-row justify-between gap-2 border-t w-full p-3 bg-gray-50">
+					<button type="button" class="sm:ml-4" mat-flat-button [color]="'warn'" (click)="goBack()">
 						Cancel
 					</button>
 					<button type="submit" mat-flat-button [color]="'primary'"
@@ -247,6 +246,5 @@
 					</button>
 				</div>
 			</form>
-		</div>
-	</div>
-</div>
+	
+	
