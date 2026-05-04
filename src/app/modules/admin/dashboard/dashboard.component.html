@@ -28,9 +28,9 @@
     </div>
   </div>
   <div *ngIf="isSuperAdmin || isPremisesUser" class="flex-auto border-t -mt-px pt-4 sm:pt-6 p-4">
-    <div class="flex flex-row gap-4">
+    <div class="flex flex-col xl:flex-row gap-4">
       <!-- Profile Section - Modern Rose Theme -->
-      <div class="flex-[0.4] bg-gradient-to-br from-white to-rose-50 rounded-2xl shadow-xl border border-rose-200 overflow-hidden relative">
+      <div class="w-full xl:flex-[0.4] bg-gradient-to-br from-white to-rose-50 rounded-2xl shadow-xl border border-rose-200 overflow-hidden relative">
         <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-rose-200 to-transparent rounded-bl-full opacity-50"></div>
         <div class="px-4 py-4">
           <div class="flex flex-col items-center relative z-10">
@@ -72,7 +72,7 @@
       </div>
 
       <!-- Sellers Listing Section - Modern Amber Theme -->
-      <div class="flex-[1.2] bg-gradient-to-br from-white to-amber-50 rounded-2xl shadow-xl border border-amber-200 overflow-hidden">
+      <div class="w-full xl:flex-[1.2] bg-gradient-to-br from-white to-amber-50 rounded-2xl shadow-xl border border-amber-200 overflow-hidden">
         <div class="p-4 border-b border-amber-100">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
@@ -130,7 +130,7 @@
       </div>
 
       <!-- Stats Section - Modern Emerald Theme -->
-      <div class="flex-1 bg-gradient-to-br from-white to-emerald-50 rounded-2xl shadow-xl border border-emerald-200 overflow-hidden">
+      <div class="w-full xl:flex-1 bg-gradient-to-br from-white to-emerald-50 rounded-2xl shadow-xl border border-emerald-200 overflow-hidden">
         <div class="p-4 border-b border-emerald-100">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 bg-gradient-to-br from-emerald-400 to-emerald-500 rounded-xl flex items-center justify-center shadow-md shadow-emerald-200">
@@ -224,7 +224,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center mx-6 mt-3">
           <div class="text-7xl font-bold tracking-tighter leading-tight">{{ seller.totalCount | number: '1.0-0' }}</div>
           <div class="flex lg:flex-col lg:ml-3">
-            <mat-icon class="icon-size-5 text-red-500" [svgIcon]="'heroicons_solid:trending-down'"></mat-icon>
+                <mat-icon class="icon-size-7 mb-0 mr-1 text-black hidden sm:block" [svgIcon]="'heroicons_solid:ticket'"></mat-icon>
             <div class="flex items-center ml-1 lg:ml-0 lg:mt-0.5 text-md leading-none whitespace-nowrap text-secondary">
               <span class="font-medium text-red-500">2%</span>
               <span class="ml-1">below target</span>
@@ -619,9 +619,9 @@
   -->
 
 
-  <div class="flex flex-col sm:flex-row  p-2 gap-3 w-auto" *ngIf="!isSuperAdmin && !isPremisesUser">
+  <div class="flex flex-col lg:flex-row p-2 gap-3 w-full" *ngIf="!isSuperAdmin && !isPremisesUser">
     <!-- First Chart: Marketplace-Wise Inventory Count -->
-    <div class="w-[45%] h-full mb-4 sm:mb-0">
+    <div class="w-full lg:w-1/2 h-full mb-4 lg:mb-0">
       <div class="w-full bg-white gap-5 m-2 rounded-2xl p-2">
         <div class="flex flex-col sm:flex-row items-center p-4">
           <div class="w-full ">
@@ -642,7 +642,7 @@
       </div>
     </div>
     <!-- Second Chart: Weekly Inventory Count -->
-    <div class="w-[45%] h-full flex-1 mb-4 sm:mb-0">
+    <div class="w-full lg:w-1/2 h-full flex-1 mb-4 lg:mb-0">
       <div class="w-full bg-white gap-5 m-2 rounded-2xl p-4">
         <div class="flex flex-wrap items-center">
           <!-- Title Section -->
@@ -650,7 +650,7 @@
             <div class="text-xl pl-2 font-bold text-gray-800">Weekly Inventory Count</div>
           </div>
           <!-- Date Range Picker Section -->
-          <div class="w-full sm:w-1/2 px-2 pt-2 sm:pt-0 mt-4">
+          <div class="w-full sm:w-1/2 px-2 pt-2 sm:pt-0 mt-2 sm:mt-0">
             <mat-form-field class="fuse-mat-dense w-full flex-auto lg:min-w-50">
               <mat-date-range-input [formGroup]="range" [rangePicker]="picker">
                 <input matStartDate formControlName="startDate">

@@ -12,7 +12,7 @@
                     </a>
                 </div>
                 <div>
-                    <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Coupon Management</h1>
+                    <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Coupon List</h1>
                 </div>
             </div>
 
@@ -65,7 +65,7 @@
             <div class="flex flex-col flex-auto every-list-mb overflow-auto sm:overflow-y-auto">
                 <ng-container *ngIf="coupons$ | async as coupons">
                     <ng-container *ngIf="coupons.length > 0; else noRecord">
-                        <div class="">
+                        <div class="grid overflow-auto">
                             <!-- Header -->
                             <div class="z-10 sticky top-0 grid gap-2 py-2 px-3 md:px-3 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 coupon-grid"
                                 matSort matSortDisableClear>
@@ -200,7 +200,7 @@
                 <!-- Pagination -->
                 <ng-container *ngIf="coupons$ | async as coupons">
                     <mat-paginator
-                        class="sm:absolute sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                        class="sm:absolute absolute inset-x-0 bottom-0 sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
                         [ngClass]="{ 'pointer-events-none': isLoading }" [length]="pagination?.length"
                         [pageSize]="pagination?.size" [pageSizeOptions]="[5, 10, 25, 100]"
                         [pageIndex]="(pagination?.page || 1) - 1" [showFirstLastButtons]="true"

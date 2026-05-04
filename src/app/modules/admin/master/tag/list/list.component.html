@@ -12,14 +12,14 @@
                 <!-- Header -->
                 <div
                     class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-1 sm:px-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-1">
                         <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
-                        <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
-                            <mat-icon class="icon-size-7 mb-0 mr-1 text-black"
-                                [svgIcon]="'heroicons_solid:tag'"></mat-icon>
-                        </a>
+                            <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
+                                <mat-icon class="icon-size-7 mb-0 mr-1 text-black"
+                                    [svgIcon]="'heroicons_solid:tag'"></mat-icon>
+                            </a>
                         </div>
-                        Tags
+                        <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Tags</h1>
                     </div>
                     <!-- Actions -->
                     <div class="flex flex-wrap items-center gap-2 mt-3 sm:mt-0">
@@ -37,17 +37,20 @@
                                 </mat-select>
                             </mat-form-field>
                         </form>
-                      <!-- Refresh Button -->
-                            <button type="button" mat-mini-fab (click)="refresh()"
-                                class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn"
-                                matTooltip="Refresh">
-                                <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
-                            </button>
-                        <button type="button"
-                            class="flex sm:items-center flex-col sm:flex-row min-w-20 lg:justify-center bg-primary-900 text-white font-semibold"
-                            mat-flat-button (click)="openDrawer('')">
-                            <mat-icon [svgIcon]="'heroicons_outline:plus'"></mat-icon>
-                            <span class="ml-2 mr-1">Add</span>
+                        <!-- Refresh Button -->
+                        <button type="button" mat-mini-fab (click)="refresh()"
+                            class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn"
+                            matTooltip="Refresh">
+                            <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
+                        </button>
+                        <button type="button" mat-flat-button (click)="openDrawer('')" class="flex items-center justify-center gap-2 
+                            w-full sm:w-auto 
+                            px-4 py-2 
+                            bg-primary-900 text-white font-semibold rounded-lg">
+
+                            <mat-icon class="text-white" svgIcon="heroicons_outline:plus"></mat-icon>
+
+                            <span class="text-sm sm:text-base">Add</span>
                         </button>
                     </div>
                 </div>

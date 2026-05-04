@@ -42,7 +42,7 @@
                 <div class="seller-list-scroll">
                     <div
                         class="divide-y divide-gray-200 dark:divide-gray-700 bg-white dark:bg-gray-800 seller-list-content">
-                        <div class="py-1 px-4 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 dark:border-gray-700 seller-list-header"
+                        <div class="py-1 px-2 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 dark:border-gray-700 seller-list-header"
                             [ngClass]="{'seller-no-update-control':!(isSuperAdmin || rolePermission?.update) ,'seller-grid':(isSuperAdmin || rolePermission?.update)}" matSort
                             matSortDisableClear>
                             <ng-container *ngFor="let header of headers;let i =index">
@@ -59,7 +59,7 @@
                         <ng-container *ngIf="sellerFormInput | async as sellers">
                             <ng-container *ngIf="sellers.length; else nosellers">
                                 <ng-container *ngFor="let contact of sellers; let i = index; trackBy: trackByFn">
-                                    <div class="seller-list-row bg-white border-b dark:bg-gray-800" [ngClass]="{
+                                    <div class="seller-list-row bg-white border-b dark:bg-gray-800 px-2 py-1" [ngClass]="{
                                                 'hover:bg-primary/5 dark:hover:bg-primary/10': !selectedSeller || selectedSeller._id !== contact._id,
                                                 'bg-primary/10 dark:bg-primary/20': selectedSeller && selectedSeller._id === contact._id,
                                                 'seller-no-update-control':!(isSuperAdmin || rolePermission?.update) ,
@@ -165,7 +165,7 @@
                 <ng-container *ngIf="sellers.length">
                     <div class="overflow-auto">
                         <div
-                            class="sm:absolute sm:inset-x-0 sm:bottom-0 flex flex-col sm:flex-row justify-between border-b sm:border-t sm:border-b-0 z-10 bg-white dark:bg-gray-800">
+                            class="sm:absolute absolute inset-x-0 bottom-0 sm:inset-x-0 sm:bottom-0 flex flex-col sm:flex-row justify-between border-b sm:border-t sm:border-b-0 z-10 bg-white dark:bg-gray-800">
                             <div class="flex flex-wrap sm:pr-3 sm:pl-2 items-center font-semibold text-secondary">
                                 <mat-paginator [ngClass]="{
                                     'pointer-events-none': isLoading
