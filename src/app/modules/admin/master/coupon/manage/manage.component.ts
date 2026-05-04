@@ -28,14 +28,10 @@ export class CouponManageComponent implements OnInit, OnDestroy {
         { value: 'fixed_amount', label: 'Fixed Amount' },
     ];
 
-    couponTypes = [
-        { value: 'public', label: 'Public' },
-        { value: 'private', label: 'Private' },
-    ];
+   
 
     currencies = ['USD', 'EUR', 'GBP', 'CAD', 'AUD'];
     plans: any[] = [];
-    sellers: any[] = [];
 
     private _unsubscribeAll: Subject<any> = new Subject<any>();
 
@@ -61,7 +57,6 @@ export class CouponManageComponent implements OnInit, OnDestroy {
 
         this.initForm();
         this.loadPlans();
-        this.loadSellers();
 
         // Check if edit mode
         const id = this._route.snapshot.paramMap.get('id');
@@ -80,7 +75,6 @@ export class CouponManageComponent implements OnInit, OnDestroy {
     initForm(): void {
         this.couponForm = this._formBuilder.group({
             code: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
-            type: ['public', Validators.required],
             discount_type: ['percentage', Validators.required],
             discount_value: ['', [Validators.required, Validators.min(0)]],
             currency: ['USD'],
@@ -92,7 +86,6 @@ export class CouponManageComponent implements OnInit, OnDestroy {
             applicable_plans: [[]],
             max_redemptions: [null],
             max_redemptions_per_user: [1],
-            assigned_sellers: [[]],
             description: [''],
         });
 
@@ -107,15 +100,7 @@ export class CouponManageComponent implements OnInit, OnDestroy {
             valueControl?.updateValueAndValidity();
         });
 
-        // Update validators based on coupon type
-        this.couponForm.get('type')?.valueChanges.subscribe((type) => {
-            if (type === 'private') {
-                this.couponForm.get('assigned_sellers')?.setValidators(Validators.required);
-            } else {
-                this.couponForm.get('assigned_sellers')?.clearValidators();
-            }
-            this.couponForm.get('assigned_sellers')?.updateValueAndValidity();
-        });
+       
     }
 
     loadPlans(): void {
@@ -130,16 +115,7 @@ export class CouponManageComponent implements OnInit, OnDestroy {
             });
     }
 
-    loadSellers(): void {
-        this._couponService.getAllSellersForCoupon()
-            .pipe(takeUntil(this._unsubscribeAll))
-            .subscribe((response) => {
-                if (response.data) {
-                    this.sellers = response.data;
-                    this._changeDetectorRef.markForCheck();
-                }
-            });
-    }
+   
 
     loadCoupon(id: string): void {
         this.isLoading = true;
@@ -151,7 +127,6 @@ export class CouponManageComponent implements OnInit, OnDestroy {
                     const coupon = response.data;
                     this.couponForm.patchValue({
                         code: coupon.code,
-                        type: coupon.type,
                         discount_type: coupon.discount_type,
                         discount_value: coupon.discount_value,
                         currency: coupon.currency,
@@ -161,13 +136,11 @@ export class CouponManageComponent implements OnInit, OnDestroy {
                         stripe_coupon_id: coupon.stripe_coupon_id,
                         stripe_promotion_code: coupon.stripe_promotion_code,
                         applicable_plans: Array.isArray(coupon.applicable_plans)
-                            ? coupon.applicable_plans.map((p: any) => typeof p === 'object' ? p._id : p)
+                            ? coupon.applicable_plans.map((p: any) => typeof p === 'object' ? (p._id || p.id) : p)
                             : [],
                         max_redemptions: coupon.max_redemptions,
                         max_redemptions_per_user: coupon.max_redemptions_per_user,
-                        assigned_sellers: Array.isArray(coupon.assigned_sellers)
-                            ? coupon.assigned_sellers.map((s: any) => typeof s === 'object' ? s._id : s)
-                            : [],
+                      
                         description: coupon.description,
                     });
                     this._changeDetectorRef.markForCheck();
@@ -196,13 +169,11 @@ export class CouponManageComponent implements OnInit, OnDestroy {
 
         // Filter out null values from applicable_plans and assigned_sellers arrays
         const applicablePlans = (formValue.applicable_plans || []).filter((id: any) => id != null);
-        const assignedSellers = (formValue.assigned_sellers || []).filter((id: any) => id != null);
 
         const payload = {
             ...formValue,
             code: formValue.code.toUpperCase(),
             applicable_plans: applicablePlans,
-            assigned_sellers: assignedSellers,
         };
 
         if (this.isEditMode && this.couponId) {
@@ -245,9 +216,7 @@ export class CouponManageComponent implements OnInit, OnDestroy {
         return this.couponForm.get('discount_type')?.value === 'percentage';
     }
 
-    get isPrivate(): boolean {
-        return this.couponForm.get('type')?.value === 'private';
-    }
+    
 
     get title(): string {
         return this.isEditMode ? 'Edit Coupon' : 'Create Coupon';
