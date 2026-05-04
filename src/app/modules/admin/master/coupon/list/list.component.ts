@@ -154,7 +154,6 @@ export class CouponListComponent implements OnInit, OnDestroy, AfterViewInit {
             .pipe(takeUntil(this._unsubscribeAll))
             .subscribe((pagination: Pagination) => {
                 this.pagination = pagination;
-                console.log('Pagination:', pagination);
                 this._changeDetectorRef.markForCheck();
             });
 

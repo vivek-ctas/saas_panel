@@ -88,7 +88,6 @@
                                 <div class="flex items-center">Duration</div>
                                 <div class="flex items-center">Redemptions</div>
                                 <div class="flex items-center">Plans</div>
-                                <div class="flex items-center">Sellers</div>
                                 <div class="flex items-center" [mat-sort-header]="'status'">Status</div>
                                 <div class="flex items-center">Actions</div>
                             </div>
@@ -154,12 +153,6 @@
                                     <div class="text-sm text-gray-600 dark:text-gray-400 truncate"
                                         [matTooltip]="getPlansDisplay(coupon.applicable_plans)">
                                         {{ getPlansDisplay(coupon.applicable_plans) }}
-                                    </div>
-
-                                    <!-- Sellers -->
-                                    <div class="text-sm text-gray-600 dark:text-gray-400 truncate"
-                                        [matTooltip]="getSellersDisplay(coupon.assigned_sellers)">
-                                        {{ getSellersDisplay(coupon.assigned_sellers) }}
                                     </div>
 
                                     <!-- Status -->
