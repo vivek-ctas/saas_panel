@@ -55,7 +55,7 @@
         </div>
 
         <div class="flex flex-auto overflow-auto mb-4 mt-2">
-            <div class="flex flex-col flex-auto every-list-mb overflow-auto sm:overflow-y-auto">
+            <div class="flex flex-col flex-auto grid overflow-auto every-list-mb overflow-auto sm:overflow-y-auto">
                 <ng-container *ngIf="roleFormInput | async as roles">
                     <ng-container *ngIf="roles.length > 0; else noRecord">
                         <div>
@@ -123,7 +123,7 @@
 
                 <ng-container *ngIf="roleFormInput | async as roles">
                     <mat-paginator
-                        class="sm:absolute sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                        class="sm:absolute absolute inset-x-0 bottom-0 sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
                         [ngClass]="{'pointer-events-none': isLoading}"
                         [length]="pagination?.length"
                         [pageSize]="pagination?.size"
