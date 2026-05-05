@@ -98,7 +98,7 @@
         <form class="custom-field-mb p-0" [formGroup]="filterForm">
             <div class="flex flex-wrap w-full items-center">
                 <!-- Status -->
-                <mat-form-field class="fuse-mat-dense w-1/6 p-2 min-w-[140px]">
+                <mat-form-field class="fuse-mat-dense w-full sm:w-1/2 md:w-1/3 lg:w-1/6 p-2 min-w-[140px]">
                     <mat-label>Status</mat-label>
                     <mat-select formControlName="status" (selectionChange)="
                             onClickFilter('status', $event.value)
@@ -110,7 +110,7 @@
                 </mat-form-field>
 
                 <!-- Fulfillment By -->
-                <mat-form-field class="fuse-mat-dense w-1/6 p-2 min-w-[140px]">
+                <mat-form-field class="fuse-mat-dense w-full sm:w-1/2 md:w-1/3 lg:w-1/6 p-2 min-w-[140px]">
                     <mat-label>Fulfillment By</mat-label>
                     <mat-select formControlName="amz_fullfillment_by" (selectionChange)="
                             onClickFilter('amz_fullfillment_by', $event.value)
@@ -122,7 +122,7 @@
                 </mat-form-field>
 
                 <!-- WL Status -->
-                <mat-form-field class="fuse-mat-dense w-1/6 p-2 min-w-[140px]">
+                <mat-form-field class="fuse-mat-dense w-full sm:w-1/2 md:w-1/3 lg:w-1/6 p-2 min-w-[140px]">
                     <mat-label>WL Status</mat-label>
                     <mat-select formControlName="wlStatus" (selectionChange)="
                             onClickFilter('wl_status', $event.value)
@@ -135,7 +135,7 @@
                 </mat-form-field>
 
                 <!-- Listing Error -->
-                <mat-form-field class="fuse-mat-dense w-1/6 p-2 min-w-[140px]">
+                <mat-form-field class="fuse-mat-dense w-full sm:w-1/2 md:w-1/3 lg:w-1/6 p-2 min-w-[140px]">
                     <mat-label>Listing Error</mat-label>
                     <mat-select formControlName="error" (selectionChange)="onClickFilter('error', $event.value)">
                         <mat-option [value]="null">All</mat-option>
@@ -145,7 +145,7 @@
                 </mat-form-field>
 
                 <!-- Stock -->
-                <mat-form-field class="fuse-mat-dense w-1/6 p-2">
+                <mat-form-field class="fuse-mat-dense w-full sm:w-1/2 md:w-1/3 lg:w-1/6 p-2">
                     <mat-label>Stock</mat-label>
                     <mat-select formControlName="stock" (selectionChange)="onClickFilter('stock', $event.value)">
                         <mat-option [value]="null">All</mat-option>
@@ -155,7 +155,7 @@
                 </mat-form-field>
 
                 <!-- Product Type -->
-                <mat-form-field class="fuse-mat-dense w-1/6 p-2">
+                <mat-form-field class="fuse-mat-dense w-full sm:w-1/2 md:w-1/3 lg:w-1/6 p-2">
                     <mat-label>Product Type</mat-label>
                     <mat-select formControlName="product_type" (selectionChange)="
                             onClickFilter('product_type', $event.value)
