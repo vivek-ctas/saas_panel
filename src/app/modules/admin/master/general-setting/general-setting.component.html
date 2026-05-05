@@ -14,15 +14,15 @@
     <!-- Main -->
     <div class="flex-auto overflow-auto">
         <button type="button" id="gotoTop" style="border: none"></button>
-        <div class="flex flex-col bg-card shadow-lg rounded overflow-hidden mx-4">
+        <div class="flex flex-col bg-card shadow-lg rounded overflow-hidden mx-2 sm:mx-4">
             <div class="flex flex-col p-4">
-                <div class="flex flex-row items-center justify-between w-full">
+                <div class="flex flex-col md:flex-row items-center justify-between w-full">
                     <span class="flex items-center">
                         <img src="assets/amazon-white.jpg" class="w-10 h-10 rounded-md" />
                         <p class="ml-3 text-lg font-semibold">Amazon Settings</p>
                     </span>
 
-                    <div class="ml-auto" *ngIf='isFormVisible'>
+                    <div class="ml-auto mt-3 md:mt-0" *ngIf='isFormVisible'>
                         <mat-slide-toggle id="accountStatusToggle" [checked]="getStatus(amzStatus)"
                             [matTooltip]="getStatus(amzStatus) ? 'Active Account' : 'Deactivate Account'"
                             (change)="toggleCompleted($event)" aria-label="Toggle account status">
@@ -74,29 +74,29 @@
                                 </div> -->
 
 
-                        <div class="flex flex-row my-2 gap-4">
-                            <div class="flex flex-col w-1/2 gap-4">
+                        <div class="flex flex-col md:flex-row my-2 gap-2 md:gap-4">
+                            <div class="flex flex-col w-full md:w-1/2 gap-4">
                                 <!-- First Row -->
-                                <div class="flex flex-row gap-4">
+                                <div class="flex flex-col md:flex-row gap-4">
                                     <!-- Product Type Section -->
-                                    <div class="flex flex-col p-4 w-1/2 shadow bg-white rounded-md">
+                                    <div class="flex flex-col p-4 w-full md:w-1/2 shadow bg-white rounded-md">
                                         <mat-radio-group aria-label="Select an option"
                                             formControlName="amz_product_type" class="fuse-mat-dense">
                                             <label class="text-lg font-bold text-center">Product Type</label>
                                             <div class="border border-slate-500 mt-1"></div>
-                                            <div class="flex flex-row mt-2 gap-4 ml-5">
+                                            <div class="flex flex-col md:flex-row mt-2 gap-2 md:gap-4 ml-0 md:ml-5">
                                                 <mat-radio-button value="retail">Retail</mat-radio-button>
                                                 <mat-radio-button value="white_label">White Label</mat-radio-button>
                                             </div>
                                         </mat-radio-group>
                                     </div>
                                     <!-- Fulfillment Section -->
-                                    <div class="flex flex-col p-4 w-1/2 shadow bg-white rounded-md">
+                                    <div class="flex flex-col p-4 w-full md:w-1/2 shadow bg-white rounded-md">
                                         <mat-radio-group aria-label="Select an option"
                                             formControlName="amz_fullfillment_by" class="fuse-mat-dense">
                                             <label class="text-lg font-bold text-center">Fulfillment By</label>
                                             <div class="border border-slate-500 mt-1"></div>
-                                            <div class="flex flex-row mt-2 gap-4 ml-5">
+                                            <div class="flex flex-col md:flex-row mt-2 gap-2 md:gap-4 ml-0 md:ml-5">
                                                 <mat-radio-button value="FBM">FBM (Merchant)</mat-radio-button>
                                                 <mat-radio-button value="FBA">FBA (Fulfillment by
                                                     Amazon)</mat-radio-button>
@@ -106,19 +106,19 @@
                                 </div>
 
                                 <!-- Second Row -->
-                                <div class="flex flex-row gap-4">
+                                <div class="flex flex-col md:flex-row gap-4">
                                     <!-- Margin Mode Section -->
-                                    <div class="flex flex-col p-4 w-1/2 shadow bg-white rounded-md">
+                                    <div class="flex flex-col p-4 w-full md:w-1/2 shadow bg-white rounded-md">
                                         <mat-radio-group aria-label="Select an option" formControlName="amz_margin_mode"
                                             class="fuse-mat-dense">
                                             <label class="text-lg font-bold text-center">Margin Mode</label>
                                             <div class="border border-slate-500 mt-1"></div>
-                                            <div class="flex flex-row mt-2 gap-4 ml-5">
+                                            <div class="flex flex-col md:flex-row mt-2 gap-2 md:gap-4 ml-0 md:ml-5">
                                                 <mat-radio-button value="FIX">Fix</mat-radio-button>
                                                 <mat-radio-button value="PERCENTAGE">Percentage</mat-radio-button>
                                             </div>
                                         </mat-radio-group>
-                                        <mat-form-field class="fuse-mat-dense w-40 ml-7 mt-2" floatLabel="always">
+                                        <mat-form-field class="fuse-mat-dense w-full md:w-40 ml-0 md:ml-7 mt-2" floatLabel="always">
                                             <mat-label>Margin</mat-label>
                                             <input matInput formControlName="amz_margin" type="number"
                                                 placeholder="Margin" (wheel)="stopScrollingWheel($event)" min="0"
@@ -128,10 +128,10 @@
                                         </mat-form-field>
                                     </div>
                                     <!-- Handling Time Section -->
-                                    <div class="flex flex-col p-4 w-1/2 shadow bg-white rounded-md">
+                                    <div class="flex flex-col p-4 w-full md:w-1/2 shadow bg-white rounded-md">
                                         <label class="text-lg font-bold">Handling Time</label>
                                         <div class="border border-slate-500 mt-1"></div>
-                                        <mat-form-field class="fuse-mat-dense w-40 ml-7 mt-5 text-center"
+                                        <mat-form-field class="fuse-mat-dense w-full md:w-40 ml-0 md:ml-7 mt-5 text-center"
                                             floatLabel="always">
                                             <input matInput formControlName="amz_handling_time" type="number"
                                                 placeholder="Handling Time" (wheel)="stopScrollingWheel($event)" min="0"
@@ -144,7 +144,7 @@
                             </div>
 
                             <!-- Right Column - Shipping Settings -->
-                            <div class="flex flex-col w-1/2 p-4 shadow bg-white rounded-md">
+                            <div class="flex flex-col w-full md:w-1/2 p-4 shadow bg-white rounded-md">
                                 <label class="text-lg font-bold">Shipping Settings</label>
                                 <span class=" text-gray-600 italic">Configure shipping settings for each
                                     authorized
@@ -202,7 +202,7 @@
 
                         <!-- Save Button -->
                         <div class="flex justify-end mt-4">
-                            <button mat-flat-button class="bg-primary-900 text-white" (click)="updateSettingBySeller()">
+                            <button mat-flat-button class="bg-primary-900 text-white w-full md:w-auto" (click)="updateSettingBySeller()">
                                 Save
                             </button>
                         </div>
