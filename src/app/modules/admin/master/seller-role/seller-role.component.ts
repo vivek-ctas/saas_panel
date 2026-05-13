@@ -35,6 +35,7 @@ export class SellerRoleListComponent implements OnInit, OnDestroy, AfterViewInit
     toggleRoleStatusConfirm: FormGroup;
     pageLimit: number = Constants.pageLimit;
     permissionGuard: any = {};
+    isSuperAdmin: boolean = false;
     private _unsubscribeAll: Subject<any> = new Subject<any>();
 
     constructor(
@@ -50,10 +51,9 @@ export class SellerRoleListComponent implements OnInit, OnDestroy, AfterViewInit
     }
 
     ngOnInit(): void {
+        this.isSuperAdmin = this._navigationService.isSuperAdmin;
         this._navigationService.userRoleData.subscribe((data) => {
-            if (data && data?.permissions && Array.isArray(data?.permissions) && data?.permissions.find((item: any) => item?.section_name === 'SellerRole')) {
-                this.permissionGuard = data?.permissions.find((item) => item?.section_name === 'SellerRole');
-            }
+            this.permissionGuard = this._navigationService.getPermissionByRoute(data, this._router.url);
         });
 
         this.removeRoleConfirm = this._formBuilder.group({

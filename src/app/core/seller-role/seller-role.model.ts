@@ -2,6 +2,7 @@ type AggregateFeature = { name: string; _id?: string; description?: string }[];
 
 export interface SellerRole {
     _id: string;
+    seller_id: string;  // Reference to seller
     role_name: string;
     status: number;
     sections: string[];
@@ -11,6 +12,7 @@ export interface SellerRole {
 }
 
 export interface CreateSellerRole {
+    seller_id: string;  // Reference to seller
     role_name: string;
     permissions: SellerSectionPermission[];
 }

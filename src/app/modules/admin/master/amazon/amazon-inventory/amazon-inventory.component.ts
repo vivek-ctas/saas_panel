@@ -63,6 +63,7 @@ import { Lightbox } from 'ng-gallery/lightbox';
 import { getFileType } from 'app/shared/common';
 import { SessionStorageService } from 'app/core/local/session-storage.service';
 import { UserSessionsService } from 'app/core/session/user-sessions.service';
+import { NavigationService } from 'app/core/navigation/navigation.service';
 
 @Component({
     selector: 'app-amazon-inventory',
@@ -154,6 +155,7 @@ export class AmazonInventoryComponent
     isFullfillmentBy: any;
     items: GalleryItem[] = [];
     sellerSetting: any;
+    permission: any = {};
     /* 23-01 */
     selectedItems: Set<string> = new Set<string>();
     selectedFile: any;
@@ -247,13 +249,26 @@ export class AmazonInventoryComponent
         public gallery: Gallery,
         public lightbox: Lightbox,
         private _notificationService: NotificationService,
-        private _userSessionService: UserSessionsService
+        private _userSessionService: UserSessionsService,
+        private _navigationService: NavigationService
     ) { }
     @HostListener('window:beforeunload', ['$event'])
     unloadHandler(event: Event): any {
         this._localService.removeItem('masterIds');
     }
     ngOnInit(): void {
+        this._navigationService.sellerRoleData$
+            .pipe(takeUntil(this._unsubscribeAll))
+            .subscribe((data) => {
+                this.permission = this._navigationService.getPermissionByRoute(data, '/master/amazon-inventory');
+            });
+        this._navigationService.userRoleData
+            .pipe(takeUntil(this._unsubscribeAll))
+            .subscribe((data) => {
+                if (!this.permission || !Object.keys(this.permission).length) {
+                    this.permission = this._navigationService.getPermissionByRoute(data, '/master/amazon-inventory');
+                }
+            });
         const ids = this._localService.getItem('masterIds');
         if (ids) {
             this.tmpQry['masterIds'] = ids;

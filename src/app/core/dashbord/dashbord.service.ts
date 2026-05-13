@@ -34,7 +34,7 @@ export class DashbordService {
         );
     }
 
-    getAllStoreDetailsBySeller(sellerId): Observable<any> {
+    getAllStoreDetailsBySeller(sellerId: any): Observable<any> {
         return this._httpClient
             .get(
                 environment.apiBaseUrl +
@@ -85,7 +85,7 @@ export class DashbordService {
             );
     }
 
-    getFullfillmentData(sellerId): Observable<any> {
+    getFullfillmentData(sellerId: any): Observable<any> {
         return this._httpClient.get<any>(environment.apiBaseUrl + '/dashboard/get-fullfillment-count-by-seller/' + sellerId).pipe(
             tap((response: any) => {
                 this._data.next(response.data);
@@ -93,7 +93,7 @@ export class DashbordService {
         );
     }
 
-    getProductTypeData(sellerId): Observable<any> {
+    getProductTypeData(sellerId: any): Observable<any> {
         return this._httpClient.get<any>(environment.apiBaseUrl + '/dashboard/get-product-type-count-by-seller/' + sellerId).pipe(
             tap((response: any) => {
                 this._data.next(response.data);
@@ -101,7 +101,7 @@ export class DashbordService {
         );
     }
 
-    getSellerInventoryData(sellerId): Observable<any> {
+    getSellerInventoryData(sellerId: any): Observable<any> {
 
         return this._httpClient.get<any>(environment.apiBaseUrl + '/dashboard/get-seller-inventory-data/' + sellerId).pipe(
             tap((response: any) => {
@@ -110,7 +110,7 @@ export class DashbordService {
         );
     }
 
-    getWeeklySellerInventoryData(search, sellerId): Observable<any> {
+    getWeeklySellerInventoryData(search: any, sellerId: any): Observable<any> {
 
         return this._httpClient.post<any>(environment.apiBaseUrl + '/dashboard/get-weekly-inventory-data/' + sellerId, { search }).pipe(
             tap((response: any) => {

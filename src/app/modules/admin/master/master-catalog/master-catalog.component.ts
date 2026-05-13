@@ -59,6 +59,7 @@ import { Lightbox } from 'ng-gallery/lightbox';
 import { getFileType } from 'app/shared/common';
 import { SessionStorageService } from 'app/core/local/session-storage.service';
 import { UserSessionsService } from 'app/core/session/user-sessions.service';
+import { NavigationService } from 'app/core/navigation/navigation.service';
 @Component({
     selector: 'app-inventory',
     templateUrl: './master-catalog.component.html',
@@ -134,6 +135,8 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
     filterTagList: any[];
     getFileType = getFileType;
     imporsonatePageId: any;
+    rolePermission: any = {};
+    isSuperAdmin: boolean = false;
     // Manual Add Form Properties
     manualAddForm: FormGroup;
     isAddingProduct: boolean = false;
@@ -151,8 +154,9 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
         private _generalSettingService: GeneralSettingService,
         public gallery: Gallery,
         public lightbox: Lightbox,
-        private _userSessionService: UserSessionsService
-    ) { 
+        private _userSessionService: UserSessionsService,
+        private _navigationService: NavigationService
+    ) {
         // Initialize manual add form
         this.manualAddForm = this.unpublisfb.group({
             title: ['', Validators.required],
@@ -170,6 +174,23 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
         });
     }
     ngOnInit(): void {
+        this.isSuperAdmin = this._navigationService.isSuperAdmin;
+        this._navigationService.sellerRoleData$
+            .pipe(takeUntil(this._unsubscribeAll))
+            .subscribe((data) => {
+                this.rolePermission = {};
+                this.rolePermission = this._navigationService.getPermissionByRoute(data, this._router.url);
+                this._changeDetectorRef.markForCheck();
+            });
+
+        this._navigationService.userRoleData
+            .pipe(takeUntil(this._unsubscribeAll))
+            .subscribe((data) => {
+                if (!this.rolePermission || !Object.keys(this.rolePermission).length) {
+                    this.rolePermission = this._navigationService.getPermissionByRoute(data, this._router.url);
+                    this._changeDetectorRef.markForCheck();
+                }
+            });
         this.getTheActiveTagList();
         this.userInfo = this._userSessionService.getCurrentUser();
         this._userSessionService.currentSellerId$.subscribe((data) => {
@@ -498,7 +519,7 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
         // Reset form
         this.manualAddForm.reset();
         this.isAddingProduct = false;
-        
+
         this._matDialogRef = this._matDialog.open(manualAddTemplate, {
             hasBackdrop: true,
         });
@@ -515,7 +536,7 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
         this.isAddingProduct = true;
 
         const formValue = this.manualAddForm.value;
-        
+
         // Process the form data to match the expected format
         const productData = {
             title: formValue.title,

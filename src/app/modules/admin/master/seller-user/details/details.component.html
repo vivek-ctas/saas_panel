@@ -76,7 +76,7 @@
             <mat-form-field class="w-full fuse-mat-no-subscript">
                 <mat-label>Role</mat-label>
                 <mat-select formControlName="role_id" [disabled]="!editMode && !isAdd">
-                    <mat-option *ngFor="let role of rolesList" [value]="role._id">{{ role.role_name }}</mat-option>
+                    <mat-option *ngFor="let role of rolesList" [value]="role.id">{{ role.role_name }}</mat-option>
                 </mat-select>
                 <mat-error *ngIf="sellerForm.get('role_id').hasError('required')">Role is required</mat-error>
             </mat-form-field>

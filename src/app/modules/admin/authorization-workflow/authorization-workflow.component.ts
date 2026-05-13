@@ -15,6 +15,7 @@ import { LocalStorageService } from 'app/core/local/local-storage.service';
 import { environment } from 'environments/environment';
 import { AmazonService } from 'app/core/amazon/amazon.service';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { NavigationService } from 'app/core/navigation/navigation.service';
 import {
     FormBuilder,
     FormControl,
@@ -53,6 +54,7 @@ export class AuthorizationWorkflowComponent implements OnInit, OnDestroy {
     storeDetails: any[]; // Changed from void to any[]
     regions: any;
     disableAuthorizeFlow: boolean = false;
+    permission: any = {};
     tmpStoreDetails: any = new Object();
     private _unsubscribeAll: Subject<any> = new Subject<any>();
 
@@ -63,9 +65,18 @@ export class AuthorizationWorkflowComponent implements OnInit, OnDestroy {
         private _amazonService: AmazonService,
         private _formBuilder: FormBuilder,
         private _changeDetectorRef: ChangeDetectorRef,
-        private _localService: LocalStorageService
+        private _localService: LocalStorageService,
+        private _navigationService: NavigationService
     ) {}
     ngOnInit(): void {
+        this._navigationService.sellerRoleData$.subscribe((data) => {
+            this.permission = this._navigationService.getPermissionByRoute(data, '/authorization-workflow');
+        });
+        this._navigationService.userRoleData.subscribe((data) => {
+            if (!this.permission || !Object.keys(this.permission).length) {
+                this.permission = this._navigationService.getPermissionByRoute(data, '/authorization-workflow');
+            }
+        });
         this.getSellerCrendetialById();
         this.groupMarketplacesByRegion();
     }

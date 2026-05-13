@@ -83,7 +83,8 @@ export class SellerRoleService {
         const sellerId = this.getSellerId();
         const userId = this.getActorId();
         const obj = {
-            role: { role_name: formData.role_name },
+            seller_id: sellerId,  // Add seller_id
+            role_name: formData.role_name,
             permissions: formData.permissions,
         };
 
@@ -103,12 +104,13 @@ export class SellerRoleService {
         const sellerId = this.getSellerId();
         const userId = this.getActorId();
         const obj = {
-            role: { role_name: formData.role_name },
+            seller_id: sellerId,  // Ensure seller_id is preserved
+            role_name: formData.role_name,
             permissions: formData.permissions,
         };
 
         return this._masterService
-            .put(`/seller-role//update-role-status/${sellerId}/${roleId}`, obj)
+            .put(`/seller-role/update-role/${sellerId}/${roleId}`, obj)
             .pipe(
                 switchMap((response: any) => {
                     if (response.status === 200) {
@@ -145,9 +147,9 @@ export class SellerRoleService {
         return this._httpClient.get<[]>(`${environment.apiBaseUrl}/seller-role/section-list/${sellerId}`);
     }
 
-    getAllRoles(): Observable<any> {
-        const sellerId = this.getSellerId();
-        return this._httpClient.get<[]>(`${environment.apiBaseUrl}/seller-role/role-list/${sellerId}`);
+    getAllRoles(sellerId?: string): Observable<any> {
+        const id = sellerId || this.getSellerId();
+        return this._httpClient.get<[]>(`${environment.apiBaseUrl}/seller-role/role-list/${id}`);
     }
 
     getActiveFeaturesAndSectionsList(): Observable<ResponseSellerFeatureObject> {
@@ -160,7 +162,7 @@ export class SellerRoleService {
     }
 
     private getSellerId(): string {
-        return this._userSessionService.getCurrentUser()?.id || this._userSessionService.getLocalUser() || '';
+        return this._userSessionService.getPermissionSellerId();
     }
 
     private getActorId(): string {

@@ -10,7 +10,7 @@
         </div>
     </div>
 
-    <div class="flex flex-auto flex-col md:flex-row overflow-hidden">
+    <div class="flex flex-auto flex-col md:flex-row overflow-hidden" *ngIf="isSuperAdmin || permission?.view; else noCompliancePermission">
         <div
             class="relative flex min-w-0 flex-col flex-auto overflow-hidden border border-b-0 md:w-1/2 md:border-b md:border-r">
 
@@ -30,7 +30,7 @@
                             <input matInput [formControl]="searchInputControl" [autocomplete]="'off'"
                                 [placeholder]="'Search here...'" />
                         </mat-form-field>
-                        <button class="flex items-center min-w-20 lg:justify-center mt-0.5" mat-flat-button
+                        <button *ngIf="isSuperAdmin || permission?.add" class="flex items-center min-w-20 lg:justify-center mt-0.5" mat-flat-button
                             [color]="'primary'" (click)="addUpdateAsin('')">
                             <mat-icon [svgIcon]="'heroicons_outline:plus'"></mat-icon>
                             <span class="ml-2 mr-1">Add</span>
@@ -76,11 +76,11 @@
                                 </div>
                                 
                                 <div class="flex items-start">
-                                    <button (click)="addUpdateAsin(list._id)">
+                                    <button *ngIf="isSuperAdmin || permission?.update" (click)="addUpdateAsin(list._id)">
                                         <mat-icon class="ml-1.5 icon-size-4 text-green-500" svgIcon="feather:edit"
                                             title="Edit"></mat-icon>
                                     </button>
-                                    <button (click)="deleteAsin(list._id)">
+                                    <button *ngIf="isSuperAdmin || permission?.delete" (click)="deleteAsin(list._id)">
                                         <span class="inline-flex items-center">
                                             <mat-icon class="ml-1.5 icon-size-4 text-red-400"
                                                 [svgIcon]="'heroicons_solid:trash'" title="Delete"></mat-icon>
@@ -140,7 +140,7 @@
                         </button>
                         <input class="upload" name="image" type="file" hidden #selectFile
                             (change)="onFileUpload($event)" /> -->
-                        <button class="flex items-center min-w-20 lg:justify-center" mat-flat-button [color]="'primary'"
+                        <button *ngIf="isSuperAdmin || permission?.add" class="flex items-center min-w-20 lg:justify-center" mat-flat-button [color]="'primary'"
                             (click)="addUpdateKeyword('')">
                             <mat-icon [svgIcon]="'heroicons_outline:plus'"></mat-icon>
                             <span class="ml-2 mr-1">Add</span>
@@ -171,11 +171,11 @@
                                     {{keyword.createdAt|date:'dd/MM/YYYY HH:mm'}}
                                 </div>
                                 <div class="flex">
-                                    <button (click)="addUpdateKeyword(keyword._id)">
+                                    <button *ngIf="isSuperAdmin || permission?.update" (click)="addUpdateKeyword(keyword._id)">
                                         <mat-icon class="ml-1.5 icon-size-4 text-green-600" svgIcon="feather:edit"
                                             title="Edit"></mat-icon>
                                     </button>
-                                    <button (click)="deleteKeyword(keyword._id)">
+                                    <button *ngIf="isSuperAdmin || permission?.delete" (click)="deleteKeyword(keyword._id)">
                                         <span class="inline-flex items-center">
                                             <mat-icon class="ml-1.5 icon-size-4 text-red-400"
                                                 [svgIcon]="'heroicons_solid:trash'" title="Delete"></mat-icon>
@@ -257,12 +257,10 @@
             <!-- Add action -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between mt-4 sm:mt-6">
                 <div class="flex items-center mt-4 sm:mt-0">
-                    <button class="order-first sm:order-last" mat-flat-button [color]="'primary'" (click)="createAsin()"
-                        *ngIf="!selectedAsinId">
+                    <button *ngIf="(isSuperAdmin || permission?.add) && !selectedAsinId" class="order-first sm:order-last" mat-flat-button [color]="'primary'" (click)="createAsin()">
                         Add
                     </button>
-                    <button class="order-first sm:order-last" mat-flat-button [color]="'primary'" (click)="updateAsin()"
-                        *ngIf="selectedAsinId">
+                    <button *ngIf="(isSuperAdmin || permission?.update) && selectedAsinId" class="order-first sm:order-last" mat-flat-button [color]="'primary'" (click)="updateAsin()">
                         Update
                     </button>
                 </div>
@@ -307,16 +305,27 @@
             <!-- Add action -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between mt-4 sm:mt-6">
                 <div class="flex items-center mt-4 sm:mt-0">
-                    <button class="order-first sm:order-last" mat-flat-button [color]="'primary'"
-                        (click)="createKeyword()" *ngIf="!selectedKeywordId">
+                    <button *ngIf="(isSuperAdmin || permission?.add) && !selectedKeywordId" class="order-first sm:order-last" mat-flat-button [color]="'primary'"
+                        (click)="createKeyword()">
                         Add
                     </button>
-                    <button class="order-first sm:order-last" mat-flat-button [color]="'primary'"
-                        (click)="updateKeyword()" *ngIf="selectedKeywordId">
+                    <button *ngIf="(isSuperAdmin || permission?.update) && selectedKeywordId" class="order-first sm:order-last" mat-flat-button [color]="'primary'"
+                        (click)="updateKeyword()">
                         Update
                     </button>
                 </div>
             </div>
         </form>
+    </div>
+</ng-template>
+
+<ng-template #noCompliancePermission>
+    <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
+        <div class="w-24 h-24 rounded-full bg-amber-100 flex items-center justify-center mb-4">
+            <mat-icon class="icon-size-12 text-amber-600"
+                [svgIcon]="'heroicons_outline:lock-closed'"></mat-icon>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No permission to view amazon compliance</h3>
+        <p class="text-gray-500 dark:text-gray-400 max-w-sm">This seller role does not have view access for the amazon compliance section.</p>
     </div>
 </ng-template>

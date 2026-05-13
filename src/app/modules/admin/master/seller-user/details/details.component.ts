@@ -85,6 +85,7 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
         }, {
             validators: PasswordValidation.PasswordMatch
         });
+        this.configurePasswordValidators();
 
         // Get roles
         this.getAllRoles();
@@ -112,11 +113,13 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
             this.editMode = true;
             this.sellerForm.reset();
             this.sellerForm.get('status').setValue('active');
+            this.configurePasswordValidators();
             this._sellerUserListComponent.matDrawer.open();
         } else {
             // Get the user by id
             const userId = this._activatedRoute.snapshot.paramMap.get('id');
             if (userId) {
+                this.editMode = this.shouldOpenEditMode();
                 this.getSellerUserById(userId);
             }
         }
@@ -144,9 +147,15 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
      * Get all roles
      */
     getAllRoles(): void {
-        this._sellerRoleService.getAllRoles().subscribe({
+        const sellerId = this.getSellerId();
+        this._sellerRoleService.getAllRoles(sellerId).subscribe({
             next: (response) => {
                 this.rolesList = response.data || [];
+                this._changeDetectorRef.markForCheck();
+            },
+            error: (err) => {
+                console.error('Error loading roles:', err);
+                this.rolesList = [];
                 this._changeDetectorRef.markForCheck();
             }
         });
@@ -161,6 +170,7 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
                 if (response.status === 200) {
                     this.seller = response.data;
                     this.patchFormData(response.data);
+                    this.toggleEditMode(this.shouldOpenEditMode());
                 }
             }
         });
@@ -176,7 +186,7 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
             last_name: data.last_name,
             email: data.email,
             contact_no: data.contact_no,
-            role_id: data.role_id,
+            role_id: data.role_id || data.role,
             avatar: data.avatar,
             status: this.normalizeStatus(data.status)
         });
@@ -201,6 +211,8 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
         } else {
             this.editMode = editMode;
         }
+
+        this.configurePasswordValidators();
 
         // Mark for check
         this._changeDetectorRef.markForCheck();
@@ -259,12 +271,20 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
     updateSellerUser(): void {
         // Get the contact object
         const userData = this.sellerForm.getRawValue();
+        // Map role_id to role for API compatibility
+        const apiData = {
+            ...userData,
+            role: userData.role_id
+        };
+        delete apiData.role_id;
+        
         if (userData._id) {
             // Update existing user
-            this._sellerUserService.updateSellerUser(userData._id, userData, 'admin').subscribe({
+            this._sellerUserService.updateSellerUser(userData._id, apiData, 'admin').subscribe({
                 next: () => {
                     this._utilService.onSuccess('User updated successfully');
                     this.toggleEditMode(false);
+                    this.clearEditQueryParams();
                     this._sellerUserService.getSellerUsers(this.getSellerId()).subscribe();
                 },
                 error: (err) => {
@@ -273,7 +293,7 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
             });
         } else {
             // Create new user
-            this._sellerUserService.createSellerUser(userData, this.getSellerId(), this.getActorId()).subscribe({
+            this._sellerUserService.createSellerUser(apiData, this.getSellerId(), this.getActorId()).subscribe({
                 next: () => {
                     this._utilService.onSuccess('User created successfully');
                     this.closeDrawer().then(() => {
@@ -298,6 +318,7 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
             });
         } else {
             this.toggleEditMode(false);
+            this.clearEditQueryParams();
         }
     }
 
@@ -368,5 +389,41 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
 
     private normalizeStatus(status: string | number | boolean): 'active' | 'inactive' {
         return status === 'active' || status === 1 || status === '1' || status === true ? 'active' : 'inactive';
+    }
+
+    private configurePasswordValidators(): void {
+        const passwordControl = this.sellerForm?.get('password');
+        const confirmPasswordControl = this.sellerForm?.get('confirm_password');
+
+        if (!passwordControl || !confirmPasswordControl) {
+            return;
+        }
+
+        if (this.isAdd) {
+            passwordControl.setValidators([Validators.required, PasswordValidation.PasswordPattern]);
+            confirmPasswordControl.setValidators([Validators.required]);
+        } else {
+            passwordControl.clearValidators();
+            confirmPasswordControl.clearValidators();
+            passwordControl.setValue('', { emitEvent: false });
+            confirmPasswordControl.setValue('', { emitEvent: false });
+        }
+
+        passwordControl.updateValueAndValidity({ emitEvent: false });
+        confirmPasswordControl.updateValueAndValidity({ emitEvent: false });
+        this.sellerForm.updateValueAndValidity({ emitEvent: false });
+    }
+
+    private shouldOpenEditMode(): boolean {
+        return this._activatedRoute.snapshot.queryParamMap.get('edit') === 'true';
+    }
+
+    private clearEditQueryParams(): void {
+        this._router.navigate([], {
+            relativeTo: this._activatedRoute,
+            queryParams: { edit: null },
+            queryParamsHandling: 'merge',
+            replaceUrl: true
+        });
     }
 }

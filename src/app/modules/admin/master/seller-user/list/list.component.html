@@ -27,7 +27,6 @@
                         <input matInput [formControl]="searchInputControl" [autocomplete]="'off'"
                             [placeholder]="'Search users...'" />
                     </mat-form-field>
-                    <!-- Add Button -->
                     <button *ngIf="isSuperAdmin || rolePermission?.add" type="button" [routerLink]="['./add']"
                         class="flex items-center gap-2 px-4 -mt-2 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
                         mat-flat-button>
@@ -42,7 +41,7 @@
                 <div class="seller-list-scroll">
                     <div
                         class="divide-y divide-gray-200 dark:divide-gray-700 bg-white dark:bg-gray-800 seller-list-content">
-                        <div class="py-1 px-2 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 dark:border-gray-700 seller-list-header"
+                        <div class="py-1 px-1 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 dark:border-gray-700 seller-list-header"
                             [ngClass]="{'seller-no-update-control':!(isSuperAdmin || rolePermission?.update) ,'seller-grid':(isSuperAdmin || rolePermission?.update)}" matSort
                             matSortDisableClear>
                             <ng-container *ngFor="let header of headers;let i =index">
@@ -56,10 +55,10 @@
                                 </ng-template>
                             </ng-container>
                         </div>
-                        <ng-container *ngIf="sellerFormInput | async as sellers">
+                        <ng-container *ngIf="(isSuperAdmin || rolePermission?.view) && (sellerFormInput | async) as sellers">
                             <ng-container *ngIf="sellers.length; else nosellers">
                                 <ng-container *ngFor="let contact of sellers; let i = index; trackBy: trackByFn">
-                                    <div class="seller-list-row bg-white border-b dark:bg-gray-800 px-2 py-1" [ngClass]="{
+                                    <div class="seller-list-row bg-white border-b dark:bg-gray-800 px-1 py-1" [ngClass]="{
                                                 'hover:bg-primary/5 dark:hover:bg-primary/10': !selectedSeller || selectedSeller._id !== contact._id,
                                                 'bg-primary/10 dark:bg-primary/20': selectedSeller && selectedSeller._id === contact._id,
                                                 'seller-no-update-control':!(isSuperAdmin || rolePermission?.update) ,
@@ -118,11 +117,12 @@
                                             </button>
                                         </div>
                                         <div class="flex justify-start items-center">
-                                            <span *ngIf="contact?.role"
+                                            <span *ngIf="contact?.roleName || contact?.role"
                                                 class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
-                                                {{contact.role}}
+                                                {{contact.roleName || contact.role}}
                                             </span>
-                                            <span *ngIf="!contact?.role" class="text-sm text-gray-400">-</span>
+                                            <span *ngIf="!contact?.roleName && !contact?.role"
+                                                class="text-sm text-gray-400">-</span>
                                         </div>
 
 
@@ -133,6 +133,12 @@
                                                     (change)="toggleSellerStatus(contact, $event)">
                                                 </mat-slide-toggle>
                                             </div>
+                                            <button mat-icon-button
+                                                class="text-blue-500 hover:text-blue-600 hover:bg-blue-50 transition-all"
+                                                (click)="openEditSellerUser(contact._id)" matTooltip="Edit user">
+                                                <mat-icon class="icon-size-5 text-blue-500 hover:text-blue-600"
+                                                    [svgIcon]="'heroicons_outline:pencil'"></mat-icon>
+                                            </button>
                                             <button *ngIf="isSuperAdmin || rolePermission?.delete" mat-icon-button
                                                 class="text-red-400 hover:text-red-500 hover:bg-red-50 transition-all"
                                                 (click)="deleteSellerUser(contact._id)" matTooltip="Delete user">
@@ -143,6 +149,18 @@
                                     </div>
                                 </ng-container>
                             </ng-container>
+                        </ng-container>
+                        <ng-container *ngIf="!(isSuperAdmin || rolePermission?.view)">
+                            <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
+                                <div class="w-24 h-24 rounded-full bg-amber-100 flex items-center justify-center mb-4">
+                                    <mat-icon class="icon-size-12 text-amber-600"
+                                        [svgIcon]="'heroicons_outline:lock-closed'"></mat-icon>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No permission to
+                                    view seller users</h3>
+                                <p class="text-gray-500 dark:text-gray-400 max-w-sm">This seller role does not have view
+                                    access for the seller user section.</p>
+                            </div>
                         </ng-container>
                     </div>
                 </div>
@@ -161,7 +179,7 @@
                     </div>
                 </ng-template>
             </div>
-            <ng-container *ngIf="sellerFormInput | async as sellers">
+            <ng-container *ngIf="(isSuperAdmin || rolePermission?.view) && (sellerFormInput | async) as sellers">
                 <ng-container *ngIf="sellers.length">
                     <div class="overflow-auto">
                         <div

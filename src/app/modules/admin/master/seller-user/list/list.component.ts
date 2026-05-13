@@ -84,13 +84,21 @@ export class SellerUserListComponent implements OnInit, OnDestroy, AfterViewInit
      */
     ngOnInit(): void {
         this.isSuperAdmin = this._navigationService.isSuperAdmin;
-        this._navigationService.userRoleData.subscribe((data) => {
-            this.rolePermission = {};
-            if (data && data?.permissions && Array.isArray(data?.permissions) && data?.permissions.find((item: any) => item?.section_name === 'SellerUser')) {
-                this.rolePermission = data?.permissions.find(item => item?.section_name === 'SellerUser');
-            }
-            this._changeDetectorRef.markForCheck();
-        });
+        this._navigationService.sellerRoleData$
+            .pipe(takeUntil(this._unsubscribeAll))
+            .subscribe((data) => {
+                this.rolePermission = this.getSellerUserPermission(data);
+                this._changeDetectorRef.markForCheck();
+            });
+
+        this._navigationService.userRoleData
+            .pipe(takeUntil(this._unsubscribeAll))
+            .subscribe((data) => {
+                if (!this.rolePermission || !Object.keys(this.rolePermission).length) {
+                    this.rolePermission = this.getSellerUserPermission(data);
+                    this._changeDetectorRef.markForCheck();
+                }
+            });
         this.sellerStatusfromGroup = this._formBuilder.group({
             status: [''],
         });
@@ -313,8 +321,15 @@ export class SellerUserListComponent implements OnInit, OnDestroy, AfterViewInit
                         error: (err) => {
                             this._utilService.onError(err?.error?.message || 'Failed to delete user');
                         }
-                    });
+                });
             }
+        });
+    }
+
+    openEditSellerUser(userId: string): void {
+        this._router.navigate(['./', userId], {
+            relativeTo: this._activatedRoute,
+            queryParams: { edit: true }
         });
     }
 
@@ -331,7 +346,59 @@ export class SellerUserListComponent implements OnInit, OnDestroy, AfterViewInit
     }
 
     private getSellerId(): string {
-        return this._userSessionService.getCurrentUser()?.id || this._userSessionService.getLocalUser() || '';
+        return this._userSessionService.getPermissionSellerId();
+    }
+
+    private getSellerUserPermission(data: any): any {
+        return this._navigationService.getPermissionByRoute(data, this._router.url);
+    }
+
+    get canView(): boolean {
+        if (this.isSuperAdmin) {
+            return true;
+        }
+
+        if (!this.rolePermission || !Object.keys(this.rolePermission).length) {
+            return true;
+        }
+
+        return Boolean(this.rolePermission?.view);
+    }
+
+    get canAdd(): boolean {
+        if (this.isSuperAdmin) {
+            return true;
+        }
+
+        if (!this.rolePermission || !Object.keys(this.rolePermission).length) {
+            return true;
+        }
+
+        return Boolean(this.rolePermission?.add);
+    }
+
+    get canUpdate(): boolean {
+        if (this.isSuperAdmin) {
+            return true;
+        }
+
+        if (!this.rolePermission || !Object.keys(this.rolePermission).length) {
+            return true;
+        }
+
+        return Boolean(this.rolePermission?.update);
+    }
+
+    get canDelete(): boolean {
+        if (this.isSuperAdmin) {
+            return true;
+        }
+
+        if (!this.rolePermission || !Object.keys(this.rolePermission).length) {
+            return true;
+        }
+
+        return Boolean(this.rolePermission?.delete);
     }
 
 }
