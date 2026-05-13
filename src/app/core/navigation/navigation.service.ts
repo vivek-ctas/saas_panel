@@ -7,6 +7,7 @@ import { defaultNavigation } from './navigation.data';
 import { LocalStorageService } from '../local/local-storage.service';
 import { UserSessionsService } from '../session/user-sessions.service';
 import { RoleService } from '../manage-role/role.service';
+import { SellerRoleService } from '../seller-role/seller-role.service';
 
 @Injectable({
     providedIn: 'root',
@@ -37,11 +38,14 @@ export class NavigationService {
     private _badges = new BehaviorSubject<any>(null);
     private userRole = new BehaviorSubject<any>(null);
     private roleData = new BehaviorSubject<any>(null);
+    private adminRoleData = new BehaviorSubject<any>(null);
+    private sellerRoleData = new BehaviorSubject<any>(null);
 
     constructor(
         private _localStorageService: LocalStorageService, // Inject your local service for user info
         private _userSessionService: UserSessionsService,
-        private _roleService: RoleService
+        private _roleService: RoleService,
+        private _sellerRoleService: SellerRoleService
     ) {
         const currentUser = this._localStorageService.getItem('user');
         this.isSuperAdmin = currentUser?.isSuperAdmin ?? false;
@@ -64,6 +68,12 @@ export class NavigationService {
     get userRoleData(): Observable<any> {
         return this.roleData.asObservable();
     }
+    get adminRoleData$(): Observable<any> {
+        return this.adminRoleData.asObservable();
+    }
+    get sellerRoleData$(): Observable<any> {
+        return this.sellerRoleData.asObservable();
+    }
     get navigation$(): Observable<Navigation> {
         return this._navigation.asObservable();
     }
@@ -82,51 +92,14 @@ export class NavigationService {
 
 
         if (this.isSuperAdmin || this.isPremisesUser) {
-            const adminNavAllow = this.adminNavAllow;
             if (this.isPremisesUser && !this.isSuperAdmin) {
                 return this._roleService.getRoleById(currentUser?.role).pipe(
                     map((data: any): Navigation => {
                         if (data.status === 200) {
-                            this.roleData.next(data.data);
-                            const navgationSet = new Set();
-
-                            if (Array.isArray(data.data?.permissions)) {
-                                data.data.permissions.forEach((item) => {
-                                    Array.isArray(this.sectionMap?.[item.section_name]) && this.sectionMap[item.section_name].forEach(e => navgationSet.add(e));
-                                });
-                            }
-
-                            const adminNavAllow = [...navgationSet];
-                            this.navigationItems = this._defaultNavigation.filter(ele => adminNavAllow.includes(ele.id));
-
-                            const compact = cloneDeep(this._compactNavigation).filter((compactNavItem) => {
-                                compactNavItem['type'] = compactNavItem.children ? 'aside' : 'basic';
-                                let match = false;
-                                this._defaultNavigation.forEach((defaultNavItem) => {
-                                    if (defaultNavItem.id === compactNavItem.id) {
-                                        compactNavItem.children = cloneDeep(defaultNavItem.children);
-                                        match = true;
-                                    }
-                                });
-                                return match;
-                            });
-
-                            const navigationItem: Navigation = {
-                                compact,
-                                default: cloneDeep(this.navigationItems),
-                                futuristic: cloneDeep(this.navigationItems),
-                                horizontal: cloneDeep(this.navigationItems),
-                            };
-                            this._navigation.next(navigationItem);
-                            return navigationItem;
+                            return this.buildAdminNavigation(data.data);
                         }
 
-                        return {
-                            compact: [],
-                            default: [],
-                            futuristic: [],
-                            horizontal: [],
-                        };
+                        return this.buildEmptyNavigation();
                     })
                 );
             }
@@ -136,144 +109,117 @@ export class NavigationService {
                     return this._roleService.getRoleById(currentUser.role).pipe(
                         map((data: any): Navigation => {
                             if (data.status === 200) {
-                                this.roleData.next(data.data);
-                                const navgationSet = new Set();
-
-                                if (Array.isArray(data.data?.permissions)) {
-                                    data.data.permissions.forEach((item) => {
-                                        Array.isArray(this.sectionMap?.[item.section_name]) && this.sectionMap[item.section_name].forEach(e => navgationSet.add(e));
-                                    });
-                                }
-
-                                const adminNavAllow = [...navgationSet];
-                                this.navigationItems = this._defaultNavigation.filter(ele => adminNavAllow.includes(ele.id));
-
-                                const compact = cloneDeep(this._compactNavigation).filter((compactNavItem) => {
-                                    compactNavItem['type'] = compactNavItem.children ? 'aside' : 'basic';
-                                    let match = false;
-                                    this._defaultNavigation.forEach((defaultNavItem) => {
-                                        if (defaultNavItem.id === compactNavItem.id) {
-                                            compactNavItem.children = cloneDeep(defaultNavItem.children);
-                                            match = true;
-                                        }
-                                    });
-                                    return match;
-                                });
-
-                                const navigationItem: Navigation = {
-                                    compact,
-                                    default: cloneDeep(this.navigationItems),
-                                    futuristic: cloneDeep(this.navigationItems),
-                                    horizontal: cloneDeep(this.navigationItems),
-                                };
-                                this._navigation.next(navigationItem);
-                                return navigationItem;
+                                return this.buildAdminNavigation(data.data);
                             }
 
-                            return {
-                                compact: [],
-                                default: [],
-                                futuristic: [],
-                                horizontal: [],
-                            };
+                            return this.buildEmptyNavigation();
                         })
                     );
                 } else {
                     // SuperAdmin with no role - set empty permissions
-                    this.roleData.next({ _id: 'super-admin', name: 'Super Admin', permissions: [] });
-
-                    this.navigationItems = this._defaultNavigation.filter(ele => adminNavAllow.includes(ele.id));
-                    const compact = this.buildCompactNavigation();
-
-                    const navigationItem: Navigation = {
-                        compact,
-                        default: cloneDeep(this.navigationItems),
-                        futuristic: cloneDeep(this.navigationItems),
-                        horizontal: cloneDeep(this.navigationItems),
-                    };
-
-                    this._navigation.next(navigationItem);
-                    return of(navigationItem);
+                    return of(this.buildAdminNavigation({ _id: 'super-admin', name: 'Super Admin', permissions: [] }, this.adminNavAllow));
                 }
             }
         } else {
-            // For normal users, also get role data from database if role exists
-            if (currentUser?.role) {
-                return this._roleService.getRoleById(currentUser.role).pipe(
+            // Seller user permissions should come from seller-role, not admin role.
+            if (currentUser?.is_seller_user && (currentUser?.role || currentUser?.role_id)) {
+                const sellerRoleId = currentUser?.role || currentUser?.role_id;
+                return this._sellerRoleService.getSellerRoleById(sellerRoleId).pipe(
                     map((data: any): Navigation => {
                         if (data.status === 200) {
-                            this.roleData.next(data.data);
-                        } else {
-                            // Set empty permissions if role not found
-                            this.roleData.next({ _id: currentUser.role, name: 'User', permissions: [] });
+                            return this.buildSellerNavigation(data.data, isImpersonate);
                         }
 
-                        this.navigationItems = this._defaultNavigation.filter(ele => this.userNavAllow.includes(ele.id)).map((item) => {
-                            if (!isImpersonate) { return item; }
-
-                            const userId = currentUser?.id || '';
-                            const newItem = { ...item };
-
-                            if (newItem.link) { newItem.link = `/${userId}${newItem.link}`; }
-                            if (newItem.id) { newItem.id += `/${userId}`; }
-                            if (newItem.children?.length) {
-                                newItem.children = newItem.children.map(child => ({
-                                    ...child,
-                                    link: `/${userId}${child.link}`
-                                }));
-                            }
-
-                            return newItem;
-                        }).filter(Boolean);
-
-                        const compact = this.buildCompactNavigation();
-
-                        const navigationItem: Navigation = {
-                            compact,
-                            default: cloneDeep(this.navigationItems),
-                            futuristic: cloneDeep(this.navigationItems),
-                            horizontal: cloneDeep(this.navigationItems),
-                        };
-
-                        this._navigation.next(navigationItem);
-                        return navigationItem;
+                        return this.buildSellerNavigation({ _id: sellerRoleId, name: 'Seller User', permissions: [] }, isImpersonate);
                     })
                 );
             } else {
-                // Normal user with no role - set empty permissions
-                this.roleData.next({ _id: 'normal-user', name: 'User', permissions: [] });
-
-                this.navigationItems = this._defaultNavigation.filter(ele => this.userNavAllow.includes(ele.id)).map((item) => {
-                    if (!isImpersonate) { return item; }
-
-                    const userId = currentUser?.id || '';
-                    const newItem = { ...item };
-
-                    if (newItem.link) { newItem.link = `/${userId}${newItem.link}`; }
-                    if (newItem.id) { newItem.id += `/${userId}`; }
-                    if (newItem.children?.length) {
-                        newItem.children = newItem.children.map(child => ({
-                            ...child,
-                            link: `/${userId}${child.link}`
-                        }));
-                    }
-
-                    return newItem;
-                }).filter(Boolean);
-
-                const compact = this.buildCompactNavigation();
-
-                const navigationItem: Navigation = {
-                    compact,
-                    default: cloneDeep(this.navigationItems),
-                    futuristic: cloneDeep(this.navigationItems),
-                    horizontal: cloneDeep(this.navigationItems),
-                };
-
-                this._navigation.next(navigationItem);
-                return of(navigationItem);
+                return of(this.buildSellerNavigation({ _id: 'seller-user-default', name: 'Seller User', permissions: [] }, isImpersonate, this.userNavAllow));
             }
         }
+    }
+
+    private buildAdminNavigation(role: any, fallbackAllowList: string[] = []): Navigation {
+        this.adminRoleData.next(role);
+        this.sellerRoleData.next(null);
+        this.roleData.next(role);
+        const navigationAllow = this.getAllowedNavigationIds(role?.permissions, fallbackAllowList);
+        this.navigationItems = this._defaultNavigation.filter((ele) => navigationAllow.includes(ele.id));
+        const navigationItem = this.buildNavigationResponse();
+        this._navigation.next(navigationItem);
+        return navigationItem;
+    }
+
+    private buildSellerNavigation(role: any, isImpersonate: string | null, fallbackAllowList: string[] = []): Navigation {
+        this.adminRoleData.next(null);
+        this.sellerRoleData.next(role);
+        this.roleData.next(role);
+        const navigationAllow = this.getAllowedNavigationIds(role?.permissions, fallbackAllowList.length ? fallbackAllowList : this.userNavAllow);
+        this.navigationItems = this._defaultNavigation
+            .filter((ele) => navigationAllow.includes(ele.id))
+            .map((item) => this.mapImpersonatedNavigationItem(item, isImpersonate))
+            .filter(Boolean);
+        const navigationItem = this.buildNavigationResponse();
+        this._navigation.next(navigationItem);
+        return navigationItem;
+    }
+
+    private getAllowedNavigationIds(permissions: any[], fallbackAllowList: string[] = []): string[] {
+        const navigationSet = new Set<string>();
+
+        if (Array.isArray(permissions) && permissions.length) {
+            permissions.forEach((item) => {
+                Array.isArray(this.sectionMap?.[item.section_name]) && this.sectionMap[item.section_name].forEach((value) => navigationSet.add(value));
+            });
+        }
+
+        return navigationSet.size ? [...navigationSet] : fallbackAllowList;
+    }
+
+    private mapImpersonatedNavigationItem(item: FuseNavigationItem, isImpersonate: string | null): FuseNavigationItem {
+        if (!isImpersonate) {
+            return item;
+        }
+
+        const currentUser = this._userSessionService.getCurrentUser();
+        const userId = currentUser?.id || '';
+        const newItem = { ...item };
+
+        if (newItem.link) {
+            newItem.link = `/${userId}${newItem.link}`;
+        }
+
+        if (newItem.id) {
+            newItem.id += `/${userId}`;
+        }
+
+        if (newItem.children?.length) {
+            newItem.children = newItem.children.map((child) => ({
+                ...child,
+                link: `/${userId}${child.link}`
+            }));
+        }
+
+        return newItem;
+    }
+
+    private buildNavigationResponse(): Navigation {
+        const compact = this.buildCompactNavigation();
+        return {
+            compact,
+            default: cloneDeep(this.navigationItems),
+            futuristic: cloneDeep(this.navigationItems),
+            horizontal: cloneDeep(this.navigationItems),
+        };
+    }
+
+    private buildEmptyNavigation(): Navigation {
+        return {
+            compact: [],
+            default: [],
+            futuristic: [],
+            horizontal: [],
+        };
     }
 
     private buildCompactNavigation(): FuseNavigationItem[] {

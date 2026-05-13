@@ -85,6 +85,7 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
         }, {
             validators: PasswordValidation.PasswordMatch
         });
+        this.configurePasswordValidators();
 
         // Get roles
         this.getAllRoles();
@@ -112,11 +113,13 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
             this.editMode = true;
             this.sellerForm.reset();
             this.sellerForm.get('status').setValue('active');
+            this.configurePasswordValidators();
             this._sellerUserListComponent.matDrawer.open();
         } else {
             // Get the user by id
             const userId = this._activatedRoute.snapshot.paramMap.get('id');
             if (userId) {
+                this.editMode = this.shouldOpenEditMode();
                 this.getSellerUserById(userId);
             }
         }
@@ -167,6 +170,7 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
                 if (response.status === 200) {
                     this.seller = response.data;
                     this.patchFormData(response.data);
+                    this.toggleEditMode(this.shouldOpenEditMode());
                 }
             }
         });
@@ -207,6 +211,8 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
         } else {
             this.editMode = editMode;
         }
+
+        this.configurePasswordValidators();
 
         // Mark for check
         this._changeDetectorRef.markForCheck();
@@ -278,6 +284,7 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
                 next: () => {
                     this._utilService.onSuccess('User updated successfully');
                     this.toggleEditMode(false);
+                    this.clearEditQueryParams();
                     this._sellerUserService.getSellerUsers(this.getSellerId()).subscribe();
                 },
                 error: (err) => {
@@ -311,6 +318,7 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
             });
         } else {
             this.toggleEditMode(false);
+            this.clearEditQueryParams();
         }
     }
 
@@ -381,5 +389,41 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
 
     private normalizeStatus(status: string | number | boolean): 'active' | 'inactive' {
         return status === 'active' || status === 1 || status === '1' || status === true ? 'active' : 'inactive';
+    }
+
+    private configurePasswordValidators(): void {
+        const passwordControl = this.sellerForm?.get('password');
+        const confirmPasswordControl = this.sellerForm?.get('confirm_password');
+
+        if (!passwordControl || !confirmPasswordControl) {
+            return;
+        }
+
+        if (this.isAdd) {
+            passwordControl.setValidators([Validators.required, PasswordValidation.PasswordPattern]);
+            confirmPasswordControl.setValidators([Validators.required]);
+        } else {
+            passwordControl.clearValidators();
+            confirmPasswordControl.clearValidators();
+            passwordControl.setValue('', { emitEvent: false });
+            confirmPasswordControl.setValue('', { emitEvent: false });
+        }
+
+        passwordControl.updateValueAndValidity({ emitEvent: false });
+        confirmPasswordControl.updateValueAndValidity({ emitEvent: false });
+        this.sellerForm.updateValueAndValidity({ emitEvent: false });
+    }
+
+    private shouldOpenEditMode(): boolean {
+        return this._activatedRoute.snapshot.queryParamMap.get('edit') === 'true';
+    }
+
+    private clearEditQueryParams(): void {
+        this._router.navigate([], {
+            relativeTo: this._activatedRoute,
+            queryParams: { edit: null },
+            queryParamsHandling: 'merge',
+            replaceUrl: true
+        });
     }
 }

@@ -1,19 +1,19 @@
 .seller-grid {
     display: grid;
-    grid-template-columns: 250px 210px auto 100px 120px;
+    grid-template-columns: 250px 210px auto 200px 120px;
     padding-inline: 15px;
     padding-block: 5px;
 
     @screen sm {
-        grid-template-columns: 250px 210px auto 100px 120px;
+        grid-template-columns: 250px 210px auto 200px 120px;
     }
 
     @screen md {
-        grid-template-columns: 250px 210px auto 100px 120px;
+        grid-template-columns: 250px 210px auto 200px 120px;
     }
 
     @screen lg {
-        grid-template-columns: 250px auto 210px 100px 120px;
+        grid-template-columns: 250px auto 210px 150px 120px;
     }
 }
 

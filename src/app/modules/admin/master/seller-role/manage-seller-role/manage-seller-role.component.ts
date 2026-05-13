@@ -9,6 +9,7 @@ import { FuseUtilsService } from '@fuse/services/utils';
 import { Observable, Subject, takeUntil } from 'rxjs';
 import { SellerFeature, SellerRole, SellerSectionPermission } from 'app/core/seller-role/seller-role.model';
 import { SellerRoleService } from 'app/core/seller-role/seller-role.service';
+import { UserSessionsService } from 'app/core/session/user-sessions.service';
 
 @Component({
     selector: 'app-manage-seller-role',
@@ -38,7 +39,8 @@ export class ManageSellerRoleComponent implements OnInit, OnDestroy {
         private _location: Location,
         private _formBuilder: FormBuilder,
         private _router: Router,
-        private _utilService: FuseUtilsService
+        private _utilService: FuseUtilsService,
+        private _userSessionService: UserSessionsService
     ) {
         this.featurList = this._sellerRoleService.features$;
     }
@@ -135,7 +137,9 @@ export class ManageSellerRoleComponent implements OnInit, OnDestroy {
             }
         });
 
+        const sellerId = this._userSessionService.getCurrentSellerId() || this._userSessionService.getLocalUser();
         const formData = {
+            seller_id: sellerId,
             permissions: this.mapPermissionsFeatureWise(),
             role_name: roleName.role_name,
         };
@@ -152,7 +156,7 @@ export class ManageSellerRoleComponent implements OnInit, OnDestroy {
         } else {
             const removedFormData = this.mapPermissionsFeatureWise(true);
             this._sellerRoleService.updateSellerRole(
-                { ...formData, permissions: [...removedFormData, ...formData.permissions] },
+                { ...formData, seller_id: sellerId, permissions: [...removedFormData, ...formData.permissions] },
                 this.roleId
             ).subscribe((data: any) => {
                 if (data?.status === 200) {

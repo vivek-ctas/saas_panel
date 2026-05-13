@@ -143,6 +143,11 @@ export class UserSessionsService {
         return this._localService.getItem('user')?.id || '';
     }
 
+    getPermissionSellerId(): string {
+        const currentUser = this.getCurrentUser();
+        return currentUser?.seller_id || currentUser?.id || this.getLocalUser() || '';
+    }
+
     getAllInventoryForAdmin(
         page: number = 1,
         size: number = 100,
