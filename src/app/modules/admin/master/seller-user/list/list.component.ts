@@ -350,14 +350,7 @@ export class SellerUserListComponent implements OnInit, OnDestroy, AfterViewInit
     }
 
     private getSellerUserPermission(data: any): any {
-        if (!data?.permissions || !Array.isArray(data.permissions)) {
-            return {};
-        }
-
-        return data.permissions.find((item: any) => item?.section_name === 'SellerUser')
-            || data.permissions.find((item: any) => item?.section_name === 'Seller User')
-            || data.permissions[0]
-            || {};
+        return this._navigationService.getPermissionByRoute(data, this._router.url);
     }
 
     get canView(): boolean {

@@ -68,7 +68,7 @@
                     matTooltip="Refresh">
                     <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
                 </button>
-                <button type="button"
+                <button *ngIf="isSuperAdmin || permission?.view" type="button"
                     class="flex items-center gap-2 px-4 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
                     mat-flat-button (click)="exportexcel()">
                     <mat-icon class="icon-size-5" svgIcon="mat_solid:download"></mat-icon>
@@ -78,7 +78,7 @@
         </div>
 
         <!-- Main -->
-        <div class="flex flex-auto overflow-hidden">
+        <div class="flex flex-auto overflow-hidden" *ngIf="isSuperAdmin || permission?.view; else noSystemLogPermission">
             <div class="
                     flex flex-col flex-auto
                     sm:mb-18
@@ -94,48 +94,52 @@
                         <div class="flex items-center" [mat-sort-header]="'createdAt'">Created Date</div>
                         <div class="flex items-center">Action</div>
                     </div>
-                    <ng-container *ngIf="systemLogFormInput | async as systemLogList; else noSystemLog">
-                        <ng-container *ngIf="systemLogList.length > 0; else noSystemLog">
-                            <ng-container *ngFor="
+                    <ng-container *ngIf="isSuperAdmin || permission?.view">
+                        <ng-container *ngIf="systemLogFormInput | async as systemLogList; else noSystemLog">
+                            <ng-container *ngIf="systemLogList.length > 0; else noSystemLog">
+                                <ng-container *ngFor="
                                 let systemLog of systemLogList;
                                 trackBy: trackByFn;
                                 let i = index
                             ">
-                                <div class="system-log-grid grid items-center gap-2 py-2 px-3 md:px-4 border-b hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors"
-                                    [ngClass]="{'bg-primary/10 dark:bg-primary/20': systemLog._id === selectedRow}">
-                                    <div class="truncate">
-                                        {{ systemLog.key ||'-' }}
+                                    <div class="system-log-grid grid items-center gap-2 py-2 px-3 md:px-4 border-b hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors"
+                                        [ngClass]="{'bg-primary/10 dark:bg-primary/20': systemLog._id === selectedRow}">
+                                        <div class="truncate">
+                                            {{ systemLog.key ||'-' }}
+                                        </div>
+                                        <div class="truncate">
+                                            {{ systemLog.first_name || '-'}} {{systemLog.last_name ||'-' }}
+                                        </div>
+                                        <div class="truncate">
+                                            {{ systemLog.ip_address ||'-' }}
+                                        </div>
+                                        <div class="truncate">
+                                            {{ systemLog.createdAt | date : "dd-MM-yyyy, HH:mm" ||'-' }}
+                                        </div>
+                                        <div class="flex">
+                                            <button mat-icon-button
+                                                class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
+                                                (click)="openDialog(systemLog._id,systemLog.key,systemLog.operation)"
+                                                matTooltip="View details">
+                                                <mat-icon class="icon-size-5"
+                                                    [svgIcon]="'heroicons_outline:eye'"></mat-icon>
+                                            </button>
+                                        </div>
                                     </div>
-                                    <div class="truncate">
-                                        {{ systemLog.first_name || '-'}} {{systemLog.last_name ||'-' }}
-                                    </div>
-                                    <div class="truncate">
-                                        {{ systemLog.ip_address ||'-' }}
-                                    </div>
-                                    <div class="truncate">
-                                        {{ systemLog.createdAt | date : "dd-MM-yyyy, HH:mm" ||'-' }}
-                                    </div>
-                                    <div class="flex">
-                                        <button mat-icon-button
-                                            class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
-                                            (click)="openDialog(systemLog._id,systemLog.key,systemLog.operation)"
-                                            matTooltip="View details">
-                                            <mat-icon class="icon-size-5"
-                                                [svgIcon]="'heroicons_outline:eye'"></mat-icon>
-                                        </button>
-                                    </div>
-                                </div>
+                                </ng-container>
                             </ng-container>
                         </ng-container>
                     </ng-container>
                 </div>
-                <ng-container *ngIf="systemLogFormInput | async as systemLogList">
-                    <mat-paginator
-                        class="sm:absolute absolute inset-x-0 bottom-0 sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
-                        [ngClass]="{
-                        'pointer-events-none': isLoading
-                    }" [length]="pagination.length" [pageSize]="pagination.size" [pageSizeOptions]="[5, 10, 25, 100]"
-                        [pageIndex]="pagination.page - 1" [showFirstLastButtons]="true"></mat-paginator>
+                <ng-container *ngIf="isSuperAdmin || permission?.view">
+                    <ng-container *ngIf="systemLogFormInput | async as systemLogList">
+                        <mat-paginator
+                            class="sm:absolute absolute inset-x-0 bottom-0 sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                            [ngClass]="{
+                            'pointer-events-none': isLoading
+                        }" [length]="pagination.length" [pageSize]="pagination.size" [pageSizeOptions]="[5, 10, 25, 100]"
+                            [pageIndex]="pagination.page - 1" [showFirstLastButtons]="true"></mat-paginator>
+                    </ng-container>
                 </ng-container>
 
                 <ng-template #noSystemLog>
@@ -153,6 +157,17 @@
             </div>
         </div>
     </div>
+
+    <ng-template #noSystemLogPermission>
+        <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
+            <div class="w-24 h-24 rounded-full bg-amber-100 flex items-center justify-center mb-4">
+                <mat-icon class="icon-size-12 text-amber-600"
+                    [svgIcon]="'heroicons_outline:lock-closed'"></mat-icon>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No permission to view system log</h3>
+            <p class="text-gray-500 dark:text-gray-400 max-w-sm">This seller role does not have view access for the system log section.</p>
+        </div>
+    </ng-template>
 
     <ng-template #viewDataTemplate>
         <div class="flex flex-col max-w-240 md:min-w-160 -m-6 overflow-hidden">

@@ -13,6 +13,7 @@ import { Observable, Subject, debounceTime, map, merge, switchMap, takeUntil } f
 import * as Excel from 'exceljs/dist/exceljs.min';
 import * as fs from 'file-saver';
 import { FuseUtilsService } from '@fuse/services/utils';
+import { NavigationService } from 'app/core/navigation/navigation.service';
 
 @Component({
   selector: 'app-system-log',
@@ -54,7 +55,8 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
     private _matDialog: MatDialog,
     private _userService: UserService,
     private _utilsService: FuseUtilsService,
-    private _localService: LocalStorageService
+    private _localService: LocalStorageService,
+    private _navigationService: NavigationService
   ) {
     this.sellerInfo = this._localService.getItem('user');
     this.isSuperAdmin = this.sellerInfo.isSuperAdmin;
@@ -65,6 +67,18 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this._navigationService.sellerRoleData$
+      .pipe(takeUntil(this._unsubscribeAll))
+      .subscribe((data) => {
+        this.permission = this._navigationService.getPermissionByRoute(data, '/master/system-logs');
+      });
+    this._navigationService.userRoleData
+      .pipe(takeUntil(this._unsubscribeAll))
+      .subscribe((data) => {
+        if (!this.permission || !Object.keys(this.permission).length) {
+          this.permission = this._navigationService.getPermissionByRoute(data, '/master/system-logs');
+        }
+      });
     this.startDate.setValue(new Date());
     this.endDate.setValue(new Date());
     // Get the pagination

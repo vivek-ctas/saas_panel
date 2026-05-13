@@ -10,6 +10,7 @@ import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { User } from 'app/core/user/user.types';
 import { Constants } from 'app/shared/constants';
 import { UserSessionsService } from 'app/core/session/user-sessions.service';
+import { NavigationService } from 'app/core/navigation/navigation.service';
 
 export type ChartOptions = {
   series: ApexAxisChartSeries | number[]; // Pie chart uses number[]
@@ -148,6 +149,7 @@ export class DashboardComponent implements OnInit {
     private fb: FormBuilder,
     private _amazonService: AmazonService,
     private _userSessionService: UserSessionsService,
+    private _navigationService: NavigationService,
   ) {
 
     this.sellerInfo = this._localService.getItem('user');
@@ -545,6 +547,14 @@ export class DashboardComponent implements OnInit {
 
 
   ngOnInit(): void {
+    this._navigationService.sellerRoleData$.subscribe((data) => {
+      this.permission = this._navigationService.getPermissionByRoute(data, '/dashboard');
+    });
+    this._navigationService.userRoleData.subscribe((data) => {
+      if (!this.permission || !Object.keys(this.permission).length) {
+        this.permission = this._navigationService.getPermissionByRoute(data, '/dashboard');
+      }
+    });
     if (this.isSuperAdmin || this.isPremisesUser) {
       this.getDashboardStatistics();
       this._dashboardService.getSellerBaseInventoryCount().subscribe(

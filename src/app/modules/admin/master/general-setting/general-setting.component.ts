@@ -15,6 +15,7 @@ import { SessionStorageService } from 'app/core/local/session-storage.service';
 import { UserSessionsService } from 'app/core/session/user-sessions.service';
 import { Constants } from 'app/shared/constants';
 import { Subject } from 'rxjs';
+import { NavigationService } from 'app/core/navigation/navigation.service';
 
 @Component({
     selector: 'app-general-setting',
@@ -24,10 +25,12 @@ import { Subject } from 'rxjs';
 export class GeneralSettingComponent implements OnInit, OnDestroy {
     marketPlaceFormGroup: FormGroup;
     isLoading = false;
+    isSuperAdmin: boolean = false;
     marketPlaceId = '';
     repricerMode: boolean;
     amzStatus: Number;
     tooltip = Constants.settingDetails;
+    rolePermission: any = {};
     updateStatusConfirm: FormGroup;
     isFormVisible = false;
     marketplaceData: Array<any> = ([] = []);
@@ -43,7 +46,8 @@ export class GeneralSettingComponent implements OnInit, OnDestroy {
         private _confirmationService: FuseConfirmationService,
         private _changeDetectorRef: ChangeDetectorRef,
         private _activeRoute: ActivatedRoute,
-        private _userSessionService: UserSessionsService
+        private _userSessionService: UserSessionsService,
+        private _navigationService: NavigationService
     ) {
         this._activeRoute.params.subscribe((data) => {
             this.seller = this._userSessionService.getCurrentUser();
@@ -54,6 +58,15 @@ export class GeneralSettingComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit(): void {
+        this.isSuperAdmin = this._navigationService.isSuperAdmin;
+        this._navigationService.sellerRoleData$.subscribe((data) => {
+            this.rolePermission = this._navigationService.getPermissionByRoute(data, '/master/general-setting');
+        });
+        this._navigationService.userRoleData.subscribe((data) => {
+            if (!this.rolePermission || !Object.keys(this.rolePermission).length) {
+                this.rolePermission = this._navigationService.getPermissionByRoute(data, '/master/general-setting');
+            }
+        });
         this.marketPlaceFormGroup = this._formBuilder.group({
             amz_margin_mode: new FormControl('FIX', Validators.required),
             amz_product_type: new FormControl('retail', Validators.required),

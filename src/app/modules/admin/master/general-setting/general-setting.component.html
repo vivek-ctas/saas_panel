@@ -12,7 +12,7 @@
     </div>
 
     <!-- Main -->
-    <div class="flex-auto overflow-auto">
+    <div class="flex-auto overflow-auto" *ngIf="isSuperAdmin || rolePermission?.view; else noGeneralSettingPermission">
         <button type="button" id="gotoTop" style="border: none"></button>
         <div class="flex flex-col bg-card shadow-lg rounded overflow-hidden mx-2 sm:mx-4">
             <div class="flex flex-col p-4">
@@ -22,7 +22,7 @@
                         <p class="ml-3 text-lg font-semibold">Amazon Settings</p>
                     </span>
 
-                    <div class="ml-auto mt-3 md:mt-0" *ngIf='isFormVisible'>
+                    <div class="ml-auto mt-3 md:mt-0" *ngIf='isFormVisible && (isSuperAdmin || rolePermission?.update)'>
                         <mat-slide-toggle id="accountStatusToggle" [checked]="getStatus(amzStatus)"
                             [matTooltip]="getStatus(amzStatus) ? 'Active Account' : 'Deactivate Account'"
                             (change)="toggleCompleted($event)" aria-label="Toggle account status">
@@ -202,7 +202,7 @@
 
                         <!-- Save Button -->
                         <div class="flex justify-end mt-4">
-                            <button mat-flat-button class="bg-primary-900 text-white w-full md:w-auto" (click)="updateSettingBySeller()">
+                            <button *ngIf="isSuperAdmin || rolePermission?.update" mat-flat-button class="bg-primary-900 text-white w-full md:w-auto" (click)="updateSettingBySeller()">
                                 Save
                             </button>
                         </div>
@@ -212,3 +212,14 @@
         </div>
     </div>
 </div>
+
+<ng-template #noGeneralSettingPermission>
+    <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
+        <div class="w-24 h-24 rounded-full bg-amber-100 flex items-center justify-center mb-4">
+            <mat-icon class="icon-size-12 text-amber-600"
+                [svgIcon]="'heroicons_outline:lock-closed'"></mat-icon>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No permission to view general setting</h3>
+        <p class="text-gray-500 dark:text-gray-400 max-w-sm">This seller role does not have view access for the general setting section.</p>
+    </div>
+</ng-template>

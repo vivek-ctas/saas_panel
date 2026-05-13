@@ -11,6 +11,7 @@ import { BannedService } from 'app/core/banned/banned.service';
 import { Asin, Keyword } from 'app/core/banned/banned.types';
 import { AmazonService } from 'app/core/amazon/amazon.service';
 import { FuseUtilsService } from '@fuse/services/utils';
+import { NavigationService } from 'app/core/navigation/navigation.service';
 
 @Component({
     selector: 'app-banned',
@@ -44,6 +45,8 @@ export class BannedComponent implements OnInit {
     comment: FormControl = new FormControl('', Validators.required);
     selectedMarketplaceId: string;
     filterQry: any={};
+    permission: any = {};
+    isSuperAdmin: boolean = false;
     event: any;
     keywordEvent: any;
     private _unsubscribeAll: Subject<any> = new Subject<any>();
@@ -56,9 +59,19 @@ export class BannedComponent implements OnInit {
         private _amazonService: AmazonService,
         private _utilService: FuseUtilsService,
         private _confirmationService: FuseConfirmationService,
+        private _navigationService: NavigationService,
     ) { }
 
     ngOnInit(): void {
+        this.isSuperAdmin = this._navigationService.isSuperAdmin;
+        this._navigationService.sellerRoleData$.subscribe((data) => {
+            this.permission = this._navigationService.getPermissionByRoute(data, '/master/amazon/compliance');
+        });
+        this._navigationService.userRoleData.subscribe((data) => {
+            if (!this.permission || !Object.keys(this.permission).length) {
+                this.permission = this._navigationService.getPermissionByRoute(data, '/master/amazon/compliance');
+            }
+        });
         this._amazonService.selectedMarketplaceId$.subscribe((id) => {
             this.selectedMarketplaceId = id;
             this.filterQry['marketplaceId'] = this.selectedMarketplaceId;

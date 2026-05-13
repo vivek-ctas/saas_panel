@@ -179,9 +179,7 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
             .pipe(takeUntil(this._unsubscribeAll))
             .subscribe((data) => {
                 this.rolePermission = {};
-                if (data?.permissions && Array.isArray(data.permissions)) {
-                    this.rolePermission = data.permissions.find((item: any) => item?.section_name === 'Manage Catelog') || {};
-                }
+                this.rolePermission = this._navigationService.getPermissionByRoute(data, this._router.url);
                 this._changeDetectorRef.markForCheck();
             });
 
@@ -189,10 +187,7 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
             .pipe(takeUntil(this._unsubscribeAll))
             .subscribe((data) => {
                 if (!this.rolePermission || !Object.keys(this.rolePermission).length) {
-                    this.rolePermission = {};
-                    if (data?.permissions && Array.isArray(data.permissions)) {
-                        this.rolePermission = data.permissions.find((item: any) => item?.section_name === 'Manage Catelog') || {};
-                    }
+                    this.rolePermission = this._navigationService.getPermissionByRoute(data, this._router.url);
                     this._changeDetectorRef.markForCheck();
                 }
             });

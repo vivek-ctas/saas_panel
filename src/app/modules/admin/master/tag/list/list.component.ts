@@ -55,7 +55,7 @@ export class TagListComponent implements OnInit, AfterViewInit, OnDestroy {
     filterQry: any = {};
     isLoading: boolean = false;
     isSuperAdmin: boolean;
-    permission: any;
+    rolePermission: any = {};
     private _unsubscribeAll: Subject<any> = new Subject<any>();
 
     /**
@@ -72,21 +72,7 @@ export class TagListComponent implements OnInit, AfterViewInit, OnDestroy {
         private _confirmationService: FuseConfirmationService,
         private _formBuilder: FormBuilder,
         private _navigationService: NavigationService,
-    ) {
-        this._navigationService.userData.pipe().subscribe((data) => {
-            if (data) {
-                if (data.isSuperAdmin) {
-                    this.isSuperAdmin = true;
-                } else {
-                    const tmpUrl = this._router.url;
-                    if (data.pageLavel.includes(tmpUrl)) {
-                        const dataPer = data.permissionLevel.filter(obj => obj.route_path === tmpUrl);
-                        this.permission = dataPer[0].permissions;
-                    } else { this._router.navigate(['/error-page']); }
-                }
-            }
-        });
-    }
+    ) { }
     // -----------------------------------------------------------------------------------------------------
     // @ Lifecycle hooks
     // -----------------------------------------------------------------------------------------------------
@@ -95,6 +81,23 @@ export class TagListComponent implements OnInit, AfterViewInit, OnDestroy {
      * On init
      */
     ngOnInit(): void {
+        this.isSuperAdmin = this._navigationService.isSuperAdmin;
+        this._navigationService.sellerRoleData$
+            .pipe(takeUntil(this._unsubscribeAll))
+            .subscribe((data) => {
+                this.rolePermission = this._navigationService.getPermissionByRoute(data, this._router.url);
+                this._changeDetectorRef.markForCheck();
+            });
+
+        this._navigationService.userRoleData
+            .pipe(takeUntil(this._unsubscribeAll))
+            .subscribe((data) => {
+                if (!this.rolePermission || !Object.keys(this.rolePermission).length) {
+                    this.rolePermission = this._navigationService.getPermissionByRoute(data, this._router.url);
+                    this._changeDetectorRef.markForCheck();
+                }
+            });
+
         this.tagStatusfromGroup = this._formBuilder.group({
             status: [''],
         });
