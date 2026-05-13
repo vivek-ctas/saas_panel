@@ -145,9 +145,9 @@ export class SellerRoleService {
         return this._httpClient.get<[]>(`${environment.apiBaseUrl}/seller-role/section-list/${sellerId}`);
     }
 
-    getAllRoles(): Observable<any> {
-        const sellerId = this.getSellerId();
-        return this._httpClient.get<[]>(`${environment.apiBaseUrl}/seller-role/role-list/${sellerId}`);
+    getAllRoles(sellerId?: string): Observable<any> {
+        const id = sellerId || this.getSellerId();
+        return this._httpClient.get<[]>(`${environment.apiBaseUrl}/seller-role/role-list/${id}`);
     }
 
     getActiveFeaturesAndSectionsList(): Observable<ResponseSellerFeatureObject> {

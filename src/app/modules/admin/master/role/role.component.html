@@ -115,7 +115,7 @@
 										<span class="inline-flex items-center">
 											<mat-slide-toggle [checked]="type.status === 1 ?true :false"
 												*ngIf="isSuperAdmin || (canUpdate)"
-												(change)=" toggleRoleStatus(type._id, $event)" [color]="'primary'">
+												(change)="toggleRoleStatus(type._id, $event)" [color]="'primary'">
 											</mat-slide-toggle>
 										</span>
 									</div>

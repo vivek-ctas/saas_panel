@@ -144,9 +144,15 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
      * Get all roles
      */
     getAllRoles(): void {
-        this._sellerRoleService.getAllRoles().subscribe({
+        const sellerId = this.getSellerId();
+        this._sellerRoleService.getAllRoles(sellerId).subscribe({
             next: (response) => {
                 this.rolesList = response.data || [];
+                this._changeDetectorRef.markForCheck();
+            },
+            error: (err) => {
+                console.error('Error loading roles:', err);
+                this.rolesList = [];
                 this._changeDetectorRef.markForCheck();
             }
         });
@@ -176,7 +182,7 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
             last_name: data.last_name,
             email: data.email,
             contact_no: data.contact_no,
-            role_id: data.role_id,
+            role_id: data.role_id || data.role,
             avatar: data.avatar,
             status: this.normalizeStatus(data.status)
         });
@@ -259,9 +265,16 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
     updateSellerUser(): void {
         // Get the contact object
         const userData = this.sellerForm.getRawValue();
+        // Map role_id to role for API compatibility
+        const apiData = {
+            ...userData,
+            role: userData.role_id
+        };
+        delete apiData.role_id;
+        
         if (userData._id) {
             // Update existing user
-            this._sellerUserService.updateSellerUser(userData._id, userData, 'admin').subscribe({
+            this._sellerUserService.updateSellerUser(userData._id, apiData, 'admin').subscribe({
                 next: () => {
                     this._utilService.onSuccess('User updated successfully');
                     this.toggleEditMode(false);
@@ -273,7 +286,7 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
             });
         } else {
             // Create new user
-            this._sellerUserService.createSellerUser(userData, this.getSellerId(), this.getActorId()).subscribe({
+            this._sellerUserService.createSellerUser(apiData, this.getSellerId(), this.getActorId()).subscribe({
                 next: () => {
                     this._utilService.onSuccess('User created successfully');
                     this.closeDrawer().then(() => {

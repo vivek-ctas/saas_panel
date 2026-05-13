@@ -26,6 +26,7 @@ export class NavigationService {
         User: ['dashboard', 'manage-user', 'system-log'],
         Role: ['dashboard', 'manage-role', 'system-log'],
         SellerRole: ['dashboard', 'manage-seller-role', 'system-log'],
+        SellerUser: ['dashboard', 'manage-seller-user', 'system-log'],
         Plan: ['dashboard', 'manage-plan', 'system-log'],
     };
     private _navigation: ReplaySubject<Navigation> = new ReplaySubject<Navigation>(1);

@@ -27,8 +27,8 @@
                         <input matInput [formControl]="searchInputControl" [autocomplete]="'off'"
                             [placeholder]="'Search users...'" />
                     </mat-form-field>
-                    <!-- Add Button -->
-                    <button *ngIf="isSuperAdmin || rolePermission?.add" type="button" [routerLink]="['./add']"
+                    <!-- Add Button *ngIf="isSuperAdmin || rolePermission?.add"  -->
+                    <button type="button" [routerLink]="['./add']"
                         class="flex items-center gap-2 px-4 -mt-2 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
                         mat-flat-button>
                         <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
@@ -118,11 +118,11 @@
                                             </button>
                                         </div>
                                         <div class="flex justify-start items-center">
-                                            <span *ngIf="contact?.role"
+                                            <span *ngIf="contact?.roleName || contact?.role"
                                                 class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
-                                                {{contact.role}}
+                                                {{contact.roleName || contact.role}}
                                             </span>
-                                            <span *ngIf="!contact?.role" class="text-sm text-gray-400">-</span>
+                                            <span *ngIf="!contact?.roleName && !contact?.role" class="text-sm text-gray-400">-</span>
                                         </div>
 
 
