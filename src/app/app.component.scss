@@ -69,3 +69,29 @@
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     /* Add a box-shadow */
 }
+
+::ng-deep .mat-mdc-paginator {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+}
+
+::ng-deep .mat-mdc-paginator .mat-mdc-paginator-page-size-label,
+::ng-deep .mat-mdc-paginator .mat-mdc-paginator-range-label,
+::ng-deep .mat-mdc-paginator .mat-mdc-select-value,
+::ng-deep .mat-mdc-paginator .mat-mdc-select-min-line {
+    color: #000000 !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+}
+
+::ng-deep .mat-mdc-paginator .mat-mdc-icon-button {
+    color: #000000 !important;
+}
+
+::ng-deep .mat-mdc-paginator .mat-mdc-icon-button svg,
+::ng-deep .mat-mdc-paginator .mat-mdc-icon-button mat-icon {
+    color: #000000 !important;
+    fill: #000000 !important;
+}

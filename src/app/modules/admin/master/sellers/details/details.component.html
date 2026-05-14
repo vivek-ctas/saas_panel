@@ -166,7 +166,8 @@
                         <mat-label>Contact No</mat-label>
                         <mat-icon matPrefix class="hidden sm:flex icon-size-5"
                             [svgIcon]="'heroicons_outline:phone'"></mat-icon>
-                        <input matInput type="number" [formControlName]="'contact_no'" [placeholder]="'Contact No'">
+                        <input matInput type="number" max="9999999999" [formControlName]="'contact_no'"
+                            [placeholder]="'Contact No'">
                         @if (sellerForm.get('contact_no').hasError('required')) {
                         <mat-error>
                             Please enter a contact number

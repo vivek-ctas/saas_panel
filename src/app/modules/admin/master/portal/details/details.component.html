@@ -100,7 +100,7 @@
                             class="flex gap-3 items-center p-3 bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700">
 
                             <!-- Field Name -->
-                            <mat-form-field class="flex-1 fuse-mat-dense" appearance="outline">
+                            <mat-form-field class="flex-1 fuse-mat-dense">
                                 <mat-label class="text-sm">Field Name</mat-label>
                                 <input matInput formControlName="name" placeholder="e.g., GST Number" />
                                 @if (field.get('name')?.hasError('required')) {
@@ -111,7 +111,7 @@
                             </mat-form-field>
 
                             <!-- Field Type -->
-                            <mat-form-field class="w-32 fuse-mat-dense" appearance="outline">
+                            <mat-form-field class="w-32 fuse-mat-dense">
                                 <mat-label class="text-sm">Type</mat-label>
                                 <mat-select formControlName="type">
                                     <mat-option value="text">Text</mat-option>
@@ -124,7 +124,7 @@
                             </mat-form-field>
 
                             <!-- Field Value -->
-                            <mat-form-field class="flex-1 fuse-mat-dense" appearance="outline">
+                            <mat-form-field class="flex-1 fuse-mat-dense">
                                 <mat-label class="text-sm">Value</mat-label>
                                 <input matInput formControlName="value" placeholder="Enter value" />
                                 @if (field.get('value')?.hasError('required')) {

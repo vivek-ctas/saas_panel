@@ -10,8 +10,10 @@
 		<div class="text-4xl font-extrabold tracking-tight">
 			Plan Details
 		</div>
-		<button type="button" class="ml-4" mat-flat-button [color]="'accent'" (click)="goBack()">
-			<mat-icon [svgIcon]="'heroicons_outline:arrow-sm-left'"></mat-icon>
+		<button type="button"
+			class="ml-4 inline-flex items-center rounded-xl bg-primary px-4 py-2 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-primary-600 hover:shadow-md"
+			mat-flat-button (click)="goBack()">
+			<mat-icon class="text-white" [svgIcon]="'heroicons_outline:arrow-sm-left'"></mat-icon>
 			<span class="ml-2 mr-1">Go To Plan List</span>
 		</button>
 	</div>
@@ -51,10 +53,11 @@
 							<mat-select matInput [formControlName]="'currency'" placeholder="Currency Code"
 								maxlength="50">
 								@if (currencyList) {
-									<mat-option class="w-full" [value]="curr.code+'|'+curr?.id"
-										*ngFor="let curr of currencyList">
+									@for (curr of currencyList; track curr) {
+									<mat-option class="w-full" [value]="curr.code+'|'+curr?.id">
 										{{curr.code |uppercase}} - ({{curr?.country|titlecase}})
 									</mat-option>
+									}
 								}
 							</mat-select>
 							@if (planFormGroup.get('currency').hasError('required')) {
@@ -68,9 +71,11 @@
 							<mat-label>Interval</mat-label>
 							<mat-select matInput [formControlName]="'interval'" placeholder="Interval of Plan"
 								maxlength="50">
-								<mat-option [value]="period" *ngFor="let period of['day', 'week', 'month', 'year']">
+								@for (period of ['day', 'week', 'month', 'year']; track period) {
+								<mat-option [value]="period">
 									{{period}}
 								</mat-option>
+								}
 							</mat-select>
 							@if (planFormGroup.get('interval').hasError('required')) {
 							<mat-error>
@@ -122,7 +127,7 @@
 						
 						<div class="grid gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
 							@if (shopList && shopList.length > 0) {
-								<ng-container *ngFor="let shop of shopList; let i = index">
+								@for (shop of shopList; track shop; let i = $index) {
 									<div class="flex items-center gap-2 p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600 transition-colors">
 										<input type="checkbox" 
 											   class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500" 
@@ -137,7 +142,7 @@
 											</div>
 										</label>
 									</div>
-								</ng-container>
+								}
 							} @else {
 								<div class="col-span-full text-center text-gray-500 dark:text-gray-400 py-4">
 									No shops available. Please create shops first.
@@ -150,8 +155,8 @@
 						<div class="mt-6">
 							<h4 class="font-semibold text-gray-900 dark:text-white mb-3">Selected Shops & Custom Fields</h4>
 							<div class="space-y-4">
-								<ng-container *ngFor="let shopId of selectedShops">
-									<ng-container *ngFor="let shop of shopList">
+								@for (shopId of selectedShops; track shopId) {
+									@for (shop of shopList; track shop) {
 										@if (shop._id === shopId) {
 										<div class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-white dark:bg-gray-800">
 											<div class="flex items-center justify-between mb-3">
@@ -162,7 +167,7 @@
 											<!-- Custom Fields for this Shop -->
 											<div class="space-y-2">
 												@if (getShopDynamicFields(shop._id).length > 0) {
-													<ng-container *ngFor="let field of getShopDynamicFields(shop._id)">
+													@for (field of getShopDynamicFields(shop._id); track field) {
 														<div class="flex items-center justify-between py-2 px-3 bg-gray-50 dark:bg-gray-700 rounded">
 															<div class="flex items-center gap-2">
 																<span class="w-2 h-2 rounded-full" 
@@ -183,22 +188,22 @@
 																<span class="text-xs text-gray-400 dark:text-gray-500">{{ field.value || 'No default value' }}</span>
 															</div>
 														</div>
-													</ng-container>
+													}
 												} @else {
 													<p class="text-sm text-gray-500 dark:text-gray-400 italic">No custom fields defined for this shop</p>
 												}
 											</div>
 										</div>
 										}
-									</ng-container>
-								</ng-container>
+									}
+								}
 							</div>
 						</div>
 						}
 					</div>
 
 					<!-- Dynamic Shop Custom Fields Only -->
-					<ng-container *ngFor="let shop of shopList; trackBy: trackByShopFn">
+					@for (shop of shopList; track trackByShopFn($index, shop)) {
 						@if (getShopDynamicFields(shop._id).length > 0) {
 						<div class="border-b border-gray-200 py-3">
 							<div class="">
@@ -213,7 +218,7 @@
 										<ng-container>
 											<div class="flex flex-col space-y-2">
 												<!-- Custom Fields with Checkboxes -->
-												<ng-container *ngFor="let field of getShopDynamicFields(shop._id)">
+												@for (field of getShopDynamicFields(shop._id); track field) {
 													<div class="flex flex-col sm:flex-row items-start sm:items-center py-2 px-3 bg-gray-50 dark:bg-gray-700 rounded border border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-600 transition-colors gap-2 sm:gap-0">
 														<!-- Custom Field Checkbox -->
 														<div class="flex items-center w-full sm:min-w-[120px]">
@@ -241,7 +246,7 @@
 															<span class="text-xs text-gray-400 dark:text-gray-500">{{ field.value || 'No default value' }}</span>
 														</div>
 													</div>
-												</ng-container>
+												}
 											</div>
 										</ng-container>
 									</div>
@@ -249,14 +254,18 @@
 							</div>
 						</div>
 						}
-					</ng-container>
+					}
 				</div>
 
 				<div class="flex flex-col sm:flex-row justify-between gap-2 border-t w-full p-3 bg-gray-50">
-					<button type="button" class="sm:ml-4" mat-flat-button [color]="'warn'" (click)="goBack()">
+					<button type="button"
+						class="sm:ml-4 inline-flex items-center justify-center rounded-xl bg-red-500 px-5 py-2 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-red-600 hover:shadow-md"
+						mat-flat-button (click)="goBack()">
 						Cancel
 					</button>
-					<button type="submit" mat-flat-button [color]="'primary'"
+					<button type="submit"
+						class="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-primary-600 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
+						mat-flat-button
 						[disabled]="planFormGroup.invalid || !isFormValid()" (click)="addPlan()">
 						Save
 					</button>

@@ -4,7 +4,7 @@
             Role Details
         </div>
 
-        <button type="button" mat-flat-button class="back-button mt-4 sm:mt-0" (click)="goBack()">
+        <button type="button" mat-flat-button class="back-button mt-4 sm:mt-0 bg-primary text-white" (click)="goBack()">
             <mat-icon [svgIcon]="'heroicons_outline:arrow-sm-left'"></mat-icon>
             <span class="ml-2">Go To Role List</span>
         </button>
@@ -46,8 +46,7 @@
                                     <div *ngFor="let feature of section.features" class="feature-strip__item">
                                         <mat-icon class="feature-strip__arrow">play_arrow</mat-icon>
                                         <span>{{ feature?.name || '' }}</span>
-                                        <mat-icon *ngIf="feature.description"
-                                            class="feature-strip__info cursor-help"
+                                        <mat-icon *ngIf="feature.description" class="feature-strip__info cursor-help"
                                             [matTooltip]="feature.description" matTooltipPosition="right">
                                             info
                                         </mat-icon>
