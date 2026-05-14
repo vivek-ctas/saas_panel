@@ -66,6 +66,7 @@ import { UserSessionsService } from 'app/core/session/user-sessions.service';
 import { NavigationService } from 'app/core/navigation/navigation.service';
 
 @Component({
+    standalone: false,
     selector: 'app-amazon-inventory',
     templateUrl: './amazon-inventory.component.html',
     styleUrls: ['./amazon-inventory.component.scss'],

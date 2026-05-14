@@ -13,6 +13,7 @@ import { TagListComponent } from '../list/list.component';
 import { TagService } from 'app/core/tag-setting/tag-setting.service';
 
 @Component({
+    standalone: false,
     selector: 'marketplace-details',
     templateUrl: './details.component.html',
     styleUrls: ['./details.component.scss'],

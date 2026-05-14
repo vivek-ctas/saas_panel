@@ -16,6 +16,7 @@ import { Constants } from 'app/shared/constants';
 import { Observable, Subject, debounceTime, map, switchMap, takeUntil } from 'rxjs';
 
 @Component({
+    standalone: false,
     selector: 'app-coupon-list',
     templateUrl: './list.component.html',
     styleUrls: ['./list.component.scss']

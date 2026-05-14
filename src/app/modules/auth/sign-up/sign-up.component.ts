@@ -8,6 +8,7 @@ import { PasswordValidation } from 'app/core/helpers/password-validator';
 import { UserService } from 'app/core/user/user.service';
 
 @Component({
+    standalone: false,
     selector: 'auth-sign-up',
     templateUrl: './sign-up.component.html',
     styleUrls: ['./sign-up.component.scss'],

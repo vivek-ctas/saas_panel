@@ -14,6 +14,7 @@ import { PortalService } from 'app/core/portal/portal.service';
 import { urlValidator } from '@fuse/validators/urlValidator';
 
 @Component({
+    standalone: false,
     selector: 'marketplace-details',
     templateUrl: './details.component.html',
     styleUrls: ['./details.component.scss'],

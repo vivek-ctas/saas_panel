@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 
 @Component({
+    standalone: false,
     selector       : 'error-404',
     templateUrl    : './error-404.component.html',
     encapsulation  : ViewEncapsulation.None,

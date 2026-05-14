@@ -4,6 +4,7 @@ import { finalize, Subject, takeUntil, takeWhile, tap, timer } from 'rxjs';
 import { AuthService } from 'app/core/auth/auth.service';
 
 @Component({
+    standalone: false,
     selector     : 'auth-sign-out',
     templateUrl  : './sign-out.component.html',
     encapsulation: ViewEncapsulation.None

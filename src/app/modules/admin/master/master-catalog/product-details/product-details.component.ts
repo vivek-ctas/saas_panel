@@ -8,6 +8,7 @@ import { InventoryService } from 'app/core/inventory/inventory.service';
 
 
 @Component({
+    standalone: false,
     selector: 'product-details',
     templateUrl: './product-details.component.html',
     encapsulation: ViewEncapsulation.None,

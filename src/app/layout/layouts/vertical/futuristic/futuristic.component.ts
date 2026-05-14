@@ -12,6 +12,7 @@ import { UserService } from 'app/core/user/user.service';
 import { AlertService } from 'app/core/alert/alert.service';
 
 @Component({
+    standalone: false,
     selector: 'futuristic-layout',
     templateUrl: './futuristic.component.html',
     encapsulation: ViewEncapsulation.None,

@@ -3,6 +3,7 @@ import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@an
 import { Router } from '@angular/router';
 
 @Component({
+    standalone: false,
   selector: 'app-dynamic-grid',
   templateUrl: './dynamic-grid.component.html',
   styleUrls: ['./dynamic-grid.component.scss']

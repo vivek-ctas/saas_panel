@@ -15,6 +15,7 @@ import { RoleService } from 'app/core/manage-role/role.service';
 
 
 @Component({
+    standalone: false,
     selector: 'contacts-details',
     templateUrl: './details.component.html',
     encapsulation: ViewEncapsulation.None,

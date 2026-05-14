@@ -18,6 +18,7 @@ import { UserSessionsService } from 'app/core/session/user-sessions.service';
 import { ClassyService } from '../../vertical/classy/classy.service';
 
 @Component({
+    standalone: false,
     selector: 'modern-layout',
     templateUrl: './modern.component.html',
     styleUrls: ['./modern.component.scss'],

@@ -3,6 +3,7 @@ import { AlertService } from 'app/core/alert/alert.service';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
+    standalone: false,
     selector: 'empty-layout',
     templateUrl: './empty.component.html',
     encapsulation: ViewEncapsulation.None,

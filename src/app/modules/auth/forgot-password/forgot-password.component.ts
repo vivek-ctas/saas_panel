@@ -7,6 +7,7 @@ import { AuthService } from 'app/core/auth/auth.service';
 import { FuseUtilsService } from '@fuse/services/utils';
 
 @Component({
+    standalone: false,
     selector: 'auth-forgot-password',
     templateUrl: './forgot-password.component.html',
     styleUrls: ['./forgot-password.component.scss'],

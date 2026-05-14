@@ -19,6 +19,7 @@ import { PortalService } from 'app/core/portal/portal.service';
 import { Observable, Subject, debounceTime, map, merge, switchMap, takeUntil } from 'rxjs';
 
 @Component({
+    standalone: false,
   selector: 'app-plan',
   templateUrl: './plan.component.html',
   styleUrls: ['./plan.component.scss']

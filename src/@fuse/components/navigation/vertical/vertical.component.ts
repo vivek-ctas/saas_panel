@@ -13,6 +13,7 @@ import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
 import { NavigationService } from 'app/core/navigation/navigation.service';
 
 @Component({
+    standalone: false,
     selector: 'fuse-vertical-navigation',
     templateUrl: './vertical.component.html',
     styleUrls: ['./vertical.component.scss'],
@@ -164,7 +165,7 @@ export class FuseVerticalNavigationComponent implements OnChanges, OnInit, After
      * @private
      */
     @HostListener('mouseenter')
-    private _onMouseenter(): void {
+    protected _onMouseenter(): void {
         // Enable the animations
         this._enableAnimations();
 
@@ -178,7 +179,7 @@ export class FuseVerticalNavigationComponent implements OnChanges, OnInit, After
      * @private
      */
     @HostListener('mouseleave')
-    private _onMouseleave(): void {
+    protected _onMouseleave(): void {
         // Enable the animations
         this._enableAnimations();
 

@@ -15,6 +15,7 @@ import { Constants } from 'app/shared/constants';
 import { Observable, Subject, debounceTime, map, merge, switchMap, takeUntil } from 'rxjs';
 
 @Component({
+    standalone: false,
     selector: 'app-seller-role',
     templateUrl: './seller-role.component.html',
     styleUrls: ['./seller-role.component.scss'],

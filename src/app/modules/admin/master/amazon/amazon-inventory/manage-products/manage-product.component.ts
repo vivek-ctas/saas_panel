@@ -27,6 +27,7 @@ type singleProductsVarsType = {
 
 
 @Component({
+    standalone: false,
     selector: 'app-manage-product',
     templateUrl: './manage-product.component.html',
     styleUrls: ['./manage-product.component.scss'],

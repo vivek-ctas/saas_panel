@@ -16,6 +16,7 @@ import { FuseUtilsService } from '@fuse/services/utils';
 import { NavigationService } from 'app/core/navigation/navigation.service';
 
 @Component({
+    standalone: false,
   selector: 'app-system-log',
   templateUrl: './system-log.component.html',
   styleUrls: ['./system-log.component.scss']

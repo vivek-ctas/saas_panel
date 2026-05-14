@@ -16,6 +16,7 @@ export class ImageDimension {
 export interface ImageViewerDialogData { src: string; alt: string }
 
 @Component({
+    standalone: false,
   selector: 'app-image-viewer',
   templateUrl: './image-viewer.component.html',
   styleUrls: ['./image-viewer.component.scss']
@@ -63,8 +64,8 @@ export class ImageViewerComponent implements OnInit, OnDestroy {
     this._unsubscribeAll.complete();
   }
 
-  @HostListener('window:resize', ['$event'])
-  private setImageDimension(): void {
+  @HostListener('window:resize')
+  protected setImageDimension(): void {
 
     if (!isPlatformBrowser(this._platformId)) { return; }
 

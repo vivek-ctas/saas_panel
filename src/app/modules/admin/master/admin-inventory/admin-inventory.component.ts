@@ -18,6 +18,7 @@ import { Constants } from 'app/shared/constants';
 import { BehaviorSubject, Observable, Subject, debounceTime, map, merge, switchMap, takeUntil } from 'rxjs';
 
 @Component({
+    standalone: false,
   selector: 'app-admin-inventory',
   templateUrl: './admin-inventory.component.html',
   styleUrls: ['./admin-inventory.component.scss']

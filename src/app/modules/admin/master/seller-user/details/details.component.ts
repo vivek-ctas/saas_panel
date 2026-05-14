@@ -18,6 +18,7 @@ import { SellerRoleService } from 'app/core/seller-role/seller-role.service';
 
 
 @Component({
+    standalone: false,
     selector: 'seller-user-details',
     templateUrl: './details.component.html',
     encapsulation: ViewEncapsulation.None,

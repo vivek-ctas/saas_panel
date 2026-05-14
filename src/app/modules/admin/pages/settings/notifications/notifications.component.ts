@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, ViewEncapsulation } from '@
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 
 @Component({
+    standalone: false,
     selector       : 'settings-notifications',
     templateUrl    : './notifications.component.html',
     encapsulation  : ViewEncapsulation.None,

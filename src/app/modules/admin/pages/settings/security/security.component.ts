@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, ViewEncapsulation } from '@
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 
 @Component({
+    standalone: false,
     selector       : 'settings-security',
     templateUrl    : './security.component.html',
     encapsulation  : ViewEncapsulation.None,

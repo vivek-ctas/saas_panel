@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 
 @Component({
+    standalone: false,
     selector: 'app-portal',
     templateUrl: './portal.component.html',
     encapsulation: ViewEncapsulation.None,

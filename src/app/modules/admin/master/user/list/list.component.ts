@@ -19,6 +19,7 @@ import { UserSessionsService } from 'app/core/session/user-sessions.service';
 import { NavigationService } from 'app/core/navigation/navigation.service';
 
 @Component({
+    standalone: false,
     selector: 'contacts-list',
     templateUrl: './list.component.html',
     styleUrls: ['./list.component.scss'],

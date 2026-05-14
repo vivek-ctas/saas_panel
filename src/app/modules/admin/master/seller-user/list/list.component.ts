@@ -19,6 +19,7 @@ import { NavigationService } from 'app/core/navigation/navigation.service';
 import { SellerUserService } from 'app/core/user/seller-user.service';
 
 @Component({
+    standalone: false,
     selector: 'seller-user-list',
     templateUrl: './list.component.html',
     styleUrls: ['./list.component.scss'],

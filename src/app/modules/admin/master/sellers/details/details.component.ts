@@ -18,6 +18,7 @@ import { PortalService } from 'app/core/portal/portal.service';
 
 
 @Component({
+    standalone: false,
     selector: 'contacts-details',
     templateUrl: './details.component.html',
     encapsulation: ViewEncapsulation.None,

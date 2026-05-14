@@ -7,6 +7,7 @@ import { UserService } from 'app/core/user/user.service';
 import { AlertService } from 'app/core/alert/alert.service';
 
 @Component({
+    standalone: false,
     selector: 'user',
     templateUrl: './user.component.html',
     encapsulation: ViewEncapsulation.None,

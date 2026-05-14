@@ -15,6 +15,7 @@ import { Observable, Subject, takeUntil } from 'rxjs';
 
 
 @Component({
+    standalone: false,
 	selector: 'app-manage-plan',
 	templateUrl: './manage-plan.component.html',
 	animations: fuseAnimations,

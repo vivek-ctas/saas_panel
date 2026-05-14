@@ -19,6 +19,7 @@ import { TagSettings } from 'app/core/tag-setting/tag-setting.model';
 
 
 @Component({
+    standalone: false,
     selector: 'marketplace-list',
     templateUrl: './list.component.html',
     styleUrls: ['./list.component.scss'],

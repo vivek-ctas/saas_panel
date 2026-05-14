@@ -21,6 +21,7 @@ import { PortalService } from 'app/core/portal/portal.service';
 import { NavigationService } from 'app/core/navigation/navigation.service';
 
 @Component({
+    standalone: false,
     selector: 'contacts-list',
     templateUrl: './list.component.html',
     styleUrls: ['./list.component.scss'],

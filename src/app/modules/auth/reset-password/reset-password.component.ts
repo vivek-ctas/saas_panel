@@ -10,6 +10,7 @@ import { PasswordValidation } from 'app/core/helpers/password-validator';
 import { FuseUtilsService } from '@fuse/services/utils';
 
 @Component({
+    standalone: false,
     selector: 'auth-reset-password',
     templateUrl: './reset-password.component.html',
     styleUrls: ['./reset-password.component.scss'],

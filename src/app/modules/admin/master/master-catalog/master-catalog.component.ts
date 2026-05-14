@@ -61,6 +61,7 @@ import { SessionStorageService } from 'app/core/local/session-storage.service';
 import { UserSessionsService } from 'app/core/session/user-sessions.service';
 import { NavigationService } from 'app/core/navigation/navigation.service';
 @Component({
+    standalone: false,
     selector: 'app-inventory',
     templateUrl: './master-catalog.component.html',
     styleUrls: ['./master-catalog.component.scss'],

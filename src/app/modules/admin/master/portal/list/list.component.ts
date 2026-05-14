@@ -19,6 +19,7 @@ import { environment } from 'environments/environment';
 
 
 @Component({
+    standalone: false,
     selector: 'marketplace-list',
     templateUrl: './list.component.html',
     styleUrls: ['./list.component.scss'],

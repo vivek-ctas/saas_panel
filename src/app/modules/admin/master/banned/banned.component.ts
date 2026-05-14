@@ -14,6 +14,7 @@ import { FuseUtilsService } from '@fuse/services/utils';
 import { NavigationService } from 'app/core/navigation/navigation.service';
 
 @Component({
+    standalone: false,
     selector: 'app-banned',
     templateUrl: './banned.component.html',
     styleUrls: ['./banned.component.scss']

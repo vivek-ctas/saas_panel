@@ -12,6 +12,7 @@ import { SellerRoleService } from 'app/core/seller-role/seller-role.service';
 import { UserSessionsService } from 'app/core/session/user-sessions.service';
 
 @Component({
+    standalone: false,
     selector: 'app-manage-seller-role',
     templateUrl: './manage-seller-role.component.html',
     styleUrls: ['./manage-seller-role.component.scss'],
