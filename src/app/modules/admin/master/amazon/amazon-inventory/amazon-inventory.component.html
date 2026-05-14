@@ -38,8 +38,8 @@
                 <!-- Product Type -->
                 <mat-form-field
                     class="fuse-mat-dense min-w-[150px] max-w-[200px] sm:w-auto status-color -mb-5 flex-grow">
-                    <mat-select [(ngModel)]="isProductType" [ngModelOptions]="{standalone: true}"autocomplete="off" placeholder="Product Type"
-                        (selectionChange)="
+                    <mat-select [(ngModel)]="isProductType" [ngModelOptions]="{standalone: true}" autocomplete="off"
+                        placeholder="Product Type" (selectionChange)="
                             onClickFilter('amz_product_type', $event.value)
                         ">
                         <mat-option [value]="''">All</mat-option>
@@ -50,7 +50,7 @@
 
                 <!-- Refresh Button -->
                 <button mat-mini-fab (click)="refresh()" [matTooltip]="'refresh'"
-                    class="rounded-md flex items-center justify-center min-w-8 min-h-8 w-8 h-8 hover:bg-gray-300 ml-3">
+                    class="rounded-md flex items-center justify-center min-w-8 min-h-8 w-8 h-8 hover:bg-gray-300 ml-3 bg-primary text-white">
                     <mat-icon class="icon-size-6" svgIcon="mat_outline:refresh"></mat-icon>
                 </button>
                 <!-- Actions Menu -->
@@ -71,7 +71,8 @@
                         <span>Download Sample File</span>
                     </button>
                     <!-- Add Inventory -->
-                    <button *ngIf="sellerSetting && sellerSetting.amz_status === 1" mat-menu-item (click)="OpenAddProductPopup({})">
+                    <button *ngIf="sellerSetting && sellerSetting.amz_status === 1" mat-menu-item
+                        (click)="OpenAddProductPopup({})">
                         <mat-icon [svgIcon]="'heroicons_outline:plus'" class="text-emerald-600"></mat-icon>
                         <span>Add Inventory Details</span>
                     </button>
@@ -505,7 +506,8 @@
                                 </div>
 
                                 <div class="truncate font-semibold text-center">
-                                    <span class="truncate mx-auto px-2 py-0.5 font-semibold transition-all duration-200 text-xs"
+                                    <span
+                                        class="truncate mx-auto px-2 py-0.5 font-semibold transition-all duration-200 text-xs"
                                         [ngClass]="{
                                             'bg-pink-200 text-pink-800':
                                                 inventory.amz_fullfillment_by &&
@@ -521,7 +523,7 @@
                                         stripHtml(getVarientDescription(inventory))
                                     ">
                                     {{
-                                 stripHtml(getVarientDescription(inventory)) || ""
+                                    stripHtml(getVarientDescription(inventory)) || ""
                                     }}
                                 </div>
                                 <div class="text-center">
@@ -859,7 +861,8 @@
             <!-- Product Type Selection -->
             <div>
                 <p class="text-sm font-medium text-gray-800 mb-2">Select Product Type:</p>
-                <mat-radio-group [(ngModel)]="selectedCategory" class="flex flex-wrap gap-3" [ngModelOptions]="{standalone: true}">
+                <mat-radio-group [(ngModel)]="selectedCategory" class="flex flex-wrap gap-3"
+                    [ngModelOptions]="{standalone: true}">
                     <mat-radio-button value="retail" class="text-sm text-gray-700">Retail</mat-radio-button>
                     <mat-radio-button value="whitelabel" class="text-sm text-gray-700">Whitelabel</mat-radio-button>
                 </mat-radio-group>
@@ -994,7 +997,8 @@
             <!-- Warning -->
             <div class="flex items-center bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800 p-3 mt-4 rounded">
                 <mat-icon class="mr-2 text-yellow-600">warning</mat-icon>
-                <span class="text-sm">Prices will be synced in <strong>{{ marketplaceData?.currencyCode }} ({{ marketplaceData?.currency }})</strong></span>
+                <span class="text-sm">Prices will be synced in <strong>{{ marketplaceData?.currencyCode }} ({{
+                        marketplaceData?.currency }})</strong></span>
             </div>
 
             <!-- File Settings -->
@@ -1008,7 +1012,8 @@
                     </mat-radio-group>
                 </div>
                 <div *ngIf="productTypeControl.value === 'white_label'">
-                    <div class="flex items-start bg-blue-50 border-l-4 border-blue-400 text-blue-800 p-3 mb-3 rounded text-sm">
+                    <div
+                        class="flex items-start bg-blue-50 border-l-4 border-blue-400 text-blue-800 p-3 mb-3 rounded text-sm">
                         <mat-icon class="mr-2 text-blue-600 text-sm">info</mat-icon>
                         <span>Bullet points: use ||| to separate (e.g., bullet1|||bullet2)</span>
                     </div>
@@ -1274,8 +1279,7 @@
                         else noASin
                     ">
                     <span class="font-semibold text-gray-700">ASIN:</span>
-                    <mat-radio-group [(ngModel)]="selectedAsins[product._id]"
-                    [ngModelOptions]="{standalone: true}"
+                    <mat-radio-group [(ngModel)]="selectedAsins[product._id]" [ngModelOptions]="{standalone: true}"
                         class="border border-gray-300 rounded p-2 flex flex-col min-h-40" [ngClass]="{
                             'overflow-auto max-h-20':
                                 product.tmp_product_ids.length > 1

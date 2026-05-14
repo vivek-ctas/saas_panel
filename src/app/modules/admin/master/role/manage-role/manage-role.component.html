@@ -36,49 +36,60 @@
 					<mat-form-field class="fuse-mat-dense flex-auto" [floatLabel]="'always'">
 						<mat-label>Role Name</mat-label>
 						<input matInput [formControlName]="'role_name'" placeholder="Role name" maxlength="50" />
-						<mat-error *ngIf="roleFormGroup.get('role_name').hasError('required')">
+						@if (roleFormGroup.get('role_name').hasError('required')) {
+						<mat-error>
 							Role name is required!
 						</mat-error>
+						}
 					</mat-form-field>
 
 					<ng-container *ngFor="let section of featurList | async; trackBy: trackByFn">
 						<div class="border-b border-gray-200 py-3">
-						<div class="">
-							<div class="flex flex-col lg:flex-row lg:justify-start lg:items-center permission-group mb-2 gap-2 lg:gap-0">
-								<!-- [ngClass]="{'border-b-2': isSectionHavePermision(section)}" -->
-								<div class="flex items-center border-gray-300">
-									<mat-checkbox [id]="'section_' + section._id"
-										[checked]="isSectionSelected(section)"
-										(change)="toggleSection($event, section)" class="mr-2">
-										<span class="font-bold text-base sm:text-lg">{{ section.name | titlecase }}</span>
-									</mat-checkbox>
-								</div>
-								<div class="lg:ml-8 flex flex-wrap justify-start items-center border rounded px-3 py-2 sm:px-5 gap-2 sm:space-x-5"
-									*ngIf="section.features?.length">
-									<span class="font-semibold text-sky-900">Feature List</span>
-									<div class="flex flex-wrap gap-2 sm:space-x-5">
-										<div *ngFor="let feature of section.features" class="flex items-center">
-											<span [id]="feature._id" *ngIf="feature?.name && feature._id"
-												class="permission-feature">
-												<mat-icon class="text-gray-800 text-sm ml-1">
-													play_arrow
-												</mat-icon>
-												<span>{{ feature?.name||'' }}</span>
+							<div class="">
+								<div
+									class="flex flex-col lg:flex-row lg:justify-start lg:items-center permission-group mb-2 gap-2 lg:gap-0">
+									<!-- [ngClass]="{'border-b-2': isSectionHavePermision(section)}" -->
+									<div class="flex items-center border-gray-300">
+										<mat-checkbox [id]="'section_' + section._id"
+											[checked]="isSectionSelected(section)"
+											(change)="toggleSection($event, section)" class="mr-2">
+											<span class="font-bold text-base sm:text-lg">{{ section.name | titlecase
+												}}</span>
+										</mat-checkbox>
+									</div>
+									@if (section.features?.length) {
+									<div
+										class="lg:ml-8 flex flex-wrap justify-start items-center border rounded px-3 py-2 sm:px-5 gap-2 sm:space-x-5">
+										<span class="font-semibold text-sky-900">Feature List</span>
+										<div class="flex flex-wrap gap-2 sm:space-x-5">
+											<div *ngFor="let feature of section.features" class="flex items-center">
+												@if (feature?.name && feature._id) {
+												<span [id]="feature._id" class="permission-feature">
+													<mat-icon class="text-gray-800 text-sm ml-1">
+														play_arrow
+													</mat-icon>
+													<span>{{ feature?.name||'' }}</span>
 
-												<mat-icon *ngIf="feature.description"
-													class="text-gray-400 text-sm ml-1 cursor-help"
-													[matTooltip]="feature.description" matTooltipPosition="right">
-													info
-												</mat-icon>
-											</span>
+													@if (feature.description) {
+													<mat-icon class="text-gray-400 text-sm ml-1 cursor-help"
+														[matTooltip]="feature.description" matTooltipPosition="right">
+														info
+													</mat-icon>
+													}
+												</span>
+												}
+											</div>
 										</div>
 									</div>
+									}
 								</div>
-							</div>
-							<div class="grid place-content-center" style="grid-template-columns: minmax(0, 300px) 1fr;">
-								<div class="flex flex-col sm:flex-row gap-2 sm:gap-4 items-start sm:items-center justify-start">
-									<ng-container *ngIf="isSectionHavePermision(section)">
-										<span class="font-medium text-base sm:text-lg text-gray-600 sm:ml-10">Permissions</span>
+								<div class="grid place-content-center"
+									style="grid-template-columns: minmax(0, 300px) 1fr;">
+									<div
+										class="flex flex-col sm:flex-row gap-2 sm:gap-4 items-start sm:items-center justify-start">
+										@if (isSectionHavePermision(section)) {
+										<span
+											class="font-medium text-base sm:text-lg text-gray-600 sm:ml-10">Permissions</span>
 										<div class="flex flex-col sm:flex-row lg:flex-nowrap gap-2 sm:gap-4 lg:gap-4">
 											<div *ngFor="let feature of ['view','update','delete','add']"
 												class="flex items-center py-1 font-semibold text-base sm:text-lg text-gray-600">
@@ -88,18 +99,19 @@
 														feature)" class="permission-feature">
 													<span>{{ feature|titlecase }}</span>
 
-													<mat-icon *ngIf="feature.description"
-														class="text-gray-400 text-sm ml-1 cursor-help"
+													@if (feature.description) {
+													<mat-icon class="text-gray-400 text-sm ml-1 cursor-help"
 														[matTooltip]="feature.description" matTooltipPosition="right">
 														info
 													</mat-icon>
+													}
 												</mat-checkbox>
 											</div>
 										</div>
-									</ng-container>
+										}
+									</div>
 								</div>
 							</div>
-						</div>
 
 
 						</div>
@@ -108,7 +120,7 @@
 				</div>
 
 				<div class="flex flex-col sm:flex-row justify-between gap-2 border-t w-full p-3 bg-gray-50">
-						<button type="button" class="sm:ml-4" mat-flat-button [color]="'warn'" (click)="goBack()">
+					<button type="button" class="sm:ml-4" mat-flat-button [color]="'warn'" (click)="goBack()">
 						Cancel
 					</button>
 					<button type="submit" mat-flat-button [color]="'primary'"

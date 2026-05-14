@@ -18,7 +18,7 @@
                         </a>
 
                         <span>Manage Catalog</span>
-                        <span class="mx-2 text-md flex gap-2">
+                        <span class="mx-2 text-md flex gap-1">
                             <div class="relative" *ngIf="
                                     (isSuperAdmin ||  rolePermission?.update) &&
                                     (searchInputControl?.value?.trim()?.length >
@@ -66,7 +66,7 @@
                     </div>
                     <!-- Actions -->
                     <div
-                        class="pt-0 xl:pt-1 pb-1 flex flex-col lg:flex-row lg:items-center w-full lg:w-auto sm:mt-0 md:mt-0 lg:ml-4 flex-wrap gap-2">
+                        class="pt-0 xl:pt-1 pb-1 flex flex-col lg:flex-row lg:items-center w-full lg:w-auto sm:mt-0 md:mt-0 lg:ml-4 flex-wrap gap-1">
                         <!-- Search and Filter -->
                         <div class="flex sm:w-full min-w-50 lg:w-100 lg:w-92 items-center">
                             <mat-form-field class="custom-field fuse-mat-dense fuse-mat-no-subscript flex-1 mr-2">
@@ -94,7 +94,7 @@
                         <div class="flex flex-wrap gap-2 justify-end lg:justify-start mt-2 lg:mt-0 grow">
                             <!-- Refresh Button -->
                             <button type="button" mat-mini-fab (click)="refresh()"
-                                class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn"
+                                class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn bg-primary text-white"
                                 matTooltip="Refresh">
                                 <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
                             </button>

@@ -22,7 +22,7 @@
                         <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Tags</h1>
                     </div>
                     <!-- Actions -->
-                    <div class="flex flex-wrap items-center gap-2 mt-3 sm:mt-0">
+                    <div class="flex flex-wrap items-center gap-1 mt-3 sm:mt-0">
                         <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-72 -mb-5">
                             <mat-icon class="icon-size-5" matPrefix [svgIcon]="'heroicons_solid:search'"></mat-icon>
                             <input matInput [formControl]="searchInputControl" maxlength="50" [autocomplete]="'off'"
@@ -39,11 +39,12 @@
                         </form>
                         <!-- Refresh Button -->
                         <button type="button" mat-mini-fab (click)="refresh()"
-                            class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn"
+                            class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn bg-primary text-white"
                             matTooltip="Refresh">
                             <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
                         </button>
-                        <button *ngIf="isSuperAdmin || rolePermission?.add" type="button" mat-flat-button (click)="openDrawer('')" class="flex items-center justify-center gap-2 
+                        <button *ngIf="isSuperAdmin || rolePermission?.add" type="button" mat-flat-button
+                            (click)="openDrawer('')" class="flex items-center justify-center gap-2 
                             w-full sm:w-auto 
                             px-4 py-2 
                             bg-primary-900 text-white font-semibold rounded-lg">
@@ -83,7 +84,8 @@
                                 </div>
                                 <div>Action</div>
                             </div>
-                            <ng-container *ngIf="(isSuperAdmin || rolePermission?.view) && (tagFormInput | async) as tagList">
+                            <ng-container
+                                *ngIf="(isSuperAdmin || rolePermission?.view) && (tagFormInput | async) as tagList">
                                 <ng-container *ngIf="tagList.length > 0; else noTags">
                                     <ng-container *ngFor="
                 let tags of tagList;
@@ -104,11 +106,12 @@
                                             </div>
 
                                             <div class="flex items-center gap-2 ">
-                                                <mat-slide-toggle *ngIf="isSuperAdmin || rolePermission?.update" class="custom-toggle"
-                                                    [checked]="getStatus(tags.status)"
+                                                <mat-slide-toggle *ngIf="isSuperAdmin || rolePermission?.update"
+                                                    class="custom-toggle" [checked]="getStatus(tags.status)"
                                                     (change)="toggleCompleted($event,tags._id)">
                                                 </mat-slide-toggle>
-                                                <button *ngIf="isSuperAdmin || rolePermission?.update" type="button" class="h-8 w-8   flex items-center justify-center"
+                                                <button *ngIf="isSuperAdmin || rolePermission?.update" type="button"
+                                                    class="h-8 w-8   flex items-center justify-center"
                                                     (click)="openDrawer(tags._id)">
                                                     <mat-icon class="icon-size-5 text-green-800" svgIcon="feather:edit"
                                                         title="Edit"></mat-icon>
@@ -128,7 +131,8 @@
                                 </ng-container>
                             </ng-container>
                         </div>
-                        <ng-container *ngIf="(isSuperAdmin || rolePermission?.view) && (tagFormInput | async) as bannerList">
+                        <ng-container
+                            *ngIf="(isSuperAdmin || rolePermission?.view) && (tagFormInput | async) as bannerList">
                             <mat-paginator
                                 class="sm:absolute mt-auto sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
                                 [ngClass]="{
@@ -144,8 +148,10 @@
                                     <mat-icon class="icon-size-12 text-amber-600"
                                         [svgIcon]="'heroicons_outline:lock-closed'"></mat-icon>
                                 </div>
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No permission to view tag setting</h3>
-                                <p class="text-gray-500 dark:text-gray-400 max-w-sm">This seller role does not have view access for the tag setting section.</p>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No permission to
+                                    view tag setting</h3>
+                                <p class="text-gray-500 dark:text-gray-400 max-w-sm">This seller role does not have view
+                                    access for the tag setting section.</p>
                             </div>
                         </ng-container>
 

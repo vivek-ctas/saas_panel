@@ -21,16 +21,18 @@
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 mt-1 sm:mt-0">
+            <div class="flex flex-wrap items-center gap-1 mt-1 sm:mt-0">
                 <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-56 -mb-5">
-                    <mat-icon class="icon-size-5 text-gray-400" matPrefix [svgIcon]="'heroicons_solid:search'"></mat-icon>
+                    <mat-icon class="icon-size-5 text-gray-400" matPrefix
+                        [svgIcon]="'heroicons_solid:search'"></mat-icon>
                     <input matInput [formControl]="searchInputControl" maxlength="50" [autocomplete]="'off'"
                         [placeholder]="'Search seller roles...'" />
                 </mat-form-field>
 
                 <form [formGroup]="roleSearchFromGroup" class="flex-shrink-0">
                     <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36 -mb-5">
-                        <mat-icon svgIcon="mat_outline:filter_alt" class="icon-size-5 text-gray-400" matPrefix></mat-icon>
+                        <mat-icon svgIcon="mat_outline:filter_alt" class="icon-size-5 text-gray-400"
+                            matPrefix></mat-icon>
                         <mat-select formControlName="status" placeholder="Status">
                             <mat-option [value]="3">All</mat-option>
                             <mat-option [value]="1">Active</mat-option>
@@ -40,7 +42,7 @@
                 </form>
 
                 <button type="button" mat-mini-fab (click)="refresh()"
-                    class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn"
+                    class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn bg-primary text-white"
                     matTooltip="Refresh">
                     <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
                 </button>
@@ -68,29 +70,34 @@
                                 <div class="flex items-center" [mat-sort-header]="'role_name'">Role Name</div>
                                 <div class="flex items-center">Section List</div>
                                 <div class="flex items-center" [mat-sort-header]="'updatedAt'">Updated Date</div>
-                                <div class="flex items-center" [mat-sort-header]="'status'" *ngIf="isSuperAdmin || permissionGuard?.update">Status</div>
-                                <div class="flex items-center" *ngIf="isSuperAdmin || permissionGuard?.update || permissionGuard?.delete">Action</div>
+                                <div class="flex items-center" [mat-sort-header]="'status'"
+                                    *ngIf="isSuperAdmin || permissionGuard?.update">Status</div>
+                                <div class="flex items-center"
+                                    *ngIf="isSuperAdmin || permissionGuard?.update || permissionGuard?.delete">Action
+                                </div>
                             </div>
 
                             <ng-container *ngFor="let type of roles; trackBy: trackByFn">
-                                <div class="grid items-center gap-2 py-1 px-3 md:px-3 border-b"
-                                    [ngClass]="{'role-grid' : isSuperAdmin || permissionGuard?.update,
+                                <div class="grid items-center gap-2 py-1 px-3 md:px-3 border-b" [ngClass]="{'role-grid' : isSuperAdmin || permissionGuard?.update,
                                         'role-restricted' : !(isSuperAdmin || permissionGuard?.update) && (isSuperAdmin || permissionGuard?.delete),
                                         'role-no-control' : !(isSuperAdmin || permissionGuard?.update) && !(isSuperAdmin || permissionGuard?.delete)
                                     }">
-                                    <div class="font-semibold text-sm">{{type.createdAt | date:'dd-MM-yyyy HH:mm' || '-'}}</div>
+                                    <div class="font-semibold text-sm">{{type.createdAt | date:'dd-MM-yyyy HH:mm' ||
+                                        '-'}}</div>
                                     <div class="truncate font-semibold" [matTooltip]="type.role_name">
                                         {{ type.role_name | titlecase }}
                                     </div>
                                     <div class="truncate flex flex-row flex-wrap gap-3 py-0.5">
-                                        <div class="flex flex-col gap-5" *ngFor="let res of type.sections; let j = index">
+                                        <div class="flex flex-col gap-5"
+                                            *ngFor="let res of type.sections; let j = index">
                                             <div
                                                 class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
                                                 {{ res | titlecase }}
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="font-semibold text-sm">{{type.updatedAt | date:'dd-MM-yyyy HH:mm' || '-'}}</div>
+                                    <div class="font-semibold text-sm">{{type.updatedAt | date:'dd-MM-yyyy HH:mm' ||
+                                        '-'}}</div>
                                     <div *ngIf="isSuperAdmin || permissionGuard?.update">
                                         <span class="inline-flex items-center">
                                             <mat-slide-toggle [checked]="type.status === 1"
@@ -99,17 +106,18 @@
                                         </span>
                                     </div>
 
-                                    <div class="flex" *ngIf="isSuperAdmin || permissionGuard?.update || permissionGuard?.delete">
-                                        <button type="button" mat-icon-button
-                                            class="hover:bg-primary/10 transition-all"
-                                            [routerLink]="['./edit',type._id]" *ngIf="isSuperAdmin || permissionGuard?.update"
+                                    <div class="flex"
+                                        *ngIf="isSuperAdmin || permissionGuard?.update || permissionGuard?.delete">
+                                        <button type="button" mat-icon-button class="hover:bg-primary/10 transition-all"
+                                            [routerLink]="['./edit',type._id]"
+                                            *ngIf="isSuperAdmin || permissionGuard?.update"
                                             matTooltip="Edit seller role">
                                             <mat-icon class="icon-size-5"
                                                 [svgIcon]="'heroicons_outline:pencil'"></mat-icon>
                                         </button>
-                                        <button type="button" mat-icon-button
-                                            class="hover:bg-red-50 transition-all"
-                                            (click)="deleteSelectedRole(type._id)" *ngIf="isSuperAdmin || permissionGuard?.delete"
+                                        <button type="button" mat-icon-button class="hover:bg-red-50 transition-all"
+                                            (click)="deleteSelectedRole(type._id)"
+                                            *ngIf="isSuperAdmin || permissionGuard?.delete"
                                             matTooltip="Delete seller role">
                                             <mat-icon class="icon-size-5 text-red-700 hover:text-red-800"
                                                 [svgIcon]="'heroicons_outline:trash'"></mat-icon>
@@ -124,12 +132,9 @@
                 <ng-container *ngIf="(isSuperAdmin || permissionGuard?.view) && (roleFormInput | async) as roles">
                     <mat-paginator
                         class="sm:absolute absolute inset-x-0 bottom-0 sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
-                        [ngClass]="{'pointer-events-none': isLoading}"
-                        [length]="pagination?.length"
-                        [pageSize]="pagination?.size"
-                        [pageSizeOptions]="[5, 10, 25, 100]"
-                        [pageIndex]="(pagination?.page || 1) - 1"
-                        [showFirstLastButtons]="true"></mat-paginator>
+                        [ngClass]="{'pointer-events-none': isLoading}" [length]="pagination?.length"
+                        [pageSize]="pagination?.size" [pageSizeOptions]="[5, 10, 25, 100]"
+                        [pageIndex]="(pagination?.page || 1) - 1" [showFirstLastButtons]="true"></mat-paginator>
                 </ng-container>
 
                 <ng-container *ngIf="!(isSuperAdmin || permissionGuard?.view)">
@@ -138,8 +143,10 @@
                             <mat-icon class="icon-size-12 text-amber-600"
                                 [svgIcon]="'heroicons_outline:lock-closed'"></mat-icon>
                         </div>
-                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No permission to view seller roles</h3>
-                        <p class="text-gray-500 dark:text-gray-400 max-w-sm">This seller role does not have view access for the seller role section.</p>
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No permission to view
+                            seller roles</h3>
+                        <p class="text-gray-500 dark:text-gray-400 max-w-sm">This seller role does not have view access
+                            for the seller role section.</p>
                     </div>
                 </ng-container>
 
@@ -150,7 +157,8 @@
                                 [svgIcon]="'heroicons_outline:shield-exclamation'"></mat-icon>
                         </div>
                         <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No seller roles found</h3>
-                        <p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by adding your first seller role to the system.</p>
+                        <p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by adding your first seller
+                            role to the system.</p>
                     </div>
                 </ng-template>
             </div>

@@ -39,25 +39,29 @@
 							[floatLabel]="'always'">
 							<mat-label>Plan Name</mat-label>
 							<input matInput [formControlName]="'name'" placeholder="Plan name" maxlength="50" />
-							<mat-error *ngIf="planFormGroup.get('name').hasError('required')">
+							@if (planFormGroup.get('name').hasError('required')) {
+							<mat-error>
 								Plan name is required!
 							</mat-error>
+							}
 						</mat-form-field>
 						<mat-form-field class="fuse-mat-dense w-full sm:w-[48%] md:w-[31%] lg:w-1/6"
 							[floatLabel]="'always'">
 							<mat-label>Currency Code</mat-label>
 							<mat-select matInput [formControlName]="'currency'" placeholder="Currency Code"
 								maxlength="50">
-								<ng-container *ngIf="currencyList">
+								@if (currencyList) {
 									<mat-option class="w-full" [value]="curr.code+'|'+curr?.id"
 										*ngFor="let curr of currencyList">
 										{{curr.code |uppercase}} - ({{curr?.country|titlecase}})
 									</mat-option>
-								</ng-container>
+								}
 							</mat-select>
-							<mat-error *ngIf="planFormGroup.get('currency').hasError('required')">
+							@if (planFormGroup.get('currency').hasError('required')) {
+							<mat-error>
 								Currency Code is required!
 							</mat-error>
+							}
 						</mat-form-field>
 						<mat-form-field class="fuse-mat-dense w-full sm:w-[48%] md:w-[31%] lg:w-1/6 "
 							[floatLabel]="'always'">
@@ -68,30 +72,38 @@
 									{{period}}
 								</mat-option>
 							</mat-select>
-							<mat-error *ngIf="planFormGroup.get('interval').hasError('required')">
+							@if (planFormGroup.get('interval').hasError('required')) {
+							<mat-error>
 								Interval is required!
 							</mat-error>
+							}
 						</mat-form-field>
 						<mat-form-field class="fuse-mat-dense w-full sm:w-[48%] md:w-[31%] lg:w-1/6"
 							[floatLabel]="'always'">
 							<mat-label>Time period</mat-label>
 							<input matInput [formControlName]="'interval_count'" placeholder="No of days,month,year"
 								maxlength="50" />
-							<mat-error *ngIf="planFormGroup.get('interval_count').hasError('required')">
+							@if (planFormGroup.get('interval_count').hasError('required')) {
+							<mat-error>
 								Time period is required!
 							</mat-error>
+							}
 						</mat-form-field>
 						<mat-form-field class="fuse-mat-dense w-full sm:w-[48%] md:w-[31%] lg:w-1/6 "
 							[floatLabel]="'always'">
 							<mat-label>Price in cents</mat-label>
 							<input matInput [formControlName]="'price_cents'" placeholder="Price" maxlength="10"
 								min="100" />
-							<mat-error *ngIf="planFormGroup.get('price_cents').hasError('required')">
+							@if (planFormGroup.get('price_cents').hasError('required')) {
+							<mat-error>
 								Price is required!
 							</mat-error>
-							<mat-error *ngIf="planFormGroup.get('price_cents').hasError('min')">
+							}
+							@if (planFormGroup.get('price_cents').hasError('min')) {
+							<mat-error>
 								Price value must be greater then 100
 							</mat-error>
+							}
 						</mat-form-field>
 						<div class="fuse-mat-dense w-full sm:w-[48%] md:w-[31%] lg:w-2/3 ">
 							<mat-checkbox class="permission-feature w-1/2 text-clip"
@@ -109,7 +121,7 @@
 						</div>
 						
 						<div class="grid gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-							<ng-container *ngIf="shopList && shopList.length > 0">
+							@if (shopList && shopList.length > 0) {
 								<ng-container *ngFor="let shop of shopList; let i = index">
 									<div class="flex items-center gap-2 p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600 transition-colors">
 										<input type="checkbox" 
@@ -126,21 +138,22 @@
 										</label>
 									</div>
 								</ng-container>
-							</ng-container>
-							<ng-container *ngIf="!shopList || shopList.length === 0">
+							} @else {
 								<div class="col-span-full text-center text-gray-500 dark:text-gray-400 py-4">
 									No shops available. Please create shops first.
 								</div>
-							</ng-container>
+							}
 						</div>
 						
 						<!-- Selected Shops with Custom Fields -->
-						<div class="mt-6" *ngIf="selectedShops.length > 0">
+						@if (selectedShops.length > 0) {
+						<div class="mt-6">
 							<h4 class="font-semibold text-gray-900 dark:text-white mb-3">Selected Shops & Custom Fields</h4>
 							<div class="space-y-4">
 								<ng-container *ngFor="let shopId of selectedShops">
 									<ng-container *ngFor="let shop of shopList">
-										<div *ngIf="shop._id === shopId" class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-white dark:bg-gray-800">
+										@if (shop._id === shopId) {
+										<div class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-white dark:bg-gray-800">
 											<div class="flex items-center justify-between mb-3">
 												<h5 class="font-medium text-gray-900 dark:text-white">{{ shop.portal_name | titlecase }}</h5>
 												<span class="text-xs text-gray-500 dark:text-gray-400">Shop ID: {{ shop.portal_number }}</span>
@@ -148,7 +161,7 @@
 											
 											<!-- Custom Fields for this Shop -->
 											<div class="space-y-2">
-												<ng-container *ngIf="getShopDynamicFields(shop._id).length > 0">
+												@if (getShopDynamicFields(shop._id).length > 0) {
 													<ng-container *ngFor="let field of getShopDynamicFields(shop._id)">
 														<div class="flex items-center justify-between py-2 px-3 bg-gray-50 dark:bg-gray-700 rounded">
 															<div class="flex items-center gap-2">
@@ -171,21 +184,23 @@
 															</div>
 														</div>
 													</ng-container>
-												</ng-container>
-												<ng-container *ngIf="getShopDynamicFields(shop._id).length === 0">
+												} @else {
 													<p class="text-sm text-gray-500 dark:text-gray-400 italic">No custom fields defined for this shop</p>
-												</ng-container>
+												}
 											</div>
 										</div>
+										}
 									</ng-container>
 								</ng-container>
 							</div>
 						</div>
+						}
 					</div>
 
 					<!-- Dynamic Shop Custom Fields Only -->
 					<ng-container *ngFor="let shop of shopList; trackBy: trackByShopFn">
-						<div class="border-b border-gray-200 py-3" *ngIf="getShopDynamicFields(shop._id).length > 0">
+						@if (getShopDynamicFields(shop._id).length > 0) {
+						<div class="border-b border-gray-200 py-3">
 							<div class="">
 								<div class="flex justify-start items-center permission-group mb-2">
 									<div class="flex items-center  border-gray-300">
@@ -233,6 +248,7 @@
 								</div>
 							</div>
 						</div>
+						}
 					</ng-container>
 				</div>
 

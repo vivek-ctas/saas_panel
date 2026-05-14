@@ -1,7 +1,7 @@
 <div class="flex flex-col w-full">
 
     <!-- View mode -->
-    <ng-container *ngIf="!editMode">
+    @if (!editMode) {
 
         <!-- Header -->
         <div class="relative w-full h-40 sm:h-48 px-8 sm:px-12 bg-accent-100 dark:bg-accent-700">
@@ -18,7 +18,7 @@
         </div>
 
         <!-- seller -->
-        <div class="relative flex flex-col flex-auto items-center p-4 pt-0 sm:p-8 sm:pt-0" *ngIf="!editMode">
+        <div class="relative flex flex-col flex-auto items-center p-4 pt-0 sm:p-8 sm:pt-0">
             <div class="w-full max-w-3xl">
 
                 <!-- Avatar and actions -->
@@ -26,11 +26,11 @@
                     <!-- Avatar -->
                     <div
                         class="flex items-center justify-center w-32 h-32 rounded-full overflow-hidden ring-4 ring-bg-card">
-                        <img class="object-cover w-full h-full" *ngIf="seller.avatar; else avatarImg"
-                            [src]="imgPath + seller.avatar">
-                        <ng-template #avatarImg>
+                        @if (seller.avatar) {
+                        <img class="object-cover w-full h-full" [src]="imgPath + seller.avatar">
+                        } @else {
                             <img class="object-cover w-full h-full" [src]="seller.profileImgUrl" alt="Seller avatar" />
-                        </ng-template>
+                        }
 
                     </div>
                     <!-- Actions -->
@@ -46,7 +46,7 @@
                 <div class="mt-3 text-4xl font-bold truncate">{{seller.first_name + ' ' + seller.last_name}}</div>
                 <div class="flex flex-col mt-4 pt-6 border-t space-y-8">
                     <!-- Emails -->
-                    <ng-container *ngIf="seller.email">
+                    @if (seller.email) {
                         <div class="flex">
                             <mat-icon [svgIcon]="'heroicons_outline:mail'"></mat-icon>
                             <div class="min-w-0 ml-6 space-y-1">
@@ -58,32 +58,32 @@
                                 </div>
                             </div>
                         </div>
-                    </ng-container>
+                    }
 
                     <!-- Address -->
-                    <ng-container *ngIf="seller.business_address">
+                    @if (seller.business_address) {
                         <div class="flex sm:items-center">
                             <mat-icon [svgIcon]="'heroicons_outline:location-marker'"></mat-icon>
                             <div class="ml-6 leading-6">{{seller.business_address}}</div>
                         </div>
-                    </ng-container>
+                    }
                     <!-- contact_no -->
-                    <ng-container *ngIf="seller.contact_no">
+                    @if (seller.contact_no) {
                         <div class="flex sm:items-center">
                             <mat-icon [svgIcon]="'heroicons_outline:phone'"></mat-icon>
                             <div class="ml-6 leading-6">{{seller.contact_no}}</div>
                         </div>
-                    </ng-container>
+                    }
 
 
                 </div>
 
             </div>
         </div>
-    </ng-container>
+    }
 
     <!-- Edit mode -->
-    <ng-container *ngIf="editMode">
+    @if (editMode) {
 
         <!-- Header -->
         <div class="relative w-full h-40 sm:h-48 px-8 sm:px-12 bg-accent-100 dark:bg-accent-700">
@@ -104,20 +104,22 @@
                 <form [formGroup]="sellerForm">
 
                     <!-- Avatar -->
-                    <div class="flex flex-auto items-end -mt-16" *ngIf="!isAdd">
+                    @if (!isAdd) {
+                    <div class="flex flex-auto items-end -mt-16">
                         <div
                             class="relative flex items-center justify-center w-32 h-32 rounded-full overflow-hidden ring-4 ring-bg-card">
                             <!-- Upload / Remove avatar -->
                             <div class="absolute inset-0 bg-black bg-opacity-50 z-10"></div>
                             <!-- Image/Letter -->
-                            <img class="object-cover w-full h-full" *ngIf="seller.avatar; else avatarImg"
-                                [src]="imgPath +seller.avatar">
-                            <ng-template #avatarImg>
+                            @if (seller.avatar) {
+                            <img class="object-cover w-full h-full" [src]="imgPath +seller.avatar">
+                            } @else {
                                 <img class="object-cover w-full h-full" [src]="seller.profileImgUrl"
                                     alt="Seller avatar" />
-                            </ng-template>
+                            }
                         </div>
                     </div>
+                    }
 
                     <!-- Name -->
                     <div class="mt-3">
@@ -146,12 +148,16 @@
                                 [svgIcon]="'heroicons_solid:mail'"></mat-icon>
                             <input matInput [formControlName]="'email'" maxlength="30" [placeholder]="'Email address'"
                                 [spellcheck]="false">
-                            <mat-error *ngIf="sellerForm.get('email').hasError('required')">
+                            @if (sellerForm.get('email').hasError('required')) {
+                            <mat-error>
                                 Email is Required!
                             </mat-error>
-                            <mat-error *ngIf="sellerForm.get('email').hasError('email')">
+                            }
+                            @if (sellerForm.get('email').hasError('email')) {
+                            <mat-error>
                                 Invalid Email Format!
                             </mat-error>
+                            }
                         </mat-form-field>
 
                         <!-- Phone numbers -->
@@ -160,12 +166,16 @@
                             <mat-icon matPrefix class="hidden sm:flex icon-size-5"
                                 [svgIcon]="'heroicons_outline:phone'"></mat-icon>
                             <input matInput type="number" [formControlName]="'contact_no'" [placeholder]="'Contact No'">
-                            <mat-error *ngIf="sellerForm.get('contact_no').hasError('required')">
+                            @if (sellerForm.get('contact_no').hasError('required')) {
+                            <mat-error>
                                 Please enter a contact number
                             </mat-error>
-                            <mat-error *ngIf="sellerForm.get('contact_no').hasError('pattern')">
+                            }
+                            @if (sellerForm.get('contact_no').hasError('pattern')) {
+                            <mat-error>
                                 Please enter a valid 10 digit contact number
                             </mat-error>
+                            }
                         </mat-form-field>
                     </div>
 
@@ -183,43 +193,57 @@
                     <mat-form-field class="fuse-mat-dense flex-auto w-1/2 lg:pr-2 md:pr-2 sm:pr-2"
                         [floatLabel]="'always'">
                         <mat-label>Password</mat-label>
+                        @if (!isAdd) {
                         <input matInput [formControlName]="'password'" [type]="showPassword ? 'text' : 'password'"
-                            placeholder="Password" autocomplete="new-password" *ngIf="!isAdd"
+                            placeholder="Password" autocomplete="new-password"
                             (input)="onPasswordInput($event)" />
+                        } @else {
                         <input matInput [formControlName]="'password'" [type]="showPassword ? 'text' : 'password'"
-                            placeholder="Password" autocomplete="new-password" required *ngIf="isAdd"
+                            placeholder="Password" autocomplete="new-password" required
                             (input)="onPasswordInput($event)" />
+                        }
                         <button type="button" mat-icon-button matSuffix (click)="togglePasswordVisibility()">
                             <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
                         </button>
-                        <mat-error *ngIf="sellerForm.get('password').hasError('required')">
+                        @if (sellerForm.get('password').hasError('required')) {
+                        <mat-error>
                             Password is required!
                         </mat-error>
-                        <mat-error *ngIf="sellerForm.get('password').hasError('passwordPattern')">
+                        }
+                        @if (sellerForm.get('password').hasError('passwordPattern')) {
+                        <mat-error>
                             Password must contain at least 1 letter and 1 number!
                         </mat-error>
+                        }
                     </mat-form-field>
                     <mat-form-field class="fuse-mat-dense flex-auto w-1/2 lg:pr-2 md:pr-2 sm:pr-2"
                         [floatLabel]="'always'">
                         <mat-label>Confirm Password</mat-label>
+                        @if (!isAdd) {
                         <input matInput [type]="showConfirmPassword ? 'text' : 'password'"
                             [formControlName]="'confirm_password'" placeholder="Confirm Password" maxlength="100"
-                            *ngIf="!isAdd" (input)="onConfirmPasswordInput($event)" />
+                            (input)="onConfirmPasswordInput($event)" />
+                        } @else {
                         <input matInput [type]="showConfirmPassword ? 'text' : 'password'"
                             [formControlName]="'confirm_password'" placeholder="Confirm Password" maxlength="100"
-                            required *ngIf="isAdd" (input)="onConfirmPasswordInput($event)" />
+                            required (input)="onConfirmPasswordInput($event)" />
+                        }
                         <button type="button" mat-icon-button matSuffix (click)="toggleConfirmPasswordVisibility()">
                             <mat-icon>{{ showConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
                         </button>
-                        <mat-error *ngIf="sellerForm.get('confirm_password').hasError('required')">
+                        @if (sellerForm.get('confirm_password').hasError('required')) {
+                        <mat-error>
                             Confirm Password is Required!
                         </mat-error>
-                        <mat-error *ngIf="(sellerForm.controls['confirm_password'].pristine ||
+                        }
+                        @if ((sellerForm.controls['confirm_password'].pristine ||
                                                         sellerForm.controls['confirm_password'].errors?.MatchPassword) &&
                                                     !sellerForm.get('confirm_password').hasError('required')
-                                                ">
+                                                ) {
+                        <mat-error>
                             Password does not match
                         </mat-error>
+                        }
                     </mat-form-field>
                     <div class="mt-1">
                         <mat-form-field class="fuse-mat-no-subscript w-1/2">
@@ -227,17 +251,21 @@
                             <mat-icon matPrefix class="hidden sm:flex icon-size-5"
                                 [svgIcon]="'heroicons_solid:mail'"></mat-icon>
                             <mat-select [formControlName]="'role'" [placeholder]="'Select role'" [spellcheck]="false">
-                                <ng-container *ngIf="rolesList&& rolesList.length">
+                                @if (rolesList&& rolesList.length) {
                                     <mat-option *ngFor="let role of rolesList"
                                         [value]="role?.id">{{role?.role_name||''}}</mat-option>
-                                </ng-container>
+                                }
                             </mat-select>
-                            <mat-error *ngIf="sellerForm.get('email').hasError('required')">
+                            @if (sellerForm.get('email').hasError('required')) {
+                            <mat-error>
                                 Email is Required!
                             </mat-error>
-                            <mat-error *ngIf="sellerForm.get('email').hasError('email')">
+                            }
+                            @if (sellerForm.get('email').hasError('email')) {
+                            <mat-error>
                                 Invalid Email Format!
                             </mat-error>
+                            }
                         </mat-form-field>
 
 
@@ -247,17 +275,21 @@
                     <div
                         class="flex items-center mt-10 -mx-6 sm:-mx-12 py-4 pr-4 pl-1 sm:pr-12 sm:pl-7 border-t bg-gray-50 dark:bg-transparent">
                         <!-- Cancel -->
-                        <button class="ml-auto" mat-button [matTooltip]="'Cancel'" *ngIf="!isAdd"
+                        @if (!isAdd) {
+                        <button class="ml-auto" mat-button [matTooltip]="'Cancel'"
                             (click)="toggleEditMode(false)">
                             Cancel
                         </button>
-                        <button class="ml-auto" mat-button [matTooltip]="'Cancel'" *ngIf="isAdd" [routerLink]="['../']"
+                        } @else {
+                        <button class="ml-auto" mat-button [matTooltip]="'Cancel'" [routerLink]="['../']"
                             (click)="closeDrawer()">
                             Cancel
                         </button>
+                        }
                         <!-- Save -->
                         <div class="px-6 py-4 text-right bg-gray-50 dark:bg-transparent">
-                            <button mat-stroked-button *ngIf="!isAdd" [disabled]="sellerForm.invalid"
+                            @if (!isAdd) {
+                            <button mat-stroked-button [disabled]="sellerForm.invalid"
                                 (click)="addUpdateSelectedUser(seller._id)">
                                 <span class="inline-flex items-center">
                                     <span>Update</span>
@@ -265,7 +297,9 @@
                                         [svgIcon]="'heroicons_solid:arrow-sm-right'"></mat-icon>
                                 </span>
                             </button>
-                            <button mat-stroked-button *ngIf="isAdd" [disabled]="sellerForm.invalid"
+                            }
+                            @if (isAdd) {
+                            <button mat-stroked-button [disabled]="sellerForm.invalid"
                                 (click)="addUpdateSelectedUser('')">
                                 <span class="inline-flex items-center">
                                     <span>Add</span>
@@ -273,11 +307,12 @@
                                         [svgIcon]="'heroicons_solid:arrow-sm-right'"></mat-icon>
                                 </span>
                             </button>
+                            }
                         </div>
                     </div>
 
                 </form>
             </div>
         </div>
-    </ng-container>
+    }
 </div>

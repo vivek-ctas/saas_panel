@@ -41,15 +41,19 @@
                                 style="text-transform: uppercase;" />
                             <mat-icon matPrefix class="icon-size-5 text-gray-400"
                                 svgIcon="heroicons_outline:ticket"></mat-icon>
-                            <mat-error *ngIf="couponForm.get('code').hasError('required')">
+                            @if (couponForm.get('code').hasError('required')) {
+                            <mat-error>
                                 Coupon code is required
                             </mat-error>
-                            <mat-error *ngIf="couponForm.get('code').hasError('minlength')">
+                            }
+                            @if (couponForm.get('code').hasError('minlength')) {
+                            <mat-error>
                                 Coupon code must be at least 3 characters
                             </mat-error>
+                            }
                         </mat-form-field>
 
-                       
+
 
                         <!-- Description -->
                         <mat-form-field class="w-full md:col-span-2 fuse-mat-dense" appearance="outline">
@@ -93,16 +97,21 @@
                                 {{ isPercentage ? 'percent' : 'attach_money' }}
                             </mat-icon>
                             <span matSuffix class="text-gray-500">{{ isPercentage ? '%' : '' }}</span>
-                            <mat-error *ngIf="couponForm.get('discount_value').hasError('required')">
+                            @if (couponForm.get('discount_value').hasError('required')) {
+                            <mat-error>
                                 Discount value is required
                             </mat-error>
-                            <mat-error *ngIf="couponForm.get('discount_value').hasError('max') && isPercentage">
+                            }
+                            @if (couponForm.get('discount_value').hasError('max') && isPercentage) {
+                            <mat-error>
                                 Percentage cannot exceed 100%
                             </mat-error>
+                            }
                         </mat-form-field>
 
                         <!-- Currency (only for fixed amount) -->
-                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline" *ngIf="!isPercentage">
+                        @if (!isPercentage) {
+                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
                             <mat-label>Currency</mat-label>
                             <mat-select formControlName="currency">
                                 <mat-option *ngFor="let currency of currencies" [value]="currency">
@@ -112,6 +121,7 @@
                             <mat-icon matPrefix class="icon-size-5 text-gray-400"
                                 svgIcon="heroicons_outline:credit-card"></mat-icon>
                         </mat-form-field>
+                        }
                     </div>
                 </div>
 
@@ -132,9 +142,11 @@
                                 placeholder="Choose a date">
                             <mat-datepicker-toggle matSuffix [for]="validFromPicker"></mat-datepicker-toggle>
                             <mat-datepicker #validFromPicker></mat-datepicker>
-                            <mat-error *ngIf="couponForm.get('valid_from').hasError('required')">
+                            @if (couponForm.get('valid_from').hasError('required')) {
+                            <mat-error>
                                 Valid from date is required
                             </mat-error>
+                            }
                         </mat-form-field>
 
                         <!-- Valid Until -->
@@ -144,9 +156,11 @@
                                 placeholder="Choose a date">
                             <mat-datepicker-toggle matSuffix [for]="validUntilPicker"></mat-datepicker-toggle>
                             <mat-datepicker #validUntilPicker></mat-datepicker>
-                            <mat-error *ngIf="couponForm.get('valid_until').hasError('required')">
+                            @if (couponForm.get('valid_until').hasError('required')) {
+                            <mat-error>
                                 Valid until date is required
                             </mat-error>
+                            }
                         </mat-form-field>
 
                         <!-- Duration Months -->
@@ -217,7 +231,7 @@
                     </div>
                 </div>
 
-              
+
 
                 <!-- Stripe Integration Card -->
                 <div

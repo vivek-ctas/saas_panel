@@ -17,25 +17,55 @@
     background-color: #ef4444 !important;
     border-radius: 50%;
 }
+
 // on switch thumb css
 ::ng-deep [aria-checked="true"] .mdc-switch__icons {
     background-color: var(--fuse-primary) !important;
     border-radius: 50%;
 }
+
+// on switch check icon color
+::ng-deep [aria-checked="true"] .mdc-switch__icon {
+    fill: #ffffff !important;
+    color: #ffffff !important;
+}
+
+::ng-deep [aria-checked="true"] .mdc-switch__icon path {
+    fill: #ffffff !important;
+}
+
 // off switch track css
 ::ng-deep .mdc-switch:enabled .mdc-switch__track::before {
     background-color: #fabdbd !important;
 }
+
 // on switch track css
 ::ng-deep .mdc-switch:enabled .mdc-switch__track::after {
     background-color: var(--fuse-primary-100) !important;
 }
 
 ::ng-deep .mat-mdc-select-panel {
-    border: 1px solid #ccc; /* Add a border */
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Add a box-shadow */
+    background-color: #ffffff !important;
+    border: 1px solid #ccc;
+    /* Add a border */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    /* Add a box-shadow */
 }
+
+::ng-deep .mat-mdc-option {
+    background-color: #ffffff !important;
+}
+
+::ng-deep .mat-mdc-option:hover,
+::ng-deep .mat-mdc-option.mdc-list-item--selected,
+::ng-deep .mat-mdc-option.mdc-list-item--activated,
+::ng-deep .mat-mdc-option.mat-mdc-option-active {
+    background-color: #f8fafc !important;
+}
+
 ::ng-deep .mat-mdc-menu-panel {
-    border: 1px solid #ccc; /* Add a border */
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Add a box-shadow */
+    border: 1px solid #ccc;
+    /* Add a border */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    /* Add a box-shadow */
 }
