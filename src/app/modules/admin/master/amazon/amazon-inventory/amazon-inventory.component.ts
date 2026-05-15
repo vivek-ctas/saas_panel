@@ -257,6 +257,11 @@ export class AmazonInventoryComponent
     unloadHandler(event: Event): any {
         this._localService.removeItem('masterIds');
     }
+
+    trackByFn(index: number, item: any): any {
+        return item?._id || item?.id || index;
+    }
+
     ngOnInit(): void {
         this._navigationService.sellerRoleData$
             .pipe(takeUntil(this._unsubscribeAll))

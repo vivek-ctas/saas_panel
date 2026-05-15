@@ -59,7 +59,7 @@
         <button mat-icon-button [matMenuTriggerFor]="actionsMenu" matTooltip="More Actions" class="ml-3">
           <mat-icon [svgIcon]="'heroicons_outline:dots-vertical'"></mat-icon>
         </button>
-        <mat-menu #actionsMenu="matMenu" class="!shadow-2xl">
+        <mat-menu #actionsMenu="matMenu" class="!shadow-2xl bg-white">
           <!-- Import Inventory File -->
           @if (sellerSetting && sellerSetting.amz_status === 1) {
             <button mat-menu-item
@@ -166,7 +166,7 @@
                             onClickFilter('product_type', $event.value)
                         ">
               <mat-option [value]="null">All</mat-option>
-              @for (value of productTypeList; track value) {
+              @for (value of productTypeList; track trackByFn($index, value)) {
                 <mat-option [value]="value._id">
                   {{ value._id }} ({{ value.count }})
                 </mat-option>
@@ -177,7 +177,7 @@
       </form>
     </div>
   }
-  <mat-menu #bulkActionsMenu="matMenu">
+  <mat-menu #bulkActionsMenu="matMenu" class="bg-white">
     <button mat-menu-item (click)="OpenMoveConfirmationPopup()">
       <mat-icon class="icon-size-5 mr-2" [svgIcon]="'heroicons_outline:receipt-refund'"></mat-icon>
       Move to Retail Products
@@ -203,7 +203,7 @@
               (change)="toggleSelectAll($event)">
             </mat-checkbox>
           </div>
-          @for (header of headers; track header) {
+          @for (header of headers; track trackByFn($index, header)) {
 <div [id]="header.key" [ngClass]="{
                             'mx-auto':
                                 header.key === 'stock' || header.key === 'price'
@@ -226,7 +226,7 @@
 
         @if (amzInventoryFormInput | async; as amzInventoryList) {
           @if (amzInventoryList.length > 0) {
-          @for (inventory of amzInventoryList; track inventory.inventory_id || $index) {
+          @for (inventory of amzInventoryList; track trackByFn($index, inventory)) {
                             <div [ngClass]="{
                                     'border-2 bg-red-100 border-red-700':
                                         inventory.is_banned
@@ -660,7 +660,7 @@
                                                 'heroicons_outline:dots-vertical'
                                             "></mat-icon>
                 </button>
-                <mat-menu #menu="matMenu" class="!shadow-2xl divide-y-2">
+                <mat-menu #menu="matMenu" class="!shadow-2xl divide-y-2 bg-white">
                                         <button mat-menu-item class="border border-b-2 text-black" (click)="
                                                 inventory.amz_product_type ===
                                                 'white_label'
@@ -845,9 +845,9 @@
       <!-- File Upload Section -->
       <div class="flex flex-auto justify-center items-center p-6 flex-col gap-3">
         <button mat-flat-button
-          class="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg px-4 py-2"
+          class="bg-primary hover:bg-primary-600 text-white font-medium rounded-lg px-4 py-2"
           (click)="selectFile.click()">
-          <mat-icon svgIcon="heroicons_outline:upload" class="mr-1"></mat-icon>
+          <mat-icon svgIcon="heroicons_outline:upload" class="mr-1 text-white"></mat-icon>
           Choose File
         </button>
         <input type="file" hidden #selectFile (change)="onFileUpload($event)" />
@@ -967,8 +967,8 @@
       <button mat-stroked-button (click)="closeUpdateDialog()" class="px-3 py-1">
         Cancel
       </button>
-      <button mat-flat-button color="primary" (click)="!disableDownload ? downloadFile() : null"
-        [disabled]="disableDownload" class="px-3 py-1">
+      <button mat-flat-button class="bg-primary text-white px-3 py-1" (click)="!disableDownload ? downloadFile() : null"
+        [disabled]="disableDownload">
         Download
       </button>
     </mat-dialog-actions>
@@ -1088,8 +1088,8 @@
         </div>
         <!-- File Upload -->
         <div class="text-center mt-5">
-          <button mat-flat-button color="primary" (click)="selectFile.click()">
-            <mat-icon>upload</mat-icon> Upload File
+          <button mat-flat-button class="bg-primary text-white" (click)="selectFile.click()">
+            <mat-icon class="text-white">upload</mat-icon> Upload File
           </button>
           <input type="file" hidden #selectFile (change)="onFileUploadWL($event)" />
           @if (fileNM) {
@@ -1106,7 +1106,7 @@
         <!-- Action Buttons -->
         <div class="flex justify-end gap-3 mt-5">
           <button mat-stroked-button (click)="closeUpdateDialog()">Cancel</button>
-          <button mat-flat-button color="primary" [disabled]="!fileNM || isDisableFlow"
+          <button mat-flat-button class="bg-primary text-white" [disabled]="!fileNM || isDisableFlow"
             (click)="importInventoryFile(sellerSetting, selectedMarketplaceId)">
             Confirm and Process
           </button>
@@ -1430,7 +1430,7 @@
           </div>
         }
         <div class="w-full flex justify-end items-center gap-3 p-4 border-t bg-gray-50">
-          <button mat-flat-button class="py-2 px-5 rounded-md bg-blue-700 text-white hover:bg-blue-800"
+          <button mat-flat-button class="py-2 px-5 rounded-md bg-primary text-white hover:bg-primary-600"
             (click)="closeMoveRetailDialog()">
             <span>Cancel</span>
           </button>
@@ -1469,9 +1469,9 @@
         <input type="file" multiple accept="image/*,video/*" (change)="onFileSelected($event)" #fileInput
           hidden />
         <button mat-flat-button
-          class="bg-blue-700 hover:bg-blue-800 text-white font-medium px-6 py-2 rounded-md"
+          class="bg-primary hover:bg-primary-600 text-white font-medium px-6 py-2 rounded-md"
           (click)="fileInput.click()">
-          <mat-icon svgIcon="heroicons_outline:upload" class="mr-2"></mat-icon>
+          <mat-icon svgIcon="heroicons_outline:upload" class="mr-2 text-white"></mat-icon>
           Uploaded Media Files
         </button>
       </div>
@@ -1618,12 +1618,12 @@
         (click)="closeUpdateDialog()">
         <span>Cancel</span>
       </button>
-      <button mat-flat-button class="py-2 px-5 rounded-md bg-blue-700 text-white hover:bg-blue-800"
+      <button mat-flat-button class="py-2 px-5 rounded-md bg-primary text-white hover:bg-primary-600"
                     [disabled]="
                         selectedImages.length === 0 && !matDataDialog.file
                     " (click)="submitImages(matDataDialog.sku ?? '')">
         <span>Submit</span>
-        <mat-icon class="ml-2">upload</mat-icon>
+        <mat-icon class="ml-2 text-white">upload</mat-icon>
       </button>
     </div>
   </div>
@@ -2055,7 +2055,7 @@
                                                 'heroicons_outline:dots-vertical'
                                             "></mat-icon>
           </button>
-          <mat-menu #menu="matMenu" class="!shadow-2xl divide-y-2">
+          <mat-menu #menu="matMenu" class="!shadow-2xl divide-y-2 bg-white">
                                         <button mat-menu-item class="border border-b-2 text-black" (click)="
                                                 inventory.amz_product_type ===
                                                 'white_label'

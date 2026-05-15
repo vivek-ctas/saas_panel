@@ -58,7 +58,7 @@
 
             <!-- Confirm -->
             <ng-container *ngIf="data.actions.confirm.show">
-                <button mat-flat-button [color]="data.actions.confirm.color" [matDialogClose]="'confirmed'">
+                <button mat-flat-button class="bg-primary text-white" [color]="data.actions.confirm.color" [matDialogClose]="'confirmed'">
                     {{data.actions.confirm.label}}
                 </button>
             </ng-container>
