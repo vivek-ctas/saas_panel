@@ -40,28 +40,7 @@
             </mat-select>
           </mat-form-field>
         </form>
-        <!-- Shop filter toggle -->
-        <button type="button" mat-stroked-button class="px-4 py-2 text-sm" (click)="toggleShopFilter()">
-          <mat-icon class="icon-size-4 mr-2" [svgIcon]="'heroicons_outline:store'"></mat-icon>
-          {{ showShopFilter ? 'Hide' : 'Show' }} Shop Filter
-        </button>
-        <!-- Shop filter (conditional) -->
-        @if (showShopFilter) {
-          <form [formGroup]="planSearchFromGroup" class="flex-shrink-0">
-            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-48 -mb-5">
-              <mat-icon svgIcon="heroicons_outline:building-storefront" class="icon-size-5 text-gray-400"
-              matPrefix></mat-icon>
-              <mat-select formControlName="shop" placeholder="Select Shop" (selectionChange)="onShopChange()">
-                <mat-option [value]="">All Shops</mat-option>
-                @for (shop of shopList; track shop) {
-                  <mat-option [value]="shop._id">
-                    {{ shop.portal_name }}
-                  </mat-option>
-                }
-              </mat-select>
-            </mat-form-field>
-          </form>
-        }
+       
         <!-- Refresh Button -->
         <button type="button" mat-mini-fab (click)="refresh()"
           class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn bg-primary text-white"
@@ -112,7 +91,7 @@
               </div>
               <!-- Rows -->
               @if (planFormInput | async; as plans) {
-                @for (type of plans; track trackByFn($index, type)) {
+               @for (type of plans; track $index) {
 						<div class="  grid items-center gap-2 py-1 px-3 md:px-3 border-b
                                     " [ngClass]="{'role-grid' : isSuperAdmin || (canUpdate ),
 									'role-restricted' :!isSuperAdmin && !canUpdate && canDelete,
@@ -229,7 +208,7 @@
       <div
         class="flex flex-0 items-center justify-between h-14 pr-4 sm:pr-6 pl-6 sm:pl-8 bg-primary text-white border-b border-gray-200 dark:border-gray-700">
         <div class="text-lg font-semibold flex items-center gap-2">
-          <mat-icon class="icon-size-5">store</mat-icon>
+        
           <span>Shop Custom Fields</span>
         </div>
         <button type="button" mat-icon-button (click)="closeDialog()"

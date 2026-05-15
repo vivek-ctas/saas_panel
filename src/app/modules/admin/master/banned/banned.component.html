@@ -54,7 +54,7 @@
           <!-- Rows -->
           @if ((asin_list| async); as asin_list) {
             @if (asin_list.length > 0) {
-              @for (list of asin_list; track trackByFn($index, list)) {
+           @for (list of asin_list; track list.asin || $index) {
                 <div
                   class="banned-asin-grid grid min-w-[420px] items-center gap-2 py-1 px-1 md:px-2 border-b">
                   <!-- isbn -->
@@ -74,7 +74,7 @@
                     {{list.comment || '-' }}
                   </div>
                   <div class="text-sm font-semibold">
-                    {{list.createdAt|date:'dd/MM/YYYY HH:mm'}}
+                    {{ list.createdAt | date:'dd/MM/yyyy HH:mm' }}
                   </div>
                   <div class="flex items-start">
                     @if (isSuperAdmin || permission?.update) {
@@ -167,7 +167,7 @@
         </div>
         @if ((keyword_list| async); as keywords) {
           @if (keywords.length > 0) {
-            @for (keyword of keywords; track trackByFn($index, keyword)) {
+            @for (keyword of keywords; track keyword.keyword || $index) {
               <div
                 class="banned-keyword-grid grid min-w-[420px] items-center gap-2 py-1 px-1  md:px-2 border-b ">
                 <div class="truncate">
@@ -177,7 +177,7 @@
                   {{keyword.comment}}
                 </div>
                 <div class="text-sm font-semibold">
-                  {{keyword.createdAt|date:'dd/MM/YYYY HH:mm'}}
+                  {{keyword.createdAt|date:'dd/MM/yyyy HH:mm'}}
                 </div>
                 <div class="flex">
                   @if (isSuperAdmin || permission?.update) {

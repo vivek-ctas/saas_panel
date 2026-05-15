@@ -7,7 +7,7 @@
             <mat-progress-bar [mode]="'indeterminate'"></mat-progress-bar>
         </div> -->
 		<!-- Title -->
-		<div class="text-4xl font-extrabold tracking-tight">
+		<div class="text-3xl font-extrabold tracking-tight">
 			Plan Details
 		</div>
 		<button type="button"
@@ -53,11 +53,11 @@
 							<mat-select matInput [formControlName]="'currency'" placeholder="Currency Code"
 								maxlength="50">
 								@if (currencyList) {
-									@for (curr of currencyList; track curr) {
-									<mat-option class="w-full" [value]="curr.code+'|'+curr?.id">
-										{{curr.code |uppercase}} - ({{curr?.country|titlecase}})
-									</mat-option>
-									}
+								@for (curr of currencyList; track curr) {
+								<mat-option class="w-full" [value]="curr.code+'|'+curr?.id">
+									{{curr.code |uppercase}} - ({{curr?.country|titlecase}})
+								</mat-option>
+								}
 								}
 							</mat-select>
 							@if (planFormGroup.get('currency').hasError('required')) {
@@ -119,59 +119,67 @@
 					</div>
 
 					<!-- Shop Selection Section -->
-					<div class="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+					<div
+						class="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
 						<div class="mb-4">
 							<h3 class="text-lg font-semibold text-blue-900 dark:text-blue-100 mb-2">Shop Selection</h3>
-							<p class="text-sm text-blue-700 dark:text-blue-300">Select shops that should be included in this plan</p>
+							<p class="text-sm text-blue-700 dark:text-blue-300">Select shops that should be included in
+								this plan</p>
 						</div>
-						
+
 						<div class="grid gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
 							@if (shopList && shopList.length > 0) {
-								@for (shop of shopList; track shop; let i = $index) {
-									<div class="flex items-center gap-2 p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600 transition-colors">
-										<input type="checkbox" 
-											   class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500" 
-											   [id]="'shop-' + shop._id"
-											   [checked]="isShopSelected(shop._id)"
-											   (change)="toggleShopSelection(shop._id, $event)">
-										<label [for]="'shop-' + shop._id" class="flex-1 cursor-pointer select-none">
-											<div class="font-medium text-gray-900 dark:text-white">{{ shop.portal_name | titlecase }}</div>
-											<div class="text-xs text-gray-500 dark:text-gray-400">ID: {{ shop.portal_number }}</div>
-											<div class="text-xs text-blue-600 dark:text-blue-400">
-												{{ getShopDynamicFields(shop._id).length }} custom fields
-											</div>
-										</label>
+							@for (shop of shopList; track shop; let i = $index) {
+							<div
+								class="flex items-center gap-2 p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600 transition-colors">
+								<input type="checkbox"
+									class="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500"
+									[id]="'shop-' + shop._id" [checked]="isShopSelected(shop._id)"
+									(change)="toggleShopSelection(shop._id, $event)">
+								<label [for]="'shop-' + shop._id" class="flex-1 cursor-pointer select-none">
+									<div class="font-medium text-gray-900 dark:text-white">{{ shop.portal_name |
+										titlecase }}</div>
+									<div class="text-xs text-gray-500 dark:text-gray-400">ID: {{ shop.portal_number }}
 									</div>
-								}
+									<div class="text-xs text-blue-600 dark:text-blue-400">
+										{{ getShopDynamicFields(shop._id).length }} custom fields
+									</div>
+								</label>
+							</div>
+							}
 							} @else {
-								<div class="col-span-full text-center text-gray-500 dark:text-gray-400 py-4">
-									No shops available. Please create shops first.
-								</div>
+							<div class="col-span-full text-center text-gray-500 dark:text-gray-400 py-4">
+								No shops available. Please create shops first.
+							</div>
 							}
 						</div>
-						
+
 						<!-- Selected Shops with Custom Fields -->
 						@if (selectedShops.length > 0) {
 						<div class="mt-6">
-							<h4 class="font-semibold text-gray-900 dark:text-white mb-3">Selected Shops & Custom Fields</h4>
+							<h4 class="font-semibold text-gray-900 dark:text-white mb-3">Selected Shops & Custom Fields
+							</h4>
 							<div class="space-y-4">
 								@for (shopId of selectedShops; track shopId) {
-									@for (shop of shopList; track shop) {
-										@if (shop._id === shopId) {
-										<div class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-white dark:bg-gray-800">
-											<div class="flex items-center justify-between mb-3">
-												<h5 class="font-medium text-gray-900 dark:text-white">{{ shop.portal_name | titlecase }}</h5>
-												<span class="text-xs text-gray-500 dark:text-gray-400">Shop ID: {{ shop.portal_number }}</span>
-											</div>
-											
-											<!-- Custom Fields for this Shop -->
-											<div class="space-y-2">
-												@if (getShopDynamicFields(shop._id).length > 0) {
-													@for (field of getShopDynamicFields(shop._id); track field) {
-														<div class="flex items-center justify-between py-2 px-3 bg-gray-50 dark:bg-gray-700 rounded">
-															<div class="flex items-center gap-2">
-																<span class="w-2 h-2 rounded-full" 
-																	  [ngClass]="{
+								@for (shop of shopList; track shop) {
+								@if (shop._id === shopId) {
+								<div
+									class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-white dark:bg-gray-800">
+									<div class="flex items-center justify-between mb-3">
+										<h5 class="font-medium text-gray-900 dark:text-white">{{ shop.portal_name |
+											titlecase }}</h5>
+										<span class="text-xs text-gray-500 dark:text-gray-400">Shop ID: {{
+											shop.portal_number }}</span>
+									</div>
+
+									<!-- Custom Fields for this Shop -->
+									<div class="space-y-2">
+										@if (getShopDynamicFields(shop._id).length > 0) {
+										@for (field of getShopDynamicFields(shop._id); track field) {
+										<div
+											class="flex items-center justify-between py-2 px-3 bg-gray-50 dark:bg-gray-700 rounded">
+											<div class="flex items-center gap-2">
+												<span class="w-2 h-2 rounded-full" [ngClass]="{
 																		'bg-blue-500': field.type === 'text',
 																		'bg-green-500': field.type === 'number',
 																		'bg-purple-500': field.type === 'email',
@@ -179,23 +187,26 @@
 																		'bg-pink-500': field.type === 'date',
 																		'bg-gray-500': field.type === 'textarea'
 																	}"></span>
-																<span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-																	{{ field.name | titlecase }}
-																</span>
-															</div>
-															<div class="flex items-center gap-2">
-																<span class="text-xs text-gray-500 dark:text-gray-400">({{ field.type }})</span>
-																<span class="text-xs text-gray-400 dark:text-gray-500">{{ field.value || 'No default value' }}</span>
-															</div>
-														</div>
-													}
-												} @else {
-													<p class="text-sm text-gray-500 dark:text-gray-400 italic">No custom fields defined for this shop</p>
-												}
+												<span class="text-sm font-medium text-gray-700 dark:text-gray-300">
+													{{ field.name | titlecase }}
+												</span>
+											</div>
+											<div class="flex items-center gap-2">
+												<span class="text-xs text-gray-500 dark:text-gray-400">({{ field.type
+													}})</span>
+												<span class="text-xs text-gray-400 dark:text-gray-500">{{ field.value ||
+													'No default value' }}</span>
 											</div>
 										</div>
 										}
-									}
+										} @else {
+										<p class="text-sm text-gray-500 dark:text-gray-400 italic">No custom fields
+											defined for this shop</p>
+										}
+									</div>
+								</div>
+								}
+								}
 								}
 							</div>
 						</div>
@@ -204,36 +215,37 @@
 
 					<!-- Dynamic Shop Custom Fields Only -->
 					@for (shop of shopList; track trackByShopFn($index, shop)) {
-						@if (getShopDynamicFields(shop._id).length > 0) {
-						<div class="border-b border-gray-200 py-3">
-							<div class="">
-								<div class="flex justify-start items-center permission-group mb-2">
-									<div class="flex items-center  border-gray-300">
-										<mat-icon class="icon-size-5 mr-2" [svgIcon]="'heroicons_outline:store'"></mat-icon>
-										<span class="font-bold text-lg">{{ shop.portal_name | titlecase }}</span>
-									</div>
+					@if (getShopDynamicFields(shop._id).length > 0) {
+					<div class="border-b border-gray-200 py-3">
+						<div class="">
+							<div class="flex justify-start items-center permission-group mb-2">
+								<div class="flex items-center  border-gray-300">
+									<mat-icon class="icon-size-5 mr-2" [svgIcon]="'heroicons_outline:store'"></mat-icon>
+									<span class="font-bold text-lg">{{ shop.portal_name | titlecase }}</span>
 								</div>
-								<div>
-									<div class="grid gap-2 grid-cols-1 items-start justify-start">
-										<ng-container>
-											<div class="flex flex-col space-y-2">
-												<!-- Custom Fields with Checkboxes -->
-												@for (field of getShopDynamicFields(shop._id); track field) {
-													<div class="flex flex-col sm:flex-row items-start sm:items-center py-2 px-3 bg-gray-50 dark:bg-gray-700 rounded border border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-600 transition-colors gap-2 sm:gap-0">
-														<!-- Custom Field Checkbox -->
-														<div class="flex items-center w-full sm:min-w-[120px]">
-															<mat-checkbox class="permission-feature flex-1 text-clip"
-																	[checked]="isCustomFieldEnabled(shop._id, field.name)"
-																	(change)="toggleCustomField(shop._id, field.name, $event.checked)">
-																	<span class="text-base font-medium">{{ field.name | titlecase }}</span>
-																</mat-checkbox>
-														</div>
+							</div>
+							<div>
+								<div class="grid gap-2 grid-cols-1 items-start justify-start">
+									<ng-container>
+										<div class="flex flex-col space-y-2">
+											<!-- Custom Fields with Checkboxes -->
+											@for (field of getShopDynamicFields(shop._id); track field) {
+											<div
+												class="flex flex-col sm:flex-row items-start sm:items-center py-2 px-3 bg-gray-50 dark:bg-gray-700 rounded border border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-600 transition-colors gap-2 sm:gap-0">
+												<!-- Custom Field Checkbox -->
+												<div class="flex items-center w-full sm:min-w-[120px]">
+													<mat-checkbox class="permission-feature flex-1 text-clip"
+														[checked]="isCustomFieldEnabled(shop._id, field.name)"
+														(change)="toggleCustomField(shop._id, field.name, $event.checked)">
+														<span class="text-base font-medium">{{ field.name | titlecase
+															}}</span>
+													</mat-checkbox>
+												</div>
 
-														<!-- Field Type and Value Display -->
-														<div class="flex items-center gap-3 sm:ml-4">
-															<div class="flex items-center gap-2">
-																<span class="w-2 h-2 rounded-full" 
-																	  [ngClass]="{
+												<!-- Field Type and Value Display -->
+												<div class="flex items-center gap-3 sm:ml-4">
+													<div class="flex items-center gap-2">
+														<span class="w-2 h-2 rounded-full" [ngClass]="{
 																		'bg-blue-500': field.type === 'text',
 																		'bg-green-500': field.type === 'number',
 																		'bg-purple-500': field.type === 'email',
@@ -241,35 +253,50 @@
 																		'bg-pink-500': field.type === 'date',
 																		'bg-gray-500': field.type === 'textarea'
 																	}"></span>
-																<span class="text-xs text-gray-500 dark:text-gray-400">({{ field.type }})</span>
-															</div>
-															<span class="text-xs text-gray-400 dark:text-gray-500">{{ field.value || 'No default value' }}</span>
-														</div>
+														<span class="text-xs text-gray-500 dark:text-gray-400">({{
+															field.type }})</span>
 													</div>
-												}
+													<span class="text-xs text-gray-400 dark:text-gray-500">{{
+														field.value || 'No default value' }}</span>
+												</div>
 											</div>
-										</ng-container>
-									</div>
+											}
+										</div>
+									</ng-container>
 								</div>
 							</div>
 						</div>
-						}
+					</div>
+					}
 					}
 				</div>
+				<div
+					class="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 border-t border-gray-200 bg-gray-50/80 px-4 py-4 rounded-b-2xl">
 
-				<div class="flex flex-col sm:flex-row justify-between gap-2 border-t w-full p-3 bg-gray-50">
-					<button type="button"
-						class="sm:ml-4 inline-flex items-center justify-center rounded-xl bg-red-500 px-5 py-2 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-red-600 hover:shadow-md"
-						mat-flat-button (click)="goBack()">
-						Cancel
+					<!-- Cancel Button -->
+					<button type="button" mat-stroked-button (click)="goBack()" class="w-full sm:w-auto
+						rounded-xl border-black bg-white px-6 py-2.5
+						font-medium text-black shadow-sm
+						transition-all duration-200
+						hover:bg-black hover:text-white hover:shadow-md">
+
+						<div class="flex items-center gap-2">
+							<mat-icon class="icon-size-4" svgIcon="heroicons_outline:x-circle"></mat-icon>
+							<span>Cancel</span>
+						</div>
+
 					</button>
-					<button type="submit"
-						class="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-primary-600 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
-						mat-flat-button
-						[disabled]="planFormGroup.invalid || !isFormValid()" (click)="addPlan()">
-						Save
+
+					<!-- Save Button -->
+					<button type="submit" mat-flat-button [disabled]="planFormGroup.invalid || !isFormValid()"
+						(click)="addPlan()"
+						class="w-full sm:w-auto rounded-xl bg-primary px-6 py-2.5 font-semibold text-white shadow-md transition-all duration-200 hover:scale-[1.02] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60">
+
+						<div class="flex items-center gap-2">
+							<mat-icon class="icon-size-4" svgIcon="heroicons_outline:check-circle"></mat-icon>
+							<span>Save</span>
+						</div>
 					</button>
+
 				</div>
 			</form>
-	
-	

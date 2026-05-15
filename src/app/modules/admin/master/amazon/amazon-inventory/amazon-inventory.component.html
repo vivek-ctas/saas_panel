@@ -226,9 +226,7 @@
 
         @if (amzInventoryFormInput | async; as amzInventoryList) {
           @if (amzInventoryList.length > 0) {
-            @for (
-              inventory of amzInventoryList; track trackByFn(i,
-              inventory); let i = $index) {
+          @for (inventory of amzInventoryList; track inventory.inventory_id || $index) {
                             <div [ngClass]="{
                                     'border-2 bg-red-100 border-red-700':
                                         inventory.is_banned

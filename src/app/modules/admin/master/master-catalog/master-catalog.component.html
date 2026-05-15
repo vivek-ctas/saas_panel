@@ -13,21 +13,20 @@
           class="relative flex flex-0 flex-col border-b px-0 py-0.5 sm:flex-row sm:items-center sm:justify-between md:px-2">
           <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
             <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
-              <mat-icon class="icon-size-7 mb-0 mr-1 text-black"
-              [svgIcon]="'heroicons_solid:archive'"></mat-icon>
+              <mat-icon class="icon-size-7 mb-0 mr-1 text-black" [svgIcon]="'heroicons_solid:archive'"></mat-icon>
             </a>
 
             <span>Manage Catalog</span>
             <span class="mx-2 text-md flex gap-1">
               @if (
-                (isSuperAdmin ||  rolePermission?.update) &&
-                (searchInputControl?.value?.trim()?.length >
-                1 ||
-                selectedItems.size !== 0) &&
-                pagination?.length > 0
-                ) {
-                <div class="relative">
-                  <!-- <button mat-mini-fab [matMenuTriggerFor]="bulkActionsMenu" class="bg-emerald-700">
+              (isSuperAdmin || rolePermission?.update) &&
+              (searchInputControl?.value?.trim()?.length >
+              1 ||
+              selectedItems.size !== 0) &&
+              pagination?.length > 0
+              ) {
+              <div class="relative">
+                <!-- <button mat-mini-fab [matMenuTriggerFor]="bulkActionsMenu" class="bg-emerald-700">
                   <mat-icon class="icon-size-5">more_vert</mat-icon>
                 </button> -->
                 <button [matMenuTriggerFor]="bulkActionsMenu"
@@ -42,16 +41,16 @@
                   </mat-icon>
                 </button>
               </div>
-            }
-          </span>
-          <mat-menu #bulkActionsMenu="matMenu">
-            @if (
+              }
+            </span>
+            <mat-menu #bulkActionsMenu="matMenu">
+              @if (
               (searchInputControl?.value?.trim()?.length >
               1 ||
               selectedItems.size !== 0) &&
               pagination?.length > 0
               ) {
-<button mat-menu-item (click)="
+              <button mat-menu-item (click)="
                                     OpenAddTagConfirmationPopup(
                                         addTagsToProduct
                                     )
@@ -59,157 +58,155 @@
                 <mat-icon class="icon-size-5 mr-2" [svgIcon]="'heroicons_solid:tag'"></mat-icon>
                 Add Tag
               </button>
-            }
-            @if (selectedItems.size !== 0 && sellerSetting && sellerSetting.amz_status === 1) {
-              <button mat-menu-item
-                (click)="OpenConfirmationPopup()">
+              }
+              @if (selectedItems.size !== 0 && sellerSetting && sellerSetting.amz_status === 1) {
+              <button mat-menu-item (click)="OpenConfirmationPopup()">
                 <mat-icon class="mr-2">published_with_changes</mat-icon>
                 Sync in amazon
               </button>
-            }
-          </mat-menu>
-        </div>
-        <!-- Actions -->
-        <div
-          class="pt-0 xl:pt-1 pb-1 flex flex-col lg:flex-row lg:items-center w-full lg:w-auto sm:mt-0 md:mt-0 lg:ml-4 flex-wrap gap-1">
-          <!-- Search and Filter -->
-          <div class="flex sm:w-full min-w-50 lg:w-100 lg:w-92 items-center">
-            <mat-form-field class="custom-field fuse-mat-dense fuse-mat-no-subscript flex-1 mr-2">
-              <mat-icon class="icon- _mat-animation-noopable" matPrefix
-              [svgIcon]="'heroicons_solid:search'"></mat-icon>
-              <input matInput [formControl]="searchInputControl" maxlength="50" [autocomplete]="'off'"
-                [placeholder]="'Search here...'" />
-            </mat-form-field>
-            <mat-form-field
-              class="fuse-mat-dense min-w-[150px] max-w-[200px] sm:w-auto status-color -mb-5 flex-grow"
-              [floatLabel]="'always'">
-                                <mat-select [formControl]="tag" placeholder="Tag" matTooltip="Tag" (selectionChange)="
+              }
+            </mat-menu>
+          </div>
+          <!-- Actions -->
+          <div
+            class="pt-0 xl:pt-1 pb-1 flex flex-col lg:flex-row lg:items-center w-full lg:w-auto sm:mt-0 md:mt-0 lg:ml-4 flex-wrap gap-1">
+            <!-- Search and Filter -->
+            <div class="flex sm:w-full min-w-50 lg:w-100 lg:w-92 items-center">
+              <mat-form-field class="custom-field fuse-mat-dense fuse-mat-no-subscript flex-1 mr-2">
+                <mat-icon class="icon- _mat-animation-noopable" matPrefix
+                  [svgIcon]="'heroicons_solid:search'"></mat-icon>
+                <input matInput [formControl]="searchInputControl" maxlength="50" [autocomplete]="'off'"
+                  [placeholder]="'Search here...'" />
+              </mat-form-field>
+              <mat-form-field class="fuse-mat-dense min-w-[150px] max-w-[200px] sm:w-auto status-color -mb-5 flex-grow"
+                [floatLabel]="'always'">
+                <mat-select [formControl]="tag" placeholder="Tag" matTooltip="Tag" (selectionChange)="
                                         onClickFilter('tag', $event.value)
                                     ">
-                <mat-option [value]="null">
-                  All
-                </mat-option>
-                @for (value of tagList; track value) {
+                  <mat-option [value]="null">
+                    All
+                  </mat-option>
+                  @for (value of tagList; track value) {
                   <mat-option [value]="value.tag">
                     {{ value.tag }}
                   </mat-option>
-                }
-              </mat-select>
-            </mat-form-field>
-          </div>
-          <!-- Buttons -->
-          <div class="flex flex-wrap gap-2 justify-end lg:justify-start mt-2 lg:mt-0 grow">
-            <!-- Refresh Button -->
-            <button type="button" mat-mini-fab (click)="refresh()"
-              class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn bg-primary text-white"
-              matTooltip="Refresh">
-              <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
-            </button>
+                  }
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <!-- Buttons -->
+            <div class="flex flex-wrap gap-2 justify-end lg:justify-start mt-2 lg:mt-0 grow">
+              <!-- Refresh Button -->
+              <button type="button" mat-mini-fab (click)="refresh()"
+                class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn bg-primary text-white"
+                matTooltip="Refresh">
+                <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
+              </button>
 
-            <!-- Import Button -->
-            @if (isSuperAdmin || rolePermission?.add) {
-<button class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-md 
+              <!-- Import Button -->
+              @if (isSuperAdmin || rolePermission?.add) {
+              <button class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-md 
          hidden lg:inline-flex items-center justify-center h-9 px-3 transition" mat-flat-button
                 (click)="OpenImportPopup(ImportFileTemplate)">
                 <mat-icon svgIcon="heroicons_outline:arrow-up" class="icon-size-4"></mat-icon>
                 <span class="ml-2">Import File</span>
               </button>
-            }
+              }
 
-            <!-- Manual Add Button -->
-            @if (isSuperAdmin || rolePermission?.add) {
-<button class="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md 
+              <!-- Manual Add Button -->
+              @if (isSuperAdmin || rolePermission?.add) {
+              <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md 
          hidden lg:inline-flex items-center justify-center h-9 px-3 transition" mat-flat-button
                 (click)="OpenManualAddPopup(ManualAddTemplate)">
                 <mat-icon svgIcon="heroicons_outline:plus" class="icon-size-4"></mat-icon>
                 <span class="ml-2">Add Product</span>
               </button>
-            }
+              }
 
-            <!-- Import Button (Mobile) -->
-            @if (isSuperAdmin || rolePermission?.add) {
-<button class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-md 
+              <!-- Import Button (Mobile) -->
+              @if (isSuperAdmin || rolePermission?.add) {
+              <button class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-md 
          lg:hidden w-9 h-9 flex items-center justify-center transition" mat-mini-fab
                 (click)="OpenImportPopup(ImportFileTemplate)">
                 <mat-icon svgIcon="heroicons_outline:arrow-up" class="icon-size-4"></mat-icon>
               </button>
-            }
+              }
 
-            <!-- Manual Add Button (Mobile) -->
-            @if (isSuperAdmin || rolePermission?.add) {
-<button class="bg-blue-600 hover:bg-blue-700 text-white rounded-md 
+              <!-- Manual Add Button (Mobile) -->
+              @if (isSuperAdmin || rolePermission?.add) {
+              <button class="bg-blue-600 hover:bg-blue-700 text-white rounded-md 
          lg:hidden w-9 h-9 flex items-center justify-center transition" mat-mini-fab
                 (click)="OpenManualAddPopup(ManualAddTemplate)">
                 <mat-icon svgIcon="heroicons_outline:plus" class="icon-size-4"></mat-icon>
               </button>
-            }
+              }
 
-            <!-- Sample File Button -->
-                            <button class="bg-amber-500 hover:bg-amber-600 text-white rounded-md 
+              <!-- Sample File Button -->
+              <button class="bg-amber-500 hover:bg-amber-600 text-white rounded-md 
          lg:hidden w-9 h-9 flex items-center justify-center transition" mat-mini-fab (click)="downloadSampleFile()">
-              <mat-icon svgIcon="heroicons_outline:download" class="icon-size-4"></mat-icon>
-            </button>
+                <mat-icon svgIcon="heroicons_outline:download" class="icon-size-4"></mat-icon>
+              </button>
 
-            <!-- Export Button -->
-            @if (isSuperAdmin  || rolePermission?.view) {
-<button class="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md 
+              <!-- Export Button -->
+              @if (isSuperAdmin || rolePermission?.view) {
+              <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md 
          hidden lg:inline-flex items-center justify-center h-9 px-3 transition" mat-flat-button
                 (click)="exportexcel()">
                 <mat-icon svgIcon="heroicons_outline:arrow-down" class="icon-size-4"></mat-icon>
                 <span class="ml-2">Export File</span>
               </button>
-            }
+              }
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    <!-- Main -->
-    <div class="flex flex-auto overflow-auto">
-      <div class="flex flex-col flex-auto overflow-hidden sm:overflow-y-auto">
-        <div class="grid overflow-auto">
-          @if (isSuperAdmin  || rolePermission?.view) {
+      <!-- Main -->
+      <div class="flex flex-auto overflow-auto">
+        <div class="flex flex-col flex-auto overflow-hidden sm:overflow-y-auto">
+          <div class="grid overflow-auto">
+            @if (isSuperAdmin || rolePermission?.view) {
             <div
               class="inventory-grid items-center z-10 sticky top-0 grid gap-1 py-0.5 px-1 md:px-2 shadow text-sm font-semibold text-secondary bg-gray-100 dark:bg-black dark:bg-opacity-5"
               matSort matSortDisableClear>
               <div class="text-sm font-semibold">
-                <mat-checkbox class="block" matTooltip="select all for add tag"
-                  [checked]="isAllSelected | async" (change)="toggleSelectAll($event)">
+                <mat-checkbox class="block" matTooltip="select all for add tag" [checked]="isAllSelected | async"
+                  (change)="toggleSelectAll($event)">
                 </mat-checkbox>
               </div>
               @for (header of headers; track header) {
-<div [id]="header.key" [ngClass]="{
+              <div [id]="header.key" [ngClass]="{
                                     'mx-auto':
                                         header.key === 'master_stock' ||
                                         header.key === 'master_price'
                                 }">
-                  @if (header.key !== 'main_image_url') {
-<span [mat-sort-header]="
+                @if (header.key !== 'main_image_url') {
+                <span [mat-sort-header]="
                                         header.sortKey || header.key
                                     ">
-                      {{ header.label }}
-                    </span>
-                  }
-                  @if (header.key === 'main_image_url') {
-                    <span>
-                      {{ header.label }}
-                    </span>
-                  }
-                </div>
+                  {{ header.label }}
+                </span>
+                }
+                @if (header.key === 'main_image_url') {
+                <span>
+                  {{ header.label }}
+                </span>
+                }
+              </div>
               }
               <div>Action</div>
             </div>
-          }
-          <!-- Rows -->
+            }
+            <!-- Rows -->
 
-          @if ((isSuperAdmin ||  rolePermission?.view) && (inventoryFormInput | async); as inventoryList) {
+            @if ((isSuperAdmin || rolePermission?.view) && (inventoryFormInput | async); as inventoryList) {
             @if (
-              inventoryList.length > 0) {
-              @for (
-                inventory of inventoryList; track trackByFn(i,
-                inventory); let i = $index) {
-                <div class="inventory-grid grid items-center gap-1 py-0.5 px-2 md:px-2 border-b">
-                  <div class="text-sm font-semibold">
-                                            <mat-checkbox class="block" [checked]="
+            inventoryList.length > 0) {
+            @for (
+            inventory of inventoryList; track trackByFn(i,
+            inventory); let i = $index) {
+            <div class="inventory-grid grid items-center gap-1 py-0.5 px-2 md:px-2 border-b">
+              <div class="text-sm font-semibold">
+                <mat-checkbox class="block" [checked]="
                                                     selectedItems.has(
                                                         inventory._id
                                                     )
@@ -219,122 +216,115 @@
                                                         inventory._id
                                                     )
                                                 ">
-                    </mat-checkbox>
-                  </div>
-                  <div class="text-xs font-semibold">
-                    {{
-                    inventory.createdAt
-                    ? (inventory.createdAt
-                    | date
-                    : "dd-MM-yyyy, HH:mm")
-                    : "-"
-                    }}
-                  </div>
-                  <div class="flex items-center justify-center">
-                    <div class="h-10 w-10">
-                      <button type="button"
-                        class="relative overflow-hidden h-full w-full border-2 border-gray-200"
-                                                    (click)="handleLightBoxProduct( inventory?.images||
+                </mat-checkbox>
+              </div>
+              <div class="text-xs font-semibold">
+                {{
+                inventory.createdAt
+                ? (inventory.createdAt
+                | date
+                : "dd-MM-yyyy, HH:mm")
+                : "-"
+                }}
+              </div>
+              <div class="flex items-center justify-center">
+                <div class="h-10 w-10">
+                  <button type="button" class="relative overflow-hidden h-full w-full border-2 border-gray-200" (click)="handleLightBoxProduct( inventory?.images||
                                                     inventory?.main_image_url || inventory?.media)"
-                        matTooltip="View Image">
-                        @if (getFileType(inventory?.main_image_url)==='image') {
-                          <img
-                                                        class="object-cover h-full w-full" [src]="
+                    matTooltip="View Image">
+                    @if (getFileType(inventory?.main_image_url)==='image') {
+                    <img class="object-cover h-full w-full" [src]="
                                                             inventory?.main_image_url 
                                                         " alt="product image"
-                            onerror="this.onerror=null;this.src='../../../../../../assets/images/no-image-icon.png';" />
-                        } @else {
-                          @if (getFileType(inventory?.main_image_url)==='video') {
-                            <video
-                                                            class="object-cover h-full w-full" [src]="
+                      onerror="this.onerror=null;this.src='../../../../../../assets/images/no-image-icon.png';" />
+                    } @else {
+                    @if (getFileType(inventory?.main_image_url)==='video') {
+                    <video class="object-cover h-full w-full" [src]="
                                                             inventory?.main_image_url 
                                                         " alt="product image"
-                            onerror="this.onerror=null;this.src='../../../../../../assets/images/no-image-icon.png';"></video>
-                          } @else {
-                            <img class="object-cover h-full w-full"
-                              src='../../../../../../assets/images/no-image-icon.png'
-                              alt="product image" />
-                          }
-                        }
-                        @if (
-                          inventory.image_count > 1
-                          ) {
-                          <span
-                            class="absolute top-0 right-0 bg-gray-600 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full border border-white shadow-md">
-                            {{ inventory.image_count }}
-                          </span>
-                        }
-                      </button>
-                    </div>
-                  </div>
-                  @if (
-                    inventory.title) {
-                    <div class="cursor-pointer">
-                                            <div class="truncate text-sm font-semibold text-emerald-900 cursor-pointer 
+                      onerror="this.onerror=null;this.src='../../../../../../assets/images/no-image-icon.png';"></video>
+                    } @else {
+                    <img class="object-cover h-full w-full" src='../../../../../../assets/images/no-image-icon.png'
+                      alt="product image" />
+                    }
+                    }
+                    @if (
+                    inventory.image_count > 1
+                    ) {
+                    <span
+                      class="absolute top-0 right-0 bg-gray-600 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full border border-white shadow-md">
+                      {{ inventory.image_count }}
+                    </span>
+                    }
+                  </button>
+                </div>
+              </div>
+              @if (
+              inventory.title) {
+              <div class="cursor-pointer">
+                <div class="truncate text-sm font-semibold text-emerald-900 cursor-pointer 
          underline underline-offset-2 decoration-emerald-800" [matTooltip]="inventory.title"
-                        [routerLink]="['./', inventory._id]">
-                        {{ inventory.title || "-" }}
-                      </div>
-                      <div class="truncate font-serif text-sm font-semibold text-primary cursor-text"
-                        [matTooltip]="inventory.asin">
-                        {{ inventory.asin || "-" }}
-                      </div>
-                    </div>
-                  } @else {
-                    <div>-</div>
-                  }
-                                        <div class="truncate text-xs font-semibold text-amber-700 
+                  [routerLink]="['./', inventory._id]">
+                  {{ inventory.title || "-" }}
+                </div>
+                <div class="truncate font-serif text-sm font-semibold text-primary cursor-text"
+                  [matTooltip]="inventory.asin">
+                  {{ inventory.asin || "-" }}
+                </div>
+              </div>
+              } @else {
+              <div>-</div>
+              }
+              <div class="truncate text-xs font-semibold text-amber-700 
                                         bg-amber-50 dark:bg-amber-900/20 
                                         border border-amber-200 dark:border-amber-700
                                         px-3 py-1 rounded-full text-center inline-block 
                                         hover:bg-amber-100 dark:hover:bg-amber-900/40 transition"
-                    [matTooltip]="inventory.brand">
-                    {{ inventory.brand || "-" }}
-                  </div>
-                  <div class="truncate text-gray-500 text-sm font-semibold italic text-start"
-                    [matTooltip]="inventory.description">
-                    {{
-                    stripHtml(
-                    inventory.description
-                    ) || "-"
-                    }}
-                  </div>
-                  <div class="flex flex-row bg-gray-200 items-center">
-                    <div class="py-0.5 px-1 h-fit text-center text-sm font-semibold">
-                      {{ inventory.sku || "-" }}
-                    </div>
-                    @if (inventory.sku) {
-<button [cdkCopyToClipboard]="
+                [matTooltip]="inventory.brand">
+                {{ inventory.brand || "-" }}
+              </div>
+              <div class="truncate text-gray-500 text-sm font-semibold italic text-start"
+                [matTooltip]="inventory.description">
+                {{
+                stripHtml(
+                inventory.description
+                ) || "-"
+                }}
+              </div>
+              <div class="flex flex-row bg-gray-200 items-center">
+                <div class="py-0.5 px-1 h-fit text-center text-sm font-semibold">
+                  {{ inventory.sku || "-" }}
+                </div>
+                @if (inventory.sku) {
+                <button [cdkCopyToClipboard]="
                                                     inventory.sku
                                                 ">
-                        <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-3 ml-0.5">
-                        </mat-icon>
-                      </button>
-                    }
-                  </div>
-                  <div class="flex flex-col">
-                    @if (inventory.ean) {
-                      <div class="items-start px-1 py-0 bg-pink-100 text-pink-900 font-semibold"
-                        >
-                        <div class="text-center text-sm mx-auto truncate">
-                          <ng-container>
-                            {{
-                            inventory.ean || "-"
-                            }}
-                          </ng-container>
-                                                    <button [cdkCopyToClipboard]="
+                  <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-3 ml-0.5">
+                  </mat-icon>
+                </button>
+                }
+              </div>
+              <div class="flex flex-col">
+                @if (inventory.ean) {
+                <div class="items-start px-1 py-0 bg-pink-100 text-pink-900 font-semibold">
+                  <div class="text-center text-sm mx-auto truncate">
+                    <ng-container>
+                      {{
+                      inventory.ean || "-"
+                      }}
+                    </ng-container>
+                    <button [cdkCopyToClipboard]="
                                                             inventory.ean
                                                         ">
-                            <mat-icon svgIcon="mat_outline:content_copy"
-                              class="icon-size-3">
-                            </mat-icon>
-                          </button>
-                        </div>
-                      </div>
-                    }
+                      <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-3">
+                      </mat-icon>
+                    </button>
                   </div>
-                  <div class="items-center text-center px-1 py-0 text-emerald-700 font-semibold line-clamp-3"
-                                            [class.!cursor-pointer]="
+                </div>
+                }
+              </div>
+              <div class="items-center text-center px-1 py-0 text-emerald-700 font-semibold line-clamp-3"
+                [class.!cursor-pointer]="
                                                 inventory?.tags &&
                                                 inventory?.tags.length > 0
                                             " (click)="
@@ -349,32 +339,28 @@
                                                     inventory?.tags || []
                                                 ) || ''
                                             ">
-                    @if (
-                      inventory?.tags &&
-                      inventory?.tags.length > 0
-                      ) {
-                      <mat-icon svgIcon="heroicons_solid:tag" class="text-emerald-700"></mat-icon>
-                    }
-                    @if (
-                      inventory?.tags &&
-                      inventory?.tags.length < 1
-                      ) {
-                      <span>
-                        -
-                      </span>
-                    }
-                  </div>
-                  <div class="py-1 px-0 text-center border-left bg-purple-100 items-center"
-                                            [ngClass]="{
+                @if (
+                inventory?.tags &&
+                inventory?.tags.length > 0
+                ) {
+                <mat-icon svgIcon="heroicons_solid:tag" class="text-emerald-700"></mat-icon>
+                }
+                @if (
+                inventory?.tags &&
+                inventory?.tags.length < 1 ) { <span>
+                  -
+                  </span>
+                  }
+              </div>
+              <div class="py-1 px-0 text-center border-left bg-purple-100 items-center" [ngClass]="{
                                                 'border-top': i === 0,
                                                 'border-btm':
                                                     i ===
                                                     inventoryList.length - 1
                                             }">
-                    <mat-form-field
-                      class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-22 items-center !min-h-[30px]">
-                      <input matInput type="number"
-                                                    [disabled]="!(isSuperAdmin || rolePermission?.update)" [value]="
+                <mat-form-field
+                  class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-22 items-center !min-h-[30px]">
+                  <input matInput type="number" [disabled]="!(isSuperAdmin || rolePermission?.update)" [value]="
                                                         inventory.master_stock ||
                                                         0
                                                     " id="stock_{{
@@ -390,19 +376,17 @@
                                                         )
                                                     " min="0" max="99999" oninput="if(this.value.length > 5) this.value = this.value.slice(0, 5); 
                                                              if(this.value < 0) this.value = 0;" />
-                                            </mat-form-field>
-                                        </div>
-                                        <div class="py-1 px-0 text-center border-right bg-purple-100 items-center"
-                                            [ngClass]="{
+                </mat-form-field>
+              </div>
+              <div class="py-1 px-0 text-center border-right bg-purple-100 items-center" [ngClass]="{
                                                 'border-top': i === 0,
                                                 'border-btm':
                                                     i ===
                                                     inventoryList.length - 1
                                             }">
-                    <mat-form-field
-                      class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-26 items-center !min-h-[30px]">
-                      <input matInput type="number"
-                                                    [disabled]="!(isSuperAdmin || rolePermission?.update)" [value]="
+                <mat-form-field
+                  class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-26 items-center !min-h-[30px]">
+                  <input matInput type="number" [disabled]="!(isSuperAdmin || rolePermission?.update)" [value]="
                                                         inventory.master_price ||
                                                         0
                                                     " id="price_{{
@@ -418,79 +402,78 @@
                                                         )
                                                     " min="0" max="99999" oninput="if(this.value.length > 5) this.value = this.value.slice(0, 5);
                                                              if(this.value < 0) this.value = 0;" />
-                                            </mat-form-field>
-                                        </div>
-                                        @if (
-                                                inventory.bullet_points) {
-<div class="truncate cursor-pointer" (click)="
+                </mat-form-field>
+              </div>
+              @if (
+              inventory.bullet_points) {
+              <div class="truncate cursor-pointer" (click)="
                                                 openBulletPointsPopup(
                                                     inventory.bullet_points
                                                 )
                                             ">
-                      @if (inventory.bullet_points) {
-                        <div class="truncate text-center text-sm">
-                          {{
-                          flateAndFetchBulletsPoints(
-                          inventory.bullet_points,
-                          0
-                          ) || "-"
-                          }}
-                        </div>
-                      }
-                      @if (inventory.bullet_points) {
-                        <div class="truncate text-center text-sm">
-                          {{
-                          flateAndFetchBulletsPoints(
-                          inventory.bullet_points,
-                          1
-                          ) || "-"
-                          }}
-                        </div>
-                      }
-                    </div>
-                  } @else {
-                    <div class="truncate text-center">
-                      -
-                    </div>
-                  }
-                  <div class="flex items-center justify-center">
-                    <span
-                      class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-primary/10 text-primary border border-primary/20">
-                      <mat-icon class="icon-size-4 mr-1.5"
-                      svgIcon="heroicons_solid:globe"></mat-icon>
-                      {{inventory.contry_of_origin || "-"}}
-                    </span>
-                  </div>
-                  <div class="text-xs px-0.5 font-semibold">
-                    {{
-                    inventory.updatedAt
-                    ? (inventory.updatedAt
-                    | date
-                    : "dd-MM-yyyy, HH:mm")
-                    : "-"
-                    }}
-                  </div>
-                  <div class="flex flex-col md:px-0 text-center">
-                                            <button mat-button [matMenuTriggerFor]="menu" [disabled]="
+                @if (inventory.bullet_points) {
+                <div class="truncate text-center text-sm">
+                  {{
+                  flateAndFetchBulletsPoints(
+                  inventory.bullet_points,
+                  0
+                  ) || "-"
+                  }}
+                </div>
+                }
+                @if (inventory.bullet_points) {
+                <div class="truncate text-center text-sm">
+                  {{
+                  flateAndFetchBulletsPoints(
+                  inventory.bullet_points,
+                  1
+                  ) || "-"
+                  }}
+                </div>
+                }
+              </div>
+              } @else {
+              <div class="truncate text-center">
+                -
+              </div>
+              }
+              <div class="flex items-center justify-center">
+                <span
+                  class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-primary/10 text-primary border border-primary/20">
+                  <mat-icon class="icon-size-4 mr-1.5" svgIcon="heroicons_solid:globe"></mat-icon>
+                  {{inventory.contry_of_origin || "-"}}
+                </span>
+              </div>
+              <div class="text-xs px-0.5 font-semibold">
+                {{
+                inventory.updatedAt
+                ? (inventory.updatedAt
+                | date
+                : "dd-MM-yyyy, HH:mm")
+                : "-"
+                }}
+              </div>
+              <div class="flex flex-col md:px-0 text-center">
+                <button mat-button [matMenuTriggerFor]="menu" [disabled]="
                                                     !(isSuperAdmin || rolePermission?.delete) ||
                                                     inventory &&
                                                     inventory?.tags &&
                                                     inventory.tags.length < 1
                                                 ">
-                                                <mat-icon [svgIcon]="
+                  <mat-icon [svgIcon]="
                                                         'heroicons_outline:dots-vertical'
                                                     "></mat-icon>
-                    </button>
-                    <mat-menu #menu="matMenu" class="!shadow-2xl divide-y-2">
-                      @if (
-                        inventory?.tags; as tags
-                        ) {
-                        @if (
-                          tags &&
-                          inventory.tags
-                          .length > 0
-                          ) {
-<button mat-menu-item type="button" [matTooltip]="
+                </button>
+                <mat-menu #menu="matMenu" class="!shadow-2xl divide-y-2">
+                  @if (
+                  inventory?.tags; as tags
+                  ) {
+                  @if (
+                  tags &&
+                  inventory.tags
+                  .length > 0
+                  ) {
+                  <button mat-menu-item type="button" [matTooltip]="
                                                             getTagsTooltip(
                                                                 inventory?.tags
                                                             )
@@ -499,65 +482,63 @@
                                                                 inventory._id
                                                             )
                                                         ">
-                            <mat-icon class="text-red-400 cursor-pointer"
-                            svgIcon="heroicons_solid:trash"></mat-icon>
-                            <span class="flex flex-col">
-                              <span>
-                                Remove Tag
-                              </span>
-                            </span>
-                          </button>
-                        }
-                      }
-                    </mat-menu>
-                  </div>
-                </div>
-              }
-            } @else {
-              <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
-                <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                  <mat-icon class="icon-size-12 text-primary" [svgIcon]="'heroicons_outline:archive'">
-                  </mat-icon>
-                </div>
-                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No products found</h3>
-                <p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by importing your first
-                products to the catalog.</p>
+                    <mat-icon class="text-red-400 cursor-pointer" svgIcon="heroicons_solid:trash"></mat-icon>
+                    <span class="flex flex-col">
+                      <span>
+                        Remove Tag
+                      </span>
+                    </span>
+                  </button>
+                  }
+                  }
+                </mat-menu>
               </div>
+            </div>
             }
-          }
-        </div>
+            } @else {
+            <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
+              <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                <mat-icon class="icon-size-12 text-primary" [svgIcon]="'heroicons_outline:archive'">
+                </mat-icon>
+              </div>
+              <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No products found</h3>
+              <p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by importing your first
+                products to the catalog.</p>
+            </div>
+            }
+            }
+          </div>
 
-        @if ((isSuperAdmin ||  rolePermission?.view) && (inventoryFormInput | async); as inventoryList) {
+          @if ((isSuperAdmin || rolePermission?.view) && (inventoryFormInput | async); as inventoryList) {
           <div class="overflow-auto">
             <div
               class="sm:absolute absolute inset-x-0 bottom-0 sm:inset-x-0 sm:bottom-0 flex flex-col sm:flex-row justify-between border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent">
               <div class="flex flex-wrap sm:pr-3 sm:pl-2 items-center font-semibold text-secondary">
-                                    <mat-paginator [ngClass]="{
+                <mat-paginator [ngClass]="{
                                             'pointer-events-none': isLoading
                                         }" [length]="pagination?.length" [pageSize]="pagination?.size"
                   [pageSizeOptions]="[5, 10, 25, 100]" [pageIndex]="pagination?.page - 1"
-                [showFirstLastButtons]="true"></mat-paginator>
+                  [showFirstLastButtons]="true"></mat-paginator>
               </div>
             </div>
           </div>
-        }
+          }
 
-        @if (!(isSuperAdmin ||  rolePermission?.view)) {
+          @if (!(isSuperAdmin || rolePermission?.view)) {
           <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
             <div class="w-24 h-24 rounded-full bg-amber-100 flex items-center justify-center mb-4">
-              <mat-icon class="icon-size-12 text-amber-600"
-              [svgIcon]="'heroicons_outline:lock-closed'"></mat-icon>
+              <mat-icon class="icon-size-12 text-amber-600" [svgIcon]="'heroicons_outline:lock-closed'"></mat-icon>
             </div>
             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No permission to view
-            catalog</h3>
+              catalog</h3>
             <p class="text-gray-500 dark:text-gray-400 max-w-sm">This seller role does not have view
-            access for the catalog section.</p>
+              access for the catalog section.</p>
           </div>
-        }
+          }
+        </div>
       </div>
-    </div>
-  </mat-drawer-content>
-</mat-drawer-container>
+    </mat-drawer-content>
+  </mat-drawer-container>
 </div>
 
 <ng-template #addTagsToProduct>
@@ -577,7 +558,7 @@
       <div class="p-4 bg-primary/5 border border-primary/20 rounded-lg mb-4">
         <p class="text-sm font-medium text-gray-800 dark:text-gray-200">
           <mat-icon class="icon-size-4 inline text-primary mr-1"
-          svgIcon="heroicons_outline:information-circle"></mat-icon>
+            svgIcon="heroicons_outline:information-circle"></mat-icon>
           Note: Select tags to add to all searched products. This will override existing tags on products that
           already have them.
         </p>
@@ -587,16 +568,16 @@
         <mat-select [(ngModel)]="tagId" [ngModelOptions]="{ standalone: true }" autocomplete="off"
           (openedChange)="triggerEvent()" placeholder="Select Tags">
           @if (!taglistLoader) {
-            <mat-option>
-              <ngx-mat-select-search placeholderLabel="Search tag"
-                (keyup)="filterTagData($event.target.value)" noEntriesFoundLabel="'No tag found'">
-              </ngx-mat-select-search>
-            </mat-option>
-            @for (tag of filterTagList; track tag) {
-              <mat-option [value]="tag._id">
-                {{ tag.tag }}
-              </mat-option>
-            }
+          <mat-option>
+            <ngx-mat-select-search placeholderLabel="Search tag" (keyup)="filterTagData($event.target.value)"
+              noEntriesFoundLabel="'No tag found'">
+            </ngx-mat-select-search>
+          </mat-option>
+          @for (tag of filterTagList; track tag) {
+          <mat-option [value]="tag._id">
+            {{ tag.tag }}
+          </mat-option>
+          }
           }
         </mat-select>
       </mat-form-field>
@@ -607,8 +588,7 @@
         (click)="closeDialog()">
         Cancel
       </button>
-      <button mat-flat-button
-        class="px-4 py-2 bg-primary text-white font-medium hover:bg-primary-600 transition-colors"
+      <button mat-flat-button class="px-4 py-2 bg-primary text-white font-medium hover:bg-primary-600 transition-colors"
         (click)="onSubmitTagForm()">
         <mat-icon svgIcon="heroicons_outline:check" class="mr-1 icon-size-4"></mat-icon>
         Submit
@@ -635,11 +615,10 @@
     <!-- File Download Section -->
     <div class="p-4 flex flex-col space-y-3">
       <div class="border-2 border-dashed border-gray-300 p-4 rounded-md text-center">
-                <a [href]="
+        <a [href]="
                         '../../../assets/sample-file/sample_product_catalog_data.xlsx'
                     " download class="text-primary font-medium hover:underline">
-          <mat-icon svgIcon="heroicons_outline:download"
-          class="mr-1 mt-1 icon-size-5 text-primary-700"></mat-icon>
+          <mat-icon svgIcon="heroicons_outline:download" class="mr-1 mt-1 icon-size-5 text-primary-700"></mat-icon>
           Download Sample File
         </a>
         <p class="text-sm text-gray-600 mt-1">
@@ -655,12 +634,12 @@
         <p class="flex items-start gap-2 text-amber-600 dark:text-amber-400">
           <mat-icon svgIcon="heroicons_outline:exclamation-circle" class="icon-size-5"></mat-icon>
           <span>To add multiple bullet points, separate each using |||. Example: <code
-          class="bg-gray-100 dark:bg-gray-800 px-1 rounded">bullet1 ||| bullet2</code></span>
+              class="bg-gray-100 dark:bg-gray-800 px-1 rounded">bullet1 ||| bullet2</code></span>
         </p>
         <p class="flex items-start gap-2 text-amber-600 dark:text-amber-400">
           <mat-icon svgIcon="heroicons_outline:exclamation-circle" class="icon-size-5"></mat-icon>
           <span>To add multiple images, separate URLs with <code
-          class="bg-gray-100 dark:bg-gray-800 px-1 rounded">,</code></span>
+              class="bg-gray-100 dark:bg-gray-800 px-1 rounded">,</code></span>
         </p>
         <p class="flex items-start gap-2 text-amber-600 dark:text-amber-400">
           <mat-icon svgIcon="heroicons_outline:exclamation-circle" class="icon-size-5"></mat-icon>
@@ -678,29 +657,26 @@
         <input type="file" hidden #selectFile (change)="onFileUpload($event)" />
 
         @if (fileNM) {
-          <div
-            class="mt-3 mx-auto inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-lg">
-            <mat-icon class="icon-size-5" svgIcon="heroicons_outline:check-circle"></mat-icon>
-            <span class="font-medium">{{ fileNM }}</span>
-          </div>
+        <div class="mt-3 mx-auto inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-lg">
+          <mat-icon class="icon-size-5" svgIcon="heroicons_outline:check-circle"></mat-icon>
+          <span class="font-medium">{{ fileNM }}</span>
+        </div>
         }
         @if (!fileNM) {
-          <mat-error class="text-red-500 mt-2 text-sm">
-            Please upload a valid file to proceed.
-          </mat-error>
+        <mat-error class="text-red-500 mt-2 text-sm">
+          Please upload a valid file to proceed.
+        </mat-error>
         }
       </div>
     </div>
 
     <!-- Action Buttons -->
-    <div
-      class="flex justify-end gap-3 p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+    <div class="flex justify-end gap-3 p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
       <button mat-flat-button (click)="closeDialog()"
         class="px-4 py-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 transition-colors">
         Cancel
       </button>
-      <button mat-flat-button
-        class="px-4 py-2 bg-primary text-white font-medium hover:bg-primary-600 transition-colors"
+      <button mat-flat-button class="px-4 py-2 bg-primary text-white font-medium hover:bg-primary-600 transition-colors"
         [disabled]="!fileNM || isDisableFlow" (click)="importInventoryFile()">
         <mat-icon class="icon-size-4 mr-1" svgIcon="heroicons_outline:check"></mat-icon>
         Confirm & Process
@@ -723,12 +699,10 @@
     </div>
     <div class="p-6 overflow-auto bg-white dark:bg-gray-800">
       @for (bullet of bulletPoints; track bullet) {
-        <div
-          class="flex items-start gap-3 py-2 border-b border-gray-100 dark:border-gray-700 last:border-b-0">
-          <mat-icon class="icon-size-5 text-primary flex-shrink-0 mt-0.5"
-          svgIcon="heroicons_outline:check"></mat-icon>
-          <span class="text-gray-700 dark:text-gray-300">{{ bullet }}</span>
-        </div>
+      <div class="flex items-start gap-3 py-2 border-b border-gray-100 dark:border-gray-700 last:border-b-0">
+        <mat-icon class="icon-size-5 text-primary flex-shrink-0 mt-0.5" svgIcon="heroicons_outline:check"></mat-icon>
+        <span class="text-gray-700 dark:text-gray-300">{{ bullet }}</span>
+      </div>
       }
     </div>
   </div>
@@ -748,232 +722,228 @@
       </div>
       <div class="p-4 overflow-auto bg-emerald-50">
         @for (bullet of selectedKeywords; track bullet) {
-          <div class="grid" style="grid-template-columns: 30px 1fr">
-            @if (bullet) {
-              <span class="font-bold text-lg text-black">-></span>
-              }<span>{{ bullet }}</span>
-              <br />
-            </div>
-          }
+        <div class="grid" style="grid-template-columns: 30px 1fr">
+          @if (bullet) {
+          <span class="font-bold text-lg text-black">-></span>
+          }<span>{{ bullet }}</span>
+          <br />
         </div>
+        }
       </div>
     </div>
-  </ng-template>
+  </div>
+</ng-template>
 
-  <ng-template #moveInventoryTemplate>
+<ng-template #moveInventoryTemplate>
+  <div
+    class="flex flex-col items-center bg-white shadow-lg rounded-lg max-w-240 md:min-w-160 p-6 border border-gray-300">
+    <!-- Icon Section -->
+    <div class="bg-blue-100 p-4 rounded-full">
+      <mat-icon class="text-blue-600 text-3xl">info</mat-icon>
+    </div>
+
+    <!-- Title -->
+    <h3 class="mt-4 text-lg font-semibold text-gray-800">
+      Move Products to Retail
+    </h3>
+
+    <!-- Description -->
+    <p class="mt-2 text-sm text-gray-600 text-center">
+      You are about to take action on these inventory items. Please
+      confirm if you want to proceed with moving these products to retail
+      or reject the action.
+    </p>
+
+    <!-- Action Buttons -->
+    <div class="flex justify-end w-1/2 mt-6">
+      <!-- Approve Button -->
+      <button
+        class="flex flex-1 items-center justify-center space-x-2 py-2 px-4 mr-2 text-white bg-green-600 font-medium rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-400"
+        (click)="OpenMoveProductConfirmationPopup('Approve')">
+        <mat-icon class="text-white" aria-hidden="true">thumb_up</mat-icon>
+        <span>Confirm Move</span>
+      </button>
+
+      <!-- Reject Button -->
+      <button
+        class="flex flex-1 items-center justify-center space-x-2 py-2 px-4 text-white bg-red-600 font-medium rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-400"
+        (click)="OpenMoveProductConfirmationPopup('Reject')">
+        <mat-icon class="text-white" aria-hidden="true">thumb_down</mat-icon>
+        <span>Reject Move</span>
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #ManualAddTemplate>
+  <div class="flex flex-col -m-6 rounded-lg shadow-2xl min-w-160 max-w-300 md:max-w-280 bg-white">
+    <!-- Header -->
     <div
-      class="flex flex-col items-center bg-white shadow-lg rounded-lg max-w-240 md:min-w-160 p-6 border border-gray-300">
-      <!-- Icon Section -->
-      <div class="bg-blue-100 p-4 rounded-full">
-        <mat-icon class="text-blue-600 text-3xl">info</mat-icon>
+      class="flex flex-0 items-center justify-between h-14 pr-4 sm:pr-6 pl-6 sm:pl-8 bg-primary text-white border-b border-gray-200 dark:border-gray-700">
+      <div class="flex items-center gap-2">
+        <mat-icon class="icon-size-5" svgIcon="heroicons_outline:plus"></mat-icon>
+        <span class="text-lg font-semibold">Add Product Manually</span>
       </div>
-
-      <!-- Title -->
-      <h3 class="mt-4 text-lg font-semibold text-gray-800">
-        Move Products to Retail
-      </h3>
-
-      <!-- Description -->
-      <p class="mt-2 text-sm text-gray-600 text-center">
-        You are about to take action on these inventory items. Please
-        confirm if you want to proceed with moving these products to retail
-        or reject the action.
-      </p>
-
-      <!-- Action Buttons -->
-      <div class="flex justify-end w-1/2 mt-6">
-        <!-- Approve Button -->
-        <button
-          class="flex flex-1 items-center justify-center space-x-2 py-2 px-4 mr-2 text-white bg-green-600 font-medium rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-400"
-          (click)="OpenMoveProductConfirmationPopup('Approve')">
-          <mat-icon class="text-white" aria-hidden="true">thumb_up</mat-icon>
-          <span>Confirm Move</span>
-        </button>
-
-        <!-- Reject Button -->
-        <button
-          class="flex flex-1 items-center justify-center space-x-2 py-2 px-4 text-white bg-red-600 font-medium rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-400"
-          (click)="OpenMoveProductConfirmationPopup('Reject')">
-          <mat-icon class="text-white" aria-hidden="true">thumb_down</mat-icon>
-          <span>Reject Move</span>
-        </button>
-      </div>
+      <button mat-icon-button (click)="closeDialog()" [tabIndex]="-1"
+        class="text-white hover:bg-white/10 transition-colors">
+        <mat-icon [svgIcon]="'heroicons_outline:x'"></mat-icon>
+      </button>
     </div>
-  </ng-template>
 
-  <ng-template #ManualAddTemplate>
-    <div class="flex flex-col -m-6 rounded-lg shadow-2xl min-w-160 max-w-300 md:max-w-280 bg-white">
-      <!-- Header -->
-      <div
-        class="flex flex-0 items-center justify-between h-14 pr-4 sm:pr-6 pl-6 sm:pl-8 bg-primary text-white border-b border-gray-200 dark:border-gray-700">
-        <div class="flex items-center gap-2">
-          <mat-icon class="icon-size-5" svgIcon="heroicons_outline:plus"></mat-icon>
-          <span class="text-lg font-semibold">Add Product Manually</span>
-        </div>
-        <button mat-icon-button (click)="closeDialog()" [tabIndex]="-1"
-          class="text-white hover:bg-white/10 transition-colors">
-          <mat-icon [svgIcon]="'heroicons_outline:x'"></mat-icon>
-        </button>
-      </div>
-
-      <!-- Form Section -->
-      <div class="p-6 max-h-96 overflow-y-auto">
-        <form [formGroup]="manualAddForm" class="space-y-4">
-          <!-- Basic Information -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Title -->
-            <mat-form-field class="w-full">
-              <mat-label>Product Title</mat-label>
-              <input matInput formControlName="title" placeholder="Enter product title">
-              @if (manualAddForm.get('title')?.hasError('required')) {
-                <mat-error>
-                  Product title is required
-                </mat-error>
-              }
-            </mat-form-field>
-
-            <!-- Brand -->
-            <mat-form-field class="w-full">
-              <mat-label>Brand</mat-label>
-              <input matInput formControlName="brand" placeholder="Enter brand name">
-              @if (manualAddForm.get('brand')?.hasError('required')) {
-                <mat-error>
-                  Brand is required
-                </mat-error>
-              }
-            </mat-form-field>
-          </div>
-
-          <!-- SKU and ASIN -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- SKU -->
-            <mat-form-field class="w-full">
-              <mat-label>SKU</mat-label>
-              <input matInput formControlName="sku" placeholder="Enter SKU">
-              @if (manualAddForm.get('sku')?.hasError('required')) {
-                <mat-error>
-                  SKU is required
-                </mat-error>
-              }
-            </mat-form-field>
-
-            <!-- ASIN -->
-            <mat-form-field class="w-full">
-              <mat-label>ASIN</mat-label>
-              <input matInput formControlName="asin" placeholder="Enter ASIN">
-            </mat-form-field>
-          </div>
-
-          <!-- Description -->
+    <!-- Form Section -->
+    <div class="p-6 max-h-96 overflow-y-auto">
+      <form [formGroup]="manualAddForm" class="space-y-4">
+        <!-- Basic Information -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Title -->
           <mat-form-field class="w-full">
-            <mat-label>Description</mat-label>
-            <textarea matInput formControlName="description" placeholder="Enter product description"
+            <mat-label>Product Title</mat-label>
+            <input matInput formControlName="title" placeholder="Enter product title">
+            @if (manualAddForm.get('title')?.hasError('required')) {
+            <mat-error>
+              Product title is required
+            </mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Brand -->
+          <mat-form-field class="w-full">
+            <mat-label>Brand</mat-label>
+            <input matInput formControlName="brand" placeholder="Enter brand name">
+            @if (manualAddForm.get('brand')?.hasError('required')) {
+            <mat-error>
+              Brand is required
+            </mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <!-- SKU and ASIN -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- SKU -->
+          <mat-form-field class="w-full">
+            <mat-label>SKU</mat-label>
+            <input matInput formControlName="sku" placeholder="Enter SKU">
+            @if (manualAddForm.get('sku')?.hasError('required')) {
+            <mat-error>
+              SKU is required
+            </mat-error>
+            }
+          </mat-form-field>
+
+          <!-- ASIN -->
+          <mat-form-field class="w-full">
+            <mat-label>ASIN</mat-label>
+            <input matInput formControlName="asin" placeholder="Enter ASIN">
+          </mat-form-field>
+        </div>
+
+        <!-- Description -->
+        <mat-form-field class="w-full">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description" placeholder="Enter product description" rows="3"></textarea>
+          @if (manualAddForm.get('description')?.hasError('required')) {
+          <mat-error>
+            Description is required
+          </mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Main Image URL -->
+        <mat-form-field class="w-full">
+          <mat-label>Main Image URL</mat-label>
+          <input matInput formControlName="main_image_url" placeholder="https://example.com/image.jpg">
+          @if (manualAddForm.get('main_image_url')?.hasError('pattern')) {
+          <mat-error>
+            Please enter a valid URL
+          </mat-error>
+          }
+          <mat-hint>Enter a valid image URL (e.g., https://example.com/image.jpg)</mat-hint>
+        </mat-form-field>
+
+        <!-- Additional Images -->
+        <mat-form-field class="w-full">
+          <mat-label>Additional Images</mat-label>
+          <input matInput formControlName="images"
+            placeholder="https://example.com/image1.jpg, https://example.com/image2.jpg">
+          <mat-hint>Separate multiple image URLs with commas</mat-hint>
+        </mat-form-field>
+
+        <!-- Bullet Points -->
+        <mat-form-field class="w-full">
+          <mat-label>Bullet Points</mat-label>
+          <textarea matInput formControlName="bullet_points" placeholder="Feature 1 ||| Feature 2 ||| Feature 3"
             rows="3"></textarea>
-            @if (manualAddForm.get('description')?.hasError('required')) {
-              <mat-error>
-                Description is required
-              </mat-error>
+          <mat-hint>Separate each bullet point with |||</mat-hint>
+        </mat-form-field>
+
+        <!-- EAN -->
+        <mat-form-field class="w-full">
+          <mat-label>EAN</mat-label>
+          <input matInput formControlName="ean" placeholder="Enter EAN">
+        </mat-form-field>
+
+        <!-- Country of Origin -->
+        <mat-form-field class="w-full">
+          <mat-label>Country of Origin</mat-label>
+          <mat-select formControlName="contry_of_origin">
+            <mat-option value="">Select Country</mat-option>
+            <mat-option value="IN">IN - India</mat-option>
+            <mat-option value="US">US - United States</mat-option>
+            <mat-option value="UK">UK - United Kingdom</mat-option>
+            <mat-option value="CN">CN - China</mat-option>
+            <mat-option value="DE">DE - Germany</mat-option>
+            <mat-option value="JP">JP - Japan</mat-option>
+            <mat-option value="FR">FR - France</mat-option>
+            <mat-option value="IT">IT - Italy</mat-option>
+            <mat-option value="CA">CA - Canada</mat-option>
+            <mat-option value="AU">AU - Australia</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Stock and Price -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Stock -->
+          <mat-form-field class="w-full">
+            <mat-label>Stock</mat-label>
+            <input matInput type="number" formControlName="master_stock" placeholder="0" min="0">
+            @if (manualAddForm.get('master_stock')?.hasError('min')) {
+            <mat-error>
+              Stock cannot be negative
+            </mat-error>
             }
           </mat-form-field>
 
-          <!-- Main Image URL -->
+          <!-- Price -->
           <mat-form-field class="w-full">
-            <mat-label>Main Image URL</mat-label>
-            <input matInput formControlName="main_image_url" placeholder="https://example.com/image.jpg">
-            @if (manualAddForm.get('main_image_url')?.hasError('pattern')) {
-              <mat-error>
-                Please enter a valid URL
-              </mat-error>
+            <mat-label>Price</mat-label>
+            <input matInput type="number" formControlName="master_price" placeholder="0.00" min="0" step="0.01">
+            @if (manualAddForm.get('master_price')?.hasError('min')) {
+            <mat-error>
+              Price cannot be negative
+            </mat-error>
             }
-            <mat-hint>Enter a valid image URL (e.g., https://example.com/image.jpg)</mat-hint>
           </mat-form-field>
-
-          <!-- Additional Images -->
-          <mat-form-field class="w-full">
-            <mat-label>Additional Images</mat-label>
-            <input matInput formControlName="images"
-              placeholder="https://example.com/image1.jpg, https://example.com/image2.jpg">
-              <mat-hint>Separate multiple image URLs with commas</mat-hint>
-            </mat-form-field>
-
-            <!-- Bullet Points -->
-            <mat-form-field class="w-full">
-              <mat-label>Bullet Points</mat-label>
-              <textarea matInput formControlName="bullet_points"
-              placeholder="Feature 1 ||| Feature 2 ||| Feature 3" rows="3"></textarea>
-              <mat-hint>Separate each bullet point with |||</mat-hint>
-            </mat-form-field>
-
-            <!-- EAN -->
-            <mat-form-field class="w-full">
-              <mat-label>EAN</mat-label>
-              <input matInput formControlName="ean" placeholder="Enter EAN">
-            </mat-form-field>
-
-            <!-- Country of Origin -->
-            <mat-form-field class="w-full">
-              <mat-label>Country of Origin</mat-label>
-              <mat-select formControlName="contry_of_origin">
-                <mat-option value="">Select Country</mat-option>
-                <mat-option value="IN">IN - India</mat-option>
-                <mat-option value="US">US - United States</mat-option>
-                <mat-option value="UK">UK - United Kingdom</mat-option>
-                <mat-option value="CN">CN - China</mat-option>
-                <mat-option value="DE">DE - Germany</mat-option>
-                <mat-option value="JP">JP - Japan</mat-option>
-                <mat-option value="FR">FR - France</mat-option>
-                <mat-option value="IT">IT - Italy</mat-option>
-                <mat-option value="CA">CA - Canada</mat-option>
-                <mat-option value="AU">AU - Australia</mat-option>
-              </mat-select>
-            </mat-form-field>
-
-            <!-- Stock and Price -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <!-- Stock -->
-              <mat-form-field class="w-full">
-                <mat-label>Stock</mat-label>
-                <input matInput type="number" formControlName="master_stock" placeholder="0" min="0">
-                @if (manualAddForm.get('master_stock')?.hasError('min')) {
-                  <mat-error>
-                    Stock cannot be negative
-                  </mat-error>
-                }
-              </mat-form-field>
-
-              <!-- Price -->
-              <mat-form-field class="w-full">
-                <mat-label>Price</mat-label>
-                <input matInput type="number" formControlName="master_price" placeholder="0.00" min="0"
-                  step="0.01">
-                @if (manualAddForm.get('master_price')?.hasError('min')) {
-                  <mat-error>
-                    Price cannot be negative
-                  </mat-error>
-                }
-              </mat-form-field>
-            </div>
-          </form>
         </div>
+      </form>
+    </div>
 
-        <!-- Action Buttons -->
-        <div
-          class="flex justify-end gap-3 p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
-          <button mat-flat-button (click)="closeDialog()"
-            class="px-4 py-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 transition-colors">
-            Cancel
-          </button>
-          <button mat-flat-button
-            class="px-4 py-2 bg-primary text-white font-medium hover:bg-primary-600 transition-colors"
-            [disabled]="manualAddForm.invalid || isAddingProduct" (click)="addProductManually()">
-            <mat-icon class="icon-size-4 mr-1" svgIcon="heroicons_outline:check"></mat-icon>
-            @if (!isAddingProduct) {
-              <span>Add Product</span>
-            }
-            @if (isAddingProduct) {
-              <span>Adding...</span>
-            }
-          </button>
-        </div>
-      </div>
-    </ng-template>
+    <!-- Action Buttons -->
+    <div class="flex justify-end gap-3 p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+      <button mat-flat-button (click)="closeDialog()"
+        class="px-4 py-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 transition-colors">
+        Cancel
+      </button>
+      <button mat-flat-button class="px-4 py-2 bg-primary text-white font-medium hover:bg-primary-600 transition-colors"
+        [disabled]="manualAddForm.invalid || isAddingProduct" (click)="addProductManually()">
+        <mat-icon class="icon-size-4 mr-1" svgIcon="heroicons_outline:check"></mat-icon>
+        @if (!isAddingProduct) {
+        <span>Add Product</span>
+        }
+        @if (isAddingProduct) {
+        <span>Adding...</span>
+        }
+      </button>
+    </div>
+  </div>
+</ng-template>

@@ -1,13 +1,13 @@
 <div class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden overflow-auto">
 	<!-- Header -->
 	<div
-		class="relative flex flex-col sm:flex-row flex-0 border-b sm:items-center sm:justify-between py-4 px-4  bg-card dark:bg-gray">
+		class="relative flex flex-col sm:flex-row flex-0 border-b sm:items-center sm:justify-between py-2 px-2  bg-card dark:bg-gray">
 		<!-- Loader -->
 		<!-- <div class="absolute inset-x-0 " *ngIf="isLoading">
             <mat-progress-bar [mode]="'indeterminate'"></mat-progress-bar>
         </div> -->
 		<!-- Title -->
-		<div class="text-4xl font-extrabold tracking-tight">
+		<div class="text-3xl font-extrabold tracking-tight">
 			Role Details
 		</div>
 		<button type="button"
@@ -123,17 +123,34 @@
 
 				</div>
 
-				<div class="flex flex-col sm:flex-row justify-between gap-2 border-t w-full p-3 bg-gray-50">
-					<button type="button"
-						class="sm:ml-4 inline-flex items-center justify-center rounded-xl bg-red-500 px-5 py-2 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-red-600 hover:shadow-md"
-						mat-flat-button (click)="goBack()">
-						Cancel
+				<div
+					class="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 border-t border-gray-200 bg-gray-50/80 px-4 py-4 rounded-b-2xl">
+
+					<!-- Cancel Button -->
+					<button type="button" mat-stroked-button (click)="goBack()" class="w-full sm:w-auto
+						rounded-xl border-black bg-white px-6 py-2.5
+						font-medium text-black shadow-sm
+						transition-all duration-200
+						hover:bg-black hover:text-white hover:shadow-md">
+
+						<div class="flex items-center gap-2">
+							<mat-icon class="icon-size-4" svgIcon="heroicons_outline:x-circle"></mat-icon>
+							<span>Cancel</span>
+						</div>
+
 					</button>
-					<button type="submit"
-						class="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-primary-600 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
-						mat-flat-button [disabled]="roleFormGroup.invalid  || !isFormValid()" (click)="addRole()">
-						Save
+
+					<!-- Save Button -->
+					<button type="submit" mat-flat-button [disabled]="roleFormGroup.invalid || !isFormValid()"
+						(click)="addRole()"
+						class="w-full sm:w-auto rounded-xl bg-primary px-6 py-2.5 font-semibold text-white shadow-md transition-all duration-200 hover:scale-[1.02] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60">
+
+						<div class="flex items-center gap-2">
+							<mat-icon class="icon-size-4" svgIcon="heroicons_outline:check-circle"></mat-icon>
+							<span>Save</span>
+						</div>
 					</button>
+
 				</div>
 			</form>
 		</div>

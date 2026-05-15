@@ -1,3 +1,4 @@
+
 import { AmazonService } from '../../../../core/amazon/amazon.service';
 import { GeneralSettingService } from '../../../../core/general-setting/general-setting.service';
 /* eslint-disable no-restricted-syntax */
@@ -998,6 +999,12 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
         link.href = filePath;
         link.download = filePath.split('/').pop() || 'default-filename';
         link.click();
+    }
+     /**
+     * trackBy function
+     */
+    trackByFn(index: number, item: any): any {
+        return item && item._id ? item._id : index;
     }
 
 }

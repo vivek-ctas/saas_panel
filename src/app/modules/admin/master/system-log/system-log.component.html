@@ -108,9 +108,7 @@
           @if (isSuperAdmin || permission?.view) {
             @if (systemLogFormInput | async; as systemLogList) {
               @if (systemLogList.length > 0) {
-                @for (
-                  systemLog of systemLogList; track trackByFn(i,
-                  systemLog); let i = $index) {
+              @for (systemLog of systemLogList; track $index; let i = $index) {
                   <div class="system-log-grid grid items-center gap-2 py-2 px-3 md:px-4 border-b hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors"
                     [ngClass]="{'bg-primary/10 dark:bg-primary/20': systemLog._id === selectedRow}">
                     <div class="truncate">
