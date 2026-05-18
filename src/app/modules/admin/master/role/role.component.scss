@@ -10,9 +10,9 @@
     }
 
     @screen lg {
-        grid-template-columns: 140px 150px auto 140px 50px 60px;
+        grid-template-columns: 120px 150px auto 140px 50px 60px;
     }
-    
+
 }
 
 .role-restricted {
@@ -30,6 +30,7 @@
         grid-template-columns: 140px 150px auto 140px 60px;
     }
 }
+
 .role-no-control {
     grid-template-columns: 140px 150px 200px 140px;
 
