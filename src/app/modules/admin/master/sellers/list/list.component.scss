@@ -1,3 +1,14 @@
+:host ::ng-deep .seller-list-paginator {
+    width: 100%;
+    background-color: #f9fafb !important;
+
+    .mat-mdc-paginator-container {
+        width: 100%;
+        justify-content: space-between;
+        background-color: transparent !important;
+    }
+}
+
 .seller-grid-1 {
     display: grid;
     grid-template-columns: 250px 210px 190px 90px 110px auto 120px;

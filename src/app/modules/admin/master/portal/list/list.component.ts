@@ -8,6 +8,7 @@ import { FuseUtilsService } from '@fuse/services/utils';
 import { FuseConfirmationService } from '@fuse/services/confirmation';
 import { Pagination } from 'app/core/pagination/pagination.types';
 import { Constants } from 'app/shared/constants';
+import { getPageSize } from 'app/shared/pagination.util';
 import { NavigationService } from 'app/core/navigation/navigation.service';
 import { Portal } from 'app/core/portal/portal.model';
 import { PortalService } from 'app/core/portal/portal.service';
@@ -240,7 +241,7 @@ export class portalListComponent implements OnInit, AfterViewInit, OnDestroy {
 
     getPortalSettings(): void {
         this._portalService
-            .getAllPOrtalList(1, this.pageLimit, 'createdAt', 'desc', this.searchValue, this.tmpQry)
+            .getAllPOrtalList(1, getPageSize(this._paginator), 'createdAt', 'desc', this.searchValue, this.tmpQry)
             .subscribe((data: any) => {
                 this.portalFormInput = this._portalService.portal$;
                 this._changeDetectorRef.markForCheck();

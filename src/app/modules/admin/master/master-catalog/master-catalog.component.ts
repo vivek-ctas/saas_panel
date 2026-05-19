@@ -31,6 +31,7 @@ import { InventoryService } from 'app/core/inventory/inventory.service';
 import { LocalStorageService } from 'app/core/local/local-storage.service';
 import { Pagination } from 'app/core/pagination/pagination.types';
 import { Constants } from 'app/shared/constants';
+import { getPageSize } from 'app/shared/pagination.util';
 import {
     BehaviorSubject,
     Observable,
@@ -410,7 +411,7 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
             .getAllInventoryByseller(
                 this.userInfo.id,
                 1,
-                this.pageLimit,
+                getPageSize(this._paginators?.first),
                 'createdAt',
                 'desc',
                 this.searchValue,
@@ -867,7 +868,7 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
         this._inventoryService.getAllInventoryByseller(
             this.userInfo.id,
             1,
-            this.pageLimit,
+            getPageSize(this._paginators?.first),
             'createdAt',
             'desc',
             this.searchValue,

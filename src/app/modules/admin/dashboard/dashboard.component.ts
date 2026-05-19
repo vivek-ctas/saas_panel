@@ -69,7 +69,7 @@ export type ChartOptions4 = {
 };
 
 @Component({
-    standalone: false,
+  standalone: false,
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
@@ -566,7 +566,7 @@ export class DashboardComponent implements OnInit {
 
       this._dashboardService.getSellerAndDateBaseInventoryCount().subscribe(
         (response: any) => {
-          this.sellerInventoryDateWiseCount = response.data;
+          this.sellerInventoryDateWiseCount = Array.isArray(response.data) ? response.data : [];
 
           this.sellerInventoryDateWiseCount.forEach((seller: any) => {
             // Assuming seller.date is an array of dates, and seller.totalCount is an array of corresponding counts
@@ -1356,6 +1356,13 @@ export class DashboardComponent implements OnInit {
         },
       },
     };
+  }
+  transformAvatarUrl(profileImgUrl: string): string {
+    if (!profileImgUrl) {
+      return profileImgUrl;
+    }
+    // Replace green background color with primary color
+    return profileImgUrl.replace(/background=084f08/gi, 'background=1e3a8a');
   }
 
 }

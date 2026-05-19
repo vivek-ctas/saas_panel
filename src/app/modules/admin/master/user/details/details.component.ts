@@ -254,4 +254,11 @@ export class UserDetailsComponent implements OnInit, OnDestroy {
     trackByFn(index: number, item: any): any {
         return item.id || index;
     }
+
+    /**
+     * Transform avatar URL to use primary color
+     */
+    transformAvatarUrl(profileImgUrl: string): string {
+        return this._userService.transformAvatarUrl(profileImgUrl);
+    }
 }

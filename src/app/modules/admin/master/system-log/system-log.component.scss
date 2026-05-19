@@ -17,3 +17,16 @@
 ::ng-deep .custom-field .mat-mdc-form-field-subscript-wrapper {
     height: 0px;
 }
+
+// Date picker styling to ensure white background
+::ng-deep .mat-datepicker-content {
+    background-color: white !important;
+}
+
+::ng-deep .mat-calendar {
+    background-color: white !important;
+}
+
+::ng-deep .mat-calendar-body-cell {
+    background-color: white !important;
+}

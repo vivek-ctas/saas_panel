@@ -36,6 +36,7 @@ import { NotificationService } from 'app/core/notification/notification.service'
 import { Pagination } from 'app/core/pagination/pagination.types';
 import { UserService } from 'app/core/user/user.service';
 import { Constants } from 'app/shared/constants';
+import { getPageSize } from 'app/shared/pagination.util';
 import { environment } from 'environments/environment';
 import {
     Observable,
@@ -1703,7 +1704,7 @@ export class AmazonInventoryComponent
     sortData(event): void {
         this.loadData(
             this.event ? this.event.pageIndex + 1 : 1,
-            this.event ? this.event.pageSize : 100,
+            this.event ? this.event.pageSize : getPageSize(this._paginators?.first),
             event.active,
             event.direction
         );

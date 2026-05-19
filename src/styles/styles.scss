@@ -57,6 +57,7 @@
 
     .fuse-horizontal-navigation-item-active,
     .fuse-horizontal-navigation-item-active-forced {
+
         .fuse-horizontal-navigation-item-icon,
         .fuse-horizontal-navigation-item-title,
         .fuse-horizontal-navigation-item-subtitle,
@@ -128,4 +129,21 @@ fuse-vertical-navigation {
 /* Optional equal width in flex */
 .cancel-btn-flex {
     @apply flex-1;
+}
+
+/* Global Date Picker styling - Ensure white background */
+.mat-datepicker-content {
+    background-color: white !important;
+}
+
+.mat-calendar {
+    background-color: white !important;
+}
+
+.mat-calendar-body-cell {
+    background-color: white !important;
+}
+
+.mat-datepicker-toggle-default {
+    background-color: transparent;
 }

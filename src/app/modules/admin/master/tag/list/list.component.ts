@@ -8,6 +8,7 @@ import { FuseUtilsService } from '@fuse/services/utils';
 import { FuseConfirmationService } from '@fuse/services/confirmation';
 import { Pagination } from 'app/core/pagination/pagination.types';
 import { Constants } from 'app/shared/constants';
+import { getPageSize } from 'app/shared/pagination.util';
 import { NavigationService } from 'app/core/navigation/navigation.service';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
@@ -241,7 +242,7 @@ export class TagListComponent implements OnInit, AfterViewInit, OnDestroy {
 
     getTagSettings(): void {
         this._tagService
-            .getAllTagList(1, this.pageLimit, 'createdAt', 'desc', this.searchValue, this.tmpQry)
+            .getAllTagList(1, getPageSize(this._paginator), 'createdAt', 'desc', this.searchValue, this.tmpQry)
             .subscribe((data: any) => {
                 this.tagFormInput = this._tagService.TagSettings$;
                 this._changeDetectorRef.markForCheck();

@@ -127,10 +127,10 @@ export class SellerDetailsComponent implements OnInit, OnDestroy {
         this.sellerForm.get('plan_id')?.valueChanges.subscribe(value => {
             console.log('🔄 Plan value changed:', value);
             console.log('🔄 Available plans:', this.planList);
-            console.log('🔄 Plan list structure:', this.planList.map(p => ({id: p.id, name: p.name})));
+            console.log('🔄 Plan list structure:', this.planList.map(p => ({id: p._id || p.id, name: p.name})));
             
             if (value && this.planList.length > 0) {
-                this.selectedPlan = this.planList.find(plan => plan.id === value);
+                this.selectedPlan = this.planList.find(plan => (plan._id || plan.id) === value);
                 console.log('🔄 Selected plan updated:', this.selectedPlan);
                 
                 // Mark as touched if value exists
@@ -347,7 +347,7 @@ export class SellerDetailsComponent implements OnInit, OnDestroy {
      * @param item
      */
     trackByFn(index: number, item: any): any {
-        return item.id || index;
+        return item._id || item.id || index;
     }
 
     loadPlans(): void {
@@ -431,7 +431,7 @@ export class SellerDetailsComponent implements OnInit, OnDestroy {
     setInitialPlan(): void {
         if (!this.isAdd && this.seller && this.seller.plan_id && this.planList.length > 0) {
             console.log('🔄 Setting initial plan for existing seller:', this.seller.plan_id);
-            this.selectedPlan = this.planList.find(plan => plan.id === this.seller.plan_id);
+            this.selectedPlan = this.planList.find(plan => (plan._id || plan.id) === this.seller.plan_id);
             console.log('🔍 Initial plan found:', this.selectedPlan);
             this._changeDetectorRef.markForCheck();
         }

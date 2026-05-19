@@ -71,10 +71,31 @@
 }
 
 ::ng-deep .mat-mdc-paginator {
-    background-color: #ffffff !important;
+    background-color: #f9fafb !important; // gray-50
     color: #000000 !important;
     font-size: 12px !important;
     font-weight: 400 !important;
+    width: 100%;
+
+    .mat-mdc-paginator-container {
+        background-color: transparent !important;
+        min-height: 56px;
+        padding: 0 8px;
+    }
+
+    .mat-mdc-paginator-page-size-select {
+        .mat-mdc-text-field-wrapper {
+            background-color: #f9fafb !important;
+        }
+
+        .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+            background-color: #f9fafb !important;
+        }
+    }
+}
+
+.dark ::ng-deep .mat-mdc-paginator {
+    background-color: transparent !important;
 }
 
 ::ng-deep .mat-mdc-paginator .mat-mdc-paginator-page-size-label,

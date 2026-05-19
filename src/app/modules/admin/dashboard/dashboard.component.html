@@ -7,8 +7,8 @@
           <div class="ml-2 w-20 h-20">
 
             @if (sellerInfo.profileImgUrl && sellerInfo.profileImgUrl.length > 0) {
-            <img class="w-full h-full rounded-full items-center p-2" [src]="sellerInfo.profileImgUrl"
-              alt="sellerInfo profile photo" />
+            <img class="w-full h-full rounded-full items-center p-2"
+              [src]="transformAvatarUrl(sellerInfo.profileImgUrl)" alt="sellerInfo profile photo" />
             } @else {
             <img class="w-full h-full rounded-full items-center p-2"
               [src]="sellerInfo.avatar && sellerInfo.avatar.length > 0 ? (sellerInfo.avatar.startsWith('http') ? sellerInfo.avatar : imagePath + sellerInfo.avatar) : ''"
@@ -42,7 +42,7 @@
             <div class="relative">
               <div class="w-16 h-16 rounded-full overflow-hidden ring-3 ring-rose-100 shadow-lg bg-white">
                 @if (sellerInfo.profileImgUrl && sellerInfo.profileImgUrl.length > 0) {
-                <img class="w-full h-full object-cover" [src]="sellerInfo.profileImgUrl"
+                <img class="w-full h-full object-cover" [src]="transformAvatarUrl(sellerInfo.profileImgUrl)"
                   alt="sellerInfo profile photo" />
                 } @else {
                 <img alt="Profile Picture"

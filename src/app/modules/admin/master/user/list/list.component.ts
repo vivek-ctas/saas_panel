@@ -10,6 +10,7 @@ import { UserService } from 'app/core/user/user.service';
 import { Pagination } from 'app/core/pagination/pagination.types';
 import { User } from 'app/core/user/user.types';
 import { Constants } from 'app/shared/constants';
+import { getPageSize } from 'app/shared/pagination.util';
 import { FuseConfirmationService } from '@fuse/services/confirmation/confirmation.service';
 import { FuseUtilsService } from '@fuse/services/utils';
 import { environment } from 'environments/environment';
@@ -136,7 +137,7 @@ export class UserListComponent implements OnInit, OnDestroy {
                     this.pagination.page = 1;
                     return this._userService.getPremisesUsers(
                         this.pagination.page,
-                        this.pageLimit,
+                        getPageSize(this._paginators?.first),
                         'first_name',
                         'asc',
                         this.searchValue,
@@ -158,7 +159,7 @@ export class UserListComponent implements OnInit, OnDestroy {
                     this.isLoading = true;
                     return this._userService.getPremisesUsers(
                         1,
-                        this.pageLimit,
+                        getPageSize(this._paginators?.first),
                         'createdAt',
                         'desc',
                         this.searchValue,
@@ -255,7 +256,7 @@ export class UserListComponent implements OnInit, OnDestroy {
                         const page = this._paginators.first.pageIndex + 1;
                         return this._userService.getPremisesUsers(
                             page,
-                            this.pageLimit,
+                            getPageSize(this._paginators.first),
                             this._sort.active,
                             this._sort.direction,
                             this.searchValue,
@@ -402,5 +403,12 @@ export class UserListComponent implements OnInit, OnDestroy {
      */
     trackByFn(index: number, item: any): any {
         return item.id || index;
+    }
+
+    /**
+     * Transform avatar URL to use primary color
+     */
+    transformAvatarUrl(profileImgUrl: string): string {
+        return this._userService.transformAvatarUrl(profileImgUrl);
     }
 }

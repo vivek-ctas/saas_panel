@@ -9,6 +9,7 @@ import { Subject, Subscription } from 'rxjs';
 import { FuseUtilsService } from '@fuse/services/utils';
 import { environment } from 'environments/environment';
 import { Constants } from 'app/shared/constants';
+import { getPageSize } from 'app/shared/pagination.util';
 import { portalListComponent } from '../list/list.component';
 import { PortalService } from 'app/core/portal/portal.service';
 import { urlValidator } from '@fuse/validators/urlValidator';
@@ -140,7 +141,7 @@ export class portalDetailsComponent implements OnInit, OnDestroy {
 
     getPortalSettings(): void {
         this._portalService
-            .getAllPOrtalList(1, this.pageLimit, 'createdAt', 'desc', '', {})
+            .getAllPOrtalList(1, getPageSize(), 'createdAt', 'desc', '', {})
             .subscribe((data: any) => {
                 this._changeDetectorRef.markForCheck();
             });

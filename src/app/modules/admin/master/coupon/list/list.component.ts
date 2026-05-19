@@ -13,6 +13,7 @@ import { NavigationService } from 'app/core/navigation/navigation.service';
 import { Pagination } from 'app/core/pagination/pagination.types';
 import { UserSessionsService } from 'app/core/session/user-sessions.service';
 import { Constants } from 'app/shared/constants';
+import { getPageSize } from 'app/shared/pagination.util';
 import { Observable, Subject, debounceTime, map, switchMap, takeUntil } from 'rxjs';
 
 @Component({
@@ -171,7 +172,7 @@ export class CouponListComponent implements OnInit, OnDestroy, AfterViewInit {
                     this.isLoading = true;
                     return this._couponService.getCoupons(
                         1,
-                        this.pageLimit,
+                        getPageSize(this._paginator),
                         'createdAt',
                         'desc',
                         this.tmpQry,
@@ -194,7 +195,7 @@ export class CouponListComponent implements OnInit, OnDestroy, AfterViewInit {
                     this.isLoading = true;
                     return this._couponService.getCoupons(
                         1,
-                        this.pageLimit,
+                        getPageSize(this._paginator),
                         'createdAt',
                         'desc',
                         this.tmpQry,
@@ -212,7 +213,7 @@ export class CouponListComponent implements OnInit, OnDestroy, AfterViewInit {
         this.tmpQry = this.searchInputControl.value || '';
         this.filterQry = this.couponSearchForm.value || {};
         this._couponService
-            .getCoupons(1, this.pageLimit, 'createdAt', 'desc', this.tmpQry, this.filterQry)
+            .getCoupons(1, getPageSize(this._paginator), 'createdAt', 'desc', this.tmpQry, this.filterQry)
             .pipe(
                 takeUntil(this._unsubscribeAll),
                 map(() => {
