@@ -14,9 +14,10 @@ import * as Excel from 'exceljs/dist/exceljs.min';
 import * as fs from 'file-saver';
 import { FuseUtilsService } from '@fuse/services/utils';
 import { NavigationService } from 'app/core/navigation/navigation.service';
+import { finalize } from 'rxjs/operators';
 
 @Component({
-    standalone: false,
+  standalone: false,
   selector: 'app-system-log',
   templateUrl: './system-log.component.html',
   styleUrls: ['./system-log.component.scss']
@@ -61,13 +62,13 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
   ) {
     this.sellerInfo = this._localService.getItem('user');
     this.isSuperAdmin = this.sellerInfo.isSuperAdmin;
-    if(!this.isSuperAdmin){
-      this.filterQry['operation_by'] = this.sellerInfo.id;
-      this.getSystemLogList();
-    }
   }
 
   ngOnInit(): void {
+    if (!this.isSuperAdmin) {
+      this.filterQry['operation_by'] = this.sellerInfo.id;
+      this.getSystemLogList();
+    }
     this._navigationService.sellerRoleData$
       .pipe(takeUntil(this._unsubscribeAll))
       .subscribe((data) => {
@@ -107,10 +108,11 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
             'desc',
             this.tmpQry,
             this.filterQry
+          ).pipe(
+            finalize(() => {
+              this.isLoading = false;
+            })
           );
-        }),
-        map(() => {
-          this.isLoading = false;
         })
       )
       .subscribe();
@@ -121,8 +123,7 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    if (this._sort && this._paginator)
-    {
+    if (this._sort && this._paginator) {
       // Mark for check
       this._changeDetectorRef.markForCheck();
 
@@ -146,10 +147,11 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
               this._sort.direction,
               this.tmpQry,
               this.filterQry
+            ).pipe(
+              finalize(() => {
+                this.isLoading = false;
+              })
             );
-          }),
-          map(() => {
-            this.isLoading = false;
           })
         )
         .subscribe();
@@ -161,58 +163,64 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
     this.tmpQry = this.tmpQry ? this.tmpQry.trim() : '';
     return this._systemLogService
       .getSystemLogList(1, this._paginator?.pageSize || 10, 'createdAt', 'desc', this.tmpQry, this.filterQry)
-      .pipe(
-        takeUntil(this._unsubscribeAll),
-        map(() => {
-          this.systemLogFormInput = this._systemLogService.systemLogs$;
-        })
-      )
+      .pipe(takeUntil(this._unsubscribeAll))
       .subscribe();
   }
 
   getUsers(): any {
-      this._userService.sallerNameList().subscribe((response: any) => {
-        if (response.status === 200) {
-          this.users = response.data;
-        }
+    this._userService.sallerNameList().subscribe((response: any) => {
+      if (response.status === 200) {
+        this.users = response.data;
+      }
     });
   }
 
 
   openDialog(id, key, operation): void {
-    this._matDialog.open(this.viewDataTemplate);
     this.selectedRow = id;
-    if (id)
-    {
+    this.isLoadingData = false;
+    
+    const dialogRef = this._matDialog.open(this.viewDataTemplate);
+    
+    // Reset data when dialog closes
+    dialogRef.afterClosed().subscribe(() => {
+      setTimeout(() => {
+        this.isLoadingData = false;
+        this.selectedRow = '';
+        this.data = null;
+        this.oldData = null;
+        this.updateData = null;
+        this._changeDetectorRef.detectChanges();
+      });
+    });
 
-      if (operation === 'UPDATE'|| operation==='BULK_UPDATE')
-      {
-        this._systemLogService.getSystemLogById(id, key, operation, 1).subscribe((data: any) => {
-          this.oldData = data.resultData[0].operation_data[0].oldData;
-          this.data = data.resultData[0];
-          this.isLoadingData = true;
-        });
-        this._systemLogService.getSystemLogById(id, key, operation, 2).subscribe((data: any) => {
-          this.updateData = data.resultData[0].operation_data[0].updatedData;
-        });
-      }
-      else
-      {
-        this._systemLogService.getSystemLogById(id, key, operation, 3).subscribe((data: any) => {
-          this.isLoadingData = true;
-          this.data = data.resultData[0];
-        });
-      }
+    if (id) {
+      setTimeout(() => {
+        if (operation === 'UPDATE' || operation === 'BULK_UPDATE') {
+          this._systemLogService.getSystemLogById(id, key, operation, 1).subscribe((data: any) => {
+            this.oldData = data.resultData[0].operation_data[0].oldData;
+            this.data = data.resultData[0];
+            this.isLoadingData = true;
+            this._changeDetectorRef.detectChanges();
+          });
+          this._systemLogService.getSystemLogById(id, key, operation, 2).subscribe((data: any) => {
+            this.updateData = data.resultData[0].operation_data[0].updatedData;
+            this._changeDetectorRef.detectChanges();
+          });
+        } else {
+          this._systemLogService.getSystemLogById(id, key, operation, 3).subscribe((data: any) => {
+            this.isLoadingData = true;
+            this.data = data.resultData[0];
+            this._changeDetectorRef.detectChanges();
+          });
+        }
+      });
     }
   }
 
   closeDialog(): void {
     this._matDialog.closeAll();
-    this.isLoadingData = false;
-    this.selectedRow = '';
-    this.data = {};
   }
-
   ngOnDestroy(): void {
     // Unsubscribe from all subscriptions
     this._unsubscribeAll.next(0);
@@ -229,24 +237,20 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
   getNestedKeyValuePairs(obj: any): string {
-    if (this.isObject(obj))
-    {
+    if (this.isObject(obj)) {
       return Object.entries(obj)
         .map(([key, value]) => {
-          if (key !== '_id' && key !== '__v' && key !== 'password')
-          {
-            return `${ key }: ${ this.isObject(value) ? `{ ${ this.getNestedKeyValuePairs(value) } }` : value }`;
+          if (key !== '_id' && key !== '__v' && key !== 'password') {
+            return `${key}: ${this.isObject(value) ? `{ ${this.getNestedKeyValuePairs(value)} }` : value}`;
           }
           return null; // Exclude specified keys
         })
         .filter(entry => entry !== null)
         .join(',');
-    } else if (this.isArray(obj))
-    {
-      return obj.map(item => this.isObject(item) ? `{ ${ this.getNestedKeyValuePairs(item) } }` : item).join(', ');
-    } else
-    {
-      return `${ obj }`;
+    } else if (this.isArray(obj)) {
+      return obj.map(item => this.isObject(item) ? `{ ${this.getNestedKeyValuePairs(item)} }` : item).join(', ');
+    } else {
+      return `${obj}`;
     }
   }
 
@@ -254,10 +258,9 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
 
     return Object.entries(obj)
       .map(([key, value]) => {
-        if (key !== '_id' && key !== '__v' && key !== 'password')
-        {
-          return `<div><span class="font-bold">${ key }:</span> ${ this.isObject(value)
-            ? `{ ${ this.getNestedKeyValuePairRole(value) } }`
+        if (key !== '_id' && key !== '__v' && key !== 'password') {
+          return `<div><span class="font-bold">${key}:</span> ${this.isObject(value)
+            ? `{ ${this.getNestedKeyValuePairRole(value)} }`
             : value
             }</div>`;
         }
@@ -272,11 +275,9 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
   onChangeFilter(value: number | boolean, filterType: string): any {
     // this.searchValue = '';
 
-    if (value)
-    {
+    if (value) {
       this.filterQry[filterType] = value;
-    } else
-    {
+    } else {
       delete this.filterQry[filterType];
     }
 
@@ -284,23 +285,23 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   refresh(): void {
-  const currentDate = new Date(); // Avoid multiple calls to new Date()
+    const currentDate = new Date(); // Avoid multiple calls to new Date()
 
-  Object.assign(this, {
-    searchValue: '',
-    selectedOperation: '',
-    selectedOperationBy: '',
-    tmpQry: '',
-    filterQry: this.isSuperAdmin ? {} : { operation_by: this.sellerInfo.id }
-  });
+    Object.assign(this, {
+      searchValue: '',
+      selectedOperation: '',
+      selectedOperationBy: '',
+      tmpQry: '',
+      filterQry: this.isSuperAdmin ? {} : { operation_by: this.sellerInfo.id }
+    });
 
-  this._paginator.pageIndex = 0;
-  this.searchInputControl.reset(); // More appropriate for resetting form controls
-  this.startDate.setValue(currentDate);
-  this.endDate.setValue(currentDate);
+    this._paginator.pageIndex = 0;
+    this.searchInputControl.reset(); // More appropriate for resetting form controls
+    this.startDate.setValue(currentDate);
+    this.endDate.setValue(currentDate);
 
-  this.getSystemLogList();
-}
+    this.getSystemLogList();
+  }
 
 
   clearDate(): void {
@@ -317,8 +318,7 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
   onDateClickFilter(): any {
     if (this.startDate.value && this.startDate.value !== '' &&
       this.endDate.value && this.endDate.value !== ''
-    )
-    {
+    ) {
       // update date formate for search value
       const tmpStart = new Date(this.startDate.value);
       tmpStart.setDate(tmpStart.getDate());
@@ -345,7 +345,7 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
     const minutes = ('0' + date.getMinutes()).slice(-2);
     const seconds = ('0' + date.getSeconds()).slice(-2);
 
-    return `${ day }-${ month }-${ year } ${ hours }:${ minutes }:${ seconds }`;
+    return `${day}-${month}-${year} ${hours}:${minutes}:${seconds}`;
   };
 
   exportexcel(): void {
@@ -398,7 +398,7 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
     ).subscribe((response) => {
       const systemLogData = response.data;
       systemLogData.forEach((element) => {
-        const row = [element.operation, `${ element.first_name } ${ element.last_name }`, element.key, this.formatDate(new Date(element.createdAt))];
+        const row = [element.operation, `${element.first_name} ${element.last_name}`, element.key, this.formatDate(new Date(element.createdAt))];
         lastRow = worksheet.lastRow.number + 1;
         worksheet.addRow(row);
       });
