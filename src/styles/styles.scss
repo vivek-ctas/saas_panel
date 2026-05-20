@@ -147,3 +147,8 @@ fuse-vertical-navigation {
 .mat-datepicker-toggle-default {
     background-color: transparent;
 }
+
+/* Global mat-menu styling - white background */
+.mat-mdc-menu-panel {
+    background-color: white !important;
+}

@@ -289,21 +289,28 @@
       </mat-form-field>
       <!-- Add action -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between mt-4 sm:mt-6">
-        <div class="flex items-center mt-4 sm:mt-0">
-          @if ((isSuperAdmin || permission?.add) && !selectedAsinId) {
-            <button
-              class="order-first sm:order-last" mat-flat-button [color]="'primary'" (click)="createAsin()">
-              Add
-            </button>
-          }
-          @if ((isSuperAdmin || permission?.update) && selectedAsinId) {
-            <button
-              class="order-first sm:order-last" mat-flat-button [color]="'primary'" (click)="updateAsin()">
-              Update
-            </button>
-          }
-        </div>
-      </div>
+  <div class="flex items-center mt-4 sm:mt-0">
+
+    @if ((isSuperAdmin || permission?.add) && !selectedAsinId) {
+      <button
+        mat-flat-button
+        (click)="createAsin()"
+        class="order-first sm:order-last !bg-primary !text-white hover:!bg-primary/90 px-6 py-2 rounded-lg shadow">
+        Add
+      </button>
+    }
+
+    @if ((isSuperAdmin || permission?.update) && selectedAsinId) {
+      <button
+        mat-flat-button
+        (click)="updateAsin()"
+        class="order-first sm:order-last !bg-primary !text-white hover:!bg-primary/90 px-6 py-2 rounded-lg shadow">
+        Update
+      </button>
+    }
+
+  </div>
+</div>
     </form>
   </div>
 </ng-template>
@@ -349,21 +356,28 @@
       </mat-form-field>
       <!-- Add action -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between mt-4 sm:mt-6">
-        <div class="flex items-center mt-4 sm:mt-0">
-          @if ((isSuperAdmin || permission?.add) && !selectedKeywordId) {
-            <button
-              class="order-first sm:order-last" mat-flat-button [color]="'primary'" (click)="createKeyword()">
-              Add
-            </button>
-          }
-          @if ((isSuperAdmin || permission?.update) && selectedKeywordId) {
-            <button
-              class="order-first sm:order-last" mat-flat-button [color]="'primary'" (click)="updateKeyword()">
-              Update
-            </button>
-          }
-        </div>
-      </div>
+  <div class="flex items-center mt-4 sm:mt-0">
+
+    @if ((isSuperAdmin || permission?.add) && !selectedKeywordId) {
+      <button
+        mat-flat-button
+        (click)="createKeyword()"
+        class="order-first sm:order-last !bg-primary !text-white hover:!bg-primary/90 px-5 py-2 rounded-lg shadow-md">
+        Add
+      </button>
+    }
+
+    @if ((isSuperAdmin || permission?.update) && selectedKeywordId) {
+      <button
+        mat-flat-button
+        (click)="updateKeyword()"
+        class="order-first sm:order-last !bg-primary !text-white hover:!bg-primary/90 px-5 py-2 rounded-lg shadow-md">
+        Update
+      </button>
+    }
+
+  </div>
+</div>
     </form>
   </div>
 </ng-template>
