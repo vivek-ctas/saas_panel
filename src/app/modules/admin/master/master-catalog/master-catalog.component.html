@@ -574,7 +574,7 @@
             </ngx-mat-select-search>
           </mat-option>
           @for (tag of filterTagList; track tag) {
-          <mat-option [value]="tag._id">
+          <mat-option [value]="tag.id">
             {{ tag.tag }}
           </mat-option>
           }
