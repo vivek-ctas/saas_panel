@@ -11,6 +11,7 @@ import { Constants } from 'app/shared/constants';
 import { Observable, BehaviorSubject, Subject, takeUntil, debounceTime, switchMap, map, merge } from 'rxjs';
 
 @Component({
+    standalone: false,
   selector: 'app-notify-inventory',
   templateUrl: './notify-inventory.component.html',
   styleUrls: ['./notify-inventory.component.scss']

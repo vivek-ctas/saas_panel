@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 
 @Component({
+    standalone: false,
     selector: 'app-tag',
     templateUrl: './tag.component.html',
     encapsulation: ViewEncapsulation.None,

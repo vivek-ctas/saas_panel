@@ -1036,7 +1036,11 @@
 /*  @ Paginator
 /* -------------------------------------------------------------------------- */
 .mat-mdc-paginator {
+    @apply w-full bg-gray-50;
+
     .mat-mdc-paginator-container {
+        background-color: transparent;
+        width: 100%;
         // padding: 8px 16px;
         justify-content: space-between;
 
@@ -1064,10 +1068,15 @@
 
                 .mat-mdc-text-field-wrapper {
                     padding: 0 10px;
+                    @apply bg-gray-50;
 
                     .mat-form-field-flex {
                         min-height: 32px;
                     }
+                }
+
+                .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+                    @apply bg-gray-50;
                 }
             }
         }

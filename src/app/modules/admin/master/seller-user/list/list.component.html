@@ -1,200 +1,209 @@
 <mat-drawer-container class="flex-auto sm:h-full" [hasBackdrop]="true" (backdropClick)="onBackdropClicked()">
-    <mat-drawer class="w-full sm:w-100 lg:w-120 lg:max-w-120 overflow-hidden dark:bg-gray-800" [mode]="drawerMode"
-        [opened]="false" [position]="'end'" [disableClose]="true" #matDrawer>
-        <router-outlet></router-outlet>
-    </mat-drawer>
-    <mat-drawer-content class="flex flex-col bg-white dark:bg-gray-800">
-        <div class="flex flex-col flex-auto overflow-hidden">
-            <!-- Header -->
-            <div
-                class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-1 sm:px-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
-                <div class="flex items-center gap-3">
-                    <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
-                        <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
-                            <mat-icon class="icon-size-7 mb-0 mr-1 text-black"
-                                [svgIcon]="'heroicons_solid:users'"></mat-icon>
-                        </a>
-                    </div>
-                    <div>
-                        <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Seller Users</h1>
-                    </div>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 mt-3 sm:mt-0">
-                    <!-- Search -->
-                    <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-48 -mb-3">
-                        <mat-icon class="icon-size-5 text-gray-400" matPrefix
-                            [svgIcon]="'heroicons_solid:search'"></mat-icon>
-                        <input matInput [formControl]="searchInputControl" [autocomplete]="'off'"
-                            [placeholder]="'Search users...'" />
-                    </mat-form-field>
-                    <button *ngIf="isSuperAdmin || rolePermission?.add" type="button" [routerLink]="['./add']"
-                        class="flex items-center gap-2 px-4 -mt-2 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
-                        mat-flat-button>
-                        <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
-                        <span>Add</span>
-                    </button>
-                </div>
-            </div>
+  <mat-drawer class="w-full sm:w-100 lg:w-120 lg:max-w-120 overflow-hidden dark:bg-gray-800" [mode]="drawerMode"
+    [opened]="false" [position]="'end'" [disableClose]="true" #matDrawer>
+    <router-outlet></router-outlet>
+  </mat-drawer>
+  <mat-drawer-content class="flex flex-col bg-white dark:bg-gray-800">
+    <div class="flex flex-col flex-auto overflow-hidden">
+      <!-- Header -->
+      <div
+        class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-1 sm:px-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
+            <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
+              <mat-icon class="icon-size-7 mb-0 mr-1 text-black"
+              [svgIcon]="'heroicons_solid:users'"></mat-icon>
+            </a>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Seller Users</h1>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 mt-3 sm:mt-0">
+          <!-- Search -->
+          <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-48 -mb-3">
+            <mat-icon class="icon-size-5 text-gray-400" matPrefix
+            [svgIcon]="'heroicons_solid:search'"></mat-icon>
+            <input matInput [formControl]="searchInputControl" [autocomplete]="'off'"
+              [placeholder]="'Search users...'" />
+          </mat-form-field>
+          @if (isSuperAdmin || rolePermission?.add) {
+            <button type="button" [routerLink]="['./add']"
+              class="flex items-center gap-2 px-4 -mt-2 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
+              mat-flat-button>
+              <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
+              <span>Add</span>
+            </button>
+          }
+        </div>
+      </div>
 
-            <!-- Sellers list -->
-            <div class="relative -mt-2 seller-list-table bg-white dark:bg-gray-800">
-                <div class="seller-list-scroll">
-                    <div
-                        class="divide-y divide-gray-200 dark:divide-gray-700 bg-white dark:bg-gray-800 seller-list-content">
-                        <div class="py-1 px-1 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 dark:border-gray-700 seller-list-header"
-                            [ngClass]="{'seller-no-update-control':!(isSuperAdmin || rolePermission?.update) ,'seller-grid':(isSuperAdmin || rolePermission?.update)}" matSort
-                            matSortDisableClear>
-                            <ng-container *ngFor="let header of headers;let i =index">
-                                <ng-container *ngIf="header?.sortBy;else noHeader">
+      <!-- Sellers list -->
+      <div class="relative -mt-2 seller-list-table bg-white dark:bg-gray-800">
+        <div class="overflow-auto lg:overflow-hidden w-auto">
+          <div
+            class="divide-y divide-gray-200 dark:divide-gray-700 bg-white dark:bg-gray-800 seller-list-content">
+            <div class="py-1 px-1 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 dark:border-gray-700 seller-list-header"
+              [ngClass]="{'seller-no-update-control':!(isSuperAdmin || rolePermission?.update) ,'seller-grid':(isSuperAdmin || rolePermission?.update)}" matSort
+              matSortDisableClear>
+              @for (header of headers; track header; let i = $index) {
+                @if (header?.sortBy) {
                                     <div class="font-medium leading-5 truncate" [mat-sort-header]="
                                         header.sortBy
                                     ">{{header.key}}</div>
-                                </ng-container>
-                                <ng-template #noHeader>
-                                    <div class="font-medium leading-5 truncate">{{header.key}}</div>
-                                </ng-template>
-                            </ng-container>
-                        </div>
-                        <ng-container *ngIf="(isSuperAdmin || rolePermission?.view) && (sellerFormInput | async) as sellers">
-                            <ng-container *ngIf="sellers.length; else nosellers">
-                                <ng-container *ngFor="let contact of sellers; let i = index; trackBy: trackByFn">
+                } @else {
+                  <div class="font-medium leading-5 truncate">{{header.key}}</div>
+                }
+              }
+            </div>
+            @if ((isSuperAdmin || rolePermission?.view) && (sellerFormInput | async); as sellers) {
+              @if (sellers.length) {
+                @for (contact of sellers; track trackByFn(i, contact); let i = $index) {
                                     <div class="seller-list-row bg-white border-b dark:bg-gray-800 px-1 py-1" [ngClass]="{
                                                 'hover:bg-primary/5 dark:hover:bg-primary/10': !selectedSeller || selectedSeller._id !== contact._id,
                                                 'bg-primary/10 dark:bg-primary/20': selectedSeller && selectedSeller._id === contact._id,
                                                 'seller-no-update-control':!(isSuperAdmin || rolePermission?.update) ,
                                                 
                                                 'seller-grid':(isSuperAdmin || rolePermission?.update)}">
-                                        <div class="z-20 flex items-center ">
-                                            <div
-                                                class="flex flex-0 items-center justify-center w-8 h-8 rounded-full overflow-hidden">
-                                                <ng-container *ngIf="contact.avatar; else noImage">
-                                                    <img class="object-cover w-full h-full"
-                                                        [src]="imgPath + contact.avatar" alt="User avatar" />
-                                                </ng-container>
-
-                                                <ng-template #noImage>
-                                                    <ng-container *ngIf="contact.profileImgUrl; else initialsAvatar">
-                                                        <img class="object-cover w-full h-full"
-                                                            [src]="contact.profileImgUrl" alt="User avatar" />
-                                                    </ng-container>
-                                                    <ng-template #initialsAvatar>
-                                                        <div
-                                                            class="seller-avatar-placeholder w-full h-full flex items-center justify-center rounded-full bg-primary text-white text-xs font-bold uppercase">
-                                                            {{ getInitials(contact.first_name, contact.last_name) }}
-                                                        </div>
-                                                    </ng-template>
-                                                </ng-template>
-                                            </div>
-                                            <div class="min-w-0 ml-4 cursor-pointer truncate"
-                                                [routerLink]="['./', contact._id]">
-                                                <div class="font-medium leading-5 truncate">{{contact.first_name+'
-                                                    '+contact.last_name }}</div>
-
-                                            </div>
-                                        </div>
-                                        <div
-                                            class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center ">
-                                            <span class="!max-w-[80%] truncate">{{contact?.email ||''}}
-                                            </span>
-                                            <button [cdkCopyToClipboard]="
-                                                contact?.email||''
-                                            " *ngIf="contact?.email">
-                                                <mat-icon svgIcon="mat_outline:content_copy"
-                                                    class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors">
-                                                </mat-icon>
-                                            </button>
-                                        </div>
-                                        <div
-                                            class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center space-x-1">
-                                            <span class="!max-w-[80%] truncate">{{contact?.contact_no ||''}}
-                                            </span>
-                                            <button [cdkCopyToClipboard]="
-                                                contact?.contact_no||''
-                                            " *ngIf="contact?.contact_no">
-                                                <mat-icon svgIcon="mat_outline:content_copy"
-                                                    class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors">
-                                                </mat-icon>
-                                            </button>
-                                        </div>
-                                        <div class="flex justify-start items-center">
-                                            <span *ngIf="contact?.roleName || contact?.role"
-                                                class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
-                                                {{contact.roleName || contact.role}}
-                                            </span>
-                                            <span *ngIf="!contact?.roleName && !contact?.role"
-                                                class="text-sm text-gray-400">-</span>
-                                        </div>
-
-
-                                        <div class="flex justify-start items-center gap-3" *ngIf="isSuperAdmin || rolePermission?.update">
-                                            <div class="flex justify-start items-center gap-5">
-                                                <mat-slide-toggle class="mt-2 sm:mt-0 sm:ml-auto" [color]="'primary'"
-                                                    [checked]="getStatus(contact.status)"
-                                                    (change)="toggleSellerStatus(contact, $event)">
-                                                </mat-slide-toggle>
-                                            </div>
-                                            <button mat-icon-button
-                                                class="text-blue-500 hover:text-blue-600 hover:bg-blue-50 transition-all"
-                                                (click)="openEditSellerUser(contact._id)" matTooltip="Edit user">
-                                                <mat-icon class="icon-size-5 text-blue-500 hover:text-blue-600"
-                                                    [svgIcon]="'heroicons_outline:pencil'"></mat-icon>
-                                            </button>
-                                            <button *ngIf="isSuperAdmin || rolePermission?.delete" mat-icon-button
-                                                class="text-red-400 hover:text-red-500 hover:bg-red-50 transition-all"
-                                                (click)="deleteSellerUser(contact._id)" matTooltip="Delete user">
-                                                <mat-icon class="icon-size-5 text-red-400 hover:text-red-500"
-                                                    [svgIcon]="'heroicons_outline:trash'"></mat-icon>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </ng-container>
-                            </ng-container>
-                        </ng-container>
-                        <ng-container *ngIf="!(isSuperAdmin || rolePermission?.view)">
-                            <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
-                                <div class="w-24 h-24 rounded-full bg-amber-100 flex items-center justify-center mb-4">
-                                    <mat-icon class="icon-size-12 text-amber-600"
-                                        [svgIcon]="'heroicons_outline:lock-closed'"></mat-icon>
-                                </div>
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No permission to
-                                    view seller users</h3>
-                                <p class="text-gray-500 dark:text-gray-400 max-w-sm">This seller role does not have view
-                                    access for the seller user section.</p>
+                    <div class="z-20 flex items-center ">
+                      <div
+                        class="flex flex-0 items-center justify-center w-8 h-8 rounded-full overflow-hidden">
+                        @if (contact.avatar) {
+                          <img class="object-cover w-full h-full"
+                            [src]="imgPath + contact.avatar" alt="User avatar" />
+                        } @else {
+                          @if (contact.profileImgUrl) {
+                            <img class="object-cover w-full h-full"
+                              [src]="contact.profileImgUrl" alt="User avatar" />
+                          } @else {
+                            <div
+                              class="seller-avatar-placeholder w-full h-full flex items-center justify-center rounded-full bg-primary text-white text-xs font-bold uppercase">
+                              {{ getInitials(contact.first_name, contact.last_name) }}
                             </div>
-                        </ng-container>
+                          }
+                        }
+                      </div>
+                      <div class="min-w-0 ml-4 cursor-pointer truncate"
+                        [routerLink]="['./', contact._id]">
+                        <div class="font-medium leading-5 truncate">{{contact.first_name+'
+                        '+contact.last_name }}</div>
+                      </div>
                     </div>
+                    <div
+                      class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center ">
+                      <span class="!max-w-[80%] truncate">{{contact?.email ||''}}
+                      </span>
+                      @if (contact?.email) {
+<button [cdkCopyToClipboard]="
+                                                contact?.email||''
+                                            ">
+                          <mat-icon svgIcon="mat_outline:content_copy"
+                            class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors">
+                          </mat-icon>
+                        </button>
+                      }
+                    </div>
+                    <div
+                      class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center space-x-1">
+                      <span class="!max-w-[80%] truncate">{{contact?.contact_no ||''}}
+                      </span>
+                      @if (contact?.contact_no) {
+<button [cdkCopyToClipboard]="
+                                                contact?.contact_no||''
+                                            ">
+                          <mat-icon svgIcon="mat_outline:content_copy"
+                            class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors">
+                          </mat-icon>
+                        </button>
+                      }
+                    </div>
+                    <div class="flex justify-start items-center">
+                      @if (contact?.roleName || contact?.role) {
+                        <span
+                          class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
+                          {{contact.roleName || contact.role}}
+                        </span>
+                      }
+                      @if (!contact?.roleName && !contact?.role) {
+                        <span
+                        class="text-sm text-gray-400">-</span>
+                      }
+                    </div>
+                    <div>
+                        @if (isSuperAdmin || rolePermission?.update) {
+                      <div class="flex justify-start items-center gap-1">
+                        
+                          <mat-slide-toggle class="mt-2 sm:mt-0 sm:ml-auto" [color]="'primary'"
+                            [checked]="getStatus(contact.status)"
+                            (change)="toggleSellerStatus(contact, $event)">
+                          </mat-slide-toggle>
+                       
+                        <button mat-icon-button
+                          class="text-blue-500 hover:text-blue-600 hover:bg-blue-50 transition-all"
+                          (click)="openEditSellerUser(contact._id)" matTooltip="Edit user">
+                          <mat-icon class="icon-size-5 text-blue-500 hover:text-blue-600"
+                          [svgIcon]="'heroicons_outline:pencil'"></mat-icon>
+                        </button>
+                        @if (isSuperAdmin || rolePermission?.delete) {
+                          <button mat-icon-button
+                            class="text-red-400 hover:text-red-500 hover:bg-red-50 transition-all"
+                            (click)="deleteSellerUser(contact._id)" matTooltip="Delete user">
+                            <mat-icon class="icon-size-5 text-red-400 hover:text-red-500"
+                            [svgIcon]="'heroicons_outline:trash'"></mat-icon>
+                          </button>
+                        }
+                      </div>
+                    }
+                    </div>
+                  
+                  </div>
+                }
+              } @else {
+                <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
+                  <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                    <mat-icon class="icon-size-12 text-primary"
+                    [svgIcon]="'heroicons_outline:users'"></mat-icon>
+                  </div>
+                  <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No seller users found</h3>
+                  <p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by adding your first seller
+                    user
+                  to the system.</p>
                 </div>
+              }
+            }
+            @if (!(isSuperAdmin || rolePermission?.view)) {
+              <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
+                <div class="w-24 h-24 rounded-full bg-amber-100 flex items-center justify-center mb-4">
+                  <mat-icon class="icon-size-12 text-amber-600"
+                  [svgIcon]="'heroicons_outline:lock-closed'"></mat-icon>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No permission to
+                view seller users</h3>
+                <p class="text-gray-500 dark:text-gray-400 max-w-sm">This seller role does not have view
+                access for the seller user section.</p>
+              </div>
+            }
+          </div>
+        </div>
 
-                <!-- No sellers -->
-                <ng-template #nosellers>
-                    <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
-                        <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                            <mat-icon class="icon-size-12 text-primary"
-                                [svgIcon]="'heroicons_outline:users'"></mat-icon>
-                        </div>
-                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No seller users found</h3>
-                        <p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by adding your first seller
-                            user
-                            to the system.</p>
-                    </div>
-                </ng-template>
-            </div>
-            <ng-container *ngIf="(isSuperAdmin || rolePermission?.view) && (sellerFormInput | async) as sellers">
-                <ng-container *ngIf="sellers.length">
-                    <div class="overflow-auto">
-                        <div
-                            class="sm:absolute absolute inset-x-0 bottom-0 sm:inset-x-0 sm:bottom-0 flex flex-col sm:flex-row justify-between border-b sm:border-t sm:border-b-0 z-10 bg-white dark:bg-gray-800">
-                            <div class="flex flex-wrap sm:pr-3 sm:pl-2 items-center font-semibold text-secondary">
+        <!-- No sellers -->
+      </div>
+      @if ((isSuperAdmin || rolePermission?.view) && (sellerFormInput | async); as sellers) {
+        @if (sellers.length) {
+          <div class="overflow-auto">
+            <div
+              class="sm:absolute absolute inset-x-0 bottom-0 sm:inset-x-0 sm:bottom-0 flex flex-col sm:flex-row justify-between border-b sm:border-t sm:border-b-0 z-10 bg-white dark:bg-gray-800">
+              <div class="flex flex-wrap sm:pr-3 sm:pl-2 items-center font-semibold text-secondary">
                                 <mat-paginator [ngClass]="{
                                     'pointer-events-none': isLoading
                                 }" [length]="pagination?.length" [pageSize]="pagination?.size"
-                                    [pageSizeOptions]="[5, 10, 25, 100]" [pageIndex]="pagination?.page - 1"
-                                    [showFirstLastButtons]="true"></mat-paginator>
-                            </div>
-                        </div>
-                    </div>
-                </ng-container>
-            </ng-container>
-        </div>
-    </mat-drawer-content>
+                  [pageSizeOptions]="[5, 10, 25, 100]" [pageIndex]="pagination?.page - 1"
+                [showFirstLastButtons]="true"></mat-paginator>
+              </div>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  </mat-drawer-content>
 </mat-drawer-container>

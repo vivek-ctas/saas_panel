@@ -12,9 +12,11 @@ import { RoleService } from 'app/core/manage-role/role.service';
 import { NavigationService } from 'app/core/navigation/navigation.service';
 import { Pagination } from 'app/core/pagination/pagination.types';
 import { Constants } from 'app/shared/constants';
+import { getPageSize } from 'app/shared/pagination.util';
 import { Observable, Subject, debounceTime, map, merge, switchMap, takeUntil } from 'rxjs';
 
 @Component({
+    standalone: false,
   selector: 'app-role',
   templateUrl: './role.component.html',
   styleUrls: ['./role.component.scss']
@@ -140,7 +142,7 @@ export class RoleListComponent implements OnInit, OnDestroy, AfterViewInit {
           this.isLoading = true;
           return this._roleService.getRoles(
             1,
-            this.pageLimit,
+            getPageSize(this._paginator),
             'createdAt',
             'desc',
             this.tmpQry,
@@ -162,7 +164,7 @@ export class RoleListComponent implements OnInit, OnDestroy, AfterViewInit {
           this.isLoading = true;
           return this._roleService.getRoles(
             1,
-            this.pageLimit,
+            getPageSize(this._paginator),
             'createdAt',
             'desc',
             this.tmpQry,
@@ -180,7 +182,7 @@ export class RoleListComponent implements OnInit, OnDestroy, AfterViewInit {
     this.tmpQry = this.searchInputControl.value || '';
     this.filterQry = this.roleSearchFromGroup.value || {};
     return this._roleService
-      .getRoles(1, this.pageLimit, 'createdAt', 'desc', this.tmpQry, this.filterQry)
+      .getRoles(1, getPageSize(this._paginator), 'createdAt', 'desc', this.tmpQry, this.filterQry)
       .pipe(
         takeUntil(this._unsubscribeAll),
         map(() => {

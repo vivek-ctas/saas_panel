@@ -9,10 +9,12 @@ import { Subject, Subscription } from 'rxjs';
 import { FuseUtilsService } from '@fuse/services/utils';
 import { environment } from 'environments/environment';
 import { Constants } from 'app/shared/constants';
+import { getPageSize } from 'app/shared/pagination.util';
 import { TagListComponent } from '../list/list.component';
 import { TagService } from 'app/core/tag-setting/tag-setting.service';
 
 @Component({
+    standalone: false,
     selector: 'marketplace-details',
     templateUrl: './details.component.html',
     styleUrls: ['./details.component.scss'],
@@ -127,7 +129,7 @@ export class TagDetailsComponent implements OnInit, OnDestroy {
 
     getTag(): void {
         this._tagService
-            .getAllTagList(1, this.pageLimit, 'createdAt', 'desc', '', {})
+            .getAllTagList(1, getPageSize(), 'createdAt', 'desc', '', {})
             .subscribe((data: any) => {
                 this._changeDetectorRef.markForCheck();
             });

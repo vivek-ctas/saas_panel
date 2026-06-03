@@ -1,242 +1,234 @@
 <div
-	class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden bg-white dark:bg-gray-800 shadow-sm">
-	<!-- Header -->
-	<div class="flex flex-col flex-auto overflow-hidden">
-                <!-- Header -->
-                <div
-                    class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-1 sm:px-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
-                    <div class="flex items-center gap-3">
-                        <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
-                        <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
-                            <mat-icon class="icon-size-7 mb-0 mr-1 text-black"
-                                [svgIcon]="'heroicons_solid:credit-card'"></mat-icon>
-                        </a>
-                        </div>
-			<div>
-				<h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Plan List</h1>
-				<!-- <p class="text-sm text-gray-500 dark:text-gray-400">{{pagination?.length | i18nPlural: {'=0' : 'No plans', '=1' : '1 plan', 'other': pagination?.length + ' plans'} }}</p>
-			 -->
-			</div>
-		</div>
+  class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden bg-white dark:bg-gray-800 shadow-sm">
+  <!-- Header -->
+  <div class="flex flex-col flex-auto overflow-hidden">
+    <!-- Header -->
+    <div
+      class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-1 sm:px-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
+          <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
+            <mat-icon class="icon-size-7 mb-0 mr-1 text-black" [svgIcon]="'heroicons_solid:credit-card'"></mat-icon>
+          </a>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Plan List</h1>
+          <!-- <p class="text-sm text-gray-500 dark:text-gray-400">{{pagination?.length | i18nPlural: {'=0' : 'No plans', '=1' : '1 plan', 'other': pagination?.length + ' plans'} }}</p>
+          -->
+        </div>
+      </div>
 
-		<!-- Actions -->
-		<div class="flex flex-wrap items-center gap-2 mt-3 sm:mt-0">
-			<!-- Search -->
-			<mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-56 -mb-5">
-				<mat-icon class="icon-size-5 text-gray-400" matPrefix [svgIcon]="'heroicons_solid:search'"></mat-icon>
-				<input matInput [formControl]="searchInputControl" maxlength="50" [autocomplete]="'off'"
-					[placeholder]="'Search plans...'" />
-			</mat-form-field>
-			<!-- Status filter -->
-			<form [formGroup]="planSearchFromGroup" class="flex-shrink-0">
-				<mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36 -mb-5">
-					<mat-icon svgIcon="mat_outline:filter_alt" class="icon-size-5 text-gray-400" matPrefix></mat-icon>
-					<mat-select formControlName="status" placeholder="Status">
-						<mat-option [value]="3">All</mat-option>
-						<mat-option [value]="1">Active</mat-option>
-						<mat-option [value]="0">Inactive</mat-option>
-					</mat-select>
-				</mat-form-field>
-			</form>
-			<!-- Shop filter toggle -->
-			<button type="button" mat-stroked-button class="px-4 py-2 text-sm" (click)="toggleShopFilter()">
-				<mat-icon class="icon-size-4 mr-2" [svgIcon]="'heroicons_outline:store'"></mat-icon>
-				{{ showShopFilter ? 'Hide' : 'Show' }} Shop Filter
-			</button>
-			<!-- Shop filter (conditional) -->
-			<form [formGroup]="planSearchFromGroup" class="flex-shrink-0" *ngIf="showShopFilter">
-				<mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-48 -mb-5">
-					<mat-icon svgIcon="heroicons_outline:building-storefront" class="icon-size-5 text-gray-400" matPrefix></mat-icon>
-					<mat-select formControlName="shop" placeholder="Select Shop" (selectionChange)="onShopChange()">
-						<mat-option [value]="">All Shops</mat-option>
-						<mat-option *ngFor="let shop of shopList" [value]="shop._id">
-							{{ shop.portal_name }}
-						</mat-option>
-					</mat-select>
-				</mat-form-field>
-			</form>
-			<!-- Refresh Button -->
-			<button type="button" mat-mini-fab (click)="refresh()"
-				class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn"
-				matTooltip="Refresh">
-				<mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
-			</button>
-			<!-- Add Plan Button -->
-			<button type="button"
-				class="flex items-center gap-2 px-4 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
-				mat-flat-button (click)="addPlan()" *ngIf="isSuperAdmin || canAdd">
-				<mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
-				<span>Add Plan</span>
-			</button>
-		</div>
-	</div>
+      <!-- Actions -->
+      <div class="flex flex-wrap items-center gap-1 mt-3 sm:mt-0">
+        <!-- Search -->
+        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-56 -mb-5">
+          <mat-icon class="icon-size-5 text-gray-400" matPrefix [svgIcon]="'heroicons_solid:search'"></mat-icon>
+          <input matInput [formControl]="searchInputControl" maxlength="50" [autocomplete]="'off'"
+            [placeholder]="'Search plans...'" />
+        </mat-form-field>
+        <!-- Status filter -->
+        <form [formGroup]="planSearchFromGroup" class="flex-shrink-0">
+          <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36 -mb-5">
+            <mat-icon svgIcon="mat_outline:filter_alt" class="icon-size-5 text-gray-400" matPrefix></mat-icon>
+            <mat-select formControlName="status" placeholder="Status">
+              <mat-option [value]="3">All</mat-option>
+              <mat-option [value]="1">Active</mat-option>
+              <mat-option [value]="0">Inactive</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </form>
 
-	<!-- Main -->
-	<div class="flex flex-auto overflow-auto mb-4">
-		<!-- Role list -->
-		<div class="
+        <!-- Refresh Button -->
+        <button type="button" mat-mini-fab (click)="refresh()"
+          class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn bg-primary text-white"
+          matTooltip="Refresh">
+          <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
+        </button>
+        <!-- Add Plan Button -->
+        @if (isSuperAdmin || canAdd) {
+        <button type="button"
+          class="flex items-center gap-2 px-4 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
+          mat-flat-button (click)="addPlan()">
+          <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
+          <span>Add Plan</span>
+        </button>
+        }
+      </div>
+    </div>
+
+    <!-- Main -->
+    <div class="flex flex-auto overflow-auto mb-4">
+      <!-- Role list -->
+      <div class="
                 flex flex-col flex-auto
                 every-list-mb
                 overflow-auto
                 sm:overflow-y-auto
             ">
-			<ng-container *ngIf="planFormInput | async as plans">
-				<ng-container *ngIf="plans.length > 0; else noRecord">
-					<div class="grid overflow-auto">
-						<!-- Header -->
-						<div class="z-10 sticky top-0 grid gap-2 py-2 px-3 md:px-3 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
-							[ngClass]="{'role-grid' : isSuperAdmin || canUpdate,
+        @if (planFormInput | async; as plans) {
+        @if (plans.length > 0) {
+        <div class="grid overflow-auto-y">
+          <!-- Header -->
+          <div
+            class="z-10 sticky top-0 grid gap-2 py-2 px-3 md:px-3 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
+            [ngClass]="{'role-grid' : isSuperAdmin || canUpdate,
 							'role-restricted' :!isSuperAdmin &&  !canUpdate &&canDelete,
 							'role-no-control' :!isSuperAdmin && !canUpdate&& !canDelete
 						}" matSort matSortDisableClear>
-							<div class="flex items-center" [mat-sort-header]="'createdAt'">Creation Date</div>
-							<div class="flex items-center" [mat-sort-header]="'role_name'">Plan Name</div>
-							<div class="flex items-center">Section List</div>
-							<div class="flex items-center">Features</div>
-							<div class="flex items-center" [mat-sort-header]="'updatedAt'">Updated Date</div>
-							<div class="flex items-center" [mat-sort-header]="'status'"
-								*ngIf="isSuperAdmin ||canUpdate">Status</div>
-							<div class="flex items-center" *ngIf="isSuperAdmin || canUpdate||canDelete">Action</div>
-						</div>
-						<!-- Rows -->
-						<ng-container *ngIf="planFormInput | async as plans">
-							<ng-container *ngFor="let type of plans; trackBy: trackByFn">
-								<div class="  grid items-center gap-2 py-1 px-3 md:px-3 border-b
+            <div class="flex items-center" [mat-sort-header]="'createdAt'">Creation Date</div>
+            <div class="flex items-center" [mat-sort-header]="'role_name'">Plan Name</div>
+            <div class="flex items-center">Section List</div>
+            <div class="flex items-center">Features</div>
+            <div class="flex items-center" [mat-sort-header]="'updatedAt'">Updated Date</div>
+            @if (isSuperAdmin ||canUpdate) {
+            <div class="flex items-center" [mat-sort-header]="'status'">Status</div>
+            }
+            @if (isSuperAdmin || canUpdate||canDelete) {
+            <div class="flex items-center">Action</div>
+            }
+          </div>
+          <!-- Rows -->
+          @if (planFormInput | async; as plans) {
+          @for (type of plans; track $index) {
+          <div class="  grid items-center gap-2 py-1 px-3 md:px-3 border-b
                                     " [ngClass]="{'role-grid' : isSuperAdmin || (canUpdate ),
 									'role-restricted' :!isSuperAdmin && !canUpdate && canDelete,
 									'role-no-control' :!isSuperAdmin && !canUpdate && !canDelete
 								}">
-									<!-- plan -->
-									<div class="font-semibold text-sm">{{type.createdAt| date:'dd-MM-yyyy
-										HH:mm'||'-'}}
-									</div>
-									<div class="truncate font-semibold" [matTooltip]="type.name">
-										{{ type.name | titlecase }}
-									</div>
-									<div class="truncate flex flex-row flex-wrap gap-2 py-0.5">
-										<ng-container *ngIf="shopList && shopList.length > 0">
-											<ng-container *ngFor="let shop of shopList; let i = index">
-												<div class="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
-													<input type="checkbox" 
-														   class="w-3 h-3 text-blue-600 rounded border-blue-300 focus:ring-blue-500" 
-														   [id]="'shop-' + type._id + '-' + shop._id"
-														   [checked]="isShopAssignedToPlan(type._id, shop._id)"
-														   (change)="toggleShopAssignment(type._id, shop._id, $event)">
-													<label [for]="'shop-' + type._id + '-' + shop._id" class="cursor-pointer select-none">
-														{{ shop.portal_name | titlecase }}
-													</label>
-												</div>
-											</ng-container>
-										</ng-container>
-										<ng-container *ngIf="!shopList || shopList.length === 0">
-											<span class="text-xs text-gray-500">No shops available</span>
-										</ng-container>
-									</div>
-									<button mat-icon-button
-										class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
-										(click)="CategoryDialogOpen(type?.permissions||[])" matTooltip="View features">
-										<mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:eye'"></mat-icon>
-									</button>
-									<div class="font-semibold text-sm">{{type.updatedAt| date:'dd-MM-yyyy
-										HH:mm'||'-'}}
-									</div>
-									<div *ngIf="isSuperAdmin || canUpdate">
-										<span class="inline-flex items-center">
-											<mat-slide-toggle [checked]="type.status === 1 ?true :false"
-												*ngIf="isSuperAdmin || (canUpdate)"
-												(change)=" toggleRoleStatus(type._id, $event)" [color]="'primary'">
-											</mat-slide-toggle>
-										</span>
-									</div>
-
-									<!-- Action button -->
-									<div class="flex" *ngIf="isSuperAdmin || canUpdate||canDelete">
-										<button type="button" mat-icon-button
-											class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
-											[routerLink]="['./edit',type._id]" *ngIf="isSuperAdmin || (canUpdate)"
-											matTooltip="Edit plan">
-											<mat-icon class="icon-size-5"
-												[svgIcon]="'heroicons_outline:pencil'"></mat-icon>
-										</button>
-										<button type="button" mat-icon-button
-											class="hover:text-red-500 hover:bg-red-50 transition-all"
-											(click)="deleteSelectedPlan(type._id)" *ngIf="isSuperAdmin || (canDelete)"
-											matTooltip="Delete plan">
-											<mat-icon class="icon-size-5 text-red-700 hover:text-red-800"
-												[svgIcon]="'heroicons_outline:trash'"></mat-icon>
-										</button>
-									</div>
-								</div>
-							</ng-container>
-						</ng-container>
-					</div>
-				</ng-container>
-			</ng-container>
-			<ng-container *ngIf="planFormInput | async as plans">
-				<ng-container *ngIf="plans.length">
-			  <div class="overflow-auto">
-                        <div
-                            class="sm:absolute absolute inset-x-0 bottom-0 sm:inset-x-0 sm:bottom-0 flex flex-col sm:flex-row justify-between border-b sm:border-t sm:border-b-0 z-10 bg-white dark:bg-gray-800">
-                            <div class="flex flex-wrap sm:pr-3 sm:pl-2 items-center font-semibold text-secondary">
-                                <mat-paginator [ngClass]="{
+            <!-- plan -->
+            <div class="font-semibold text-sm">{{type.createdAt| date:'dd-MM-yyyy
+              HH:mm'||'-'}}
+            </div>
+            <div class="truncate font-semibold" [matTooltip]="type.name">
+              {{ type.name | titlecase }}
+            </div>
+            <div class="truncate flex flex-row flex-wrap gap-2 py-0.5">
+              @if (shopList && shopList.length > 0) {
+              @for (shop of shopList; track shop; let i = $index) {
+              <div
+                class="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                <input type="checkbox" class="w-3 h-3 text-blue-600 rounded border-blue-300 focus:ring-blue-500"
+                  [id]="'shop-' + type._id + '-' + shop._id" [checked]="isShopAssignedToPlan(type._id, shop._id)"
+                  (change)="toggleShopAssignment(type._id, shop._id, $event)">
+                <label [for]="'shop-' + type._id + '-' + shop._id" class="cursor-pointer select-none">
+                  {{ shop.portal_name | titlecase }}
+                </label>
+              </div>
+              }
+              } @else {
+              <span class="text-xs text-gray-500">No shops available</span>
+              }
+            </div>
+            <button mat-icon-button class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
+              (click)="CategoryDialogOpen(type?.permissions||[])" matTooltip="View features">
+              <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:eye'"></mat-icon>
+            </button>
+            <div class="font-semibold text-sm">{{type.updatedAt| date:'dd-MM-yyyy
+              HH:mm'||'-'}}
+            </div>
+            @if (isSuperAdmin || canUpdate) {
+            <div>
+              <span class="inline-flex items-center">
+                @if (isSuperAdmin || (canUpdate)) {
+                <mat-slide-toggle [checked]="type.status === 1 ?true :false"
+                  (change)=" toggleRoleStatus(type._id, $event)" [color]="'primary'">
+                </mat-slide-toggle>
+                }
+              </span>
+            </div>
+            }
+            <!-- Action button -->
+            @if (isSuperAdmin || canUpdate||canDelete) {
+            <div class="flex">
+              @if (isSuperAdmin || (canUpdate)) {
+              <button type="button" mat-icon-button
+                class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
+                [routerLink]="['./edit',type._id]" matTooltip="Edit plan">
+                <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:pencil'"></mat-icon>
+              </button>
+              }
+              @if (isSuperAdmin || (canDelete)) {
+              <button type="button" mat-icon-button class="hover:text-red-500 hover:bg-red-50 transition-all"
+                (click)="deleteSelectedPlan(type._id)" matTooltip="Delete plan">
+                <mat-icon class="icon-size-5 text-red-700 hover:text-red-800"
+                  [svgIcon]="'heroicons_outline:trash'"></mat-icon>
+              </button>
+              }
+            </div>
+            }
+          </div>
+          }
+          }
+        </div>
+        } @else {
+        <ng-container [ngTemplateOutlet]="noRecord"></ng-container>
+        }
+        }
+        @if (planFormInput | async; as plans) {
+        @if (plans.length) {
+        <div class="overflow-auto">
+          <div
+            class="sm:absolute absolute inset-x-0 bottom-0 sm:inset-x-0 sm:bottom-0 flex flex-col sm:flex-row justify-between border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent">
+            <div class="flex flex-wrap sm:pr-3 sm:pl-2 items-center font-semibold text-secondary">
+              <mat-paginator [ngClass]="{
                                     'pointer-events-none': isLoading
                                 }" [length]="pagination?.length" [pageSize]="pagination?.size"
-                                    [pageSizeOptions]="[5, 10, 25, 100]" [pageIndex]="pagination?.page - 1"
-                                    [showFirstLastButtons]="true"></mat-paginator>
-                            </div>
-                        </div>
-                    </div>
-                </ng-container>
-            </ng-container>
-			<ng-template #noRecord>
-				<div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
-					<div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-						<mat-icon class="icon-size-12 text-primary"
-							[svgIcon]="'heroicons_outline:credit-card'"></mat-icon>
-					</div>
-					<h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No plans found</h3>
-					<p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by adding your first plan to
-						the system.</p>
-				</div>
-			</ng-template>
-		</div>
-	</div>
-</div>
+                [pageSizeOptions]="[5, 10, 25, 100]" [pageIndex]="pagination?.page - 1"
+                [showFirstLastButtons]="true"></mat-paginator>
+            </div>
+          </div>
+        </div>
+        }
+        }
+        <ng-template #noRecord>
+          <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
+            <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+              <mat-icon class="icon-size-12 text-primary" [svgIcon]="'heroicons_outline:credit-card'"></mat-icon>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No plans found</h3>
+            <p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by adding your first plan to
+              the system.</p>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
 
-<ng-template #featurePopup>
-	<div class="flex flex-col max-w-240 md:min-w-160 -m-6">
-		<!-- Header -->
-		<div
-			class="flex flex-0 items-center justify-between h-14 pr-4 sm:pr-6 pl-6 sm:pl-8 bg-primary text-white border-b border-gray-200 dark:border-gray-700">
-			<div class="text-lg font-semibold flex items-center gap-2">
-				<mat-icon class="icon-size-5">store</mat-icon>
-				<span>Shop Custom Fields</span>
-			</div>
-			<button type="button" mat-icon-button (click)="closeDialog()"
-				class="text-white hover:bg-white/10 transition-colors">
-				<mat-icon [svgIcon]="'heroicons_outline:x'"></mat-icon>
-			</button>
-		</div>
+  <ng-template #featurePopup>
+    <div class="flex flex-col max-w-240 md:min-w-160 -m-6">
+      <!-- Header -->
+      <div
+        class="flex flex-0 items-center justify-between h-14 pr-4 sm:pr-6 pl-6 sm:pl-8 bg-primary text-white border-b border-gray-200 dark:border-gray-700">
+        <div class="text-lg font-semibold flex items-center gap-2">
 
-		<!-- Shop-wise Custom Fields -->
-		<div class="flex flex-col flex-auto p-6 sm:p-8 overflow-y-auto max-h-[60vh] bg-white dark:bg-gray-800">
-			<div class="space-y-4">
-				<ng-container *ngIf="shopList && shopList.length > 0">
-					<ng-container *ngFor="let shop of shopList; let shopIndex = index">
-						<div class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-gray-50 dark:bg-gray-900">
-							<div class="flex items-center justify-between mb-3">
-								<h4 class="font-semibold text-gray-900 dark:text-white">{{ shop.portal_name | titlecase }}</h4>
-								<span class="text-xs text-gray-500 dark:text-gray-400">Shop ID: {{ shop.portal_number }}</span>
-							</div>
-							
-							<!-- Custom Fields for this Shop -->
-							<div class="space-y-2">
-								<ng-container *ngIf="shop.dynamic_fields && shop.dynamic_fields.length > 0">
-									<ng-container *ngFor="let field of shop.dynamic_fields; let fieldIndex = index">
-										<div class="flex items-center justify-between py-2 px-3 bg-white dark:bg-gray-800 rounded border border-gray-100 dark:border-gray-700">
-											<div class="flex items-center gap-2">
-												<span class="w-2 h-2 rounded-full" 
-													  [ngClass]="{
+          <span>Shop Custom Fields</span>
+        </div>
+        <button type="button" mat-icon-button (click)="closeDialog()"
+          class="text-white hover:bg-white/10 transition-colors">
+          <mat-icon [svgIcon]="'heroicons_outline:x'"></mat-icon>
+        </button>
+      </div>
+
+      <!-- Shop-wise Custom Fields -->
+      <div class="flex flex-col flex-auto p-6 sm:p-8 overflow-y-auto max-h-[60vh] bg-white dark:bg-gray-800">
+        <div class="space-y-4">
+          @if (shopList && shopList.length > 0) {
+          @for (shop of shopList; track shop; let shopIndex = $index) {
+          <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-gray-50 dark:bg-gray-900">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-semibold text-gray-900 dark:text-white">{{ shop.portal_name | titlecase
+                }}</h4>
+              <span class="text-xs text-gray-500 dark:text-gray-400">Shop ID: {{ shop.portal_number
+                }}</span>
+            </div>
+            <!-- Custom Fields for this Shop -->
+            <div class="space-y-2">
+              @if (shop.dynamic_fields && shop.dynamic_fields.length > 0) {
+              @for (field of shop.dynamic_fields; track field; let fieldIndex = $index) {
+              <div
+                class="flex items-center justify-between py-2 px-3 bg-white dark:bg-gray-800 rounded border border-gray-100 dark:border-gray-700">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full" [ngClass]="{
 														'bg-blue-500': field.type === 'text',
 														'bg-green-500': field.type === 'number',
 														'bg-purple-500': field.type === 'email',
@@ -244,28 +236,29 @@
 														'bg-pink-500': field.type === 'date',
 														'bg-gray-500': field.type === 'textarea'
 													}"></span>
-												<span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-													{{ field.name | titlecase }}
-												</span>
-											</div>
-											<div class="flex items-center gap-2">
-												<span class="text-xs text-gray-500 dark:text-gray-400">({{ field.type }})</span>
-												<span class="text-xs text-gray-400 dark:text-gray-500">{{ field.value || 'No value' }}</span>
-											</div>
-										</div>
-									</ng-container>
-								</ng-container>
-								<ng-container *ngIf="!shop.dynamic_fields || shop.dynamic_fields.length === 0">
-									<p class="text-sm text-gray-500 dark:text-gray-400 italic">No custom fields defined for this shop</p>
-								</ng-container>
-							</div>
-						</div>
-					</ng-container>
-				</ng-container>
-				<ng-container *ngIf="!shopList || shopList.length === 0">
-					<p class="text-center text-gray-500 dark:text-gray-400">No shops available</p>
-				</ng-container>
-			</div>
-		</div>
-	</div>
-</ng-template>
+                  <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    {{ field.name | titlecase }}
+                  </span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-gray-500 dark:text-gray-400">({{ field.type
+                    }})</span>
+                  <span class="text-xs text-gray-400 dark:text-gray-500">{{ field.value || 'No
+                    value' }}</span>
+                </div>
+              </div>
+              }
+              } @else {
+              <p class="text-sm text-gray-500 dark:text-gray-400 italic">No custom fields defined for
+                this shop</p>
+              }
+            </div>
+          </div>
+          }
+          } @else {
+          <p class="text-center text-gray-500 dark:text-gray-400">No shops available</p>
+          }
+        </div>
+      </div>
+    </div>
+  </ng-template>

@@ -11,6 +11,7 @@ import { NavigationService } from 'app/core/navigation/navigation.service';
 import { AlertService } from 'app/core/alert/alert.service';
 
 @Component({
+    standalone: false,
     selector: 'material-layout',
     templateUrl: './material.component.html',
     encapsulation: ViewEncapsulation.None,

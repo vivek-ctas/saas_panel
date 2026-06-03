@@ -21,22 +21,28 @@
                     </div>
                 </div>
 
-                <fuse-alert class="auth-ref-alert block" *ngIf="showAlert" [appearance]="'outline'" [showIcon]="false"
-                    [type]="alert.type" [@shake]="alert.type === 'error'">
+                @if (showAlert) {
+                <fuse-alert class="auth-ref-alert block" [appearance]="'outline'" [showIcon]="false" [type]="alert.type"
+                    [@shake]="alert.type === 'error'">
                     {{ alert.message }}
                 </fuse-alert>
+                }
 
                 <form class="auth-ref-form" [formGroup]="signInForm" #signInNgForm="ngForm">
                     <mat-form-field class="auth-ref-field w-full" [appearance]="'outline'"
                         [subscriptSizing]="'dynamic'">
                         <mat-label>Email address</mat-label>
                         <input id="email" matInput [formControlName]="'email'">
-                        <mat-error *ngIf="signInForm.get('email').hasError('required')">
+                        @if (signInForm.get('email').hasError('required')) {
+                        <mat-error>
                             Email address is required
                         </mat-error>
-                        <mat-error *ngIf="signInForm.get('email').hasError('email')">
+                        }
+                        @if (signInForm.get('email').hasError('email')) {
+                        <mat-error>
                             Please enter a valid email address
                         </mat-error>
+                        }
                     </mat-form-field>
 
                     <mat-form-field class="auth-ref-field w-full" [appearance]="'outline'"
@@ -46,10 +52,11 @@
                         <button mat-icon-button type="button"
                             (click)="passwordField.type === 'password' ? passwordField.type = 'text' : passwordField.type = 'password'"
                             matSuffix>
-                            <mat-icon class="icon-size-5" *ngIf="passwordField.type === 'password'"
-                                [svgIcon]="'heroicons_solid:eye'"></mat-icon>
-                            <mat-icon class="icon-size-5" *ngIf="passwordField.type === 'text'"
-                                [svgIcon]="'heroicons_solid:eye-off'"></mat-icon>
+                            @if (passwordField.type === 'password') {
+                            <mat-icon class="icon-size-5" [svgIcon]="'heroicons_solid:eye'"></mat-icon>
+                            } @else {
+                            <mat-icon class="icon-size-5" [svgIcon]="'heroicons_solid:eye-off'"></mat-icon>
+                            }
                         </button>
                         <mat-error>
                             Password is required
@@ -64,9 +71,11 @@
 
                     <button class="auth-ref-submit fuse-mat-button-large w-full !text-white" mat-flat-button
                         [disabled]="signInForm.disabled" (click)="signInSeller()">
-                        <span *ngIf="!signInForm.disabled">Sign in</span>
-                        <mat-progress-spinner *ngIf="signInForm.disabled" [diameter]="24"
-                            [mode]="'indeterminate'"></mat-progress-spinner>
+                        @if (!signInForm.disabled) {
+                        <span>Sign in</span>
+                        } @else {
+                        <mat-progress-spinner [diameter]="24" [mode]="'indeterminate'"></mat-progress-spinner>
+                        }
                     </button>
                 </form>
             </div>

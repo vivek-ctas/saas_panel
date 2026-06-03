@@ -46,13 +46,3 @@
     }
 }
 
-::ng-deep .custom-field .mat-mdc-form-field-subscript-wrapper {
-    height: 0;
-}
-
-.permission-feature {
-    ::ng-deep .mat-checkbox-label {
-        display: flex;
-        align-items: center;
-    }
-}

@@ -3,6 +3,7 @@ import { UserSessionsService } from './core/session/user-sessions.service';
 // import { AuthService } from './core/auth/auth.service';
 
 @Component({
+    standalone: false,
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss']

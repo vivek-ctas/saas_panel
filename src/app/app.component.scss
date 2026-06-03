@@ -17,25 +17,102 @@
     background-color: #ef4444 !important;
     border-radius: 50%;
 }
+
 // on switch thumb css
 ::ng-deep [aria-checked="true"] .mdc-switch__icons {
     background-color: var(--fuse-primary) !important;
     border-radius: 50%;
 }
+
+// on switch check icon color
+::ng-deep [aria-checked="true"] .mdc-switch__icon {
+    fill: #ffffff !important;
+    color: #ffffff !important;
+}
+
+::ng-deep [aria-checked="true"] .mdc-switch__icon path {
+    fill: #ffffff !important;
+}
+
 // off switch track css
 ::ng-deep .mdc-switch:enabled .mdc-switch__track::before {
     background-color: #fabdbd !important;
 }
+
 // on switch track css
 ::ng-deep .mdc-switch:enabled .mdc-switch__track::after {
     background-color: var(--fuse-primary-100) !important;
 }
 
 ::ng-deep .mat-mdc-select-panel {
-    border: 1px solid #ccc; /* Add a border */
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Add a box-shadow */
+    background-color: #ffffff !important;
+    border: 1px solid #ccc;
+    /* Add a border */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    /* Add a box-shadow */
 }
+
+::ng-deep .mat-mdc-option {
+    background-color: #ffffff !important;
+}
+
+::ng-deep .mat-mdc-option:hover,
+::ng-deep .mat-mdc-option.mdc-list-item--selected,
+::ng-deep .mat-mdc-option.mdc-list-item--activated,
+::ng-deep .mat-mdc-option.mat-mdc-option-active {
+    background-color: #f8fafc !important;
+}
+
 ::ng-deep .mat-mdc-menu-panel {
-    border: 1px solid #ccc; /* Add a border */
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Add a box-shadow */
+    border: 1px solid #ccc;
+    /* Add a border */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    /* Add a box-shadow */
+}
+
+::ng-deep .mat-mdc-paginator {
+    background-color: #f9fafb !important; // gray-50
+    color: #000000 !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    width: 100%;
+
+    .mat-mdc-paginator-container {
+        background-color: transparent !important;
+        min-height: 56px;
+        padding: 0 8px;
+    }
+
+    .mat-mdc-paginator-page-size-select {
+        .mat-mdc-text-field-wrapper {
+            background-color: #f9fafb !important;
+        }
+
+        .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+            background-color: #f9fafb !important;
+        }
+    }
+}
+
+.dark ::ng-deep .mat-mdc-paginator {
+    background-color: transparent !important;
+}
+
+::ng-deep .mat-mdc-paginator .mat-mdc-paginator-page-size-label,
+::ng-deep .mat-mdc-paginator .mat-mdc-paginator-range-label,
+::ng-deep .mat-mdc-paginator .mat-mdc-select-value,
+::ng-deep .mat-mdc-paginator .mat-mdc-select-min-line {
+    color: #000000 !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+}
+
+::ng-deep .mat-mdc-paginator .mat-mdc-icon-button {
+    color: #000000 !important;
+}
+
+::ng-deep .mat-mdc-paginator .mat-mdc-icon-button svg,
+::ng-deep .mat-mdc-paginator .mat-mdc-icon-button mat-icon {
+    color: #000000 !important;
+    fill: #000000 !important;
 }

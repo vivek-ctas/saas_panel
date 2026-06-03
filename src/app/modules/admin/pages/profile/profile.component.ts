@@ -15,6 +15,7 @@ import { environment } from 'environments/environment';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
+    standalone: false,
     selector: 'profile',
     templateUrl: './profile.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,

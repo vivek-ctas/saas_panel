@@ -402,4 +402,16 @@ export class UserService {
             environment.apiBaseUrl + '/users/seller-details/' + sellerId
         );
     }
+
+    /**
+     * Transform avatar URL to use primary color instead of green
+     * Converts background color from 084f08 (green) to 1e3a8a (primary blue)
+     */
+    transformAvatarUrl(profileImgUrl: string): string {
+        if (!profileImgUrl) {
+            return profileImgUrl;
+        }
+        // Replace green background color with primary color
+        return profileImgUrl.replace(/background=084f08/gi, 'background=1e3a8a');
+    }
 }

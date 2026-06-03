@@ -9,6 +9,7 @@ import { NotificationService } from 'app/core/notification/notification.service'
 import { MatDialog } from '@angular/material/dialog';
 
 @Component({
+    standalone: false,
     selector: 'messages',
     templateUrl: './messages.component.html',
     encapsulation: ViewEncapsulation.None,

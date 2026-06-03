@@ -47,11 +47,14 @@
                             <div class="relative">
                                 <div
                                     class="flex h-36 w-36 items-center justify-center overflow-hidden rounded-full border-4 border-card bg-primary-50 shadow-lg shadow-primary-100/60 ring-8 ring-primary-50">
-                                    <img class="h-full w-full rounded-full object-cover" *ngIf="selectedImage && selectedImage.length > 0"
+                                    @if (selectedImage && selectedImage.length > 0) {
+                                    <img class="h-full w-full rounded-full object-cover"
                                         [src]="selectedImage.startsWith('http') ? selectedImage : imgPath + selectedImage" alt="User profile photo" />
-                                    <mat-icon class="icon-size-24 text-primary-500" *ngIf="!selectedImage || selectedImage.length === 0"
+                                    } @else {
+                                    <mat-icon class="icon-size-24 text-primary-500"
                                         [svgIcon]="'heroicons_solid:user-circle'">
                                     </mat-icon>
+                                    }
                                 </div>
                                 <div
                                     class="absolute -right-1 bottom-3 flex h-10 w-10 items-center justify-center rounded-full border-4 border-card bg-primary-500 text-white shadow-lg shadow-primary-200">
@@ -82,7 +85,8 @@
                                 </button>
 
                                 <!-- Delete Button -->
-                                <button type="button" mat-flat-button *ngIf="selectedImage" class="!m-0 flex-1 inline-flex items-center justify-center gap-2
+                                @if (selectedImage) {
+                                <button type="button" mat-flat-button class="!m-0 flex-1 inline-flex items-center justify-center gap-2
                                    rounded-lg bg-red-700 px-4 py-3 font-semibold text-white
                                    shadow-lg shadow-primary-200 transition hover:brightness-110"
                                     (click)="deleteImage()">
@@ -90,6 +94,7 @@
                                     <mat-icon class="icon-size-5" svgIcon="heroicons_solid:trash"></mat-icon>
                                     Delete
                                 </button>
+                                }
 
                                 <!-- Hidden Input -->
                                 <input class="upload" name="image" type="file" hidden #selectFile accept="image/*"
@@ -120,12 +125,16 @@
                             <mat-label>Email</mat-label>
                             <input matInput [formControlName]="'email'" maxlength="100" />
                             <mat-icon matSuffix>email</mat-icon>
-                            <mat-error *ngIf="userProfileFormGroup.get('email').hasError('required')">
+                            @if (userProfileFormGroup.get('email').hasError('required')) {
+                            <mat-error>
                                 Email is Required!
                             </mat-error>
-                            <mat-error *ngIf="userProfileFormGroup.get('email').hasError('email')">
+                            }
+                            @if (userProfileFormGroup.get('email').hasError('email')) {
+                            <mat-error>
                                 Invalid Email Format!
                             </mat-error>
+                            }
                         </mat-form-field>
 
                         <mat-form-field class="w-full" [floatLabel]="'always'">
@@ -134,27 +143,33 @@
                                 placeholder="Contact Number" (wheel)="stopScrollingWheel($event)"
                                 (input)="onPhoneNumberInput($event)" />
                             <mat-icon matSuffix>phone</mat-icon>
-                            <mat-error *ngIf="userProfileFormGroup.get('contact_no').hasError('required')">
+                            @if (userProfileFormGroup.get('contact_no').hasError('required')) {
+                            <mat-error>
                                 Contact Number is Required!
                             </mat-error>
+                            }
                         </mat-form-field>
 
                         <mat-form-field class="w-full" [floatLabel]="'always'">
                             <mat-label>First Name</mat-label>
                             <input matInput [formControlName]="'first_name'" placeholder="First name" maxlength="50" />
                             <mat-icon matSuffix>person</mat-icon>
-                            <mat-error *ngIf="userProfileFormGroup.get('first_name').hasError('required')">
+                            @if (userProfileFormGroup.get('first_name').hasError('required')) {
+                            <mat-error>
                                 First Name is Required!
                             </mat-error>
+                            }
                         </mat-form-field>
 
                         <mat-form-field class="w-full" [floatLabel]="'always'">
                             <mat-label>Last Name</mat-label>
                             <input matInput [formControlName]="'last_name'" placeholder="Last name" maxlength="50" />
                             <mat-icon matSuffix>person</mat-icon>
-                            <mat-error *ngIf="userProfileFormGroup.get('last_name').hasError('required')">
+                            @if (userProfileFormGroup.get('last_name').hasError('required')) {
+                            <mat-error>
                                 Last Name is Required!
                             </mat-error>
+                            }
                         </mat-form-field>
 
                         <div class="rounded-[24px] border border-primary-100 bg-primary-50/60 p-5 lg:col-span-2">
@@ -197,7 +212,8 @@
                     </div>
                 </div>
 
-                <div *ngIf="isChangePassword" class="px-5 py-6 sm:px-8">
+                @if (isChangePassword) {
+                <div class="px-5 py-6 sm:px-8">
                     <form [formGroup]="changePasswordFormGroup" class="grid gap-5 lg:grid-cols-3">
                         <div class="rounded-[24px] border border-gray-200 bg-default p-5 shadow-sm lg:col-span-3">
                             <div class="flex items-center gap-3">
@@ -220,17 +236,24 @@
                             <button mat-icon-button type="button"
                                 (click)="passwordField1.type === 'password' ? (passwordField1.type = 'text') : (passwordField1.type = 'password')"
                                 matSuffix>
-                                <mat-icon class="icon-size-5" *ngIf="passwordField1.type === 'password'"
+                                @if (passwordField1.type === 'password') {
+                                <mat-icon class="icon-size-5"
                                     [svgIcon]="'heroicons_solid:eye'"></mat-icon>
-                                <mat-icon class="icon-size-5" *ngIf="passwordField1.type === 'text'"
+                                } @else {
+                                <mat-icon class="icon-size-5"
                                     [svgIcon]="'heroicons_solid:eye-off'"></mat-icon>
+                                }
                             </button>
-                            <mat-error *ngIf="changePasswordFormGroup.get('currentPassword').hasError('required')">
+                            @if (changePasswordFormGroup.get('currentPassword').hasError('required')) {
+                            <mat-error>
                                 Current Pasword is required 8 character!
                             </mat-error>
-                            <mat-error *ngIf="changePasswordFormGroup.get('currentPassword').hasError('minlength')">
+                            }
+                            @if (changePasswordFormGroup.get('currentPassword').hasError('minlength')) {
+                            <mat-error>
                                 Current Password must be at least 8 characters long.
                             </mat-error>
+                            }
                         </mat-form-field>
 
                         <mat-form-field class="w-full">
@@ -240,17 +263,24 @@
                             <button mat-icon-button type="button"
                                 (click)="passwordField2.type === 'password' ? (passwordField2.type = 'text') : (passwordField2.type = 'password')"
                                 matSuffix>
-                                <mat-icon class="icon-size-5" *ngIf="passwordField2.type === 'password'"
+                                @if (passwordField2.type === 'password') {
+                                <mat-icon class="icon-size-5"
                                     [svgIcon]="'heroicons_solid:eye'"></mat-icon>
-                                <mat-icon class="icon-size-5" *ngIf="passwordField2.type === 'text'"
+                                } @else {
+                                <mat-icon class="icon-size-5"
                                     [svgIcon]="'heroicons_solid:eye-off'"></mat-icon>
+                                }
                             </button>
-                            <mat-error *ngIf="changePasswordFormGroup.get('newPassword').hasError('required')">
+                            @if (changePasswordFormGroup.get('newPassword').hasError('required')) {
+                            <mat-error>
                                 New Pasword is required 8 character!
                             </mat-error>
-                            <mat-error *ngIf="changePasswordFormGroup.get('newPassword').hasError('minlength')">
+                            }
+                            @if (changePasswordFormGroup.get('newPassword').hasError('minlength')) {
+                            <mat-error>
                                 New Password must be at least 8 characters long.
                             </mat-error>
+                            }
                         </mat-form-field>
 
                         <mat-form-field class="w-full">
@@ -260,21 +290,29 @@
                             <button mat-icon-button type="button"
                                 (click)="passwordField3.type === 'password' ? (passwordField3.type = 'text') : (passwordField3.type = 'password')"
                                 matSuffix>
-                                <mat-icon class="icon-size-5" *ngIf="passwordField3.type === 'password'"
+                                @if (passwordField3.type === 'password') {
+                                <mat-icon class="icon-size-5"
                                     [svgIcon]="'heroicons_solid:eye'"></mat-icon>
-                                <mat-icon class="icon-size-5" *ngIf="passwordField3.type === 'text'"
+                                } @else {
+                                <mat-icon class="icon-size-5"
                                     [svgIcon]="'heroicons_solid:eye-off'"></mat-icon>
+                                }
                             </button>
-                            <mat-error *ngIf="changePasswordFormGroup.get('confirmPassword').hasError('required')">
+                            @if (changePasswordFormGroup.get('confirmPassword').hasError('required')) {
+                            <mat-error>
                                 Confirm Pasword is required 8 character!
                             </mat-error>
-                            <mat-error
-                                *ngIf="(changePasswordFormGroup.controls['confirmPassword'].pristine || changePasswordFormGroup.controls['confirmPassword'].errors?.MatchPassword) && !changePasswordFormGroup.get('confirmPassword').hasError('required')">
+                            }
+                            @if ((changePasswordFormGroup.controls['confirmPassword'].pristine || changePasswordFormGroup.controls['confirmPassword'].errors?.MatchPassword) && !changePasswordFormGroup.get('confirmPassword').hasError('required')) {
+                            <mat-error>
                                 Password does not match
                             </mat-error>
-                            <mat-error *ngIf="changePasswordFormGroup.hasError('MatchPassword')">
+                            }
+                            @if (changePasswordFormGroup.hasError('MatchPassword')) {
+                            <mat-error>
                                 Passwords do not match.
                             </mat-error>
+                            }
                         </mat-form-field>
 
                         <div class="rounded-[24px] border border-primary-100 bg-primary-50/60 p-5 lg:col-span-3">
@@ -296,6 +334,7 @@
                         </div>
                     </form>
                 </div>
+                }
             </div>
         </div>
     </div>

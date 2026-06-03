@@ -15,10 +15,12 @@ import { RoleService } from 'app/core/manage-role/role.service';
 import { NavigationService } from 'app/core/navigation/navigation.service';
 import { Pagination } from 'app/core/pagination/pagination.types';
 import { Constants } from 'app/shared/constants';
+import { getPageSize } from 'app/shared/pagination.util';
 import { PortalService } from 'app/core/portal/portal.service';
 import { Observable, Subject, debounceTime, map, merge, switchMap, takeUntil } from 'rxjs';
 
 @Component({
+    standalone: false,
   selector: 'app-plan',
   templateUrl: './plan.component.html',
   styleUrls: ['./plan.component.scss']
@@ -153,7 +155,7 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
           this.isLoading = true;
           return this._planService.getPlans(
             1,
-            this.pageLimit,
+            getPageSize(this._paginator),
             'createdAt',
             'desc',
             this.tmpQry,
@@ -175,7 +177,7 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
           this.isLoading = true;
           return this._planService.getPlans(
             1,
-            this.pageLimit,
+            getPageSize(this._paginator),
             'createdAt',
             'desc',
             this.tmpQry,
@@ -193,7 +195,7 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
     this.tmpQry = this.searchInputControl.value || '';
     this.filterQry = this.planSearchFromGroup.value || {};
     return this._planService
-      .getPlans(1, this.pageLimit, 'createdAt', 'desc', this.tmpQry, this.filterQry)
+      .getPlans(1, getPageSize(this._paginator), 'createdAt', 'desc', this.tmpQry, this.filterQry)
       .pipe(
         takeUntil(this._unsubscribeAll),
         map(() => {
@@ -418,4 +420,6 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
       }
     });
   }
+
+ 
 }

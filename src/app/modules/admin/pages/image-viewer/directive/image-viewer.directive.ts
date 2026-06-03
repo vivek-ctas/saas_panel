@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { ImageViewerComponent } from '../component/image-viewer.component';
 
 @Directive({
+    standalone: false,
   selector: '[imageViewer]'
 })
 export class ImageViewerDirective {

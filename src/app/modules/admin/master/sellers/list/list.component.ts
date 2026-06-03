@@ -10,6 +10,7 @@ import { UserService } from 'app/core/user/user.service';
 import { Pagination } from 'app/core/pagination/pagination.types';
 import { User } from 'app/core/user/user.types';
 import { Constants } from 'app/shared/constants';
+import { getPageSize } from 'app/shared/pagination.util';
 import { FuseConfirmationService } from '@fuse/services/confirmation/confirmation.service';
 import { FuseUtilsService } from '@fuse/services/utils';
 import { environment } from 'environments/environment';
@@ -21,6 +22,7 @@ import { PortalService } from 'app/core/portal/portal.service';
 import { NavigationService } from 'app/core/navigation/navigation.service';
 
 @Component({
+    standalone: false,
     selector: 'contacts-list',
     templateUrl: './list.component.html',
     styleUrls: ['./list.component.scss'],
@@ -161,7 +163,7 @@ export class SellersListComponent implements OnInit, OnDestroy {
                     this.pagination.page = 1;
                     return this._userService.getUsers(
                         this.pagination.page,
-                        this.pageLimit,
+                        getPageSize(this._paginators?.first),
                         'first_name',
                         'asc',
                         this.searchValue,
@@ -187,7 +189,7 @@ export class SellersListComponent implements OnInit, OnDestroy {
                     this.countBasedFilter = Object.fromEntries(Object.entries(query).filter(([_, v]: [string, string]) => !!v || parseInt(v) === 0)) as Record<string, string>;
                     return this._userService.getUsers(
                         1,
-                        this.pageLimit,
+                        getPageSize(this._paginators?.first),
                         'createdAt',
                         'desc',
                         this.searchValue,
@@ -286,7 +288,7 @@ export class SellersListComponent implements OnInit, OnDestroy {
                         const page = this._paginators.first.pageIndex + 1;
                         return this._userService.getUsers(
                             page,
-                            this.pageLimit,
+                            getPageSize(this._paginators.first),
                             this._sort.active,
                             this._sort.direction,
                             this.searchValue,
@@ -445,5 +447,12 @@ export class SellersListComponent implements OnInit, OnDestroy {
      */
     trackByFn(index: number, item: any): any {
         return item.id || index;
+    }
+    transformAvatarUrl(profileImgUrl: string): string {
+        if (!profileImgUrl) {
+            return profileImgUrl;
+        }
+        // Replace green background color with primary color
+        return profileImgUrl.replace(/background=084f08/gi, 'background=1e3a8a');
     }
 }

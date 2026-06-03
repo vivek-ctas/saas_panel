@@ -24,6 +24,7 @@ import {
 } from '@angular/forms';
 
 @Component({
+    standalone: false,
     selector: 'app-authorization-workflow',
     templateUrl: './authorization-workflow.component.html',
     styleUrls: ['./authorization-workflow.component.scss'],

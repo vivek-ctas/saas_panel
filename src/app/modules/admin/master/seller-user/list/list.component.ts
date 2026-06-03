@@ -9,6 +9,7 @@ import { FuseMediaWatcherService } from '@fuse/services/media-watcher';
 import { Pagination } from 'app/core/pagination/pagination.types';
 import { User } from 'app/core/user/user.types';
 import { Constants } from 'app/shared/constants';
+import { getPageSize } from 'app/shared/pagination.util';
 import { FuseConfirmationService } from '@fuse/services/confirmation/confirmation.service';
 import { FuseUtilsService } from '@fuse/services/utils';
 import { environment } from 'environments/environment';
@@ -19,6 +20,7 @@ import { NavigationService } from 'app/core/navigation/navigation.service';
 import { SellerUserService } from 'app/core/user/seller-user.service';
 
 @Component({
+    standalone: false,
     selector: 'seller-user-list',
     templateUrl: './list.component.html',
     styleUrls: ['./list.component.scss'],
@@ -128,7 +130,7 @@ export class SellerUserListComponent implements OnInit, OnDestroy, AfterViewInit
                     return this._sellerUserService.getSellerUsers(
                         this.getSellerId(),
                         1,
-                        this.pageLimit,
+                        getPageSize(this._paginators?.first),
                         'first_name',
                         'asc',
                         query
@@ -235,7 +237,7 @@ export class SellerUserListComponent implements OnInit, OnDestroy, AfterViewInit
                         return this._sellerUserService.getSellerUsers(
                             this.getSellerId(),
                             page,
-                            this.pageLimit,
+                            getPageSize(this._paginators.first),
                             this._sort.active,
                             this._sort.direction,
                             this.searchValue,

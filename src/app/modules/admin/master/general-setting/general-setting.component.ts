@@ -18,6 +18,7 @@ import { Subject } from 'rxjs';
 import { NavigationService } from 'app/core/navigation/navigation.service';
 
 @Component({
+    standalone: false,
     selector: 'app-general-setting',
     templateUrl: './general-setting.component.html',
     styleUrls: ['./general-setting.component.scss'],

@@ -6,14 +6,14 @@
         <div class="flex flex-auto items-center min-w-0">
           <div class="ml-2 w-20 h-20">
 
-            <ng-container *ngIf="sellerInfo.profileImgUrl && sellerInfo.profileImgUrl.length > 0; else noImage">
-              <img class="w-full h-full rounded-full items-center p-2" [src]="sellerInfo.profileImgUrl"
-                alt="sellerInfo profile photo" />
-            </ng-container>
-            <ng-template #noImage>
-              <img class="w-full h-full rounded-full items-center p-2" [src]="sellerInfo.avatar && sellerInfo.avatar.length > 0 ? (sellerInfo.avatar.startsWith('http') ? sellerInfo.avatar : imagePath + sellerInfo.avatar) : ''"
-                alt="sellerInfo profile photo" />
-            </ng-template>
+            @if (sellerInfo.profileImgUrl && sellerInfo.profileImgUrl.length > 0) {
+            <img class="w-full h-full rounded-full items-center p-2"
+              [src]="transformAvatarUrl(sellerInfo.profileImgUrl)" alt="sellerInfo profile photo" />
+            } @else {
+            <img class="w-full h-full rounded-full items-center p-2"
+              [src]="sellerInfo.avatar && sellerInfo.avatar.length > 0 ? (sellerInfo.avatar.startsWith('http') ? sellerInfo.avatar : imagePath + sellerInfo.avatar) : ''"
+              alt="sellerInfo profile photo" />
+            }
           </div>
           <div class="flex flex-col min-w-0 ml-4 ">
             <button type="button" id="gotoTop" style="border: none;"></button>
@@ -27,24 +27,31 @@
       </div>
     </div>
   </div>
-  <div *ngIf="isSuperAdmin || isPremisesUser" class="flex-auto border-t -mt-px pt-4 sm:pt-6 p-4">
+  @if (isSuperAdmin || isPremisesUser) {
+  <div class="flex-auto border-t -mt-px pt-4 sm:pt-6 p-4">
     <div class="flex flex-col xl:flex-row gap-4">
       <!-- Profile Section - Modern Rose Theme -->
-      <div class="w-full xl:flex-[0.4] bg-gradient-to-br from-white to-rose-50 rounded-2xl shadow-xl border border-rose-200 overflow-hidden relative">
-        <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-rose-200 to-transparent rounded-bl-full opacity-50"></div>
+      <div
+        class="w-full xl:flex-[0.4] bg-gradient-to-br from-white to-rose-50 rounded-2xl shadow-xl border border-rose-200 overflow-hidden relative">
+        <div
+          class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-rose-200 to-transparent rounded-bl-full opacity-50">
+        </div>
         <div class="px-4 py-4">
           <div class="flex flex-col items-center relative z-10">
             <!-- Profile Picture with ring -->
             <div class="relative">
               <div class="w-16 h-16 rounded-full overflow-hidden ring-3 ring-rose-100 shadow-lg bg-white">
-                <ng-container *ngIf="sellerInfo.profileImgUrl && sellerInfo.profileImgUrl.length > 0; else initials">
-                  <img class="w-full h-full object-cover" [src]="sellerInfo.profileImgUrl" alt="sellerInfo profile photo" />
-                </ng-container>
-                <ng-template #initials>
-                  <img alt="Profile Picture" [src]="sellerInfo.avatar && sellerInfo.avatar.length > 0 ? (sellerInfo.avatar.startsWith('http') ? sellerInfo.avatar : imagePath + sellerInfo.avatar) : ''" class="w-full h-full object-cover" />
-                </ng-template>
+                @if (sellerInfo.profileImgUrl && sellerInfo.profileImgUrl.length > 0) {
+                <img class="w-full h-full object-cover" [src]="transformAvatarUrl(sellerInfo.profileImgUrl)"
+                  alt="sellerInfo profile photo" />
+                } @else {
+                <img alt="Profile Picture"
+                  [src]="sellerInfo.avatar && sellerInfo.avatar.length > 0 ? (sellerInfo.avatar.startsWith('http') ? sellerInfo.avatar : imagePath + sellerInfo.avatar) : ''"
+                  class="w-full h-full object-cover" />
+                }
               </div>
-              <div class="absolute bottom-0 right-0 w-4 h-4 bg-rose-500 rounded-full border-2 border-white shadow-md"></div>
+              <div class="absolute bottom-0 right-0 w-4 h-4 bg-rose-500 rounded-full border-2 border-white shadow-md">
+              </div>
             </div>
             <!-- Profile Details -->
             <div class="mt-3 text-center">
@@ -52,7 +59,8 @@
               <p class="text-gray-500 text-xs mt-0.5">{{ sellerInfo.email }}</p>
             </div>
             <!-- Upgrade Button -->
-            <button class="mt-3 w-full bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 text-white px-3 py-2 rounded-lg font-semibold shadow-lg shadow-rose-200 transition-all duration-300 transform hover:scale-105">
+            <button
+              class="mt-3 w-full bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 text-white px-3 py-2 rounded-lg font-semibold shadow-lg shadow-rose-200 transition-all duration-300 transform hover:scale-105">
               Upgrade Plan
             </button>
             <!-- Mini stats -->
@@ -72,11 +80,13 @@
       </div>
 
       <!-- Sellers Listing Section - Modern Amber Theme -->
-      <div class="w-full xl:flex-[1.2] bg-gradient-to-br from-white to-amber-50 rounded-2xl shadow-xl border border-amber-200 overflow-hidden">
+      <div
+        class="w-full xl:flex-[1.2] bg-gradient-to-br from-white to-amber-50 rounded-2xl shadow-xl border border-amber-200 overflow-hidden">
         <div class="p-4 border-b border-amber-100">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <div class="w-9 h-9 bg-gradient-to-br from-amber-400 to-amber-500 rounded-xl flex items-center justify-center shadow-md shadow-amber-200">
+              <div
+                class="w-9 h-9 bg-gradient-to-br from-amber-400 to-amber-500 rounded-xl flex items-center justify-center shadow-md shadow-amber-200">
                 <mat-icon class="text-white text-lg">people</mat-icon>
               </div>
               <div>
@@ -84,56 +94,60 @@
                 <p class="text-amber-600 text-xs font-medium">{{sellers.length}} active sellers</p>
               </div>
             </div>
-            <button mat-flat-button [routerLink]="['../master/seller']" class="bg-amber-50 hover:bg-amber-100 text-amber-700 px-3 py-1.5 rounded-lg font-medium transition-all duration-300 hover:shadow-lg">
+            <button mat-flat-button [routerLink]="['../master/seller']"
+              class="bg-amber-50 hover:bg-amber-100 text-amber-700 px-3 py-1.5 rounded-lg font-medium transition-all duration-300 hover:shadow-lg">
               <span class="font-semibold text-sm">View All</span>
               <mat-icon [svgIcon]="'heroicons_outline:arrow-right'" class="icon-size-4 ml-1"></mat-icon>
             </button>
           </div>
         </div>
         <div class="p-4">
-          <ng-container *ngIf="sellers.length > 0; else noSeller">
-            <div class="space-y-2">
-              <div *ngFor="let seller of sellers; let i = index"
-                class="flex items-center p-3 rounded-xl bg-white hover:bg-amber-50 border border-amber-100 hover:border-amber-200 transition-all duration-300 group shadow-sm hover:shadow-md">
-                <!-- Seller Avatar -->
-                <div class="w-9 h-9 rounded-lg overflow-hidden mr-3 bg-gradient-to-br from-amber-200 to-amber-300 flex items-center justify-center shadow-inner">
-                  <ng-container *ngIf="!seller.avatar; else avatarImg">
-                    <span class="text-base font-bold text-amber-700">{{ seller.first_name.charAt(0) }}</span>
-                  </ng-container>
-                  <ng-template #avatarImg>
-                    <img alt="Seller Picture" [src]="imagePath + seller.avatar" class="w-full h-full object-cover" />
-                  </ng-template>
-                </div>
-                <!-- Seller Details -->
-                <div class="flex-1 min-w-0">
-                  <h3 class="text-sm font-bold text-gray-800 truncate group-hover:text-amber-700 transition-colors">
-                    <a [routerLink]="['../master/seller/', seller._id]">{{ seller.first_name }} {{ seller.last_name }}</a>
-                  </h3>
-                  <p class="text-gray-500 text-xs truncate">
-                    <a href="mailto:{{ seller.email }}">{{ seller.email }}</a>
-                  </p>
-                </div>
-                <mat-icon class="text-amber-300 group-hover:text-amber-500 transition-colors text-lg">chevron_right</mat-icon>
+          @if (sellers.length > 0) {
+          <div class="space-y-2">
+            @for (seller of sellers; track seller; let i = $index) {
+            <div
+              class="flex items-center p-3 rounded-xl bg-white hover:bg-amber-50 border border-amber-100 hover:border-amber-200 transition-all duration-300 group shadow-sm hover:shadow-md">
+              <!-- Seller Avatar -->
+              <div
+                class="w-9 h-9 rounded-lg overflow-hidden mr-3 bg-gradient-to-br from-amber-200 to-amber-300 flex items-center justify-center shadow-inner">
+                @if (!seller.avatar) {
+                <span class="text-base font-bold text-amber-700">{{ seller.first_name.charAt(0) }}</span>
+                } @else {
+                <img alt="Seller Picture" [src]="imagePath + seller.avatar" class="w-full h-full object-cover" />
+                }
               </div>
-            </div>
-          </ng-container>
-          <!-- No Sellers Template -->
-          <ng-template #noSeller>
-            <div class="text-center py-8">
-              <div class="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mx-auto mb-3 shadow-inner">
-                <mat-icon class="text-amber-400 text-3xl">people</mat-icon>
+              <!-- Seller Details -->
+              <div class="flex-1 min-w-0">
+                <h3 class="text-sm font-bold text-gray-800 truncate group-hover:text-amber-700 transition-colors">
+                  <a [routerLink]="['../master/seller/', seller._id]">{{ seller.first_name }} {{ seller.last_name }}</a>
+                </h3>
+                <p class="text-gray-500 text-xs truncate">
+                  <a href="mailto:{{ seller.email }}">{{ seller.email }}</a>
+                </p>
               </div>
-              <p class="text-amber-600 font-medium text-sm">No sellers found.</p>
+              <mat-icon
+                class="text-amber-300 group-hover:text-amber-500 transition-colors text-lg">chevron_right</mat-icon>
             </div>
-          </ng-template>
+            }
+          </div>
+          } @else {
+          <div class="text-center py-8">
+            <div class="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mx-auto mb-3 shadow-inner">
+              <mat-icon class="text-amber-400 text-3xl">people</mat-icon>
+            </div>
+            <p class="text-amber-600 font-medium text-sm">No sellers found.</p>
+          </div>
+          }
         </div>
       </div>
 
       <!-- Stats Section - Modern Emerald Theme -->
-      <div class="w-full xl:flex-1 bg-gradient-to-br from-white to-emerald-50 rounded-2xl shadow-xl border border-emerald-200 overflow-hidden">
+      <div
+        class="w-full xl:flex-1 bg-gradient-to-br from-white to-emerald-50 rounded-2xl shadow-xl border border-emerald-200 overflow-hidden">
         <div class="p-4 border-b border-emerald-100">
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 bg-gradient-to-br from-emerald-400 to-emerald-500 rounded-xl flex items-center justify-center shadow-md shadow-emerald-200">
+            <div
+              class="w-9 h-9 bg-gradient-to-br from-emerald-400 to-emerald-500 rounded-xl flex items-center justify-center shadow-md shadow-emerald-200">
               <mat-icon class="text-white text-lg">insights</mat-icon>
             </div>
             <h2 class="text-base font-bold text-gray-800">Statistics</h2>
@@ -142,7 +156,8 @@
         <div class="p-4 space-y-2.5">
           <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-emerald-100 shadow-sm">
             <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center shadow-md shadow-emerald-200">
+              <div
+                class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center shadow-md shadow-emerald-200">
                 <mat-icon class="text-white text-sm">groups</mat-icon>
               </div>
               <span class="text-xs font-semibold text-gray-700">Total Sellers</span>
@@ -151,7 +166,8 @@
           </div>
           <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-emerald-100 shadow-sm">
             <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center shadow-md shadow-teal-200">
+              <div
+                class="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center shadow-md shadow-teal-200">
                 <mat-icon class="text-white text-sm">verified</mat-icon>
               </div>
               <span class="text-xs font-semibold text-gray-700">Authorised</span>
@@ -160,7 +176,8 @@
           </div>
           <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-emerald-100 shadow-sm">
             <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center shadow-md shadow-cyan-200">
+              <div
+                class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center shadow-md shadow-cyan-200">
                 <mat-icon class="text-white text-sm">card_membership</mat-icon>
               </div>
               <span class="text-xs font-semibold text-gray-700">Subscriptions</span>
@@ -169,13 +186,17 @@
           </div>
         </div>
         <!-- Seller Completion Section -->
-        <div class="mx-4 mb-4 p-3 rounded-xl bg-gradient-to-br from-emerald-100 to-teal-100 border border-emerald-200 shadow-inner">
+        <div
+          class="mx-4 mb-4 p-3 rounded-xl bg-gradient-to-br from-emerald-100 to-teal-100 border border-emerald-200 shadow-inner">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-bold text-emerald-800">Completion Rate</span>
-            <span class="text-base font-bold text-emerald-700">{{ amazonAuthorizedPercentage | number: '1.2-2' }}%</span>
+            <span class="text-base font-bold text-emerald-700">{{ amazonAuthorizedPercentage | number: '1.2-2'
+              }}%</span>
           </div>
           <div class="bg-white rounded-full h-2 overflow-hidden shadow-inner">
-            <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-500 shadow-lg" [style.width.%]="amazonAuthorizedPercentage"></div>
+            <div
+              class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-500 shadow-lg"
+              [style.width.%]="amazonAuthorizedPercentage"></div>
           </div>
         </div>
       </div>
@@ -184,12 +205,14 @@
     <!-- Chart Section (Sellers Overview) - Modern Sky Theme -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full mt-4">
       <!-- Sellers Overview -->
-      <div *ngIf="sellerInventoryCount && sellerInventoryCount.length > 0"
+      @if (sellerInventoryCount && sellerInventoryCount.length > 0) {
+      <div
         class="sm:col-span-2 lg:col-span-3 bg-gradient-to-br from-white to-sky-50 rounded-2xl shadow-xl border border-sky-200 overflow-hidden">
         <div class="p-4 border-b border-sky-100">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <div class="w-9 h-9 bg-gradient-to-br from-sky-400 to-sky-500 rounded-xl flex items-center justify-center shadow-md shadow-sky-200">
+              <div
+                class="w-9 h-9 bg-gradient-to-br from-sky-400 to-sky-500 rounded-xl flex items-center justify-center shadow-md shadow-sky-200">
                 <mat-icon class="text-white text-lg">bar_chart</mat-icon>
               </div>
               <div>
@@ -206,6 +229,7 @@
           </apx-chart>
         </div>
       </div>
+      }
       <!-- <div *ngFor="let seller of sellerInventoryDateWiseCount"
         class="sm:col-span-2 lg:col-span-1 flex flex-col flex-auto bg-card shadow rounded-2xl overflow-hidden">
         <div class="flex items-start justify-between m-6 mb-0">
@@ -224,7 +248,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center mx-6 mt-3">
           <div class="text-7xl font-bold tracking-tighter leading-tight">{{ seller.totalCount | number: '1.0-0' }}</div>
           <div class="flex lg:flex-col lg:ml-3">
-                <mat-icon class="icon-size-7 mb-0 mr-1 text-black hidden sm:block" [svgIcon]="'heroicons_solid:ticket'"></mat-icon>
+            <mat-icon class="icon-size-7 mb-0 mr-1 text-black hidden sm:block" [svgIcon]="'heroicons_solid:ticket'"></mat-icon>
             <div class="flex items-center ml-1 lg:ml-0 lg:mt-0.5 text-md leading-none whitespace-nowrap text-secondary">
               <span class="font-medium text-red-500">2%</span>
               <span class="ml-1">below target</span>
@@ -243,9 +267,10 @@
 
     </div>
   </div>
+  }
 
-  <div *ngIf="!isSuperAdmin&& !isPremisesUser && !isCustomerAuthorized"
-    class="mx-4 mt-4">
+  @if (!isSuperAdmin&& !isPremisesUser && !isCustomerAuthorized) {
+  <div class="mx-4 mt-4">
     <div class="rounded-2xl shadow-xl overflow-hidden border bg-white border-white/50">
       <div class="flex flex-col lg:flex-row items-center">
         <div class="w-full lg:w-3/5 p-8 lg:p-10">
@@ -275,30 +300,34 @@
         </div>
         <div class="w-full lg:w-2/5 flex justify-center items-center p-8 lg:p-10 ">
           <div class="relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-400/20 to-indigo-400/20 rounded-full blur-3xl"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-blue-400/20 to-indigo-400/20 rounded-full blur-3xl">
+            </div>
             <img src="assets/images/dashboard.svg" class="relative w-80 h-80 object-contain" alt="dashboard" />
           </div>
         </div>
       </div>
     </div>
   </div>
+  }
 
-  <div *ngIf="!isSuperAdmin && !isPremisesUser"
-    class="grid-container mx-4 mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+  @if (!isSuperAdmin && !isPremisesUser) {
+  <div class="grid-container mx-4 mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
     <!-- Total Products Card -->
+    @if (!isLoadingSellerWiseInventoryCount) {
     <div
-      class="relative bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group"
-      *ngIf="!isLoadingSellerWiseInventoryCount; else skeletonLoader">
+      class="relative bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group">
       <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600"></div>
       <div class="p-3">
         <div class="flex items-start justify-between">
           <div>
-            <div class="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent mb-1">
+            <div
+              class="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent mb-1">
               {{ totalSellerWiseInventoryCounts?.sellerWiseInventoryCount || 0 }}
             </div>
             <div class="text-xs font-semibold text-slate-600">Total Products</div>
           </div>
-          <div class="w-10 h-10 bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+          <div
+            class="w-10 h-10 bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
             <mat-icon class="text-blue-600 text-2xl">inventory_2</mat-icon>
           </div>
         </div>
@@ -308,21 +337,27 @@
         </div>
       </div>
     </div>
+    } @else {
+    <ng-container [ngTemplateOutlet]="skeletonLoader"></ng-container>
+    }
 
     <!-- In Stock Card -->
+    @if (!isLoadingSellerWiseInventoryCount) {
     <div
-      class="relative bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group"
-      *ngIf="!isLoadingSellerWiseInventoryCount; else skeletonLoader">
-      <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-emerald-400 via-emerald-500 to-emerald-600"></div>
+      class="relative bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group">
+      <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-emerald-400 via-emerald-500 to-emerald-600">
+      </div>
       <div class="p-3">
         <div class="flex items-start justify-between">
           <div>
-            <div class="text-4xl font-bold bg-gradient-to-r from-emerald-600 to-emerald-800 bg-clip-text text-transparent mb-1">
+            <div
+              class="text-4xl font-bold bg-gradient-to-r from-emerald-600 to-emerald-800 bg-clip-text text-transparent mb-1">
               {{ totalSellerWiseInventoryCounts?.inStockInventory || 0 }}
             </div>
             <div class="text-xs font-semibold text-slate-600">In Stock</div>
           </div>
-          <div class="w-10 h-10 bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+          <div
+            class="w-10 h-10 bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
             <mat-icon class="text-emerald-600 text-2xl">check_circle</mat-icon>
           </div>
         </div>
@@ -332,21 +367,26 @@
         </div>
       </div>
     </div>
+    } @else {
+    <ng-container [ngTemplateOutlet]="skeletonLoader"></ng-container>
+    }
 
     <!-- Out of Stock Card -->
+    @if (!isLoadingSellerWiseInventoryCount) {
     <div
-      class="relative bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group"
-      *ngIf="!isLoadingSellerWiseInventoryCount; else skeletonLoader">
+      class="relative bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group">
       <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-rose-400 via-rose-500 to-rose-600"></div>
       <div class="p-3">
         <div class="flex items-start justify-between">
           <div>
-            <div class="text-4xl font-bold bg-gradient-to-r from-rose-600 to-rose-800 bg-clip-text text-transparent mb-1">
+            <div
+              class="text-4xl font-bold bg-gradient-to-r from-rose-600 to-rose-800 bg-clip-text text-transparent mb-1">
               {{ totalSellerWiseInventoryCounts?.outOFStockInventory || 0 }}
             </div>
             <div class="text-xs font-semibold text-slate-600">Out of Stock</div>
           </div>
-          <div class="w-10 h-10 bg-gradient-to-br from-rose-100 to-rose-200 rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+          <div
+            class="w-10 h-10 bg-gradient-to-br from-rose-100 to-rose-200 rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
             <mat-icon class="text-rose-600 text-2xl">error_outline</mat-icon>
           </div>
         </div>
@@ -356,21 +396,26 @@
         </div>
       </div>
     </div>
+    } @else {
+    <ng-container [ngTemplateOutlet]="skeletonLoader"></ng-container>
+    }
 
     <!-- Active Products Card -->
+    @if (!isLoadingSellerWiseInventoryCount) {
     <div
-      class="relative bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group"
-      *ngIf="!isLoadingSellerWiseInventoryCount; else skeletonLoader">
+      class="relative bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group">
       <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600"></div>
       <div class="p-3">
         <div class="flex items-start justify-between">
           <div>
-            <div class="text-4xl font-bold bg-gradient-to-r from-amber-600 to-amber-800 bg-clip-text text-transparent mb-1">
+            <div
+              class="text-4xl font-bold bg-gradient-to-r from-amber-600 to-amber-800 bg-clip-text text-transparent mb-1">
               {{ totalSellerWiseInventoryCounts?.activeProductsCount || 0 }}
             </div>
             <div class="text-xs font-semibold text-slate-600">Active Products</div>
           </div>
-          <div class="w-10 h-10 bg-gradient-to-br from-amber-100 to-amber-200 rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+          <div
+            class="w-10 h-10 bg-gradient-to-br from-amber-100 to-amber-200 rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
             <mat-icon class="text-amber-600 text-2xl">play_arrow</mat-icon>
           </div>
         </div>
@@ -380,21 +425,26 @@
         </div>
       </div>
     </div>
+    } @else {
+    <ng-container [ngTemplateOutlet]="skeletonLoader"></ng-container>
+    }
 
     <!-- Inactive Products Card -->
+    @if (!isLoadingSellerWiseInventoryCount) {
     <div
-      class="relative bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group"
-      *ngIf="!isLoadingSellerWiseInventoryCount; else skeletonLoader">
+      class="relative bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group">
       <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-slate-400 via-slate-500 to-slate-600"></div>
       <div class="p-3">
         <div class="flex items-start justify-between">
           <div>
-            <div class="text-4xl font-bold bg-gradient-to-r from-slate-600 to-slate-800 bg-clip-text text-transparent mb-1">
+            <div
+              class="text-4xl font-bold bg-gradient-to-r from-slate-600 to-slate-800 bg-clip-text text-transparent mb-1">
               {{ totalSellerWiseInventoryCounts?.stoppedProductsCount || 0 }}
             </div>
             <div class="text-xs font-semibold text-slate-600">Inactive Products</div>
           </div>
-          <div class="w-10 h-10 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+          <div
+            class="w-10 h-10 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
             <mat-icon class="text-slate-600 text-2xl">pause_circle</mat-icon>
           </div>
         </div>
@@ -404,15 +454,21 @@
         </div>
       </div>
     </div>
+    } @else {
+    <ng-container [ngTemplateOutlet]="skeletonLoader"></ng-container>
+    }
   </div>
+  }
 
-  <div class="w-full" *ngIf="!isSuperAdmin && !isPremisesUser">
+  @if (!isSuperAdmin && !isPremisesUser) {
+  <div class="w-full">
 
     <!-- Charts Section -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 p-4 w-full">
 
       <!-- First Chart Card - Red-Orange Theme -->
-      <div class="bg-white rounded-2xl shadow-lg border-l-4 border-red-500 overflow-hidden hover:shadow-2xl transition-all duration-300">
+      <div
+        class="bg-white rounded-2xl shadow-lg border-l-4 border-red-500 overflow-hidden hover:shadow-2xl transition-all duration-300">
         <div class="flex items-center p-4 bg-gradient-to-r from-red-50 via-white to-orange-50">
           <div class="flex items-center gap-3">
             <div class="p-3 bg-gradient-to-br from-red-500 to-orange-500 rounded-xl shadow-md">
@@ -425,20 +481,29 @@
           </div>
         </div>
         <div class="p-4 bg-gradient-to-b from-white to-red-50/30">
-          <div *ngIf="isLoadBarChart; else chartLoader">
-            <ng-container *ngIf="!isFullfilmentLoading && isLoadBarChart; else noChart" id="chart">
+          @if (isLoadBarChart) {
+          <div>
+            @if (!isFullfilmentLoading && isLoadBarChart) {
+            <ng-container id="chart">
               <apx-chart [series]="chartOptions.series" [chart]="chartOptions.chart" [xaxis]="chartOptions.xaxis"
                 [yaxis]="chartOptions.yaxis" [colors]="chartOptions.colors" [plotOptions]="chartOptions.plotOptions"
                 [dataLabels]="chartOptions.dataLabels" [responsive]="chartOptions.responsive"
                 (loaded)="onChartLoaded()">
               </apx-chart>
             </ng-container>
+            } @else {
+            <ng-container [ngTemplateOutlet]="noChart"></ng-container>
+            }
           </div>
+          } @else {
+          <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
+          }
         </div>
       </div>
 
       <!-- Second Chart Card - Emerald Theme -->
-      <div class="bg-white rounded-2xl shadow-lg border-l-4 border-emerald-500 overflow-hidden hover:shadow-2xl transition-all duration-300">
+      <div
+        class="bg-white rounded-2xl shadow-lg border-l-4 border-emerald-500 overflow-hidden hover:shadow-2xl transition-all duration-300">
         <div class="flex items-center p-4 bg-gradient-to-r from-emerald-50 via-white to-emerald-50">
           <div class="flex items-center gap-3">
             <div class="p-3 bg-emerald-500 rounded-xl shadow-md">
@@ -451,18 +516,25 @@
           </div>
         </div>
         <div class="p-4 bg-gradient-to-b from-white to-emerald-50/30">
-          <div *ngIf="!isLoadingProductTypeChartData; else chartLoader" id="chart">
-            <ng-container *ngIf="chartOptions2.series.length; else noChart">
-              <apx-chart [series]="chartOptions2.series" [chart]="chartOptions2.chart" [labels]="chartOptions2.labels"
-                [responsive]="chartOptions2.responsive" [legend]="chartOptions2.legend">
-              </apx-chart>
-            </ng-container>
+          @if (!isLoadingProductTypeChartData) {
+          <div id="chart">
+            @if (chartOptions2.series.length) {
+            <apx-chart [series]="chartOptions2.series" [chart]="chartOptions2.chart" [labels]="chartOptions2.labels"
+              [responsive]="chartOptions2.responsive" [legend]="chartOptions2.legend">
+            </apx-chart>
+            } @else {
+            <ng-container [ngTemplateOutlet]="noChart"></ng-container>
+            }
           </div>
+          } @else {
+          <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
+          }
         </div>
       </div>
 
       <!-- Third Chart Card - Yellow-Gold Theme -->
-      <div class="bg-white rounded-2xl shadow-lg border-l-4 border-yellow-500 overflow-hidden hover:shadow-2xl transition-all duration-300">
+      <div
+        class="bg-white rounded-2xl shadow-lg border-l-4 border-yellow-500 overflow-hidden hover:shadow-2xl transition-all duration-300">
         <div class="flex items-center p-4 bg-gradient-to-r from-yellow-50 via-white to-amber-50">
           <div class="flex items-center gap-3">
             <div class="p-3 bg-gradient-to-br from-yellow-500 to-amber-500 rounded-xl shadow-md">
@@ -475,21 +547,29 @@
           </div>
         </div>
         <div class="p-4 bg-gradient-to-b from-white to-yellow-50/30">
-          <div *ngIf="!isLoadingBrandsBarChart5 else chartLoader">
-            <ng-container *ngIf="!!chartOptions5.series.length else noChart">
-              <apx-chart [series]="chartOptions5.series" [chart]="chartOptions5.chart" [xaxis]="chartOptions5.xaxis"
-                [yaxis]="chartOptions5.yaxis" [colors]="chartOptions5.colors" [plotOptions]="chartOptions5.plotOptions"
-                [dataLabels]="chartOptions5.dataLabels" [responsive]="chartOptions5.responsive">
-              </apx-chart>
-            </ng-container>
+          @if (!isLoadingBrandsBarChart5) {
+          <div>
+            @if (!!chartOptions5.series.length) {
+            <apx-chart [series]="chartOptions5.series" [chart]="chartOptions5.chart" [xaxis]="chartOptions5.xaxis"
+              [yaxis]="chartOptions5.yaxis" [colors]="chartOptions5.colors" [plotOptions]="chartOptions5.plotOptions"
+              [dataLabels]="chartOptions5.dataLabels" [responsive]="chartOptions5.responsive">
+            </apx-chart>
+            } @else {
+            <ng-container [ngTemplateOutlet]="noChart"></ng-container>
+            }
           </div>
+          } @else {
+          <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
+          }
         </div>
       </div>
 
     </div>
   </div>
+  }
   <!-- second row -->
-  <div class="flex flex-col lg:flex-row" *ngIf="!isSuperAdmin && !isPremisesUser">
+  @if (!isSuperAdmin && !isPremisesUser) {
+  <div class="flex flex-col lg:flex-row">
 
     <!-- First Chart Section -->
     <div class="w-full lg:w-1/2 m-2 bg-white rounded-2xl ">
@@ -500,14 +580,20 @@
       </div>
 
       <!-- Chart -->
-      <div *ngIf="!isLoadingBrandsBarChart else chartLoader">
-        <ng-container *ngIf="(chartOptions6.series[0]&&chartOptions6.series[0].data.length > 0 ) else  noChart ">
-          <apx-chart [series]="chartOptions6.series" [chart]="chartOptions6.chart"
-            [plotOptions]="chartOptions6.plotOptions" [dataLabels]="chartOptions6.dataLabels"
-            [xaxis]="chartOptions6.xaxis" [title]="chartOptions6.title">
-          </apx-chart>
-        </ng-container>
+      @if (!isLoadingBrandsBarChart) {
+      <div>
+        @if (chartOptions6.series[0]&&chartOptions6.series[0].data.length > 0) {
+        <apx-chart [series]="chartOptions6.series" [chart]="chartOptions6.chart"
+          [plotOptions]="chartOptions6.plotOptions" [dataLabels]="chartOptions6.dataLabels"
+          [xaxis]="chartOptions6.xaxis" [title]="chartOptions6.title">
+        </apx-chart>
+        } @else {
+        <ng-container [ngTemplateOutlet]="noChart"></ng-container>
+        }
       </div>
+      } @else {
+      <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
+      }
 
     </div>
     <!-- second Chart -->
@@ -519,41 +605,55 @@
       </div>
 
       <!-- Chart -->
-      <div *ngIf="!isLoadingBrandsBarChart2 else chartLoader">
-        <ng-container
-          *ngIf="chartOptions7.series && chartOptions7.series.length&& chartOptions7.series[0].data.length else noChart">
-          <apx-chart [series]="chartOptions7.series" [chart]="chartOptions7.chart"
-            [plotOptions]="chartOptions7.plotOptions" [dataLabels]="chartOptions6.dataLabels"
-            [xaxis]="chartOptions7.xaxis" [title]="chartOptions7.title">
-          </apx-chart>
-        </ng-container>
+      @if (!isLoadingBrandsBarChart2) {
+      <div>
+        @if (chartOptions7.series && chartOptions7.series.length&& chartOptions7.series[0].data.length) {
+        <apx-chart [series]="chartOptions7.series" [chart]="chartOptions7.chart"
+          [plotOptions]="chartOptions7.plotOptions" [dataLabels]="chartOptions6.dataLabels"
+          [xaxis]="chartOptions7.xaxis" [title]="chartOptions7.title">
+        </apx-chart>
+        } @else {
+        <ng-container [ngTemplateOutlet]="noChart"></ng-container>
+        }
       </div>
+      } @else {
+      <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
+      }
     </div>
   </div>
+  }
 
   <!-- third row -->
-  <div class="flex flex-col lg:flex-row" *ngIf="!isSuperAdmin && !isPremisesUser">
+  <!-- @if (!isSuperAdmin && !isPremisesUser) {
+  <div class="flex flex-col lg:flex-row">
 
-    <!-- First Chart Section -->
+
     <div class="w-full lg:w-full m-2 bg-white rounded-2xl ">
       <div class="flex flex-row items-center  p-4">
         <div class="w-full lg:w-3/4">
           <div class="text-xl pl-2 font-bold text-gray-800 ">Inventory count of high stock brands </div>
         </div>
       </div>
-      <!-- Chart -->
-      <div *ngIf="!isLoadingBrandsBarChart3;else chartLoader ">
-        <ng-container *ngIf="chartOptions8.series.length else noChart ">
-          <apx-chart [series]="chartOptions8.series" [chart]="chartOptions8.chart" [xaxis]="chartOptions8.xaxis"
-            [yaxis]="chartOptions8.yaxis" [dataLabels]="chartOptions8.dataLabels" [title]="chartOptions8.title"
-            [legend]="chartOptions8.legend">
-          </apx-chart>
-        </ng-container>
+
+      @if (!isLoadingBrandsBarChart3) {
+      <div>
+        @if (chartOptions8.series.length) {
+        <apx-chart [series]="chartOptions8.series" [chart]="chartOptions8.chart" [xaxis]="chartOptions8.xaxis"
+          [yaxis]="chartOptions8.yaxis" [dataLabels]="chartOptions8.dataLabels" [title]="chartOptions8.title"
+          [legend]="chartOptions8.legend">
+        </apx-chart>
+        } @else {
+        <ng-container [ngTemplateOutlet]="noChart"></ng-container>
+        }
       </div>
+      } @else {
+      <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
+      }
     </div>
 
 
   </div>
+  } -->
   <ng-template #noChart>
     <div class="p-8 sm:p-16 text-4xl font-semibold tracking-tight text-center">
       <h1>No data found!</h1>
@@ -568,59 +668,60 @@
 
   <!-- Store Details Section (Optional) -->
   <!-- Uncomment and modify as per your requirement -->
-  <!-- 
-  <div *ngIf="!isSuperAdmin && storeDetailsList && storeDetailsList.length > 0" class="container py-10 m-4 mx-5 bg-card">
-    <div class="text-center mb-6">
-      <h2 class="text-3xl font-bold text-gray-800">Store Details</h2>
-      <p class="text-lg text-gray-600 mt-2">Here you can find detailed information about your store, including authorization status, region, marketplace, and more.</p>
-    </div>
-  
-    <div class="mx-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
+  <!--
+<div *ngIf="!isSuperAdmin && storeDetailsList && storeDetailsList.length > 0" class="container py-10 m-4 mx-5 bg-card">
+  <div class="text-center mb-6">
+    <h2 class="text-3xl font-bold text-gray-800">Store Details</h2>
+    <p class="text-lg text-gray-600 mt-2">Here you can find detailed information about your store, including authorization status, region, marketplace, and more.</p>
+  </div>
+
+  <div class="mx-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
       <div *ngFor="let store of storeDetailsList" [ngClass]="{
         'border-red-300 border': !store.is_amazon_authorized,
         'border-emerald-300 border-2': store.is_amazon_authorized
       }"
-        class="relative group bg-gradient-to-br rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform overflow-hidden flex flex-col items-center bg-white">
-  
-        <div class="flex flex-col items-center p-6">
-          <div class="w-24 h-24 bg-gray-100 rounded-full border border-gray-400 overflow-hidden mb-4">
-            <img [src]="'./assets/images/flags/' + store.marketplace + '.svg'" alt="Marketplace flag"
-              class="object-cover w-full h-full" loading="lazy" />
-          </div>
-          <h3 class="text-xl font-semibold text-gray-800 mb-1">{{ store.portal_name }}</h3>
-          <p class="text-gray-800 text-sm mb-2">Region: {{ store.aws_region }}</p>
-          <a [href]="store.seller_central_url" target="_blank" rel="noopener noreferrer"
-            class="text-emerald-600 font-semibold text-sm mb-4 no-underline hover:text-emerald-800">
-            Visit Seller Central
-          </a>
-  
-          <div class="w-full text-center">
-            <p class="text-gray-700 text-sm mb-1">
-              <strong>Marketplace:</strong> {{ store.marketplace_id }} ({{ store.countryName }})
-            </p>
-          </div>
-  
-          <div class="mt-auto flex items-center gap-2">
-            <span *ngIf="store.is_amazon_authorized"
-              class="px-3 py-1 bg-emerald-700 text-white font-medium rounded-full">
-              Authenticated
-            </span>
-            <span *ngIf="!store.is_amazon_authorized" class="px-3 py-1 bg-red-700 text-white font-medium rounded-full">
-              UnAuthenticated
-            </span>
-  
-            <mat-icon *ngIf="store.is_amazon_authorized" class="text-emerald-700">check_circle</mat-icon>
-            <mat-icon *ngIf="!store.is_amazon_authorized" class="text-red-700">error</mat-icon>
-          </div>
+      class="relative group bg-gradient-to-br rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform overflow-hidden flex flex-col items-center bg-white">
+
+      <div class="flex flex-col items-center p-6">
+        <div class="w-24 h-24 bg-gray-100 rounded-full border border-gray-400 overflow-hidden mb-4">
+          <img [src]="'./assets/images/flags/' + store.marketplace + '.svg'" alt="Marketplace flag"
+            class="object-cover w-full h-full" loading="lazy" />
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-1">{{ store.portal_name }}</h3>
+        <p class="text-gray-800 text-sm mb-2">Region: {{ store.aws_region }}</p>
+        <a [href]="store.seller_central_url" target="_blank" rel="noopener noreferrer"
+          class="text-emerald-600 font-semibold text-sm mb-4 no-underline hover:text-emerald-800">
+          Visit Seller Central
+        </a>
+
+        <div class="w-full text-center">
+          <p class="text-gray-700 text-sm mb-1">
+            <strong>Marketplace:</strong> {{ store.marketplace_id }} ({{ store.countryName }})
+          </p>
+        </div>
+
+        <div class="mt-auto flex items-center gap-2">
+          <span *ngIf="store.is_amazon_authorized"
+            class="px-3 py-1 bg-emerald-700 text-white font-medium rounded-full">
+            Authenticated
+          </span>
+          <span *ngIf="!store.is_amazon_authorized" class="px-3 py-1 bg-red-700 text-white font-medium rounded-full">
+            UnAuthenticated
+          </span>
+
+          <mat-icon *ngIf="store.is_amazon_authorized" class="text-emerald-700">check_circle</mat-icon>
+          <mat-icon *ngIf="!store.is_amazon_authorized" class="text-red-700">error</mat-icon>
         </div>
       </div>
     </div>
   </div>
-  -->
+</div>
+-->
 
 
-  <div class="flex flex-col lg:flex-row p-2 gap-3 w-full" *ngIf="!isSuperAdmin && !isPremisesUser">
-    <!-- First Chart: Marketplace-Wise Inventory Count -->
+  @if (!isSuperAdmin && !isPremisesUser) {
+  <div class="flex flex-col lg:flex-row p-2 gap-3 w-full">
+
     <div class="w-full lg:w-1/2 h-full mb-4 lg:mb-0">
       <div class="w-full bg-white gap-5 m-2 rounded-2xl p-2">
         <div class="flex flex-col sm:flex-row items-center p-4">
@@ -628,16 +729,22 @@
             <div class="text-xl pl-2 font-bold text-gray-800">Marketplace-Wise Inventory Count</div>
           </div>
         </div>
-        <!-- Chart -->
-        <div *ngIf="isLoadBarChart; else chartLoader" id="chart" class="p-4">
-          <ng-container *ngIf="chartOptions3.series; else noChart">
-            <apx-chart [series]="chartOptions3.series" [chart]="chartOptions3.chart"
-              [dataLabels]="chartOptions3.dataLabels" [plotOptions]="chartOptions3.plotOptions"
-              [responsive]="chartOptions3.responsive" [legend]="chartOptions3.legend" [fill]="chartOptions3.fill"
-              [colors]="chartOptions3.colors">
-            </apx-chart>
-          </ng-container>
+
+        @if (isLoadBarChart) {
+        <div id="chart" class="p-4">
+          @if (chartOptions3.series) {
+          <apx-chart [series]="chartOptions3.series" [chart]="chartOptions3.chart"
+            [dataLabels]="chartOptions3.dataLabels" [plotOptions]="chartOptions3.plotOptions"
+            [responsive]="chartOptions3.responsive" [legend]="chartOptions3.legend" [fill]="chartOptions3.fill"
+            [colors]="chartOptions3.colors">
+          </apx-chart>
+          } @else {
+          <ng-container [ngTemplateOutlet]="noChart"></ng-container>
+          }
         </div>
+        } @else {
+        <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
+        }
 
       </div>
     </div>
@@ -658,24 +765,32 @@
               </mat-date-range-input>
               <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
               <mat-date-range-picker #picker></mat-date-range-picker>
-              <mat-error *ngIf="range.controls.startDate.hasError('matStartDateInvalid')">
+              @if (range.controls.startDate.hasError('matStartDateInvalid')) {
+              <mat-error>
                 Invalid start date
               </mat-error>
-              <mat-error *ngIf="range.controls.endDate.hasError('matEndDateInvalid')">
+              }
+              @if (range.controls.endDate.hasError('matEndDateInvalid')) {
+              <mat-error>
                 Invalid end date
               </mat-error>
+              }
             </mat-form-field>
           </div>
         </div>
         <!-- Chart -->
-        <div *ngIf="isLoadBarChart; else noChart" id="chart" class="p-4">
+        @if (isLoadBarChart) {
+        <div id="chart" class="p-4">
           <apx-chart [series]="chartOptions4.series" [chart]="chartOptions4.chart"
             [dataLabels]="chartOptions4.dataLabels" [plotOptions]="chartOptions4.plotOptions"
             [responsive]="chartOptions4.responsive" [xaxis]="chartOptions4.xaxis" [legend]="chartOptions4.legend"
             [fill]="chartOptions4.fill">
           </apx-chart>
         </div>
-        <ng-template #noChart>
+        } @else {
+        <ng-container [ngTemplateOutlet]="noInventoryChart"></ng-container>
+        }
+        <ng-template #noInventoryChart>
           <div class="p-8 sm:p-16 text-4xl font-semibold tracking-tight text-center">
             <h1>No inventory found!</h1>
           </div>
@@ -683,6 +798,7 @@
       </div>
     </div>
   </div>
+  }
 
 
   <!-- Skeleton Loader Template -->

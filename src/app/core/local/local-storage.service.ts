@@ -46,8 +46,13 @@ export class LocalStorageService {
     if (!is_stored) {
       return;
     }
-    const decrypted = this.storage.decrypt(is_stored);
-    return JSON.parse(decrypted)['data'] || null;
+    try {
+      const decrypted = this.storage.decrypt(is_stored);
+      return JSON.parse(decrypted)['data'] || null;
+    } catch (error) {
+      localStorage.removeItem(key_hash);
+      return null;
+    }
   }
 
   /**

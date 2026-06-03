@@ -12,6 +12,7 @@ import { Observable, Subject, takeUntil } from 'rxjs';
 
 
 @Component({
+    standalone: false,
 	selector: 'app-manage-role',
 	templateUrl: './manage-role.component.html',
 	animations: fuseAnimations,

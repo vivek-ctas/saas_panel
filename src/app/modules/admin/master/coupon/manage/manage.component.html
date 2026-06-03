@@ -12,8 +12,10 @@
                 <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">{{ title }}</h1>
             </div>
         </div>
-        <button type="button" mat-flat-button class="back-button mt-4 sm:mt-0" (click)="goBack()">
-            <mat-icon [svgIcon]="'heroicons_outline:arrow-sm-left'"></mat-icon>
+        <button type="button" mat-flat-button
+            class="mt-4 inline-flex items-center rounded-xl bg-primary px-4 py-2 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-primary-600 hover:shadow-md sm:mt-0"
+            (click)="goBack()">
+            <mat-icon class="text-white" [svgIcon]="'heroicons_outline:arrow-sm-left'"></mat-icon>
             <span class="ml-2">Back to Coupons</span>
         </button>
     </div>
@@ -41,15 +43,19 @@
                                 style="text-transform: uppercase;" />
                             <mat-icon matPrefix class="icon-size-5 text-gray-400"
                                 svgIcon="heroicons_outline:ticket"></mat-icon>
-                            <mat-error *ngIf="couponForm.get('code').hasError('required')">
+                            @if (couponForm.get('code').hasError('required')) {
+                            <mat-error>
                                 Coupon code is required
                             </mat-error>
-                            <mat-error *ngIf="couponForm.get('code').hasError('minlength')">
+                            }
+                            @if (couponForm.get('code').hasError('minlength')) {
+                            <mat-error>
                                 Coupon code must be at least 3 characters
                             </mat-error>
+                            }
                         </mat-form-field>
 
-                       
+
 
                         <!-- Description -->
                         <mat-form-field class="w-full md:col-span-2 fuse-mat-dense" appearance="outline">
@@ -76,9 +82,11 @@
                         <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
                             <mat-label>Discount Type*</mat-label>
                             <mat-select formControlName="discount_type">
-                                <mat-option *ngFor="let type of discountTypes" [value]="type.value">
+                                @for (type of discountTypes; track type.value) {
+                                <mat-option [value]="type.value">
                                     {{ type.label }}
                                 </mat-option>
+                                }
                             </mat-select>
                             <mat-icon matPrefix class="icon-size-5 text-gray-400"
                                 svgIcon="heroicons_outline:calculator"></mat-icon>
@@ -93,25 +101,33 @@
                                 {{ isPercentage ? 'percent' : 'attach_money' }}
                             </mat-icon>
                             <span matSuffix class="text-gray-500">{{ isPercentage ? '%' : '' }}</span>
-                            <mat-error *ngIf="couponForm.get('discount_value').hasError('required')">
+                            @if (couponForm.get('discount_value').hasError('required')) {
+                            <mat-error>
                                 Discount value is required
                             </mat-error>
-                            <mat-error *ngIf="couponForm.get('discount_value').hasError('max') && isPercentage">
+                            }
+                            @if (couponForm.get('discount_value').hasError('max') && isPercentage) {
+                            <mat-error>
                                 Percentage cannot exceed 100%
                             </mat-error>
+                            }
                         </mat-form-field>
 
                         <!-- Currency (only for fixed amount) -->
-                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline" *ngIf="!isPercentage">
+                        @if (!isPercentage) {
+                        <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
                             <mat-label>Currency</mat-label>
                             <mat-select formControlName="currency">
-                                <mat-option *ngFor="let currency of currencies" [value]="currency">
+                                @for (currency of currencies; track currency) {
+                                <mat-option [value]="currency">
                                     {{ currency }}
                                 </mat-option>
+                                }
                             </mat-select>
                             <mat-icon matPrefix class="icon-size-5 text-gray-400"
                                 svgIcon="heroicons_outline:credit-card"></mat-icon>
                         </mat-form-field>
+                        }
                     </div>
                 </div>
 
@@ -132,9 +148,11 @@
                                 placeholder="Choose a date">
                             <mat-datepicker-toggle matSuffix [for]="validFromPicker"></mat-datepicker-toggle>
                             <mat-datepicker #validFromPicker></mat-datepicker>
-                            <mat-error *ngIf="couponForm.get('valid_from').hasError('required')">
+                            @if (couponForm.get('valid_from').hasError('required')) {
+                            <mat-error>
                                 Valid from date is required
                             </mat-error>
+                            }
                         </mat-form-field>
 
                         <!-- Valid Until -->
@@ -144,9 +162,11 @@
                                 placeholder="Choose a date">
                             <mat-datepicker-toggle matSuffix [for]="validUntilPicker"></mat-datepicker-toggle>
                             <mat-datepicker #validUntilPicker></mat-datepicker>
-                            <mat-error *ngIf="couponForm.get('valid_until').hasError('required')">
+                            @if (couponForm.get('valid_until').hasError('required')) {
+                            <mat-error>
                                 Valid until date is required
                             </mat-error>
+                            }
                         </mat-form-field>
 
                         <!-- Duration Months -->
@@ -207,9 +227,11 @@
                         <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
                             <mat-label>Select Plans (Leave empty for all plans)</mat-label>
                             <mat-select formControlName="applicable_plans" multiple>
-                                <mat-option *ngFor="let plan of plans" [value]="plan._id">
+                                @for (plan of plans; track plan._id) {
+                                <mat-option [value]="plan._id">
                                     {{ plan.name }}
                                 </mat-option>
+                                }
                             </mat-select>
                             <mat-icon matPrefix class="icon-size-5 text-gray-400"
                                 svgIcon="heroicons_outline:document-text"></mat-icon>
@@ -217,7 +239,7 @@
                     </div>
                 </div>
 
-              
+
 
                 <!-- Stripe Integration Card -->
                 <div
@@ -248,14 +270,28 @@
                 </div>
 
                 <!-- Actions -->
-                <div class="flex items-center justify-end gap-3 pt-4">
-                    <button type="button" mat-stroked-button color="primary" (click)="goBack()">
-                        <mat-icon class="icon-size-5 mr-2" svgIcon="heroicons_outline:x"></mat-icon>
-                        Cancel
+
+                <div
+                    class="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 border-t border-gray-200 bg-gray-50/80 px-4 py-4 rounded-b-2xl">
+
+                    <!-- Cancel Button -->
+                    <button type="button" mat-stroked-button (click)="goBack()" class="w-full sm:w-auto
+						rounded-xl border-black bg-white px-6 py-2.5
+						font-medium text-black shadow-sm
+						transition-all duration-200
+						hover:bg-black hover:text-white hover:shadow-md">
+
+                            <div class="flex items-center gap-2">
+                                <mat-icon class="icon-size-4" svgIcon="heroicons_outline:x-circle"></mat-icon>
+                                <span>Cancel</span>
+                            </div>
+                        
+
                     </button>
-                    <button type="submit" mat-flat-button color="primary" [disabled]="couponForm.invalid || isLoading"
-                        (click)="onSubmit()">
-                        <mat-icon class="icon-size-5 mr-2" svgIcon="heroicons_outline:check"></mat-icon>
+                    <button type="submit" mat-flat-button
+                        class="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-primary-600 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
+                        [disabled]="couponForm.invalid || isLoading" (click)="onSubmit()">
+                        <mat-icon class="icon-size-5 mr-2 text-white" svgIcon="heroicons_outline:check"></mat-icon>
                         {{ isEditMode ? 'Update Coupon' : 'Create Coupon' }}
                     </button>
                 </div>

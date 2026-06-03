@@ -1,3 +1,4 @@
+
 import { AmazonService } from '../../../../core/amazon/amazon.service';
 import { GeneralSettingService } from '../../../../core/general-setting/general-setting.service';
 /* eslint-disable no-restricted-syntax */
@@ -30,6 +31,7 @@ import { InventoryService } from 'app/core/inventory/inventory.service';
 import { LocalStorageService } from 'app/core/local/local-storage.service';
 import { Pagination } from 'app/core/pagination/pagination.types';
 import { Constants } from 'app/shared/constants';
+import { getPageSize } from 'app/shared/pagination.util';
 import {
     BehaviorSubject,
     Observable,
@@ -61,6 +63,7 @@ import { SessionStorageService } from 'app/core/local/session-storage.service';
 import { UserSessionsService } from 'app/core/session/user-sessions.service';
 import { NavigationService } from 'app/core/navigation/navigation.service';
 @Component({
+    standalone: false,
     selector: 'app-inventory',
     templateUrl: './master-catalog.component.html',
     styleUrls: ['./master-catalog.component.scss'],
@@ -408,7 +411,7 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
             .getAllInventoryByseller(
                 this.userInfo.id,
                 1,
-                this.pageLimit,
+                getPageSize(this._paginators?.first),
                 'createdAt',
                 'desc',
                 this.searchValue,
@@ -865,7 +868,7 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
         this._inventoryService.getAllInventoryByseller(
             this.userInfo.id,
             1,
-            this.pageLimit,
+            getPageSize(this._paginators?.first),
             'createdAt',
             'desc',
             this.searchValue,
@@ -997,6 +1000,12 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
         link.href = filePath;
         link.download = filePath.split('/').pop() || 'default-filename';
         link.click();
+    }
+     /**
+     * trackBy function
+     */
+    trackByFn(index: number, item: any): any {
+        return item && item._id ? item._id : index;
     }
 
 }

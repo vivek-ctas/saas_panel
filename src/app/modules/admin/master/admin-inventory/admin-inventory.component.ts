@@ -15,9 +15,11 @@ import { UserSessionsService } from 'app/core/session/user-sessions.service';
 import { UserService } from 'app/core/user/user.service';
 import { ClassyService } from 'app/layout/layouts/vertical/classy/classy.service';
 import { Constants } from 'app/shared/constants';
+import { getPageSize } from 'app/shared/pagination.util';
 import { BehaviorSubject, Observable, Subject, debounceTime, map, merge, switchMap, takeUntil } from 'rxjs';
 
 @Component({
+    standalone: false,
   selector: 'app-admin-inventory',
   templateUrl: './admin-inventory.component.html',
   styleUrls: ['./admin-inventory.component.scss']
@@ -185,7 +187,7 @@ export class AdminInventoryComponent implements OnInit, AfterViewInit {
 
   fetchInventoryAdmin(): void {
     this._inventoryService
-      .getAllInventoryForAdmin(1, this.pageLimit, 'createdAt', 'desc', this.searchValue, this.tmpQry)
+      .getAllInventoryForAdmin(1, getPageSize(this._paginators?.first), 'createdAt', 'desc', this.searchValue, this.tmpQry)
       .subscribe((data: any) => {
         if (data && data.data) {
           this._sessionService.setItem('user', data.data);

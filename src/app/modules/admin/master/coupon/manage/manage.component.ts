@@ -12,6 +12,7 @@ import { UserSessionsService } from 'app/core/session/user-sessions.service';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
+    standalone: false,
     selector: 'app-coupon-manage',
     templateUrl: './manage.component.html',
     styleUrls: ['./manage.component.scss']

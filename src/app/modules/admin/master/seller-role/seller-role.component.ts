@@ -12,9 +12,11 @@ import { Pagination } from 'app/core/pagination/pagination.types';
 import { SellerRole } from 'app/core/seller-role/seller-role.model';
 import { SellerRoleService } from 'app/core/seller-role/seller-role.service';
 import { Constants } from 'app/shared/constants';
+import { getPageSize } from 'app/shared/pagination.util';
 import { Observable, Subject, debounceTime, map, merge, switchMap, takeUntil } from 'rxjs';
 
 @Component({
+    standalone: false,
     selector: 'app-seller-role',
     templateUrl: './seller-role.component.html',
     styleUrls: ['./seller-role.component.scss'],
@@ -122,7 +124,7 @@ export class SellerRoleListComponent implements OnInit, OnDestroy, AfterViewInit
                     this.isLoading = true;
                     return this._sellerRoleService.getSellerRoles(
                         1,
-                        this.pageLimit,
+                        getPageSize(this._paginator),
                         'createdAt',
                         'desc',
                         this.tmpQry,
@@ -144,7 +146,7 @@ export class SellerRoleListComponent implements OnInit, OnDestroy, AfterViewInit
                     this.isLoading = true;
                     return this._sellerRoleService.getSellerRoles(
                         1,
-                        this.pageLimit,
+                        getPageSize(this._paginator),
                         'createdAt',
                         'desc',
                         this.tmpQry,
@@ -162,7 +164,7 @@ export class SellerRoleListComponent implements OnInit, OnDestroy, AfterViewInit
         this.tmpQry = this.searchInputControl.value || '';
         this.filterQry = this.roleSearchFromGroup.value || {};
         return this._sellerRoleService
-            .getSellerRoles(1, this.pageLimit, 'createdAt', 'desc', this.tmpQry, this.filterQry)
+            .getSellerRoles(1, getPageSize(this._paginator), 'createdAt', 'desc', this.tmpQry, this.filterQry)
             .pipe(
                 takeUntil(this._unsubscribeAll),
                 map(() => {

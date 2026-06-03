@@ -6,15 +6,13 @@ import { notifications as notificationsData } from 'app/mock-api/common/notifica
 @Injectable({
     providedIn: 'root'
 })
-export class NotificationsMockApi
-{
+export class NotificationsMockApi {
     private _notifications: any = notificationsData;
 
     /**
      * Constructor
      */
-    constructor(private _fuseMockApiService: FuseMockApiService)
-    {
+    constructor(private _fuseMockApiService: FuseMockApiService) {
         // Register Mock API handlers
         this.registerHandlers();
     }
@@ -26,8 +24,7 @@ export class NotificationsMockApi
     /**
      * Register Mock API handlers
      */
-    registerHandlers(): void
-    {
+    registerHandlers(): void {
         // -----------------------------------------------------------------------------------------------------
         // @ Notifications - GET
         // -----------------------------------------------------------------------------------------------------
@@ -40,7 +37,7 @@ export class NotificationsMockApi
         // -----------------------------------------------------------------------------------------------------
         this._fuseMockApiService
             .onPost('api/common/notifications')
-            .reply(({request}) => {
+            .reply(({ request }) => {
 
                 // Get the notification
                 const newNotification = cloneDeep(request.body.notification);
@@ -60,7 +57,7 @@ export class NotificationsMockApi
         // -----------------------------------------------------------------------------------------------------
         this._fuseMockApiService
             .onPatch('api/common/notifications')
-            .reply(({request}) => {
+            .reply(({ request }) => {
 
                 // Get the id and notification
                 const id = request.body.id;
@@ -72,8 +69,7 @@ export class NotificationsMockApi
                 // Find the notification and update it
                 this._notifications.forEach((item: any, index: number, notifications: any[]) => {
 
-                    if ( item.id === id )
-                    {
+                    if (item.id === id) {
                         // Update the notification
                         notifications[index] = assign({}, notifications[index], notification);
 
@@ -91,7 +87,7 @@ export class NotificationsMockApi
         // -----------------------------------------------------------------------------------------------------
         this._fuseMockApiService
             .onDelete('api/common/notifications')
-            .reply(({request}) => {
+            .reply(({ request }) => {
 
                 // Get the id
                 const id = request.params.get('id');
@@ -136,7 +132,7 @@ export class NotificationsMockApi
         // -----------------------------------------------------------------------------------------------------
         this._fuseMockApiService
             .onPost('api/common/notifications/toggle-read-status')
-            .reply(({request}) => {
+            .reply(({ request }) => {
 
                 // Get the notification
                 const notification = cloneDeep(request.body.notification);
@@ -147,8 +143,7 @@ export class NotificationsMockApi
                 // Find the notification and update it
                 this._notifications.forEach((item: any, index: number, notifications: any[]) => {
 
-                    if ( item.id === notification.id )
-                    {
+                    if (item.id === notification.id) {
                         // Update the notification
                         notifications[index].read = notification.read;
 

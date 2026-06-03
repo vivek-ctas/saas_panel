@@ -11,18 +11,19 @@ import { AppConfig } from 'app/core/config/app.config';
 import { AlertService } from 'app/core/alert/alert.service';
 
 @Component({
+    standalone: false,
     selector: 'layout',
     templateUrl: './layout.component.html',
     styleUrls: ['./layout.component.scss'],
     encapsulation: ViewEncapsulation.None
 })
 export class LayoutComponent implements OnInit, OnDestroy {
-    config: AppConfig;
-    layout: Layout;
-    scheme: 'dark' | 'light';
-    theme: string;
-    alertMessage: string;
-    alert_type: string;
+    config!: AppConfig;
+    layout!: Layout;
+    scheme!: 'dark' | 'light';
+    theme!: string;
+    alertMessage!: string;
+    alert_type!: string;
     private _unsubscribeAll: Subject<any> = new Subject<any>();
 
     /**

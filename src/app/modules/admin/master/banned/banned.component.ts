@@ -5,6 +5,7 @@ import { MatSort } from '@angular/material/sort';
 import { Observable, Subject, debounceTime, merge, of, switchMap, takeUntil } from 'rxjs';
 import { MatPaginator } from '@angular/material/paginator';
 import { Constants, } from 'app/shared/constants';
+import { getPageSize } from 'app/shared/pagination.util';
 import { FuseConfirmationService } from '@fuse/services/confirmation';
 import { Pagination } from 'app/core/pagination/pagination.types';
 import { BannedService } from 'app/core/banned/banned.service';
@@ -14,6 +15,7 @@ import { FuseUtilsService } from '@fuse/services/utils';
 import { NavigationService } from 'app/core/navigation/navigation.service';
 
 @Component({
+    standalone: false,
     selector: 'app-banned',
     templateUrl: './banned.component.html',
     styleUrls: ['./banned.component.scss']
@@ -423,7 +425,7 @@ export class BannedComponent implements OnInit {
         this.loadData(
           type,
           currentEvent ? currentEvent.pageIndex + 1 : 1,
-          currentEvent ? currentEvent.pageSize : 100,
+          currentEvent ? currentEvent.pageSize : getPageSize(this._paginator),
           event.active,
           event.direction
         );

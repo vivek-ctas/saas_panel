@@ -28,11 +28,16 @@
             "allowedCommonJsDependencies": [
               "apexcharts",
               "highlight.js",
+              "crypto-js",
               "crypto-js/enc-utf8",
               "crypto-js/hmac-sha256",
               "crypto-js/enc-base64",
               "flat",
-              "quill"
+              "quill",
+              "lodash",
+              "exceljs/dist/exceljs.min",
+              "file-saver",
+              "moment"
             ],
             "assets": [
               "src/favicon-16x16.png",
@@ -61,6 +66,14 @@
           },
           "configurations": {
             "production": {
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": true
+                },
+                "fonts": false
+              },
               "budgets": [
                 {
                   "type": "initial",
@@ -82,6 +95,14 @@
               "outputHashing": "all"
             },
             "live": {
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": true
+                },
+                "fonts": false
+              },
               "budgets": [
                 {
                   "type": "initial",
@@ -117,10 +138,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "saas-panel:build:production"
+              "buildTarget": "saas-panel:build:production"
             },
             "development": {
-              "browserTarget": "saas-panel:build:development"
+              "buildTarget": "saas-panel:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -128,7 +149,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "saas-panel:build"
+            "buildTarget": "saas-panel:build"
           }
         },
         "test": {
