@@ -94,7 +94,7 @@ export class SellerUserService {
 
     updateSellerUser(userId: string, formData: any, updatedBy: string): Observable<any> {
         return this._httpClient
-            .patch(environment.apiBaseUrl + '/seller-user/update-seller-user/' + userId + '/' + updatedBy, formData)
+            .put(environment.apiBaseUrl + '/seller-user/update-seller-user/' + userId + '/' + updatedBy, formData)
             .pipe(
                 switchMap((response: any) => {
                     if (response.status === 200) {

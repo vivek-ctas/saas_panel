@@ -277,15 +277,20 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
             ...userData,
             role: userData.role_id
         };
-        delete apiData.role_id;
-        
+        // delete apiData.role_id;
+
         if (userData._id) {
             // Update existing user
-            this._sellerUserService.updateSellerUser(userData._id, apiData, 'admin').subscribe({
+            this._sellerUserService.updateSellerUser(userData._id, apiData, userData._id).subscribe({
                 next: () => {
                     this._utilService.onSuccess('User updated successfully');
-                    this.toggleEditMode(false);
-                    this.clearEditQueryParams();
+                    this.closeDrawer().then(() => {
+                        this.clearEditQueryParams();
+
+                        this._router.navigate(['../'], {
+                            relativeTo: this._activatedRoute
+                        });
+                    });
                     this._sellerUserService.getSellerUsers(this.getSellerId()).subscribe();
                 },
                 error: (err) => {

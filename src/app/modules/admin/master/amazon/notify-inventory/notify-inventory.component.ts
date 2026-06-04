@@ -11,7 +11,7 @@ import { Constants } from 'app/shared/constants';
 import { Observable, BehaviorSubject, Subject, takeUntil, debounceTime, switchMap, map, merge } from 'rxjs';
 
 @Component({
-    standalone: false,
+  standalone: false,
   selector: 'app-notify-inventory',
   templateUrl: './notify-inventory.component.html',
   styleUrls: ['./notify-inventory.component.scss']
@@ -233,21 +233,33 @@ export class NotifyInventoryComponent implements OnInit, AfterViewInit {
 
 
   fetchNotificationBySeller(): void {
+    const pageSize = this._paginators?.first?.pageSize || Constants.pageLimit;
+
     this.panels.forEach((panel) => {
       this._notificationService
         .getNotifications(
-          panel.id,  // Fetch data for each type dynamically
+          panel.id,
           1,
-          this.pageLimit = this._paginators?.first.pageSize,
+          pageSize,
           'createdAt',
           'desc',
           this.searchValue,
           this.tmpQry
         )
-        .subscribe((response) => {
-          // Store the filtered data count for each panel
-          panel.dataLength = response.pagination.length;
-          this._changeDetectorRef.markForCheck();
+        .subscribe({
+          next: (response: any) => {
+            panel.dataLength =
+              response?.pagination?.length ||
+              response?.pagination?.totalItems ||
+              response?.data?.length ||
+              0;
+
+            this._changeDetectorRef.markForCheck();
+          },
+          error: (err) => {
+            console.error(err);
+            panel.dataLength = 0;
+          }
         });
     });
   }
