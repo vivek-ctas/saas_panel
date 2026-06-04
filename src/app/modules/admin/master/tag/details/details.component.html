@@ -1,7 +1,8 @@
 <div class="flex flex-col flex-auto">
   <form class="flex flex-col space-y-6" [formGroup]="tagFormGroup" (keydown)="onKeydown($event)">
     <!-- Header -->
-    <div class="flex items-center justify-between mb-4 p-5 bg-gradient-to-r from-primary to-primary-700 text-white shadow-md">
+    <div
+      class="flex items-center justify-between mb-4 p-5 bg-gradient-to-r from-primary to-primary-700 text-white shadow-md">
       <div>
         <h2 class="text-xl font-bold text-white">{{ tagId !== 'add' ? 'Update' : 'Add' }} Tag</h2>
         <!-- Conditional Subtitle -->
@@ -24,19 +25,19 @@
         <input type="text" matInput [formControlName]="'tag'" maxlength="70" placeholder="Enter tag name" />
         <!-- Error messages for 'tag' -->
         @if (tagFormGroup.get('tag').hasError('required')) {
-          <mat-error>
-            Tag Name is required!
-          </mat-error>
+        <mat-error>
+          Tag Name is required!
+        </mat-error>
         }
         @if (tagFormGroup.get('tag').hasError('minlength')) {
-          <mat-error>
-            Tag Name must be at least 3 characters long.
-          </mat-error>
+        <mat-error>
+          Tag Name must be at least 3 characters long.
+        </mat-error>
         }
         @if (tagFormGroup.get('tag').hasError('maxlength')) {
-          <mat-error>
-            Tag Name cannot exceed 70 characters.
-          </mat-error>
+        <mat-error>
+          Tag Name cannot exceed 70 characters.
+        </mat-error>
         }
         <!-- Icon on the right side -->
         <mat-icon matSuffix class="text-primary">edit</mat-icon>
@@ -50,19 +51,19 @@
         </textarea>
         <!-- Error messages for 'description' -->
         @if (tagFormGroup.get('description').hasError('required')) {
-          <mat-error>
-            Description is required!
-          </mat-error>
+        <mat-error>
+          Description is required!
+        </mat-error>
         }
         @if (tagFormGroup.get('description').hasError('minlength')) {
-          <mat-error>
-            Description must be at least 10 characters long.
-          </mat-error>
+        <mat-error>
+          Description must be at least 10 characters long.
+        </mat-error>
         }
         @if (tagFormGroup.get('description').hasError('maxlength')) {
-          <mat-error>
-            Description cannot exceed 255 characters.
-          </mat-error>
+        <mat-error>
+          Description cannot exceed 255 characters.
+        </mat-error>
         }
         <!-- Icon on the right side -->
         <mat-icon matSuffix class="text-primary">edit</mat-icon>
@@ -76,8 +77,8 @@
       <button type="button" mat-stroked-button color="primary" [routerLink]="['../']" (click)="closeDrawer()">
         Cancel
       </button>
-      <button type="submit" mat-flat-button color="primary" class="font-semibold px-6"
-        (click)="addUpdatePortal()" [disabled]="btnDisabled">
+      <button type="submit" mat-flat-button class="font-semibold px-6 bg-primary text-white" (click)="addUpdatePortal()"
+        [disabled]="btnDisabled">
         {{ tagId !== 'add' ? 'Update' : 'Save' }}
       </button>
     </div>
