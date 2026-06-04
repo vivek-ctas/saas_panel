@@ -172,7 +172,7 @@ export class CouponListComponent implements OnInit, OnDestroy, AfterViewInit {
                     this.isLoading = true;
                     return this._couponService.getCoupons(
                         1,
-                        getPageSize(this._paginator),
+                        100,
                         'createdAt',
                         'desc',
                         this.tmpQry,
@@ -195,7 +195,7 @@ export class CouponListComponent implements OnInit, OnDestroy, AfterViewInit {
                     this.isLoading = true;
                     return this._couponService.getCoupons(
                         1,
-                        getPageSize(this._paginator),
+                        100,
                         'createdAt',
                         'desc',
                         this.tmpQry,
@@ -213,7 +213,7 @@ export class CouponListComponent implements OnInit, OnDestroy, AfterViewInit {
         this.tmpQry = this.searchInputControl.value || '';
         this.filterQry = this.couponSearchForm.value || {};
         this._couponService
-            .getCoupons(1, getPageSize(this._paginator), 'createdAt', 'desc', this.tmpQry, this.filterQry)
+            .getCoupons(1, 100, 'createdAt', 'desc', this.tmpQry, this.filterQry)
             .pipe(
                 takeUntil(this._unsubscribeAll),
                 map(() => {
@@ -240,7 +240,7 @@ export class CouponListComponent implements OnInit, OnDestroy, AfterViewInit {
         this._couponService
             .getCoupons(
                 event.pageIndex + 1,
-                event.pageSize,
+                event.pageSize || 100,
                 this._sort?.active || 'createdAt',
                 this._sort?.direction || 'desc',
                 this.tmpQry,

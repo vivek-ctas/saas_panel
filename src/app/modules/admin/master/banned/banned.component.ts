@@ -46,7 +46,7 @@ export class BannedComponent implements OnInit {
     searchInput1Control: FormControl = new FormControl();
     comment: FormControl = new FormControl('', Validators.required);
     selectedMarketplaceId: string;
-    filterQry: any={};
+    filterQry: any = {};
     permission: any = {};
     isSuperAdmin: boolean = false;
     event: any;
@@ -197,7 +197,7 @@ export class BannedComponent implements OnInit {
     }
 
     createAsin(): void {
-        if (this.asinForm.invalid) {return;}
+        if (this.asinForm.invalid) { return; }
 
         const { asin, comment } = this.asinForm.value;
         const asinList = asin.split(',').map(a => a.trim());
@@ -245,7 +245,7 @@ export class BannedComponent implements OnInit {
 
     asinList(): void {
         this.isLoading = true;
-        this._bannedService.asinList(this._paginator?.pageIndex || 1,this._paginator?.pageSize||10, 'createdAt', 'desc', this.searchValue, this.filterQry).subscribe({
+        this._bannedService.asinList(this._paginator?.pageIndex || 1, this._paginator?.pageSize || 100, 'createdAt', 'desc', this.searchValue, this.filterQry).subscribe({
             next: () => {
                 this.isLoading = false;
             },
@@ -267,10 +267,10 @@ export class BannedComponent implements OnInit {
                     next: () => {
                         this.asinList();
                         this._changeDetectorRef.markForCheck();
-                this._utilService.onSuccess('Asin has been released successfully!');
+                        this._utilService.onSuccess('Asin has been released successfully!');
                     },
                     error: (err) => {
-                this._utilService.onError(err.error.message);
+                        this._utilService.onError(err.error.message);
                     },
                 });
             }
@@ -314,13 +314,13 @@ export class BannedComponent implements OnInit {
     keywordList(): void {
         this.isLoading1 = true;
         this._bannedService.keywordList(this._paginator_keyword?.pageIndex || 1,
-            this._paginator_keyword?.pageSize||10, 'createdAt', 'desc', this.searchValue, this.filterQry).subscribe({
-            next: () => {
-                this.isLoading1 = false;
-            },
-            error: (e) => {
-            }
-        });
+            this._paginator_keyword?.pageSize || 100, 'createdAt', 'desc', this.searchValue, this.filterQry).subscribe({
+                next: () => {
+                    this.isLoading1 = false;
+                },
+                error: (e) => {
+                }
+            });
     }
 
     /**
@@ -345,8 +345,10 @@ export class BannedComponent implements OnInit {
         }
         const formData = this.keywordForm.value;
 
-        this._bannedService.createKeyword({keyword: formData.keyword,
-            comment: formData.comment, marketplaceId:this.selectedMarketplaceId }).subscribe({
+        this._bannedService.createKeyword({
+            keyword: formData.keyword,
+            comment: formData.comment, marketplaceId: this.selectedMarketplaceId
+        }).subscribe({
             next: (res) => {
                 this._utilService.onSuccess('Keyword has been added successfully.');
                 this._changeDetectorRef.markForCheck();
@@ -423,34 +425,34 @@ export class BannedComponent implements OnInit {
     sortData(event, type: 'asin' | 'keyword'): void {
         const currentEvent = type === 'asin' ? this.event : this.keywordEvent;
         this.loadData(
-          type,
-          currentEvent ? currentEvent.pageIndex + 1 : 1,
-          currentEvent ? currentEvent.pageSize : getPageSize(this._paginator),
-          event.active,
-          event.direction
+            type,
+            currentEvent ? currentEvent.pageIndex + 1 : 1,
+            currentEvent ? currentEvent.pageSize : getPageSize(this._paginator),
+            event.active,
+            event.direction
         );
-      }
+    }
 
-      pageChangeEvent(event, type: 'asin' | 'keyword'): void {
+    pageChangeEvent(event, type: 'asin' | 'keyword'): void {
         if (type === 'asin') {
-          this.event = event;
+            this.event = event;
         } else {
-          this.keywordEvent = event;
+            this.keywordEvent = event;
         }
         this.loadData(type, event.pageIndex + 1, event.pageSize, 'createdAt', 'desc');
-      }
+    }
 
-      loadData(type: 'asin' | 'keyword', pageIndex: number, pageSize: number, sortBy: string, sortOrder: any): void {
+    loadData(type: 'asin' | 'keyword', pageIndex: number, pageSize: number, sortBy: string, sortOrder: any): void {
         if (type === 'asin') {
-          this._bannedService.asinList(pageIndex, pageSize, sortBy, sortOrder, this.searchValue, this.filterQry)
-            .subscribe((data) => {
-                this.asin_list = this._bannedService.asin$;
-            });
+            this._bannedService.asinList(pageIndex, pageSize, sortBy, sortOrder, this.searchValue, this.filterQry)
+                .subscribe((data) => {
+                    this.asin_list = this._bannedService.asin$;
+                });
         } else {
-          this._bannedService.keywordList(pageIndex, pageSize, sortBy, sortOrder, this.searchValue, this.filterQry)
-            .subscribe((data) => {
-                this.keyword_list = this._bannedService.keyword$;
-            });
+            this._bannedService.keywordList(pageIndex, pageSize, sortBy, sortOrder, this.searchValue, this.filterQry)
+                .subscribe((data) => {
+                    this.keyword_list = this._bannedService.keyword$;
+                });
         }
-      }
+    }
 }
