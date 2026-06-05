@@ -8,6 +8,7 @@ import { LocalStorageService } from '../local/local-storage.service';
 import { UserSessionsService } from '../session/user-sessions.service';
 import { RoleService } from '../manage-role/role.service';
 import { SellerRoleService } from '../seller-role/seller-role.service';
+import { NavigationEnd, Router } from '@angular/router';
 
 @Injectable({
     providedIn: 'root',
@@ -86,15 +87,16 @@ export class NavigationService {
         private _localStorageService: LocalStorageService, // Inject your local service for user info
         private _userSessionService: UserSessionsService,
         private _roleService: RoleService,
-        private _sellerRoleService: SellerRoleService
+        private _sellerRoleService: SellerRoleService,
+        private _router: Router
     ) {
         const currentUser = this._localStorageService.getItem('user');
         this.isSuperAdmin = currentUser?.isSuperAdmin ?? false;
         this.isPremisesUser = currentUser?.isPremisesUser ?? false;
-        this._userSessionService.currentSellerId$
-            .pipe(filter(sellerId => !!sellerId)) // ensure sellerId is truthy
+        this._router.events
+            .pipe(filter(event => event instanceof NavigationEnd))
             .subscribe(() => {
-                this.get();
+                this.get().subscribe();
             });
 
     }
@@ -128,8 +130,16 @@ export class NavigationService {
         this.navigationItems = defaultNavigation;
         const currentUser = this._userSessionService.getCurrentUser();
         const isImpersonate = this._userSessionService.getCurrentSellerId();
-        this.isSuperAdmin = currentUser?.isSuperAdmin ?? false;
-        this.isPremisesUser = currentUser?.isPremisesUser ?? false;
+
+        if (isImpersonate) {
+            // Seller tab
+            this.isSuperAdmin = false;
+            this.isPremisesUser = false;
+        } else {
+            // Admin tab
+            this.isSuperAdmin = currentUser?.isSuperAdmin ?? false;
+            this.isPremisesUser = currentUser?.isPremisesUser ?? false;
+        }
 
         if (this.isSuperAdmin || this.isPremisesUser) {
             if (this.isPremisesUser && !this.isSuperAdmin) {

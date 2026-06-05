@@ -11,20 +11,20 @@
 
 .seller-grid-1 {
     display: grid;
-    grid-template-columns: 250px 210px 190px 90px 110px auto 120px;
+    grid-template-columns: 30px 250px 210px 190px 90px 110px auto 120px;
     padding-inline: 15px;
     padding-block: 5px;
 
     @screen sm {
-        grid-template-columns: 250px 210px 190px 90px 110px auto 120px;
+        grid-template-columns: 30px 250px 210px 190px 90px 110px auto 120px;
     }
 
     @screen md {
-        grid-template-columns: 250px 210px 190px 90px 110px auto 120px;
+        grid-template-columns: 30px 250px 210px 190px 90px 110px auto 120px;
     }
 
     @screen lg {
-        grid-template-columns: 250px 210px 190px 90px 110px auto 120px;
+        grid-template-columns: 30px 250px 210px 190px 90px 110px auto 120px;
     }
 }
 
