@@ -141,7 +141,7 @@
               class="sm:absolute mt-auto sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
               [ngClass]="{
                         'pointer-events-none': isLoading
-                      }" [length]="pagination.totalItems" [pageSize]="pagination.size"
+                      }" [length]="pagination.totalItems" [pageSize]="pagination.size ||100"
               [pageSizeOptions]="[5, 10, 25, 100]" [pageIndex]="pagination.page - 1"
               [showFirstLastButtons]="true"></mat-paginator>
             }

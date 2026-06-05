@@ -39,9 +39,8 @@ export class ManageSellerRoleComponent implements OnInit, OnDestroy {
         private _route: ActivatedRoute,
         private _location: Location,
         private _formBuilder: FormBuilder,
-        private _router: Router,
         private _utilService: FuseUtilsService,
-        private _userSessionService: UserSessionsService
+        private _userSessionService: UserSessionsService,
     ) {
         this.featurList = this._sellerRoleService.features$;
     }
@@ -149,7 +148,7 @@ export class ManageSellerRoleComponent implements OnInit, OnDestroy {
             this._sellerRoleService.addSellerRole(formData).subscribe((data) => {
                 if (data?.status === 200) {
                     this._utilService.onSuccess('Seller role has been added successfully.');
-                    this._router.navigate(['master/seller-role']);
+                    this._location.back();
                 }
             }, ({ error }: { error: { [key: string]: any } }) => {
                 this._utilService.onError(error.message);
@@ -162,7 +161,7 @@ export class ManageSellerRoleComponent implements OnInit, OnDestroy {
             ).subscribe((data: any) => {
                 if (data?.status === 200) {
                     this._utilService.onSuccess('Seller role has been updated successfully.');
-                    this._router.navigate(['master/seller-role']);
+                    this._location.back();
                 }
             }, ({ error }: { error: { [key: string]: any } }) => {
                 this._utilService.onError(error.message);

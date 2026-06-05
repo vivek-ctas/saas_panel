@@ -14,8 +14,8 @@ import { environment } from 'environments/environment';
     providedIn: 'root'
 })
 export class UserSessionsService {
+    private SELLER_KEY = 'active_seller_id';
     private _currentSellerId$ = new BehaviorSubject<string | null>(null);
-
     constructor(
         private _router: Router,
         private _sessionService: SessionStorageService,
@@ -30,27 +30,40 @@ export class UserSessionsService {
         this._router.events.pipe(
             filter(event => event instanceof NavigationEnd)
         ).subscribe(() => {
+
             const segments = this._router.url.split('/');
-            const potentialId = segments[1];
-            if (potentialId && /^[a-f\d]{24}$/i.test(potentialId)) {
-                this._currentSellerId$.next(potentialId);
-                this.getCurrentUser();
-            } else {
-                this._currentSellerId$.next(null);
+            const sellerId = segments[1];
+
+            if (
+                sellerId &&
+                /^[a-f\d]{24}$/i.test(sellerId)
+            ) {
+
+                const currentStoredSeller =
+                    this.getCurrentSellerId();
+
+                if (currentStoredSeller !== sellerId) {
+                    this.syncSellerState(sellerId);
+                }
+            }
+            else {
+
+                const isImpersonate =
+                    this._router.url.includes('impersonate=1');
+
+                if (!isImpersonate) {
+                    this.syncSellerState(null);
+                }
             }
         });
     }
-
-    // Getter for current sellerId observable
-    get currentSellerId$() {
+    get currentSellerId$(): Observable<string | null> {
         return this._currentSellerId$.asObservable();
     }
-    set setSellerId$(next: string) {
-        this._currentSellerId$.next(next);
-    }
+
     // Return current sellerId directly
     getCurrentSellerId(): string | null {
-        return this._currentSellerId$.getValue();
+        return this._sessionService.getItem(this.SELLER_KEY);
     }
 
     // Check if impersonating
@@ -62,23 +75,29 @@ export class UserSessionsService {
     getCurrentUser(): any {
         const sellerId = this.getCurrentSellerId();
         if (sellerId) {
-            const sessionUsers = this._sessionService.getItem('userArray') || [];
-            const matchedUser = sessionUsers.find((u: any) => u.id === sellerId);
+            const sessionUsers =
+                this._sessionService.getItem('userArray') || [];
+            const matchedUser = sessionUsers.find(
+                (u: any) => (u.id || u._id) === sellerId
+            );
             if (matchedUser) {
                 return matchedUser;
-            } else {
-                this.fetchAndAddImpersonatedUser(sellerId);
-                const sessionUsers = this._sessionService.getItem('userArray') || [];
-                const matchedUser = sessionUsers.find((u: any) => u.id === sellerId);
-                if (matchedUser) {
-                    return matchedUser;
-                } else {
-                    return null;
-                }
             }
-        } else {
-            return this._localService.getItem('user');
+
+            this.fetchAndAddImpersonatedUser(sellerId);
+            const updatedUsers =
+                this._sessionService.getItem('userArray') || [];
+            const updatedMatchedUser = updatedUsers.find(
+                (u: any) => (u.id || u._id) === sellerId
+            );
+            if (updatedMatchedUser) {
+                return updatedMatchedUser;
+            }
+
+            return null;
         }
+
+        return this._localService.getItem('user');
     }
     // Return correct user based on session context
     setCurrentUser(userData: any): any {
@@ -133,9 +152,23 @@ export class UserSessionsService {
         }
     }
 
+    getActiveSellerId(): string | null {
+        return this._sessionService.getItem(this.SELLER_KEY);
+    }
 
-    // Force switch user (for tab switching etc.)
-    setActiveSellerId(sellerId: string): void {
+    setActiveSellerId(sellerId: string | null): void {
+        if (sellerId) {
+            this._sessionService.setItem(this.SELLER_KEY, sellerId);
+        } else {
+            this._sessionService.removeItem(this.SELLER_KEY);
+        }
+    }
+    private syncSellerState(sellerId: string | null): void {
+        if (sellerId) {
+            this._sessionService.setItem(this.SELLER_KEY, sellerId);
+        } else {
+            this._sessionService.removeItem(this.SELLER_KEY);
+        }
         this._currentSellerId$.next(sellerId);
     }
 

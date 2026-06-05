@@ -67,7 +67,7 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
   ngOnInit(): void {
     if (!this.isSuperAdmin) {
       this.filterQry['operation_by'] = this.sellerInfo.id;
-      this.getSystemLogList();
+      // this.getSystemLogList();
     }
     this._navigationService.sellerRoleData$
       .pipe(takeUntil(this._unsubscribeAll))
@@ -103,7 +103,7 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
           this.isLoading = true;
           // this._paginator.pageIndex = 1;
           return this._systemLogService.getSystemLogList(
-            1, this._paginator?.pageSize || 10,
+            1, this._paginator?.pageSize || 100,
             'createdAt',
             'desc',
             this.tmpQry,
@@ -162,7 +162,7 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
     // this.tmpQry = this.searchInputControl.value || '';
     this.tmpQry = this.tmpQry ? this.tmpQry.trim() : '';
     return this._systemLogService
-      .getSystemLogList(1, this._paginator?.pageSize || 10, 'createdAt', 'desc', this.tmpQry, this.filterQry)
+      .getSystemLogList(1, this._paginator?.pageSize || 100, 'createdAt', 'desc', this.tmpQry, this.filterQry)
       .pipe(takeUntil(this._unsubscribeAll))
       .subscribe();
   }
@@ -179,9 +179,9 @@ export class SystemLogComponent implements OnInit, AfterViewInit, OnDestroy {
   openDialog(id, key, operation): void {
     this.selectedRow = id;
     this.isLoadingData = false;
-    
+
     const dialogRef = this._matDialog.open(this.viewDataTemplate);
-    
+
     // Reset data when dialog closes
     dialogRef.afterClosed().subscribe(() => {
       setTimeout(() => {

@@ -196,10 +196,14 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
             });
         this.getTheActiveTagList();
         this.userInfo = this._userSessionService.getCurrentUser();
+        const user = this._userSessionService.getCurrentUser();
+        if (!user) return;
+        this.userInfo = user;
+        this._changeDetectorRef.markForCheck();
         this._userSessionService.currentSellerId$.subscribe((data) => {
             this.imporsonatePageId = data;
         });
-        this._generalSettingService.getSettingBySellerId(this.userInfo.id);
+        this._generalSettingService.getSettingBySellerId(user.id);
         this._generalSettingService.sellerSetting$.subscribe((setting) => {
             this.sellerSetting = setting;
         });
@@ -1001,9 +1005,9 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
         link.download = filePath.split('/').pop() || 'default-filename';
         link.click();
     }
-     /**
-     * trackBy function
-     */
+    /**
+    * trackBy function
+    */
     trackByFn(index: number, item: any): any {
         return item && item._id ? item._id : index;
     }

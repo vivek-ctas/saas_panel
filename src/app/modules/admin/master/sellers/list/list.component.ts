@@ -57,7 +57,7 @@ export class SellersListComponent implements OnInit, OnDestroy {
     showFilter: boolean = false;
     isLoading: boolean;
     isAllPortalSelect: boolean = false;
-
+    expandedSeller: string | null = null;
     countBasedFilter: Record<string, string> = {};
     permissionGuard: any = {};
 
@@ -65,6 +65,7 @@ export class SellersListComponent implements OnInit, OnDestroy {
     p: (...data: any[]) => void = console.log;
 
     readonly headers: Record<string, string>[] = [
+        { key: '', },
         { key: 'Seller', sortBy: 'first_name' },
         { key: 'Email', sortBy: 'email' },
         { key: 'Contact', sortBy: 'contact_no' },
@@ -423,13 +424,13 @@ export class SellersListComponent implements OnInit, OnDestroy {
         });
     }
     async openInNewTab(contactId: string) {
-        const route = `/${contactId}/master/master-catalog`; // adjust base route as needed
+
         if (!(await this._userSessionService.IsUserExistInSession(contactId))) {
             await this._userSessionService.fetchAndAddImpersonatedUser(contactId);
         }
-        const baseUrl = window.location.origin;
-        const fullUrl = `${baseUrl}${route}`;
-        window.open(fullUrl, '_blank');
+
+        const route = `/${contactId}/master/master-catalog?impersonate=1`;
+        window.open(route, '_blank');
     }
 
 
@@ -454,5 +455,10 @@ export class SellersListComponent implements OnInit, OnDestroy {
         }
         // Replace green background color with primary color
         return profileImgUrl.replace(/background=084f08/gi, 'background=1e3a8a');
+    }
+
+    toggleExpand(id: string): void {
+        this.expandedSeller =
+            this.expandedSeller === id ? null : id;
     }
 }

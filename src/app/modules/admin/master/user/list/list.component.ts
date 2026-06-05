@@ -379,15 +379,14 @@ export class UserListComponent implements OnInit, OnDestroy {
         });
     }
     async openInNewTab(contactId: string) {
-        const route = `/${contactId}/master/master-catalog`; // adjust base route as needed
+
         if (!(await this._userSessionService.IsUserExistInSession(contactId))) {
             await this._userSessionService.fetchAndAddImpersonatedUser(contactId);
         }
-        const baseUrl = window.location.origin;
-        const fullUrl = `${baseUrl}${route}`;
-        window.open(fullUrl, '_blank');
-    }
 
+        const route = `/${contactId}/master/master-catalog?impersonate=1`;
+        window.open(route, '_blank');
+    }
 
     refresh(): void {
         this.tmpQry = {};

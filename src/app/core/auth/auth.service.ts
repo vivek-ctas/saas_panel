@@ -49,11 +49,11 @@ export class AuthService {
      * @param email
      */
     forgotPassword(email: string): Observable<any> {
-        return this._httpClient.post(`${ environment.apiBaseUrl }/auth/forgot-password`, { email });
+        return this._httpClient.post(`${environment.apiBaseUrl}/auth/forgot-password`, { email });
     }
 
     updatePassword(data): Observable<any> {
-        return this._httpClient.post(`${ environment.apiBaseUrl }/auth/change-password`, data);
+        return this._httpClient.post(`${environment.apiBaseUrl}/auth/change-password`, data);
     }
 
     /**
@@ -62,7 +62,7 @@ export class AuthService {
      * @param password
      */
     resetPassword(password: string, token: string): Observable<any> {
-        return this._httpClient.post(`${ environment.apiBaseUrl }/auth/reset-password`, { password }, { params: { token } });
+        return this._httpClient.post(`${environment.apiBaseUrl}/auth/reset-password`, { password }, { params: { token } });
     }
 
     /**
@@ -72,12 +72,11 @@ export class AuthService {
      */
     signIn(credentials: { email: string; password: string }): Observable<any> {
         // Throw error, if the user is already logged in
-        if (this.accessToken)
-        {
+        if (this.accessToken) {
             return throwError('User is already logged in.');
         }
 
-        return this._httpClient.post(`${ environment.apiBaseUrl }/auth/login`, credentials).pipe(
+        return this._httpClient.post(`${environment.apiBaseUrl}/auth/login`, credentials).pipe(
             switchMap((response: any) => {
                 // Store the access token in the local storage
                 this.accessToken = response.tokens.access.token;
@@ -114,7 +113,7 @@ export class AuthService {
      * @param user
      */
     signUp(user: any): Observable<any> {
-        return this._httpClient.post(`${ environment.apiBaseUrl }/auth/register`, user);
+        return this._httpClient.post(`${environment.apiBaseUrl}/auth/register`, user);
     }
 
     /**
@@ -122,19 +121,16 @@ export class AuthService {
      */
     check(): Observable<boolean> {
         // Check if the user is logged in
-        if (this._authenticated)
-        {
+        if (this._authenticated) {
             return of(true);
         }
 
         // Check the access token availability
-        if (!this.accessToken)
-        {
+        if (!this.accessToken) {
             return of(false);
         }
 
-        if (this.accessToken)
-        {
+        if (this.accessToken) {
             return of(true);
         }
 
@@ -153,8 +149,7 @@ export class AuthService {
             .pipe(
                 switchMap((authenticated) => {
                     // If the user is not authenticated...
-                    if (!authenticated)
-                    {
+                    if (!authenticated) {
                         // Redirect to the sign-in page
                         this._router.navigate(['sign-in']);
                         // Prevent the access

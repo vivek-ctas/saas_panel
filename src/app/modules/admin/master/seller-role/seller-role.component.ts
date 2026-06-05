@@ -11,6 +11,7 @@ import { NavigationService } from 'app/core/navigation/navigation.service';
 import { Pagination } from 'app/core/pagination/pagination.types';
 import { SellerRole } from 'app/core/seller-role/seller-role.model';
 import { SellerRoleService } from 'app/core/seller-role/seller-role.service';
+import { UserSessionsService } from 'app/core/session/user-sessions.service';
 import { Constants } from 'app/shared/constants';
 import { getPageSize } from 'app/shared/pagination.util';
 import { Observable, Subject, debounceTime, map, merge, switchMap, takeUntil } from 'rxjs';
@@ -48,7 +49,8 @@ export class SellerRoleListComponent implements OnInit, OnDestroy, AfterViewInit
         private _confirmationService: FuseConfirmationService,
         private _formBuilder: FormBuilder,
         private _alertService: AlertService,
-        private _navigationService: NavigationService
+        private _navigationService: NavigationService,
+        private _userSessionService: UserSessionsService
     ) {
     }
 
@@ -211,7 +213,24 @@ export class SellerRoleListComponent implements OnInit, OnDestroy, AfterViewInit
     }
 
     addRole(): void {
-        this._router.navigate(['master/seller-role/add']);
+        const sellerId = this._userSessionService.getCurrentSellerId();
+        if (sellerId) {
+            // Seller login
+            this._router.navigate([
+                '/',
+                sellerId,
+                'master',
+                'seller-role',
+                'add'
+            ]);
+        } else {
+            // Admin login
+            this._router.navigate([
+                '/master',
+                'seller-role',
+                'add'
+            ]);
+        }
     }
 
     get canUpdate(): boolean {
