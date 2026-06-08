@@ -49,7 +49,8 @@
                                     class="flex h-36 w-36 items-center justify-center overflow-hidden rounded-full border-4 border-card bg-primary-50 shadow-lg shadow-primary-100/60 ring-8 ring-primary-50">
                                     @if (selectedImage && selectedImage.length > 0) {
                                     <img class="h-full w-full rounded-full object-cover"
-                                        [src]="selectedImage.startsWith('http') ? selectedImage : imgPath + selectedImage" alt="User profile photo" />
+                                        [src]="selectedImage.startsWith('http') ? selectedImage : imgPath +'profile/'+ selectedImage"
+                                        alt="User profile photo" />
                                     } @else {
                                     <mat-icon class="icon-size-24 text-primary-500"
                                         [svgIcon]="'heroicons_solid:user-circle'">
@@ -237,11 +238,9 @@
                                 (click)="passwordField1.type === 'password' ? (passwordField1.type = 'text') : (passwordField1.type = 'password')"
                                 matSuffix>
                                 @if (passwordField1.type === 'password') {
-                                <mat-icon class="icon-size-5"
-                                    [svgIcon]="'heroicons_solid:eye'"></mat-icon>
+                                <mat-icon class="icon-size-5" [svgIcon]="'heroicons_solid:eye'"></mat-icon>
                                 } @else {
-                                <mat-icon class="icon-size-5"
-                                    [svgIcon]="'heroicons_solid:eye-off'"></mat-icon>
+                                <mat-icon class="icon-size-5" [svgIcon]="'heroicons_solid:eye-off'"></mat-icon>
                                 }
                             </button>
                             @if (changePasswordFormGroup.get('currentPassword').hasError('required')) {
@@ -264,11 +263,9 @@
                                 (click)="passwordField2.type === 'password' ? (passwordField2.type = 'text') : (passwordField2.type = 'password')"
                                 matSuffix>
                                 @if (passwordField2.type === 'password') {
-                                <mat-icon class="icon-size-5"
-                                    [svgIcon]="'heroicons_solid:eye'"></mat-icon>
+                                <mat-icon class="icon-size-5" [svgIcon]="'heroicons_solid:eye'"></mat-icon>
                                 } @else {
-                                <mat-icon class="icon-size-5"
-                                    [svgIcon]="'heroicons_solid:eye-off'"></mat-icon>
+                                <mat-icon class="icon-size-5" [svgIcon]="'heroicons_solid:eye-off'"></mat-icon>
                                 }
                             </button>
                             @if (changePasswordFormGroup.get('newPassword').hasError('required')) {
@@ -291,11 +288,9 @@
                                 (click)="passwordField3.type === 'password' ? (passwordField3.type = 'text') : (passwordField3.type = 'password')"
                                 matSuffix>
                                 @if (passwordField3.type === 'password') {
-                                <mat-icon class="icon-size-5"
-                                    [svgIcon]="'heroicons_solid:eye'"></mat-icon>
+                                <mat-icon class="icon-size-5" [svgIcon]="'heroicons_solid:eye'"></mat-icon>
                                 } @else {
-                                <mat-icon class="icon-size-5"
-                                    [svgIcon]="'heroicons_solid:eye-off'"></mat-icon>
+                                <mat-icon class="icon-size-5" [svgIcon]="'heroicons_solid:eye-off'"></mat-icon>
                                 }
                             </button>
                             @if (changePasswordFormGroup.get('confirmPassword').hasError('required')) {
@@ -303,7 +298,9 @@
                                 Confirm Pasword is required 8 character!
                             </mat-error>
                             }
-                            @if ((changePasswordFormGroup.controls['confirmPassword'].pristine || changePasswordFormGroup.controls['confirmPassword'].errors?.MatchPassword) && !changePasswordFormGroup.get('confirmPassword').hasError('required')) {
+                            @if ((changePasswordFormGroup.controls['confirmPassword'].pristine ||
+                            changePasswordFormGroup.controls['confirmPassword'].errors?.MatchPassword) &&
+                            !changePasswordFormGroup.get('confirmPassword').hasError('required')) {
                             <mat-error>
                                 Password does not match
                             </mat-error>
