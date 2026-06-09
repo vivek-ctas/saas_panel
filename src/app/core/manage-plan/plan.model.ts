@@ -5,21 +5,20 @@ export interface Plan {
 	permissions: { section_name: string, feature_name: string }[]
 }
 export interface CreatePlan {
-	plan: {
-		price_cents: number;
-		currency: string;
-		interval: string;
-		interval_count: number;
-		name: string;
-		currency_id?: string;
-		is_custom_plan:boolean;
-	}
-	permissions: SectionPermission[];
-	shopData?: {
-		selectedShops: string[];
-		shopDynamicFields: { [shopId: string]: any[] };
-		selectedCustomFields: { [shopId: string]: string[] };
-	};
+	name: string;
+	desc: string;
+	price: number;
+	currency: string;
+	interval: string;
+	trial_days: number;
+	marketing_features: string[];
+	features: FeatureUsage[];
+	is_custom_plan: boolean;
+	is_popular: boolean;
+}
+export interface FeatureUsage {
+	feature_id: string;
+	usage_count: number;
 }
 export interface Feature {
 	_id: string; name: string; status?: number;

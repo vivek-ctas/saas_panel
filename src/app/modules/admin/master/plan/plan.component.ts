@@ -20,7 +20,7 @@ import { PortalService } from 'app/core/portal/portal.service';
 import { Observable, Subject, debounceTime, map, merge, switchMap, takeUntil } from 'rxjs';
 
 @Component({
-    standalone: false,
+  standalone: false,
   selector: 'app-plan',
   templateUrl: './plan.component.html',
   styleUrls: ['./plan.component.scss']
@@ -28,6 +28,8 @@ import { Observable, Subject, debounceTime, map, merge, switchMap, takeUntil } f
 export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild(MatPaginator) private _paginator: MatPaginator;
   @ViewChild(MatSort) private _sort: MatSort;
+  @ViewChild('marketingFeaturePopup')
+  marketingFeaturePopup: TemplateRef<any>;
   @ViewChild('featurePopup')
   featurePopup: TemplateRef<any>;
   btnDisable: boolean = false;
@@ -54,6 +56,10 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
   shopList: any[] = [];
   selectedShop: string = '';
   showShopFilter: boolean = false;
+  selectedFeatures: any[] = [];
+  allFeatures: any[] = [];
+  plans: any[] = [];
+  marketingFeatures: string[] = [];
 
   constructor(
     private _changeDetectorRef: ChangeDetectorRef,
@@ -65,7 +71,6 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
     private _alertService: AlertService,
     private _navigationService: NavigationService,
     private _matDialog: MatDialog,
-    private _portalService: PortalService
   ) {
     if (this._navigationService.isSuperAdmin || this._navigationService.isPremisesUser) {
       this.isSuperAdmin = this._navigationService.isSuperAdmin;
@@ -82,6 +87,20 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
         this.permissionGuard = data?.permissions.find(item => item?.section_name === 'Plan');
       }
     });
+    this._planService.features$
+      .pipe(takeUntil(this._unsubscribeAll))
+      .subscribe((features: any[]) => {
+        if (features) {
+          this.allFeatures = features;
+        }
+      });
+    this._planService.plans$
+      .pipe(takeUntil(this._unsubscribeAll))
+      .subscribe((plans: any[]) => {
+
+        this.plans = plans || [];
+
+      });
     this.removePlanConfirm = this._formBuilder.group({
       title: 'Remove Plan',
       message:
@@ -254,28 +273,46 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
     this.popupFeatureList = [];
   }
 
-  loadShopList(): void {
-    this._portalService.portalNameList().subscribe((data) => {
-      if (data && data?.status && data.status === 200) {
-        this.shopList = data?.data || [];
-      }
+
+
+  CategoryDialogOpen(planId: string): void {
+
+    const plan = this.plans.find(
+      p => p._id === planId
+    );
+
+    if (!plan) {
+      return;
+    }
+
+    this.selectedFeatures = (plan.features || []).map(planFeature => {
+
+      const feature = this.allFeatures.find(
+        f => String(f._id) === String(planFeature.feature_id)
+      );
+
+      return {
+        feature_name: feature?.name || 'Unknown Feature',
+        usage_count: planFeature.usage_count
+      };
     });
+
+
+    this._matDialog.open(this.featurePopup, {
+      width: '800px',
+      maxWidth: '95vw',
+      panelClass: 'feature-dialog'
+    })
   }
 
-  CategoryDialogOpen(featureList: any[]): void {
-    this._matDialog.open(this.featurePopup);
-    
-    // Load shops with their dynamic fields
-    this._portalService.portalNameList().subscribe((shopData) => {
-      if (shopData && shopData?.status === 200 && shopData?.data) {
-        // Load detailed shop data with dynamic fields
-        this.loadShopsWithDynamicFields(shopData.data);
-      }
-    });
-  }
 
-  toggleShopFilter(): void {
-    this.showShopFilter = !this.showShopFilter;
+  openMarketingFeatures(features: string[]): void {
+    this.marketingFeatures = features;
+    this._matDialog.open(this.marketingFeaturePopup, {
+      width: '600px',
+      maxWidth: '95vw',
+      panelClass: 'marketing-feature-dialog'
+    });
   }
 
   refresh(): void {
@@ -284,19 +321,7 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
     this.planSearchFromGroup.get('shop').setValue('');
   }
 
-  loadShopsWithDynamicFields(shops: any[]): void {
-    // Load detailed shop data for each shop to get dynamic fields
-    const shopPromises = shops.map(shop => 
-      this._portalService.getPortalById(shop._id).toPromise()
-        .then((res: any) => res.data || { ...shop, dynamic_fields: [] })
-        .catch(err => ({ ...shop, dynamic_fields: [] }))
-    );
 
-    Promise.all(shopPromises).then(detailedShops => {
-      this.popupFeatureList = detailedShops;
-      this._changeDetectorRef.markForCheck();
-    });
-  }
   addPlan(): void {
     this._router.navigate(['master/manage-plan/add']);
   }
@@ -334,24 +359,7 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
     return true;
   }
 
-  isShopAssignedToPlan(planId: string, shopId: string): boolean {
-    // Check if the shop is assigned to this plan
-    // This would typically come from plan data or a mapping service
-    // For now, return false as placeholder
-    return false;
-  }
 
-  toggleShopAssignment(planId: string, shopId: string, event: any): void {
-    const isChecked = event.target.checked;
-    
-    // Update the plan-shop assignment
-    // This would typically call a service to update the assignment
-    console.log(`Toggle shop ${shopId} assignment for plan ${planId}: ${isChecked}`);
-    
-    // For now, just log the action
-    // In a real implementation, you would call a service to update the assignment
-    // this._planService.updateShopAssignment(planId, shopId, isChecked).subscribe(...)
-  }
 
   deleteSelectedPlan(id: string): void {
     const dialogRef = this._confirmationService.open(
@@ -421,5 +429,5 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
     });
   }
 
- 
+
 }
