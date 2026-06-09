@@ -189,8 +189,8 @@
   </mat-menu>
   <!-- Main -->
   <div class="flex flex-auto overflow-auto">
-    <div class="flex flex-col flex-auto overflow-auto lg:overflow-hidden">
-      <div class="grid overflow-auto lg:overflow-hidden">
+    <div class="flex flex-col flex-auto overflow-auto lg:overflow-x-hidden">
+      <div class="grid overflow-auto lg:overflow-x-hidden">
         <div
           class="inventory-grid z-10 sticky top-0 grid gap-1 py-1 px-1 md:px-2 shadow text-sm font-semibold text-secondary bg-gray-100 dark:bg-black dark:bg-opacity-5"
           matSort matSortDisableClear (matSortChange)="sortData($event)">
@@ -849,8 +849,7 @@
 
       <!-- Action Buttons -->
       <div class="flex justify-end border-t w-full p-4 bg-gray-50">
-        <button type="button" mat-flat-button
-          class="text-gray-700 hover:text-gray-900 transition-opacity hover:opacity-80" (click)="closeUpdateDialog()">
+        <button type="button" mat-flat-button class="transition-opacity hover:opacity-80" (click)="closeUpdateDialog()">
           <mat-icon>close</mat-icon> Close
         </button>
         <button type="submit" mat-flat-button

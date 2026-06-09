@@ -37,8 +37,8 @@ export class PlanService {
 	// Getter for Plans
 	get plans$(): Observable<Plan[]> {
 		return this._plans.asObservable()
-	  }
-	  
+	}
+
 	get currencies$(): Observable<Currency[]> {
 		return this._currencies.asObservable();
 	}
