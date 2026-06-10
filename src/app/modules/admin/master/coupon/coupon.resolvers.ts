@@ -9,13 +9,13 @@ import { CouponStats } from 'app/core/coupon/coupon.model';
     providedIn: 'root',
 })
 export class CouponsResolver implements Resolve<any> {
-    constructor(private _couponService: CouponService) {}
+    constructor(private _couponService: CouponService) { }
 
     resolve(
         route: ActivatedRouteSnapshot,
         state: RouterStateSnapshot
     ): Observable<any> {
-        return this._couponService.getCoupons(1, 10, 'createdAt', 'desc', '', {});
+        return this._couponService.getCoupons(1, 100, 'createdAt', 'desc', '', {});
     }
 }
 
@@ -23,7 +23,7 @@ export class CouponsResolver implements Resolve<any> {
     providedIn: 'root',
 })
 export class CouponResolver implements Resolve<any> {
-    constructor(private _couponService: CouponService) {}
+    constructor(private _couponService: CouponService) { }
 
     resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<any> {
         const couponId = route.paramMap.get('id');
@@ -38,7 +38,7 @@ export class CouponResolver implements Resolve<any> {
     providedIn: 'root',
 })
 export class CouponStatsResolver implements Resolve<CouponStats | null> {
-    constructor(private _couponService: CouponService) {}
+    constructor(private _couponService: CouponService) { }
 
     resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<CouponStats | null> {
         return this._couponService.getCouponStats().pipe(

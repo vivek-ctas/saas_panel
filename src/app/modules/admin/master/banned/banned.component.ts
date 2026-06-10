@@ -81,8 +81,8 @@ export class BannedComponent implements OnInit {
             this.keywordList();
         });
         // Initial load to ensure data loads on page load
-        this.asinList();
-        this.keywordList();
+        // this.asinList();
+        // this.keywordList();
         this.removeConfirm = this._formBuilder.group({
             title: 'Remove ASIN from banned',
             message: 'Are you sure you want to release the ASIN to sync and remove from banned?',

@@ -327,6 +327,6 @@ export class SellerRoleListComponent implements OnInit, OnDestroy, AfterViewInit
 
     refresh(): void {
         this.searchInputControl.setValue('');
-        this.roleSearchFromGroup.get('status').setValue(3);
+        this.roleSearchFromGroup.get('status').setValue(1);
     }
 }

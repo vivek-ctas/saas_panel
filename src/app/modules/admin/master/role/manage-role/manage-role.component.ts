@@ -12,7 +12,7 @@ import { Observable, Subject, takeUntil } from 'rxjs';
 
 
 @Component({
-    standalone: false,
+	standalone: false,
 	selector: 'app-manage-role',
 	templateUrl: './manage-role.component.html',
 	animations: fuseAnimations,
@@ -41,7 +41,7 @@ export class ManageRoleComponent implements OnInit, OnDestroy {
 		private _location: Location,
 		private _formBuilder: FormBuilder,
 		private _router: Router,
-		private _utilSevice: FuseUtilsService,
+		private _utilService: FuseUtilsService,
 	) {
 		this.featurList = this._roleService.features$;
 	}
@@ -143,20 +143,22 @@ export class ManageRoleComponent implements OnInit, OnDestroy {
 			// add new role
 			this._roleService.addRole(formData).subscribe((data) => {
 				if (data && data?.status === 200) {
+					this._utilService.onSuccess('Role has been added successfully.');
 					this._router.navigate(['master/manage-role']);
 				}
 			}, ({ error }: { error: { [key: string]: any } }) => {
-				this._utilSevice.onError(error.message);
+				this._utilService.onError(error.message);
 			});
 		} else {
 			// update existing one role
 			const removedFormData = this.mapPermissionsFeatureWise(true);
 			this._roleService.updateRole({ ...formData, permissions: [...removedFormData, ...formData.permissions] }, this.roleId).subscribe((data) => {
 				if (data && data?.status === 200) {
+					this._utilService.onSuccess('Role has been updated successfully.');
 					this._router.navigate(['master/manage-role']);
 				}
 			}, ({ error }: { error: { [key: string]: any } }) => {
-				this._utilSevice.onError(error.message);
+				this._utilService.onError(error.message);
 			});
 		}
 	}
@@ -197,7 +199,7 @@ export class ManageRoleComponent implements OnInit, OnDestroy {
 	 */
 	toggleSection(event: any, section: any): void {
 		const checked = event.checked;
-		if (!section?.features) {return;}
+		if (!section?.features) { return; }
 		const sectionId = section._id;
 
 		if (checked) {
@@ -223,7 +225,7 @@ export class ManageRoleComponent implements OnInit, OnDestroy {
 		event = !Boolean(event);
 		const sectionId = section?._id;
 
-		if (!this.sectionPermissions[sectionId]) {return;}
+		if (!this.sectionPermissions[sectionId]) { return; }
 		this.sectionPermissions[sectionId][key] = !!event;
 
 		if (['update', 'delete', 'add'].includes(key) && !!event) {
