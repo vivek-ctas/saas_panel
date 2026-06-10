@@ -223,7 +223,7 @@
       </div>
       }
 
-      @if (data?.operation ==='UPDATE'||data?.operation==='BULK_UPDATE') {
+      @if ((data?.operation ==='UPDATE'||data?.operation==='BULK_UPDATE') && (data?.key !== 'update-role' )) {
       <div class="text-lg p-3 max-w-200 max-h-100 overflow-auto">
         <table class="w-full border-collapse border">
           <thead class="bg-gray-100">
@@ -279,7 +279,7 @@
       </div>
       }
 
-      @if (data?.operation === 'UPDATE' && (data?.key === 'update-role' ||data?.key ==='update-order-no.')) {
+      @if (data?.operation === 'UPDATE' && (data?.key === 'update-role')) {
       <div class="text-lg p-3 max-w-200 max-h-100 overflow-auto">
         <table class="w-full border-collapse border">
           <thead class="bg-gray-100">
