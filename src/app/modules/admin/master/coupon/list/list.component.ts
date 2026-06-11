@@ -14,7 +14,8 @@ import { Pagination } from 'app/core/pagination/pagination.types';
 import { UserSessionsService } from 'app/core/session/user-sessions.service';
 import { Constants } from 'app/shared/constants';
 import { getPageSize } from 'app/shared/pagination.util';
-import { Observable, Subject, debounceTime, map, switchMap, takeUntil } from 'rxjs';
+import { merge } from 'lodash';
+import { Observable, Subject, debounceTime, finalize, map, switchMap, takeUntil } from 'rxjs';
 
 @Component({
     standalone: false,
@@ -25,23 +26,19 @@ import { Observable, Subject, debounceTime, map, switchMap, takeUntil } from 'rx
 export class CouponListComponent implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(MatPaginator) private _paginator: MatPaginator;
     @ViewChild(MatSort) private _sort: MatSort;
-
     isLoading: boolean = false;
     pagination: Pagination;
     searchInputControl: FormControl = new FormControl();
     coupons$: Observable<Coupon[]>;
     isSuperAdmin: boolean;
     permissionGuard: any = {};
-
     couponSearchForm: FormGroup;
     removeCouponConfirm: FormGroup;
     revokeCouponConfirm: FormGroup;
     activateCouponConfirm: FormGroup;
-
     pageLimit: number = Constants.pageLimit;
     pageOptions: number[] = Constants.pageOptions;
     private _unsubscribeAll: Subject<any> = new Subject<any>();
-
     tmpQry: string = '';
     filterQry: any = {};
     impersonatePageId: string | null = null;
@@ -225,13 +222,37 @@ export class CouponListComponent implements OnInit, OnDestroy, AfterViewInit {
 
     ngAfterViewInit(): void {
         if (this._sort && this._paginator) {
+            // Mark for check
             this._changeDetectorRef.markForCheck();
 
+            // Reset paginator when sorting changes
             this._sort.sortChange
                 .pipe(takeUntil(this._unsubscribeAll))
                 .subscribe(() => {
                     this._paginator.pageIndex = 0;
                 });
+
+            // Reload data when sort or page changes
+            merge(this._sort.sortChange, this._paginator.page)
+                .pipe(
+                    takeUntil(this._unsubscribeAll),
+                    switchMap(() => {
+                        this.isLoading = true;
+
+                        return this._couponService.getCoupons(
+                            this._paginator.pageIndex + 1,
+                            this._paginator.pageSize,
+                            this._sort.active || 'createdAt',
+                            this._sort.direction || 'desc',
+                            this.tmpQry,
+                            this.filterQry
+                        );
+                    }),
+                    finalize(() => {
+                        this.isLoading = false;
+                    })
+                )
+                .subscribe();
         }
     }
 
@@ -240,7 +261,7 @@ export class CouponListComponent implements OnInit, OnDestroy, AfterViewInit {
         this._couponService
             .getCoupons(
                 event.pageIndex + 1,
-                event.pageSize || 100,
+                100,
                 this._sort?.active || 'createdAt',
                 this._sort?.direction || 'desc',
                 this.tmpQry,

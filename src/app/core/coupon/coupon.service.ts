@@ -33,7 +33,7 @@ export class CouponService {
     constructor(
         private _httpClient: HttpClient,
         private _masterService: MasterService
-    ) {}
+    ) { }
 
     get pagination$(): Observable<Pagination> {
         return this._pagination.asObservable();
@@ -52,7 +52,7 @@ export class CouponService {
      */
     getCoupons(
         page: number = 1,
-        size: number = this.pageSize,
+        size: number = 100,
         sort: string = 'createdAt',
         order: 'asc' | 'desc' | '' = 'desc',
         search: string = '',

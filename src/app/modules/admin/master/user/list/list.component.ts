@@ -371,6 +371,16 @@ export class UserListComponent implements OnInit, OnDestroy {
                 // Delete the user on the server
                 this._userService.deleteSeller(id).subscribe(() => {
                     this._utilService.onSuccess('Seller has been deleted successfully.');
+                    const page = this._paginators.first?.pageIndex + 1 || 1;
+
+                    this._userService.getPremisesUsers(
+                        page,
+                        getPageSize(this._paginators.first),
+                        this._sort?.active || 'createdAt',
+                        this._sort?.direction || 'desc',
+                        this.searchValue,
+                        this.tmpQry
+                    ).subscribe();
                 }, ({ error }) => {
                     this._utilService.onError(error.message);
                     this._changeDetectorRef.markForCheck();
@@ -390,7 +400,7 @@ export class UserListComponent implements OnInit, OnDestroy {
 
     refresh(): void {
         this.tmpQry = {};
-        this.sellerStatusfromGroup.get('status').setValue(3);
+        this.sellerStatusfromGroup.get('status').setValue(1);
         this.searchInputControl.setValue(null);
     }
 

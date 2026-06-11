@@ -30,6 +30,8 @@ export interface User {
     expiration?: string;
     reset_id?: string;
     seller_users?: SellerUser[];
+    portal_id?: string;
+    plan_id?: string;
 }
 export interface SellerUser {
     _id: string;

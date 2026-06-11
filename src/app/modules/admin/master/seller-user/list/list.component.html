@@ -25,6 +25,11 @@
             <input matInput [formControl]="searchInputControl" [autocomplete]="'off'"
               [placeholder]="'Search users...'" />
           </mat-form-field>
+          <button type="button" mat-mini-fab (click)="refresh()"
+            class="rounded-md min-w-8 min-h-8 w-8 h-8 -mt-2 flex items-center justify-center search-bar-btn bg-primary text-white"
+            matTooltip="Refresh">
+            <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
+          </button>
           @if (isSuperAdmin || rolePermission?.add) {
           <button type="button" [routerLink]="['./add']"
             class="flex items-center gap-2 px-4 -mt-2 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"

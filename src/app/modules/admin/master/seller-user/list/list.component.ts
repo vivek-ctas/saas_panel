@@ -323,7 +323,7 @@ export class SellerUserListComponent implements OnInit, OnDestroy, AfterViewInit
                         error: (err) => {
                             this._utilService.onError(err?.error?.message || 'Failed to delete user');
                         }
-                });
+                    });
             }
         });
     }
@@ -403,4 +403,7 @@ export class SellerUserListComponent implements OnInit, OnDestroy, AfterViewInit
         return Boolean(this.rolePermission?.delete);
     }
 
+    refresh(): void {
+        this.searchInputControl.setValue('');
+    }
 }

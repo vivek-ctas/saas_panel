@@ -23,7 +23,11 @@ export const sellersRoutes: Route[] = [
                         resolve: {
                             task: SellersSellerResolver,
                         },
-                    }
+                    },
+                    {
+                        path: 'edit/:id',
+                        component: UserDetailsComponent,
+                    },
                 ]
             }
         ]

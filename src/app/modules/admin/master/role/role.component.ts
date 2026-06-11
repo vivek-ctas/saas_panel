@@ -16,7 +16,7 @@ import { getPageSize } from 'app/shared/pagination.util';
 import { Observable, Subject, debounceTime, map, merge, switchMap, takeUntil } from 'rxjs';
 
 @Component({
-    standalone: false,
+  standalone: false,
   selector: 'app-role',
   templateUrl: './role.component.html',
   styleUrls: ['./role.component.scss']
@@ -349,7 +349,7 @@ export class RoleListComponent implements OnInit, OnDestroy, AfterViewInit {
 
   refresh() {
     this.searchInputControl.setValue('');
-    this.roleSearchFromGroup.get('status').setValue(3);
+    this.roleSearchFromGroup.get('status').setValue(1);
   }
 
 }

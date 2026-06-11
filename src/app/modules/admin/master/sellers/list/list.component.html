@@ -209,23 +209,40 @@
                   </div>
 
                   <div class="flex items-center">
-                    @if (contact?.portal_image) {
-                    <img class="object-contain w-8 h-8 rounded" [src]="contact.portal_image" alt="Shop" />
-                    } @else {
-                    <span class="text-sm text-gray-400">-</span>
-                    }
+                    <span class="text-sm font-medium">
+                      {{ portalMap[contact?.portal_id] || '-' }}
+                    </span>
                   </div>
 
-                  <div class="flex items-center justify-end gap-2">
+                  <div class="flex items-center">
                     @if (canUpdate) {
                     <mat-slide-toggle [color]="'primary'" [checked]="getStatus(contact.status)"
                       (change)="toggleSellerStatus(contact, $event)" class="scale-90">
                     </mat-slide-toggle>
                     }
-                    <button mat-icon-button class="text-gray-500 hover:text-primary hover:bg-primary/10 transition-all"
+                  </div>
+                  <div class="flex items-center justify-end gap-2">
+
+                    <button mat-icon-button class="hover:text-primary hover:bg-primary/10 transition-all"
                       (click)="openInNewTab(contact._id)" matTooltip="View seller">
-                      <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:eye'"></mat-icon>
+                      <mat-icon class="icon-size-5 text-blue-500" [svgIcon]="'heroicons_outline:eye'"></mat-icon>
                     </button>
+                    @if (canUpdate) {
+                    <button type="button" mat-icon-button
+                      class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
+                      [routerLink]="['./edit',contact._id]" matTooltip="Edit plan">
+                      <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:pencil'"></mat-icon>
+                    </button>
+                    }
+                    @if (canDelete) {
+                    <button mat-icon-button class="text-red-400 hover:text-red-500 hover:bg-red-50 transition-all"
+                      (click)="deleteSelectedseller(contact._id)" matTooltip="Delete seller">
+                      <mat-icon class="icon-size-5 text-red-400 hover:text-red-500"
+                        [svgIcon]="'heroicons_outline:trash'"></mat-icon>
+                    </button>
+                    }
+
+
                   </div>
                 </div>
 
