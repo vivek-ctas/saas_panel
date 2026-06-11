@@ -85,6 +85,7 @@ export class AmazonInventoryComponent
     _matDialogRef: MatDialogRef<any>;
     @ViewChildren(MatPaginator) private _paginators: QueryList<MatPaginator>;
     @ViewChild(MatSort) private _sort: MatSort;
+    imgPath = environment.uploadPath;
 
 
     /* 28.01 */
@@ -1891,6 +1892,28 @@ export class AmazonInventoryComponent
         if (event.target.value.trim() === '') {
             event.target.value = '0';
         }
+    }
+    getImageUrl(image: any): string {
+        if (!image) {
+            return 'assets/images/no-image-icon.png';
+        }
+
+        // Array => uploaded image
+        if (Array.isArray(image) && image.length > 0) {
+            return `${this.imgPath}upload-files/${image[0]}`;
+        }
+
+        // Amazon URL
+        return image;
+    }
+
+    onImageError(event: any): void {
+        const img = event.target as HTMLImageElement;
+
+        // Prevent infinite loop
+        img.onerror = null;
+
+        img.src = 'assets/images/no-image-icon.png';
     }
 
 

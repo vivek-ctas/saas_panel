@@ -93,7 +93,8 @@
                 <div class="text-sm text-gray-600 dark:text-gray-400">
                   {{portal.createdAt| date : 'dd-MM-yyyy, HH:mm'||'-'}}</div>
                 <div class="flex items-center justify-center pr-10">
-                  <button type="button" imageViewer="{{portal.image_url}}"
+                  <!-- imageViewer="{{portal.image_url}}" -->
+                  <button type="button"
                     class="relative rounded-lg overflow-hidden w-8 h-8 bg-gray-100 dark:bg-gray-800 flex items-center justify-center ring-2 ring-transparent group-hover:ring-primary/20 transition-all">
                     @if (portal.image_url && portal.image_url !== '' && portal.image_url !==
                     'undefined') {

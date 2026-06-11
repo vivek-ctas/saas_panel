@@ -286,8 +286,8 @@
                                                     inventory.main_image_url
                                                 )
                                             ">
-                <img class="w-10 h-10" [src]="inventory.main_image_url" alt="portal image"
-                  onerror="this.onerror=null;this.src='../../../../../../assets/images/no-image-icon.png';" />
+                <img class="w-10 h-10" [src]="getImageUrl(inventory.main_image_url)" alt="image"
+                  (error)="onImageError($event)" />
                 @if (
                 inventory.total_images > 1
                 ) {
