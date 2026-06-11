@@ -49,9 +49,16 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
 	ngOnInit(): void {
 
 		this.planFormGroup = this.fb.group({
-			name: ['', Validators.required],
+			name: ['', [
+				Validators.required,
+				Validators.maxLength(20)
+			]],
 			desc: [''],
-			price: [0, [Validators.required, Validators.min(0)]],
+			price: [0, [
+				Validators.required,
+				Validators.min(0),
+				Validators.pattern('^[0-9]{1,10}(\\.[0-9]{1,2})?$') // Limits whole number up to 10 digits
+			]],
 			currency: ['inr', Validators.required],
 			interval: ['month', Validators.required],
 			trial_days: [14],

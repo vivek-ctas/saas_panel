@@ -39,7 +39,7 @@
                         <!-- Coupon Code -->
                         <mat-form-field class="w-full fuse-mat-dense" appearance="outline">
                             <mat-label>Coupon Code*</mat-label>
-                            <input matInput formControlName="code" placeholder="e.g., SUMMER2024" maxlength="50"
+                            <input matInput formControlName="code" placeholder="e.g., SUMMER2024" maxlength="20"
                                 style="text-transform: uppercase;" />
                             <mat-icon matPrefix class="icon-size-5 text-gray-400"
                                 svgIcon="heroicons_outline:ticket"></mat-icon>
@@ -281,11 +281,11 @@
 						transition-all duration-200
 						hover:bg-black hover:text-white hover:shadow-md">
 
-                            <div class="flex items-center gap-2">
-                                <mat-icon class="icon-size-4" svgIcon="heroicons_outline:x-circle"></mat-icon>
-                                <span>Cancel</span>
-                            </div>
-                        
+                        <div class="flex items-center gap-2">
+                            <mat-icon class="icon-size-4" svgIcon="heroicons_outline:x-circle"></mat-icon>
+                            <span>Cancel</span>
+                        </div>
+
 
                     </button>
                     <button type="submit" mat-flat-button

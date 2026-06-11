@@ -127,16 +127,26 @@
           <mat-form-field class="fuse-mat-no-subscript w-1/2">
             <mat-label>Fisrt Name</mat-label>
             <mat-icon matPrefix class="hidden sm:flex icon-size-5" [svgIcon]="'heroicons_solid:user-circle'"></mat-icon>
-            <input matInput [formControlName]="'first_name'" maxlength="30" [placeholder]="'First Name'"
-              [spellcheck]="false"><mat-error>First Name is required!</mat-error>
+            <input matInput [formControlName]="'first_name'" maxlength="20" [placeholder]="'First Name'"
+              [spellcheck]="false">@if (sellerForm.get('first_name').hasError('required')) {
+            <mat-error>First Name is required!</mat-error>
+            }
+            @if (sellerForm.get('first_name').hasError('maxlength')) {
+            <mat-error>First Name cannot exceed 20 characters!</mat-error>
+            }
           </mat-form-field>
 
           <mat-form-field class="fuse-mat-no-subscript w-1/2 pl-1">
             <mat-label>Last Name</mat-label>
             <mat-icon matPrefix class="hidden sm:flex icon-size-5" [svgIcon]="'heroicons_solid:user-circle'"></mat-icon>
-            <input matInput [formControlName]="'last_name'" maxlength="30" [placeholder]="'Last Name'"
+            <input matInput [formControlName]="'last_name'" maxlength="20" [placeholder]="'Last Name'"
               [spellcheck]="false">
+            @if (sellerForm.get('last_name').hasError('required')) {
             <mat-error>Last Name is required!</mat-error>
+            }
+            @if (sellerForm.get('last_name').hasError('maxlength')) {
+            <mat-error>Last Name cannot exceed 20 characters!</mat-error>
+            }
           </mat-form-field>
         </div>
         <!-- Email -->

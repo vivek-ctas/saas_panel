@@ -92,8 +92,15 @@ export class portalDetailsComponent implements OnInit, OnDestroy {
         // Initialize the form group with the necessary fields
         this.portalFormGroup = new FormGroup({
             image_url: new FormControl('', [Validators.required, urlValidator()]),
-            portal_name: new FormControl('', Validators.required),
-            portal_number: new FormControl('', [Validators.required, Validators.min(0)]),
+            portal_name: new FormControl('', [
+                Validators.required,
+                Validators.maxLength(20)
+            ]),
+            portal_number: new FormControl('', [
+                Validators.required,
+                Validators.min(0),
+                Validators.maxLength(10) // Set maximum numeric digit limit configuration
+            ]),
             dynamic_fields: new FormArray([])
         });
     }
@@ -106,7 +113,7 @@ export class portalDetailsComponent implements OnInit, OnDestroy {
                 if (res.data?.dynamic_fields && Array.isArray(res.data.dynamic_fields)) {
                     this.dynamicFields = res.data.dynamic_fields;
                     this.dynamicFields.forEach(field => {
-                    this.addDynamicField(field.name, field.value, field.type);
+                        this.addDynamicField(field.name, field.value, field.type);
                     });
                 }
             });
@@ -151,15 +158,15 @@ export class portalDetailsComponent implements OnInit, OnDestroy {
         if (!this.portalFormGroup.valid) {
             return;
         }
-        
+
         // Get form values including dynamic fields
         const formData = { ...this.portalFormGroup.value };
-        
+
         // Include dynamic fields data if any
         if (this.dynamicFieldsArray.length > 0) {
             formData.dynamic_fields = this.getDynamicFieldsData();
         }
-        
+
         this.btnDisabled = true;
         if (this.portalId !== '' && this.portalId !== 'add') {
             this._portalService

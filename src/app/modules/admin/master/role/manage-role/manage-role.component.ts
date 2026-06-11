@@ -49,7 +49,7 @@ export class ManageRoleComponent implements OnInit, OnDestroy {
 	ngOnInit(): void {
 		// Create the selected role form
 		this.roleFormGroup = this._formBuilder.group({
-			role_name: ['', Validators.required],
+			role_name: ['', [Validators.required, Validators.maxLength(20)]],
 		});
 
 		// Update Mode

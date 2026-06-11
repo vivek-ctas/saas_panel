@@ -43,6 +43,11 @@
 							Role name is required!
 						</mat-error>
 						}
+						@if (roleFormGroup.get('role_name').hasError('maxlength')) {
+						<mat-error>
+							Role name cannot exceed 20 characters!
+						</mat-error>
+						}
 					</mat-form-field>
 
 					@for (section of featurList | async; track trackByFn($index, section)) {

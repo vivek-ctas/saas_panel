@@ -72,8 +72,14 @@ export class UserDetailsComponent implements OnInit, OnDestroy {
 
         // Create the contact form
         this.sellerForm = this._formBuilder.group({
-            first_name: new FormControl('', Validators.required),
-            last_name: new FormControl('', Validators.required),
+            first_name: new FormControl('', [
+                Validators.required,
+                Validators.maxLength(20)
+            ]),
+            last_name: new FormControl('', [
+                Validators.required,
+                Validators.maxLength(20)
+            ]),
             contact_no: new FormControl('', [
                 Validators.required,
                 Validators.pattern('^[0-9]{10}$') // validate 10 digit number

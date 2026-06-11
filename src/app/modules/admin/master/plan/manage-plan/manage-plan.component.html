@@ -48,11 +48,12 @@
 
 							<input matInput formControlName="name">
 
-							<mat-error *ngIf="planFormGroup.get('name')?.hasError('required')">
-
-								Plan Name is required
-
-							</mat-error>
+							@if (planFormGroup.get('name')?.hasError('required')) {
+							<mat-error>Plan Name is required</mat-error>
+							}
+							@if (planFormGroup.get('name')?.hasError('maxlength')) {
+							<mat-error>Plan Name cannot exceed 20 characters</mat-error>
+							}
 						</mat-form-field>
 
 						<mat-form-field appearance="outline">
@@ -66,6 +67,15 @@
 							<mat-label>Price</mat-label>
 
 							<input type="number" matInput formControlName="price">
+							@if (planFormGroup.get('price')?.hasError('required')) {
+							<mat-error>Price is required</mat-error>
+							}
+							@if (planFormGroup.get('price')?.hasError('min')) {
+							<mat-error>Price cannot be less than 0</mat-error>
+							}
+							@if (planFormGroup.get('price')?.hasError('pattern')) {
+							<mat-error>Price cannot exceed 10 digits</mat-error>
+							}
 						</mat-form-field>
 
 						<mat-form-field appearance="outline">

@@ -29,7 +29,7 @@ export class CouponManageComponent implements OnInit, OnDestroy {
         { value: 'fixed_amount', label: 'Fixed Amount' },
     ];
 
-   
+
 
     currencies = ['USD', 'EUR', 'GBP', 'CAD', 'AUD'];
     plans: any[] = [];
@@ -47,7 +47,7 @@ export class CouponManageComponent implements OnInit, OnDestroy {
         private _fuseAlertService: FuseAlertService,
         private _alertService: AlertService,
         private _utilService: FuseUtilsService,
-    ) {}
+    ) { }
 
     ngOnInit(): void {
         this._userSessionService.currentSellerId$
@@ -75,7 +75,7 @@ export class CouponManageComponent implements OnInit, OnDestroy {
 
     initForm(): void {
         this.couponForm = this._formBuilder.group({
-            code: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
+            code: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
             discount_type: ['percentage', Validators.required],
             discount_value: ['', [Validators.required, Validators.min(0)]],
             currency: ['USD'],
@@ -101,7 +101,7 @@ export class CouponManageComponent implements OnInit, OnDestroy {
             valueControl?.updateValueAndValidity();
         });
 
-       
+
     }
 
     loadPlans(): void {
@@ -116,7 +116,7 @@ export class CouponManageComponent implements OnInit, OnDestroy {
             });
     }
 
-   
+
 
     loadCoupon(id: string): void {
         this.isLoading = true;
@@ -141,7 +141,7 @@ export class CouponManageComponent implements OnInit, OnDestroy {
                             : [],
                         max_redemptions: coupon.max_redemptions,
                         max_redemptions_per_user: coupon.max_redemptions_per_user,
-                      
+
                         description: coupon.description,
                     });
                     this._changeDetectorRef.markForCheck();
@@ -217,7 +217,7 @@ export class CouponManageComponent implements OnInit, OnDestroy {
         return this.couponForm.get('discount_type')?.value === 'percentage';
     }
 
-    
+
 
     get title(): string {
         return this.isEditMode ? 'Edit Coupon' : 'Create Coupon';
