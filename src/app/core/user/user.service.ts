@@ -74,6 +74,7 @@ export class UserService {
         return this._seller.asObservable();
     }
 
+
     /**
      * Setter & getter for user
      *
@@ -322,6 +323,9 @@ export class UserService {
                 of(user)
             )
         );
+    }
+    clearSeller(): void {
+        this._seller.next(null);
     }
 
     /**

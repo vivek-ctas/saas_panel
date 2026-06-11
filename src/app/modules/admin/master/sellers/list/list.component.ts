@@ -382,16 +382,19 @@ export class SellersListComponent implements OnInit, OnDestroy {
         return true;
     }
 
-    toggleSellerStatus(seller, event): any {
+    toggleSellerStatus(seller: any, event: any): void {
+        const sellerId = seller?.id || seller?._id;
+
         const dialogRef = this._confirmationService.open(
             this.toggleSellerStatusConfirm.value
         );
-        // Subscribe to afterClosed from the dialog reference
+
         dialogRef.afterClosed().subscribe((result) => {
             if (result === 'confirmed') {
+
                 this._userService
                     .changeSellerStatus(
-                        seller._id,
+                        sellerId,
                         'change-seller-status'
                     ).subscribe(() => {
                         this._utilService.onSuccess('Seller status has been changed successfully.');
@@ -405,7 +408,6 @@ export class SellersListComponent implements OnInit, OnDestroy {
             }
         });
     }
-
     deleteSelectedseller(id: string): void {
         const dialogRef = this._confirmationService.open(
             this.removeSellerConfirm.value
@@ -416,6 +418,18 @@ export class SellersListComponent implements OnInit, OnDestroy {
                 // Delete the user on the server
                 this._userService.deleteSeller(id).subscribe(() => {
                     this._utilService.onSuccess('Seller has been deleted successfully.');
+
+                    this._userService.getUsers(
+                        this._paginators.first.pageIndex + 1,
+                        getPageSize(this._paginators.first),
+                        this._sort?.active || 'createdAt',
+                        this._sort?.direction || 'desc',
+                        this.searchValue,
+                        this.tmpQry,
+                        this.countBasedFilter
+                    ).subscribe();
+
+                    this._changeDetectorRef.markForCheck();
                 }, ({ error }) => {
                     this._utilService.onError(error.message);
                     this._changeDetectorRef.markForCheck();

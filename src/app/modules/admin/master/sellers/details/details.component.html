@@ -11,7 +11,7 @@
     </ng-container>
     <!-- Close button -->
     <div class="flex items-center justify-end w-full max-w-3xl mx-auto pt-3">
-      <button mat-icon-button [matTooltip]="'Close'" [routerLink]="['../']" (click)="closeDrawer()">
+      <button mat-icon-button [matTooltip]="'Close'" [routerLink]="['../../']" (click)="closeDrawer()">
         <mat-icon class="text-white" [svgIcon]="'heroicons_outline:x'"></mat-icon>
       </button>
     </div>
@@ -25,13 +25,14 @@
       <div class="flex flex-auto items-end -mt-16">
         <!-- Avatar -->
         <div class="flex items-center justify-center w-32 h-32 rounded-full overflow-hidden ring-4 ring-bg-card">
-          @if (seller.avatar) {
-          <img class="object-cover w-full h-full" [src]="imgPath + seller.avatar">
-          } @else {
-          <img class="object-cover w-full h-full" [src]="transformAvatarUrl(seller.profileImgUrl)"
-            alt="Seller avatar" />
-          }
 
+          @if ( seller?.avatar || seller?.profileImgUrl) {
+          <img [src]="selectedAvatar || seller?.profileImgUrl || (imgPath + seller?.avatar)"
+            class="w-full h-full object-cover" alt="Avatar" />
+          }
+          @if ( !seller?.avatar && !seller?.profileImgUrl) {
+          <mat-icon class="icon-size-12 text-gray-400" svgIcon="heroicons_outline:user"></mat-icon>
+          }
         </div>
         <!-- Actions -->
         @if (canUpdate) {
@@ -45,10 +46,10 @@
       </div>
 
       <!-- Name -->
-      <div class="mt-3 text-4xl font-bold truncate">{{seller.first_name + ' ' + seller.last_name}}</div>
+      <div class="mt-3 text-4xl font-bold truncate">{{seller?.first_name + ' ' + seller?.last_name}}</div>
       <div class="flex flex-col mt-4 pt-6 border-t space-y-8">
         <!-- Emails -->
-        @if (seller.email) {
+        @if (seller?.email) {
         <div class="flex">
           <mat-icon [svgIcon]="'heroicons_outline:mail'"></mat-icon>
           <div class="min-w-0 ml-6 space-y-1">
@@ -62,14 +63,14 @@
         }
 
         <!-- Address -->
-        @if (seller.business_address) {
+        @if (seller?.business_address) {
         <div class="flex sm:items-center">
           <mat-icon [svgIcon]="'heroicons_outline:location-marker'"></mat-icon>
           <div class="ml-6 leading-6">{{seller.business_address}}</div>
         </div>
         }
         <!-- contact_no -->
-        @if (seller.contact_no) {
+        @if (seller?.contact_no) {
         <div class="flex sm:items-center">
           <mat-icon [svgIcon]="'heroicons_outline:phone'"></mat-icon>
           <div class="ml-6 leading-6">{{seller.contact_no}}</div>
@@ -240,14 +241,14 @@
         <!-- Plan and Shop Selection (for both new and existing sellers) -->
         @if (showPlanSelection) {
         <div class="mt-4">
-          <div class="mb-4">
+          <!-- <div class="mb-4">
             <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Plan Assignment</h3>
             <p class="text-sm text-gray-600 dark:text-gray-400">Select a plan for this seller. Shops will be
               assigned based on plan configuration.</p>
-          </div>
+          </div> -->
 
           <!-- Plan Selection -->
-          <mat-form-field class="fuse-mat-no-subscript w-1/2">
+          <!-- <mat-form-field class="fuse-mat-no-subscript w-1/2">
             <mat-label>Select Plan</mat-label>
             <mat-icon matPrefix class="hidden sm:flex icon-size-5"
               [svgIcon]="'heroicons_outline:credit-card'"></mat-icon>
@@ -264,7 +265,7 @@
               Plan selection is required!
             </mat-error>
             }
-          </mat-form-field>
+          </mat-form-field> -->
 
           <!-- Selected Plan Details -->
           @if (selectedPlan) {

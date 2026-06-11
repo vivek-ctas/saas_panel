@@ -226,6 +226,22 @@
                       (click)="openInNewTab(contact._id)" matTooltip="View seller">
                       <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:eye'"></mat-icon>
                     </button>
+                    @if (canUpdate) {
+                    <button type="button" mat-icon-button
+                      class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
+                      [routerLink]="['./edit',contact._id]" matTooltip="Edit plan">
+                      <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:pencil'"></mat-icon>
+                    </button>
+                    }
+                    @if (canDelete) {
+                    <button mat-icon-button class="text-red-400 hover:text-red-500 hover:bg-red-50 transition-all"
+                      (click)="deleteSelectedseller(contact._id)" matTooltip="Delete seller">
+                      <mat-icon class="icon-size-5 text-red-400 hover:text-red-500"
+                        [svgIcon]="'heroicons_outline:trash'"></mat-icon>
+                    </button>
+                    }
+
+
                   </div>
                 </div>
 

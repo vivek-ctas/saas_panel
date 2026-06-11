@@ -156,6 +156,14 @@
                     <mat-slide-toggle class="mt-2 sm:mt-0 sm:ml-auto" [color]="'primary'"
                       [checked]="getStatus(contact.status)" (change)="toggleSellerStatus(contact, $event)">
                     </mat-slide-toggle>
+
+                    @if (isSuperAdmin || (canDelete)) {
+                    <button type="button" mat-icon-button class="hover:text-red-500 hover:bg-red-50 transition-all"
+                      (click)="deleteSelectedseller(contact._id)" matTooltip="Delete user">
+                      <mat-icon class="icon-size-5 text-red-700 hover:text-red-800"
+                        [svgIcon]="'heroicons_outline:trash'"></mat-icon>
+                    </button>
+                    }
                   </div>
                 </div>
                 }
