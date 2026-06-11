@@ -46,6 +46,7 @@ export class SellerDetailsComponent implements OnInit, OnDestroy {
     showPlanSelection: boolean = true;
     shopDynamicFields: any[] = [];
     dynamicFieldsForm: FormGroup;
+    portalList: any[] = [];
 
     /**
      * Constructor
@@ -94,6 +95,7 @@ export class SellerDetailsComponent implements OnInit, OnDestroy {
             business_address: new FormControl('', Validators.required), // Business Address
             password: new FormControl('', [PasswordValidation.PasswordPattern]),
             confirm_password: new FormControl(''),
+            portal_id: new FormControl('', Validators.required)
             // plan_id: new FormControl('', Validators.required),
         }, {
             validators: PasswordValidation.PasswordMatch,
@@ -129,6 +131,7 @@ export class SellerDetailsComponent implements OnInit, OnDestroy {
                         // plan_id: '',
                         password: '',
                         confirm_password: ''
+
                     });
 
                     this._changeDetectorRef.markForCheck();
@@ -154,7 +157,8 @@ export class SellerDetailsComponent implements OnInit, OnDestroy {
                     business_address: user.business_address || '',
                     // plan_id: user.plan_id || '',
                     password: '',
-                    confirm_password: ''
+                    confirm_password: '',
+                    portal_id: user.portal_id || '',
 
 
                 });
@@ -166,6 +170,7 @@ export class SellerDetailsComponent implements OnInit, OnDestroy {
 
         // Load plans for selection
         this.loadPlans();
+        this.loadPortals();
 
         // Listen to plan field changes
         this.sellerForm.get('plan_id')?.valueChanges.subscribe(value => {
@@ -183,6 +188,36 @@ export class SellerDetailsComponent implements OnInit, OnDestroy {
             }
 
             this._changeDetectorRef.markForCheck();
+        });
+    }
+    loadPortals(): void {
+        this._portalService.portalNameList().subscribe({
+            next: (res: any) => {
+
+                if (res?.status === 200) {
+                    this.portalList = res.data || [];
+
+                    // Default Amazon selection while adding seller
+                    if (this.isAdd) {
+
+                        const amazonPortal = this.portalList.find(
+                            (x: any) =>
+                                x.portal_name === 'Amazon'
+                        );
+
+                        if (amazonPortal) {
+                            this.sellerForm.patchValue({
+                                portal_id: amazonPortal.id
+                            });
+                        }
+                    }
+
+                    this._changeDetectorRef.markForCheck();
+                }
+            },
+            error: (err) => {
+                console.error(err);
+            }
         });
     }
 
@@ -398,12 +433,6 @@ export class SellerDetailsComponent implements OnInit, OnDestroy {
             // The plan-list endpoint returns { status: number, data: Plan[], message: string }
             if (data && data.status === 200 && data.data && Array.isArray(data.data)) {
                 this.planList = data.data;
-
-                // Log first plan for debugging
-                if (this.planList.length > 0) {
-                    console.log(' First plan structure:', this.planList[0]);
-                }
-
                 // Set initial plan if editing existing seller
                 this.setInitialPlan();
             } else {

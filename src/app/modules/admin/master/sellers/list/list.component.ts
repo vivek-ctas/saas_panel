@@ -60,6 +60,7 @@ export class SellersListComponent implements OnInit, OnDestroy {
     expandedSeller: string | null = null;
     countBasedFilter: Record<string, string> = {};
     permissionGuard: any = {};
+    portalMap: Record<string, string> = {};
 
     private _unsubscribeAll: Subject<any> = new Subject<any>();
     p: (...data: any[]) => void = console.log;
@@ -72,6 +73,7 @@ export class SellersListComponent implements OnInit, OnDestroy {
         { key: 'Orders' },
         { key: 'Products', sortBy: 'product_count' },
         { key: 'Shops', },
+        { key: 'Status' },
         { key: 'Actions' }];
     /**
      * Constructor
@@ -249,7 +251,21 @@ export class SellersListComponent implements OnInit, OnDestroy {
     // filterQry(arg0: number, pageLimit: number, arg2: string, arg3: string, tmpQry: any, filterQry: any): Observable<{ pagination: Pagination; data: User[] }> {
     //     throw new Error('Method not implemented.');
     // }
+    getPortalList(): void {
+        this._portalService.portalNameList().subscribe((data) => {
+            if (data?.status === 200) {
+                this.portalList = data.data || [];
 
+                this.portalMap = {};
+                this.portalList.forEach((portal: any) => {
+                    this.portalMap[portal.id || portal._id] =
+                        portal.portal_name || portal.name;
+                });
+
+                this._changeDetectorRef.markForCheck();
+            }
+        });
+    }
     /**
      * On destroy
      */
@@ -304,13 +320,7 @@ export class SellersListComponent implements OnInit, OnDestroy {
                 .subscribe();
         }
     }
-    getPortalList(): void {
-        this._portalService.portalNameList().subscribe((data) => {
-            if (data && data?.status && data.status === 200) {
-                this.portalList = data?.data || [];
-            }
-        });
-    }
+
     // -----------------------------------------------------------------------------------------------------
     // @ Public methods
     // -----------------------------------------------------------------------------------------------------

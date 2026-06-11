@@ -237,6 +237,30 @@
           </mat-error>
           }
         </mat-form-field>
+        <div class="mt-1">
+          <mat-form-field class="fuse-mat-no-subscript w-full">
+            <mat-label>Select Shop</mat-label>
+
+            <mat-icon matPrefix class="hidden sm:flex icon-size-5" [svgIcon]="'heroicons_outline:shopping-bag'">
+            </mat-icon>
+
+            <mat-select formControlName="portal_id">
+
+              @for (portal of portalList; track portal) {
+              <mat-option [value]="portal.id">
+                {{ portal.portal_name }}
+              </mat-option>
+              }
+
+            </mat-select>
+
+            @if (sellerForm.get('portal_id')?.hasError('required')) {
+            <mat-error>
+              Shop is required
+            </mat-error>
+            }
+          </mat-form-field>
+        </div>
 
         <!-- Plan and Shop Selection (for both new and existing sellers) -->
         @if (showPlanSelection) {
