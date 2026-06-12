@@ -162,19 +162,61 @@ export class MasterCatalogComponent implements OnInit, AfterViewInit {
     ) {
         // Initialize manual add form
         this.manualAddForm = this.unpublisfb.group({
-            title: ['', Validators.required],
-            brand: ['', Validators.required],
-            sku: ['', Validators.required],
-            asin: [''],
-            description: ['', Validators.required],
+            title: ['', [
+                Validators.required,
+                Validators.maxLength(100)
+            ]],
+            brand: ['', [
+                Validators.required,
+                Validators.maxLength(20)
+            ]],
+            sku: ['', [
+                Validators.required,
+                Validators.maxLength(10)
+            ]],
+            asin: ['', [
+                Validators.maxLength(10),
+                Validators.pattern('^[a-zA-Z0-9]{10}$') // Enforces exactly 10 alphanumeric characters/digits
+            ]],
+            description: ['', [
+                Validators.required,
+                Validators.maxLength(400)
+            ]],
             main_image_url: ['', Validators.pattern('https?://.+')],
             images: [''],
             bullet_points: [''],
             ean: [''],
             contry_of_origin: [''],
-            master_stock: [0, Validators.min(0)],
-            master_price: [0, Validators.min(0)]
+            master_stock: [0, [
+                Validators.min(0),
+                this.maxDigitsValidator(10) // Restricts input to maximum 10 digits total
+            ]],
+            master_price: [0, [
+                Validators.min(0),
+                this.maxDigitsValidator(10) // Limits whole numbers to 10 digits max
+            ]]
         });
+    }
+    maxDigitsValidator(maxDigits: number = 10) {
+        return (control: any) => {
+            const value = control.value !== null && control.value !== undefined ? String(control.value) : '';
+
+            // Extract only the integer digits before any decimal point
+            const integerPart = value.split('.')[0];
+            const digitsOnly = integerPart.replace(/\D/g, '');
+
+            if (digitsOnly.length > maxDigits) {
+                // Cleanly slice down to allowed digits and re-attach decimal part if it exists
+                const decimalPart = value.split('.')[1];
+                const truncatedValue = digitsOnly.slice(0, maxDigits) + (decimalPart !== undefined ? '.' + decimalPart : '');
+
+                // Update form state silently to prevent loop issues
+                control.setValue(truncatedValue, { emitEvent: false });
+
+                return { maxDigits: { required: maxDigits, actual: digitsOnly.length } };
+            }
+            return null;
+        };
     }
     ngOnInit(): void {
         this.isSuperAdmin = this._navigationService.isSuperAdmin;
