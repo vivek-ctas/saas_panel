@@ -54,7 +54,7 @@ export class GeneralSettingComponent implements OnInit, OnDestroy {
             this.seller = this._userSessionService.getCurrentUser();
         });
         this._userSessionService.currentSellerId$.subscribe((data) => {
-            if (data) {this.imporsonatePageId = data;}
+            if (data) { this.imporsonatePageId = data; }
         });
     }
 

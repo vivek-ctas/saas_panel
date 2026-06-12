@@ -178,7 +178,8 @@
                     'exclusive') {
                     <mat-form-field class="fuse-mat-dense w-full m-0" floatLabel="always">
                       <input matInput [formControlName]="'shipping_rate'" (wheel)="stopScrollingWheel($event)" min="0"
-                        type="number" placeholder="Shipping Rate" />
+                        max="100" type="number" placeholder="Shipping Rate" />
+
                     </mat-form-field>
                     } @else {
                     <div> </div>
