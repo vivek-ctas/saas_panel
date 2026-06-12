@@ -16,6 +16,7 @@ export class Constants {
   public static settingDetails =
     'This module manage setting for multiple marketplaces';
   public static systemLogDetails = 'The System Log module display listing for system log.';
+  public static sellerRoleDetails = 'This module displays a list of seller roles with detailed information accessible by the seller.';
 
   public static amazonMarketplaces = [
     {

@@ -84,12 +84,13 @@
                   }
                 </div>
                 <div class="min-w-0 ml-4 cursor-pointer truncate" [routerLink]="['./', contact._id]">
-                  <div class="font-medium leading-5 truncate">{{contact.first_name+'
+                  <div class="font-medium leading-5 truncate" [matTooltip]="contact.first_name+'
+                    '+contact.last_name">{{contact.first_name+'
                     '+contact.last_name }}</div>
                 </div>
               </div>
               <div class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center ">
-                <span class="!max-w-[80%] truncate">{{contact?.email ||''}}
+                <span class="!max-w-[80%] truncate" [matTooltip]="contact?.email">{{contact?.email ||''}}
                 </span>
                 @if (contact?.email) {
                 <button [cdkCopyToClipboard]="
@@ -101,8 +102,8 @@
                 </button>
                 }
               </div>
-              <div class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center space-x-1">
-                <span class="!max-w-[80%] truncate">{{contact?.contact_no ||''}}
+              <div class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center space-x-1 ">
+                <span class="!max-w-[80%] truncate" [matTooltip]="contact?.contact_no">{{contact?.contact_no ||''}}
                 </span>
                 @if (contact?.contact_no) {
                 <button [cdkCopyToClipboard]="
@@ -114,7 +115,7 @@
                 </button>
                 }
               </div>
-              <div class="flex justify-start items-center">
+              <div class="flex justify-start items-center" [matTooltip]="contact.roleName || contact.role">
                 @if (contact?.roleName || contact?.role) {
                 <span
                   class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">

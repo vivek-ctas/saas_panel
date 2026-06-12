@@ -74,10 +74,18 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
         // Create the contact form
         this.sellerForm = this._formBuilder.group({
             _id: [''],
-            first_name: ['', [Validators.required]],
-            last_name: ['', [Validators.required]],
+            first_name: ['', [
+                Validators.required,
+                Validators.maxLength(20)
+            ]],
+            last_name: ['', [
+                Validators.required,
+                Validators.maxLength(20)
+            ]],
             email: ['', [Validators.required, Validators.email]],
-            contact_no: [''],
+            contact_no: ['', [
+                this.maxDigitsValidator(10)
+            ]],
             role_id: ['', Validators.required],
             password: ['', [Validators.required, PasswordValidation.PasswordPattern]],
             confirm_password: ['', [Validators.required]],
@@ -124,6 +132,22 @@ export class SellerUserDetailsComponent implements OnInit, OnDestroy {
                 this.getSellerUserById(userId);
             }
         }
+    }
+    maxDigitsValidator(maxDigits: number = 10) {
+        return (control: any) => {
+            const value = control.value !== null && control.value !== undefined ? String(control.value) : '';
+            const digitsOnly = value.replace(/\D/g, '');
+
+            if (digitsOnly.length > maxDigits) {
+                const truncatedValue = digitsOnly.slice(0, maxDigits);
+
+                // Update form control state silently to block extra inputs instantly
+                control.setValue(truncatedValue, { emitEvent: false });
+
+                return { maxDigits: { required: maxDigits, actual: digitsOnly.length } };
+            }
+            return null;
+        };
     }
 
     /**

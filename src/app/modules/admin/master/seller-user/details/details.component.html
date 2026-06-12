@@ -71,6 +71,9 @@
           @if (sellerForm.get('first_name').hasError('required')) {
           <mat-error>First name is required</mat-error>
           }
+          @if (sellerForm.get('first_name').hasError('maxlength')) {
+          <mat-error>First name cannot exceed 20 characters</mat-error>
+          }
         </mat-form-field>
 
         <mat-form-field class="w-full fuse-mat-no-subscript">
@@ -78,6 +81,9 @@
           <input matInput formControlName="last_name" placeholder="Enter last name" [readonly]="!editMode && !isAdd">
           @if (sellerForm.get('last_name').hasError('required')) {
           <mat-error>Last name is required</mat-error>
+          }
+          @if (sellerForm.get('last_name').hasError('maxlength')) {
+          <mat-error>Last name cannot exceed 20 characters</mat-error>
           }
         </mat-form-field>
       </div>
@@ -99,6 +105,9 @@
         <mat-label>Contact Number</mat-label>
         <input matInput formControlName="contact_no" placeholder="Enter contact number"
           [readonly]="!editMode && !isAdd">
+        @if (sellerForm.get('contact_no').hasError('maxDigits')) {
+        <mat-error>Contact number cannot exceed 10 digits</mat-error>
+        }
       </mat-form-field>
 
       <!-- Role -->

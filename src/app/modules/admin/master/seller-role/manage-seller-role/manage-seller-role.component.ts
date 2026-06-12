@@ -47,7 +47,10 @@ export class ManageSellerRoleComponent implements OnInit, OnDestroy {
 
     ngOnInit(): void {
         this.roleFormGroup = this._formBuilder.group({
-            role_name: ['', Validators.required],
+            role_name: ['', [
+                Validators.required,
+                Validators.maxLength(20)
+            ]],
         });
 
         this._sellerRoleService.getActiveFeaturesAndSectionsList()

@@ -26,7 +26,7 @@ export class SellerRoleListComponent implements OnInit, OnDestroy, AfterViewInit
     @ViewChild(MatPaginator) private _paginator: MatPaginator;
     @ViewChild(MatSort) private _sort: MatSort;
 
-    tooltip = 'Role details';
+    tooltip = Constants.sellerRoleDetails;
     isLoading: boolean = false;
     pagination: Pagination;
     searchInputControl: FormControl = new FormControl();
