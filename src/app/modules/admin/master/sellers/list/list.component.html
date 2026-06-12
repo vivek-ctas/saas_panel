@@ -162,14 +162,15 @@
                       }
                     </div>
                     <div class="min-w-0 cursor-pointer">
-                      <div class="font-medium truncate">
+                      <div class="font-medium truncate" [matTooltip]="contact.first_name+' '+contact.last_name">
                         {{contact.first_name}} {{contact.last_name}}
                       </div>
                     </div>
                   </div>
 
                   <div class="flex items-center gap-1 min-w-0">
-                    <span class="text-sm text-gray-600 dark:text-gray-400 truncate">{{contact?.email || '-'}}</span>
+                    <span class="text-sm text-gray-600 dark:text-gray-400 truncate"
+                      [matTooltip]="contact?.email">{{contact?.email || '-'}}</span>
                     @if (contact?.email) {
                     <button mat-icon-button
                       class="w-6 h-6 flex-shrink-0 flex items-center justify-center text-gray-400 hover:text-primary transition-colors"
@@ -180,7 +181,8 @@
                   </div>
 
                   <div class="flex items-center gap-1 min-w-0">
-                    <span class="text-sm text-gray-600 dark:text-gray-400 truncate">{{contact?.contact_no ||
+                    <span class="text-sm text-gray-600 dark:text-gray-400 truncate"
+                      [matTooltip]="contact?.contact_no">{{contact?.contact_no ||
                       '-'}}</span>
                     @if (contact?.contact_no) {
                     <button mat-icon-button

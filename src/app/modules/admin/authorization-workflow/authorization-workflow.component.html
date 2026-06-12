@@ -41,14 +41,14 @@
           <ng-container matColumnDef="selling_partner_id">
             <th mat-header-cell *matHeaderCellDef class="text-left p-4 bg-gray-200"> Seller ID </th>
             <td mat-cell *matCellDef="let element">
-              <span>{{ element.selling_partner_id }}</span>
+              <span>{{ element.selling_partner_id ||"-" }}</span>
             </td>
           </ng-container>
           <!-- Region Column -->
           <ng-container matColumnDef="aws_region">
             <th mat-header-cell *matHeaderCellDef class="text-left p-4 bg-gray-200"> AWS region </th>
             <td mat-cell *matCellDef="let element">
-              <span>{{ element.aws_region }}</span>
+              <span>{{ element.aws_region ||"-" }}</span>
             </td>
           </ng-container>
           <!-- Marketplace Column -->

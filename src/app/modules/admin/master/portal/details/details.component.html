@@ -73,68 +73,7 @@
           <mat-icon matSuffix class="text-gray-400">tag</mat-icon>
         </mat-form-field>
 
-        <div class="space-y-4 mt-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Dynamic Fields</h3>
-            <button type="button" mat-stroked-button class="px-4 py-2 text-sm" (click)="toggleDynamicFields()">
-              <mat-icon class="icon-size-4 mr-2"
-                [svgIcon]="showDynamicFields ? 'heroicons_outline:eye-slash' : 'heroicons_outline:eye'"></mat-icon>
-              {{ showDynamicFields ? 'Hide' : 'Show' }} Dynamic Fields
-            </button>
-          </div>
 
-          @if (showDynamicFields) {
-          <div class="space-y-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-            <div class="flex justify-between items-center mb-4">
-              <p class="text-sm text-gray-600 dark:text-gray-400">Add custom fields to your shop</p>
-              <button type="button" mat-mini-fab color="primary" (click)="addDynamicField()" class="w-8 h-8">
-                <mat-icon class="icon-size-4" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
-              </button>
-            </div>
-
-            <div formArrayName="dynamic_fields" class="space-y-3">
-              @for (field of dynamicFieldsArray.controls; track field; let i = $index) {
-              <div [formGroupName]="i"
-                class="flex gap-3 items-center p-3 bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700">
-                <mat-form-field class="flex-1 fuse-mat-dense">
-                  <mat-label class="text-sm">Field Name</mat-label>
-                  <input matInput formControlName="name" placeholder="e.g., GST Number" />
-                  @if (field.get('name')?.hasError('required')) {
-                  <mat-error>Field name is required</mat-error>
-                  }
-                </mat-form-field>
-
-                <mat-form-field class="w-32 fuse-mat-dense">
-                  <mat-label class="text-sm">Type</mat-label>
-                  <mat-select formControlName="type">
-                    <mat-option value="text">Text</mat-option>
-                    <mat-option value="number">Number</mat-option>
-                    <mat-option value="email">Email</mat-option>
-                    <mat-option value="date">Date</mat-option>
-                    <mat-option value="url">URL</mat-option>
-                    <mat-option value="textarea">Textarea</mat-option>
-                  </mat-select>
-                </mat-form-field>
-
-                <mat-form-field class="flex-1 fuse-mat-dense">
-                  <mat-label class="text-sm">Value</mat-label>
-                  <input matInput formControlName="value" placeholder="Enter value" />
-                  @if (field.get('value')?.hasError('required')) {
-                  <mat-error>Value is required</mat-error>
-                  }
-                </mat-form-field>
-
-                @if (dynamicFieldsArray.length > 1) {
-                <button type="button" mat-icon-button color="warn" (click)="removeDynamicField(i)" class="w-8 h-8">
-                  <mat-icon class="icon-size-4" [svgIcon]="'heroicons_outline:trash'"></mat-icon>
-                </button>
-                }
-              </div>
-              }
-            </div>
-          </div>
-          }
-        </div>
 
       </form>
     </div>

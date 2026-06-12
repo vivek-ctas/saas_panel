@@ -106,14 +106,27 @@ export class BannedComponent implements OnInit {
         });
 
         this.asinForm = new FormGroup({
-            asin: new FormControl('', Validators.required),
-            comment: new FormControl('', Validators.required),
+            asin: new FormControl('', [
+                Validators.required,
+                Validators.maxLength(10),
+                Validators.pattern('^[a-zA-Z0-9]{10}$')
+            ]),
+            comment: new FormControl('', [
+                Validators.required,
+                Validators.maxLength(200)
+            ]),
         });
         this.asin_list = this._bannedService.asin$;
         // this.asinList();
         this.keywordForm = new FormGroup({
-            keyword: new FormControl('', Validators.required),
-            comment: new FormControl('', Validators.required),
+            keyword: new FormControl('', [
+                Validators.required,
+                Validators.maxLength(20)
+            ]),
+            comment: new FormControl('', [
+                Validators.required,
+                Validators.maxLength(200)
+            ]),
         });
         this.keyword_list = this._bannedService.keyword$;
         // this.keywordList();
@@ -356,6 +369,7 @@ export class BannedComponent implements OnInit {
                 this.closeDialog();
             },
             error: (e) => {
+                this._utilService.onError(e.error.message);
 
             }
         });
@@ -373,6 +387,7 @@ export class BannedComponent implements OnInit {
                 this.closeDialog();
             },
             error: (e) => {
+                this._utilService.onError(e.error.message);
 
             }
         });

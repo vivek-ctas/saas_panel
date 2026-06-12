@@ -88,7 +88,7 @@ export class TagDetailsComponent implements OnInit, OnDestroy {
 
         // Initialize the form group with the necessary fields
         this.tagFormGroup = new FormGroup({
-            tag: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(70)]),
+            tag: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(20)]),
             description: new FormControl('', [Validators.required, Validators.minLength(10), Validators.maxLength(255)]),
         });
     }

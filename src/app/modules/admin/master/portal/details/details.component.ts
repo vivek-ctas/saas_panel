@@ -101,7 +101,6 @@ export class portalDetailsComponent implements OnInit, OnDestroy {
                 Validators.min(0),
                 Validators.maxLength(10) // Set maximum numeric digit limit configuration
             ]),
-            dynamic_fields: new FormArray([])
         });
     }
 
@@ -109,13 +108,7 @@ export class portalDetailsComponent implements OnInit, OnDestroy {
         if (this.portalId && this.portalId !== 'add') {
             this._portalService.getPortalById(this.portalId).subscribe((res: any) => {
                 this.portalFormGroup.patchValue(res.data);
-                // Initialize dynamic fields if exist
-                if (res.data?.dynamic_fields && Array.isArray(res.data.dynamic_fields)) {
-                    this.dynamicFields = res.data.dynamic_fields;
-                    this.dynamicFields.forEach(field => {
-                        this.addDynamicField(field.name, field.value, field.type);
-                    });
-                }
+
             });
         }
     }
@@ -162,10 +155,7 @@ export class portalDetailsComponent implements OnInit, OnDestroy {
         // Get form values including dynamic fields
         const formData = { ...this.portalFormGroup.value };
 
-        // Include dynamic fields data if any
-        if (this.dynamicFieldsArray.length > 0) {
-            formData.dynamic_fields = this.getDynamicFieldsData();
-        }
+
 
         this.btnDisabled = true;
         if (this.portalId !== '' && this.portalId !== 'add') {
@@ -226,36 +216,9 @@ export class portalDetailsComponent implements OnInit, OnDestroy {
         }
     }
 
-    // Dynamic Fields Methods
-    get dynamicFieldsArray(): FormArray {
-        return this.portalFormGroup.get('dynamic_fields') as FormArray;
-    }
 
-    addDynamicField(name: string = '', value: string = '', type: string = 'text'): void {
-        const fieldGroup = new FormGroup({
-            name: new FormControl(name, Validators.required),
-            value: new FormControl(value, Validators.required),
-            type: new FormControl(type, Validators.required)
-        });
-        this.dynamicFieldsArray.push(fieldGroup);
-    }
 
-    removeDynamicField(index: number): void {
-        this.dynamicFieldsArray.removeAt(index);
-    }
 
-    toggleDynamicFields(): void {
-        this.showDynamicFields = !this.showDynamicFields;
-        if (this.showDynamicFields && this.dynamicFieldsArray.length === 0) {
-            this.addDynamicField(); // Add one empty field by default
-        }
-    }
 
-    getDynamicFieldsData(): any[] {
-        return this.dynamicFieldsArray.value.map((field: any) => ({
-            name: field.name,
-            value: field.value,
-            type: field.type
-        }));
-    }
+
 }

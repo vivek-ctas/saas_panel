@@ -89,26 +89,27 @@
             <!-- Code -->
             <div class="font-semibold text-sm">
               <span
-                class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-primary/10 text-primary">
+                class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-primary/10 text-primary"
+                [matTooltip]="coupon.code">
                 {{ coupon.code }}
               </span>
             </div>
             <!-- Description -->
             <div class="font-medium text-sm">
-              <span class="text-gray-700 dark:text-gray-300 italic">
+              <span class="text-gray-700 dark:text-gray-300 italic" [matTooltip]="coupon.description ">
                 {{ coupon.description }}
               </span>
             </div>
             <!-- Discount -->
             <div class="font-medium text-sm">
-              <span class="text-gray-700 dark:text-gray-300">
+              <span class="text-gray-700 dark:text-gray-300" [matTooltip]="getDiscountDisplay(coupon)">
                 {{ getDiscountDisplay(coupon) }}
               </span>
               <span class="text-xs text-gray-500 ml-1">({{ coupon.discount_type ===
                 'percentage' ? 'Percentage' : 'Fixed' }})</span>
             </div>
             <!-- Currency -->
-            <div class="text-sm text-gray-600 dark:text-gray-400">
+            <div class="text-sm text-gray-600 dark:text-gray-400" [matTooltip]="coupon.currency">
               {{ coupon.currency }}
             </div>
             <!-- Valid From -->

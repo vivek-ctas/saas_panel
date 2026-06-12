@@ -69,7 +69,7 @@
           <div class="truncate" [matTooltip]="list.comment">
             {{list.comment || '-' }}
           </div>
-          <div class="text-sm font-semibold">
+          <div class="text-sm font-semibold" [matTooltip]="list.createdAt | date:'dd/MM/yyyy HH:mm'">
             {{ list.createdAt | date:'dd/MM/yyyy HH:mm' }}
           </div>
           <div class="flex items-start">
@@ -163,13 +163,13 @@
         @if (keywords.length > 0) {
         @for (keyword of keywords; track keyword.keyword || $index) {
         <div class="banned-keyword-grid grid min-w-[420px] items-center gap-2 py-1 px-1  md:px-2 border-b ">
-          <div class="truncate">
+          <div class="truncate" [matTooltip]="keyword.keyword">
             {{keyword.keyword}}
           </div>
-          <div class="truncate">
+          <div class="truncate" [matTooltip]="keyword.comment">
             {{keyword.comment}}
           </div>
-          <div class="text-sm font-semibold">
+          <div class="text-sm font-semibold" [matTooltip]="keyword.createdAt|date:'dd/MM/yyyy HH:mm'">
             {{keyword.createdAt|date:'dd/MM/yyyy HH:mm'}}
           </div>
           <div class="flex">
@@ -263,19 +263,29 @@
       <mat-form-field>
         <mat-label>Asin</mat-label>
         <input matInput type="text" formControlName="asin" placeholder="EX:B00000J1EE">
-        <mat-error>Asin is required!</mat-error>
+        @if (asinForm.get('asin')?.hasError('required')) {
+        <mat-error>ASIN is required</mat-error>
+        }
+        @if (asinForm.get('asin')?.hasError('pattern')) {
+        <mat-error>ASIN must be exactly 10 alphanumeric characters or digits</mat-error>
+        }
       </mat-form-field>
       }
-      @if (!selectedAsinId) {
+      <!-- @if (!selectedAsinId) {
       <div class="text-green-700 py-2">Insert multiple asin at one time like (Asin1,
         Asin2)
       </div>
-      }
+      } -->
 
       <mat-form-field>
         <mat-label>Comment</mat-label>
         <textarea matInput type="text" formControlName="comment" placeholder="Comment"></textarea>
-        <mat-error>Comment is required!</mat-error>
+        @if (asinForm.get('comment')?.hasError('required')) {
+        <mat-error>Comment is required</mat-error>
+        }
+        @if (asinForm.get('comment')?.hasError('maxlength')) {
+        <mat-error>Comment cannot exceed 200 characters</mat-error>
+        }
       </mat-form-field>
       <!-- Add action -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between mt-4 sm:mt-6">
@@ -327,18 +337,28 @@
       <mat-form-field>
         <mat-label>Keyword</mat-label>
         <input matInput type="text" formControlName="keyword" placeholder="Keyword">
-        <mat-error>Keyword is required!</mat-error>
+        @if (keywordForm.get('keyword')?.hasError('required')) {
+        <mat-error>Keyword is required</mat-error>
+        }
+        @if (keywordForm.get('keyword')?.hasError('maxlength')) {
+        <mat-error>Keyword cannot exceed 20 characters</mat-error>
+        }
       </mat-form-field>
       }
-      @if (!selectedKeywordId) {
+      <!-- @if (!selectedKeywordId) {
       <div class="text-green-700 py-2">Insert multiple keyword at one time like
         (Keyword1,Keyword2)</div>
-      }
+      } -->
 
       <mat-form-field>
         <mat-label>Comment</mat-label>
         <textarea matInput type="text" formControlName="comment" placeholder="Comment"></textarea>
-        <mat-error>Comment is required!</mat-error>
+        @if (keywordForm.get('comment')?.hasError('required')) {
+        <mat-error>Comment is required</mat-error>
+        }
+        @if (keywordForm.get('comment')?.hasError('maxlength')) {
+        <mat-error>Comment cannot exceed 200 characters</mat-error>
+        }
       </mat-form-field>
       <!-- Add action -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between mt-4 sm:mt-6">
