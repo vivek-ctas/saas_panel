@@ -173,7 +173,7 @@
 
                     <div
                       class="flex flex-wrap gap-1 mt-1"
-                      *ngIf="type.marketing_features?.length"
+                      *ngIf="type.marketing_features?.length; else noFeatures"
                     >
                       <span
                         *ngFor="
@@ -181,7 +181,7 @@
                         "
                         class="px-2 py-0.5 text-xs rounded-full bg-primary/10 text-primary font-medium"
                       >
-                        {{ feature }}
+                        {{ feature || "-" }}
                       </span>
 
                       <span
@@ -192,17 +192,23 @@
                         +{{ type.marketing_features.length - 2 }} more
                       </span>
                     </div>
-                    <button
-                      mat-icon-button
-                      class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
-                      (click)="CategoryDialogOpen(type?._id)"
-                      matTooltip="View features"
-                    >
-                      <mat-icon
-                        class="icon-size-5"
-                        [svgIcon]="'heroicons_outline:eye'"
-                      ></mat-icon>
-                    </button>
+
+                    <ng-template #noFeatures>
+                      <span>-</span>
+                    </ng-template>
+                    <div>
+                      <button
+                        mat-icon-button
+                        class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
+                        (click)="CategoryDialogOpen(type?._id)"
+                        matTooltip="View features"
+                      >
+                        <mat-icon
+                          class="icon-size-5"
+                          [svgIcon]="'heroicons_outline:eye'"
+                        ></mat-icon>
+                      </button>
+                    </div>
                     <div class="font-semibold text-sm">
                       {{
                         type.updatedAt

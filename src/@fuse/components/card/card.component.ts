@@ -30,7 +30,7 @@ export class FuseCardComponent implements OnChanges {
   /**
    * Constructor
    */
-  constructor() { }
+  constructor() {}
 
   // -----------------------------------------------------------------------------------------------------
   // @ Accessors

@@ -222,7 +222,17 @@
                       <mat-label> Feature </mat-label>
 
                       <mat-select formControlName="feature_id">
-                        @for (item of featurList | async; track item._id) {
+                        <ngx-mat-select-search
+                          [formControl]="featureSearchCtrl"
+                          placeholderLabel="Search feature..."
+                          noEntriesFoundLabel="No matching features found"
+                        >
+                        </ngx-mat-select-search>
+
+                        @for (
+                          item of filteredFeatures$ | async;
+                          track item._id
+                        ) {
                           <mat-option [value]="item._id">
                             {{ item.name }}
                           </mat-option>

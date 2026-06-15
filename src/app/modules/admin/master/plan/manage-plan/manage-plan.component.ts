@@ -24,7 +24,14 @@ import {
 } from "app/core/manage-plan/plan.model";
 import { PlanService } from "app/core/manage-plan/plan.service";
 import _ from "lodash";
-import { Observable, Subject, takeUntil } from "rxjs";
+import {
+  combineLatest,
+  map,
+  Observable,
+  startWith,
+  Subject,
+  takeUntil,
+} from "rxjs";
 
 @Component({
   standalone: false,
@@ -43,6 +50,8 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
   featurList: Observable<Feature[]>;
   currencyList: Currency[] = [];
   featureIds: { [key: string]: string[] } = {};
+  featureSearchCtrl: FormControl = new FormControl("");
+  filteredFeatures$: Observable<Feature[]>;
 
   private _unsubscribeAll: Subject<any> = new Subject<void>();
 
@@ -76,11 +85,32 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
       trial_days: [14],
       is_custom_plan: [false],
       is_popular: [false],
-
       marketing_features: this.fb.array([]),
-
       features: this.fb.array([]),
     });
+
+    this._planService.currencies$
+      .pipe(takeUntil(this._unsubscribeAll))
+      .subscribe((currencies) => {
+        if (currencies) {
+          this.currencyList = currencies;
+        }
+      });
+    // Setup searchable filtering logic
+    this.filteredFeatures$ = combineLatest([
+      this.featurList.pipe(startWith([])),
+      this.featureSearchCtrl.valueChanges.pipe(startWith("")),
+    ]).pipe(
+      takeUntil(this._unsubscribeAll),
+      map(([features, searchVal]) => {
+        if (!features) return [];
+        const searchStr = (searchVal || "").toLowerCase().trim();
+        if (!searchStr) return features;
+        return features.filter(
+          (f) => f.name && f.name.toLowerCase().includes(searchStr),
+        );
+      }),
+    );
 
     this._planService.currencies$
       .pipe(takeUntil(this._unsubscribeAll))

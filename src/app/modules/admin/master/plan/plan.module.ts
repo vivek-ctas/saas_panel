@@ -28,6 +28,7 @@ import { AngularEditorModule } from "@kolkov/angular-editor";
 import { PlanListComponent } from "./plan.component";
 import { ManagePlanRoutes } from "./plan.routing";
 import { ManagePlanComponent } from "./manage-plan/manage-plan.component";
+import { NgxMatSelectSearchModule } from "ngx-mat-select-search";
 
 @NgModule({
   declarations: [PlanListComponent, ManagePlanComponent],
@@ -79,6 +80,7 @@ import { ManagePlanComponent } from "./manage-plan/manage-plan.component";
     MatInputModule,
     MatMenuModule,
     MatPaginatorModule,
+    NgxMatSelectSearchModule,
   ],
   providers: [DatePipe],
 })
