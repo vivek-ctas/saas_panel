@@ -1,23 +1,23 @@
-import { Route } from '@angular/router';
-import { RoleListComponent } from './role.component';
-import { ManageRoleComponent } from './manage-role/manage-role.component';
-import { RolesResolver } from './role.resolver';
+import { Route } from "@angular/router";
+import { RoleListComponent } from "./role.component";
+import { ManageRoleComponent } from "./manage-role/manage-role.component";
+import { RolesResolver } from "./role.resolver";
 
 export const manageRoleRoutes: Route[] = [
-	{
-		path: '',
-		pathMatch: 'full',
-		component: RoleListComponent,
-		resolve: {
-			roles: RolesResolver,
-		},
-	},
-	{
-		path: 'add',
-		component: ManageRoleComponent,
-	},
-	{
-		path: 'edit/:id',
-		component: ManageRoleComponent,
-	},
+  {
+    path: "",
+    pathMatch: "full",
+    component: RoleListComponent,
+    resolve: {
+      roles: RolesResolver,
+    },
+  },
+  {
+    path: "add",
+    component: ManageRoleComponent,
+  },
+  {
+    path: "edit/:id",
+    component: ManageRoleComponent,
+  },
 ];

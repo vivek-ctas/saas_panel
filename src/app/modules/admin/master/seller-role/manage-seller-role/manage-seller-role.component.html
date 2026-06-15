@@ -1,11 +1,17 @@
-<div class="bg-gray-50 sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden overflow-auto">
+<div
+  class="bg-gray-50 sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden overflow-auto"
+>
   <div
-    class="bg-white border-b border-gray-200 relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-2">
-    <div class="text-3xl font-extrabold tracking-tight">
-      Role Details
-    </div>
+    class="bg-white border-b border-gray-200 relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-2"
+  >
+    <div class="text-3xl font-extrabold tracking-tight">Role Details</div>
 
-    <button type="button" mat-flat-button class="text-white bg-primary mt-4 sm:mt-0" (click)="goBack()">
+    <button
+      type="button"
+      mat-flat-button
+      class="text-white bg-primary mt-4 sm:mt-0"
+      (click)="goBack()"
+    >
       <mat-icon [svgIcon]="'heroicons_outline:arrow-sm-left'"></mat-icon>
       <span class="ml-2">Go To Role List</span>
     </button>
@@ -15,96 +21,152 @@
     <div class="max-w-[100%]">
       <button type="button" id="gotoTop" style="border: none"></button>
 
-      <form class="bg-white border border-gray-200 rounded-lg shadow flex flex-col overflow-hidden"
-        [formGroup]="roleFormGroup" (keydown)="onKeydown($event)">
-        <div class="px-5 py-4 text-lg font-semibold text-gray-800 bg-gray-50 border-b border-gray-200">
-          {{ roleId ? 'Update Role Details' : 'Add Role Details' }}
+      <form
+        class="bg-white border border-gray-200 rounded-lg shadow flex flex-col overflow-hidden"
+        [formGroup]="roleFormGroup"
+        (keydown)="onKeydown($event)"
+      >
+        <div
+          class="px-5 py-4 text-lg font-semibold text-gray-800 bg-gray-50 border-b border-gray-200"
+        >
+          {{ roleId ? "Update Role Details" : "Add Role Details" }}
         </div>
 
         <div class="p-5">
           <div class="mb-4">
-            <label class="inline-block mb-2 text-[0.95rem] font-medium text-gray-900" for="role_name">Role Name*</label>
-            <mat-form-field class="custom-field w-full" [floatLabel]="'never'" appearance="outline">
-              <input id="role_name" matInput [formControlName]="'role_name'" placeholder="Role name" maxlength="50" />
-              @if (roleFormGroup.get('role_name').hasError('required')) {
-              <mat-error>
-                Role name is required!
-              </mat-error>
+            <label
+              class="inline-block mb-2 text-[0.95rem] font-medium text-gray-900"
+              for="role_name"
+              >Role Name*</label
+            >
+            <mat-form-field
+              class="custom-field w-full"
+              [floatLabel]="'never'"
+              appearance="outline"
+            >
+              <input
+                id="role_name"
+                matInput
+                [formControlName]="'role_name'"
+                placeholder="Role name"
+                maxlength="50"
+              />
+              @if (roleFormGroup.get("role_name").hasError("required")) {
+                <mat-error> Role name is required! </mat-error>
               }
-              @if (roleFormGroup.get('role_name').hasError('maxlength')) {
-              <mat-error>
-                Role name cannot exceed 20 characters!
-              </mat-error>
+              @if (roleFormGroup.get("role_name").hasError("maxlength")) {
+                <mat-error> Role name cannot exceed 20 characters! </mat-error>
               }
             </mat-form-field>
           </div>
 
           @for (section of displaySections; track trackByFn($index, section)) {
-          <div class="py-5 px-3 md:py-5 border-t border-gray-200 first-of-type:border-t-0">
-            <div class="flex items-start gap-6 flex-wrap">
-              <mat-checkbox [id]="'section_' + section._id" [checked]="isSectionSelected(section)"
-                (change)="toggleSection($event, section)" class="min-w-[130px] section-checkbox">
-                <span class="text-lg font-bold text-gray-900">{{ section.name | titlecase }}</span>
-              </mat-checkbox>
-              @if (section.features?.length) {
-              <div class="flex items-center gap-0 flex-wrap overflow-hidden border border-gray-300 rounded bg-white">
-                <span class="inline-flex items-center min-h-[1.7rem] px-3 py-1 font-bold text-gray-800 bg-white">Feature
-                  List</span>
-                @for (feature of section.features; track feature) {
-                <div
-                  class="inline-flex items-center min-h-[1.7rem] px-3 py-1 border-l border-gray-300 text-gray-800 bg-white">
-                  <mat-icon class="w-4 h-4 mr-1 text-base text-gray-800">play_arrow</mat-icon>
-                  <span>{{ feature?.name || '' }}</span>
-                  @if (feature.description) {
-                  <mat-icon class="w-4 h-4 ml-1 text-base text-gray-500 cursor-help" [matTooltip]="feature.description"
-                    matTooltipPosition="right">
-                    info
-                  </mat-icon>
-                  }
-                </div>
+            <div
+              class="py-5 px-3 md:py-5 border-t border-gray-200 first-of-type:border-t-0"
+            >
+              <div class="flex items-start gap-6 flex-wrap">
+                <mat-checkbox
+                  [id]="'section_' + section._id"
+                  [checked]="isSectionSelected(section)"
+                  (change)="toggleSection($event, section)"
+                  class="min-w-[130px] section-checkbox"
+                >
+                  <span class="text-lg font-bold text-gray-900">{{
+                    section.name | titlecase
+                  }}</span>
+                </mat-checkbox>
+                @if (section.features?.length) {
+                  <div
+                    class="flex items-center gap-0 flex-wrap overflow-hidden border border-gray-300 rounded bg-white"
+                  >
+                    <span
+                      class="inline-flex items-center min-h-[1.7rem] px-3 py-1 font-bold text-gray-800 bg-white"
+                      >Feature List</span
+                    >
+                    @for (feature of section.features; track feature) {
+                      <div
+                        class="inline-flex items-center min-h-[1.7rem] px-3 py-1 border-l border-gray-300 text-gray-800 bg-white"
+                      >
+                        <mat-icon class="w-4 h-4 mr-1 text-base text-gray-800"
+                          >play_arrow</mat-icon
+                        >
+                        <span>{{ feature?.name || "" }}</span>
+                        @if (feature.description) {
+                          <mat-icon
+                            class="w-4 h-4 ml-1 text-base text-gray-500 cursor-help"
+                            [matTooltip]="feature.description"
+                            matTooltipPosition="right"
+                          >
+                            info
+                          </mat-icon>
+                        }
+                      </div>
+                    }
+                  </div>
                 }
               </div>
+              @if (isSectionHavePermision(section)) {
+                <div
+                  class="flex items-center gap-5 flex-wrap pt-4 md:pl-8 md:gap-[1.25rem] md:pt-4"
+                >
+                  <span class="text-base font-medium text-gray-600"
+                    >Permissions</span
+                  >
+                  @for (permission of permissionKeys; track permission) {
+                    <mat-checkbox
+                      [checked]="
+                        isPermissionMatrixSelected(section, permission)
+                      "
+                      (click)="
+                        togglePermissionMatrix(
+                          sectionPermissions?.[section._id]?.[permission],
+                          section,
+                          permission
+                        )
+                      "
+                      class="text-gray-800 permission-toggle"
+                    >
+                      <span>{{ permission | titlecase }}</span>
+                    </mat-checkbox>
+                  }
+                </div>
               }
             </div>
-            @if (isSectionHavePermision(section)) {
-            <div class="flex items-center gap-5 flex-wrap pt-4 md:pl-8 md:gap-[1.25rem] md:pt-4">
-              <span class="text-base font-medium text-gray-600">Permissions</span>
-              @for (permission of permissionKeys; track permission) {
-              <mat-checkbox [checked]="isPermissionMatrixSelected(section, permission)"
-                (click)="togglePermissionMatrix(sectionPermissions?.[section._id]?.[permission], section, permission)"
-                class="text-gray-800 permission-toggle">
-                <span>{{ permission | titlecase }}</span>
-              </mat-checkbox>
-              }
-            </div>
-            }
-          </div>
           }
         </div>
 
         <div
-          class="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 border-t border-gray-200 bg-gray-50/80 px-4 py-4 rounded-b-2xl">
-
+          class="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 border-t border-gray-200 bg-gray-50/80 px-4 py-4 rounded-b-2xl"
+        >
           <!-- Cancel Button -->
-          <button type="button" mat-stroked-button (click)="goBack()" class="w-full sm:w-auto
-        						rounded-xl border-black bg-white px-6 py-2.5
-        						font-medium text-black shadow-sm
-        						transition-all duration-200
-        						hover:bg-black hover:text-white hover:shadow-md">
-
+          <button
+            type="button"
+            mat-stroked-button
+            (click)="goBack()"
+            class="w-full sm:w-auto rounded-xl border-black bg-white px-6 py-2.5 font-medium text-black shadow-sm transition-all duration-200 hover:bg-black hover:text-white hover:shadow-md"
+          >
             <div class="flex items-center gap-2">
-              <mat-icon class="icon-size-4" svgIcon="heroicons_outline:x-circle"></mat-icon>
+              <mat-icon
+                class="icon-size-4"
+                svgIcon="heroicons_outline:x-circle"
+              ></mat-icon>
               <span>Cancel</span>
             </div>
-
           </button>
 
           <!-- Save Button -->
-          <button type="submit" mat-flat-button [disabled]="roleFormGroup.invalid || !isFormValid()" (click)="addRole()"
-            class="w-full sm:w-auto rounded-xl bg-primary px-6 py-2.5 font-semibold text-white shadow-md transition-all duration-200 hover:scale-[1.02] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60">
-
+          <button
+            type="submit"
+            mat-flat-button
+            [disabled]="roleFormGroup.invalid || !isFormValid()"
+            (click)="addRole()"
+            class="w-full sm:w-auto rounded-xl bg-primary px-6 py-2.5 font-semibold text-white shadow-md transition-all duration-200 hover:scale-[1.02] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
+          >
             <div class="flex items-center gap-2">
-              <mat-icon class="icon-size-4" svgIcon="heroicons_outline:check-circle"></mat-icon>
+              <mat-icon
+                class="icon-size-4"
+                svgIcon="heroicons_outline:check-circle"
+              ></mat-icon>
               <span>Save</span>
             </div>
           </button>

@@ -1,26 +1,26 @@
-import { NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { dashboardRoutes } from './dashboard.routing';
-import { SharedModule } from 'app/shared/shared.module';
-import { DashboardComponent } from './dashboard.component';
-import { MatPaginatorModule } from '@angular/material/paginator';
-import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { FuseScrollbarModule } from '@fuse/directives/scrollbar';
-import { MatTableModule } from '@angular/material/table';
-import { MatSortModule } from '@angular/material/sort';
-import { MatButtonModule } from '@angular/material/button';
-import { MatTooltipModule } from '@angular/material/tooltip';
-import { MatTabsModule } from '@angular/material/tabs'; // Import MatTabsModule
-import { ClipboardModule } from '@angular/cdk/clipboard';
-import { MAT_DATE_LOCALE, MatNativeDateModule } from '@angular/material/core';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatSelectModule } from '@angular/material/select';
-import { NgApexchartsModule } from 'ng-apexcharts';
-import { MatMomentDateModule } from '@angular/material-moment-adapter';
-import { DatePipe } from '@angular/common';
-import { MatIconModule } from '@angular/material/icon';
-import { MatMenuModule } from '@angular/material/menu';
+import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";
+import { dashboardRoutes } from "./dashboard.routing";
+import { SharedModule } from "app/shared/shared.module";
+import { DashboardComponent } from "./dashboard.component";
+import { MatPaginatorModule } from "@angular/material/paginator";
+import { MatInputModule } from "@angular/material/input";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { FuseScrollbarModule } from "@fuse/directives/scrollbar";
+import { MatTableModule } from "@angular/material/table";
+import { MatSortModule } from "@angular/material/sort";
+import { MatButtonModule } from "@angular/material/button";
+import { MatTooltipModule } from "@angular/material/tooltip";
+import { MatTabsModule } from "@angular/material/tabs"; // Import MatTabsModule
+import { ClipboardModule } from "@angular/cdk/clipboard";
+import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
+import { MatDatepickerModule } from "@angular/material/datepicker";
+import { MatSelectModule } from "@angular/material/select";
+import { NgApexchartsModule } from "ng-apexcharts";
+import { MatMomentDateModule } from "@angular/material-moment-adapter";
+import { DatePipe } from "@angular/common";
+import { MatIconModule } from "@angular/material/icon";
+import { MatMenuModule } from "@angular/material/menu";
 
 @NgModule({
   declarations: [DashboardComponent],
@@ -43,11 +43,8 @@ import { MatMenuModule } from '@angular/material/menu';
     MatNativeDateModule,
     ClipboardModule,
     MatMenuModule,
-    RouterModule.forChild(dashboardRoutes)
+    RouterModule.forChild(dashboardRoutes),
   ],
-  providers: [
-    DatePipe,
-    { provide: MAT_DATE_LOCALE, useValue: 'en-GB' }
-  ],
+  providers: [DatePipe, { provide: MAT_DATE_LOCALE, useValue: "en-GB" }],
 })
-export class DashboardModule { }
+export class DashboardModule {}

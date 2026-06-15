@@ -1,12 +1,19 @@
-import { Component, EventEmitter, Input, OnInit, Output, TemplateRef } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  TemplateRef,
+} from "@angular/core";
 // import { ORDER_ITEM_STATUS } from '../constants';
-import { Router } from '@angular/router';
+import { Router } from "@angular/router";
 
 @Component({
-    standalone: false,
-  selector: 'app-dynamic-grid',
-  templateUrl: './dynamic-grid.component.html',
-  styleUrls: ['./dynamic-grid.component.scss']
+  standalone: false,
+  selector: "app-dynamic-grid",
+  templateUrl: "./dynamic-grid.component.html",
+  styleUrls: ["./dynamic-grid.component.scss"],
 })
 export class DynamicGridComponent {
   @Input() headers: string[] = [];
@@ -30,22 +37,22 @@ export class DynamicGridComponent {
   // Other existing properties and methods
 
   // order_item_status: { key: number | boolean; value: string }[] = ORDER_ITEM_STATUS;
-  constructor(private _route: Router) { }
+  constructor(private _route: Router) {}
 
   // getOrderStatus(status: number): string {
   //   return this.order_item_status.filter(sts => sts.key === status)[0]?.value || '-';
   // }
 
   editItemDetails(item): void {
-    this.editItem.emit(item);  // Emits the item to be edited
+    this.editItem.emit(item); // Emits the item to be edited
   }
 
   viewItemDetails(item): void {
-    this.viewItem.emit(item);   // Emits the item to be viewed
+    this.viewItem.emit(item); // Emits the item to be viewed
   }
 
   deleteItemDetails(item): void {
-    this.deleteItem.emit(item);  // Emits the item to be deleted
+    this.deleteItem.emit(item); // Emits the item to be deleted
   }
 
   changePage(item): void {
@@ -57,12 +64,13 @@ export class DynamicGridComponent {
   }
 
   redirectToDetailPage(orderNumber: string): void {
-    const url = this._route.serializeUrl(this._route.createUrlTree(['/master/orders/details', orderNumber]));
-    window.open(url, '_blank');
+    const url = this._route.serializeUrl(
+      this._route.createUrlTree(["/master/orders/details", orderNumber]),
+    );
+    window.open(url, "_blank");
   }
 
   replacePlaceholders(url: string, item: any): string {
-    return url.replace(/{{(.*?)}}/g, (match, key) => item[key.trim()] || '');
+    return url.replace(/{{(.*?)}}/g, (match, key) => item[key.trim()] || "");
   }
-
 }

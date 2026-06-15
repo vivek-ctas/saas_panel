@@ -1,4 +1,6 @@
-<div class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden bg-card dark:bg-transparent">
+<div
+  class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden bg-card dark:bg-transparent"
+>
   <!-- Header -->
   <!-- <div class="xl:block lg:flex-0">
   <div class="flex flex-row divide-y border-t border-b">
@@ -19,43 +21,72 @@
     </ng-container>
   </div> -->
 
-
   <div
-    class="relative gap-2 flex flex-col sm:flex-row flex-wrap sm:items-center sm:justify-between py-2 px-6 md:px-4 border-btm">
+    class="relative gap-2 flex flex-col sm:flex-row flex-wrap sm:items-center sm:justify-between py-2 px-6 md:px-4 border-btm"
+  >
     <!-- Title Section -->
     <div class="font-extrabold tracking-tight flex items-center mb-4 sm:mb-0">
-      <a class="z-20 w-8 h-8 min-h-8 flex items-center justify-center mr-2" (click)="$event.preventDefault()"
-        mat-icon-button [matTooltip]="tooltip">
-        <mat-icon class="icon-size-6" [svgIcon]="'heroicons_solid:bell'"></mat-icon>
+      <a
+        class="z-20 w-8 h-8 min-h-8 flex items-center justify-center mr-2"
+        (click)="$event.preventDefault()"
+        mat-icon-button
+        [matTooltip]="tooltip"
+      >
+        <mat-icon
+          class="icon-size-6"
+          [svgIcon]="'heroicons_solid:bell'"
+        ></mat-icon>
       </a>
-      <span class="text-3xl sm:text-2xl lg:text-3xl ">Notification</span>
+      <span class="text-3xl sm:text-2xl lg:text-3xl">Notification</span>
     </div>
   </div>
   <!-- </div> -->
-  <mat-tab-group [(selectedIndex)]="selectedIndex" (selectedIndexChange)="onTabChange($event)">
+  <mat-tab-group
+    [(selectedIndex)]="selectedIndex"
+    (selectedIndexChange)="onTabChange($event)"
+  >
     @for (panel of panels; track trackByFn($index, panel)) {
-    <mat-tab [label]="getTabLabel(panel)">
-      <div [ngClass]="{
-                    'bg-green-100 border-green-500 text-green-900': panel.id === 'SUCCESS',
-                    'bg-yellow-100 border-yellow-500 text-yellow-900': panel.id === 'ACTION_REQUIRED',
-                    'bg-red-100 border-red-500 text-red-900': panel.id === 'ERROR'
-                }" class="flex items-start border-l-4 p-4 rounded-md shadow-md">
-        <mat-icon class="mr-3" [ngClass]="{
-                        'text-green-700': panel.id === 'SUCCESS',
-                        'text-yellow-700': panel.id === 'ACTION_REQUIRED',
-                        'text-red-700': panel.id === 'ERROR'
-                    }">
-          {{ panel.id === 'SUCCESS' ? 'check_circle' : panel.id === 'ERROR' ? 'error' : 'warning' }}
-        </mat-icon>
-        <div>
-          <p class="font-semibold text-md">
-            {{ panel.id === 'SUCCESS' ? 'Success' : panel.id === 'ACTION_REQUIRED' ? 'Important Notice' : 'Error'
+      <mat-tab [label]="getTabLabel(panel)">
+        <div
+          [ngClass]="{
+            'bg-green-100 border-green-500 text-green-900':
+              panel.id === 'SUCCESS',
+            'bg-yellow-100 border-yellow-500 text-yellow-900':
+              panel.id === 'ACTION_REQUIRED',
+            'bg-red-100 border-red-500 text-red-900': panel.id === 'ERROR',
+          }"
+          class="flex items-start border-l-4 p-4 rounded-md shadow-md"
+        >
+          <mat-icon
+            class="mr-3"
+            [ngClass]="{
+              'text-green-700': panel.id === 'SUCCESS',
+              'text-yellow-700': panel.id === 'ACTION_REQUIRED',
+              'text-red-700': panel.id === 'ERROR',
+            }"
+          >
+            {{
+              panel.id === "SUCCESS"
+                ? "check_circle"
+                : panel.id === "ERROR"
+                  ? "error"
+                  : "warning"
             }}
-          </p>
-          <p class="text-sm">{{ displayMessage }}</p>
+          </mat-icon>
+          <div>
+            <p class="font-semibold text-md">
+              {{
+                panel.id === "SUCCESS"
+                  ? "Success"
+                  : panel.id === "ACTION_REQUIRED"
+                    ? "Important Notice"
+                    : "Error"
+              }}
+            </p>
+            <p class="text-sm">{{ displayMessage }}</p>
+          </div>
         </div>
-      </div>
-    </mat-tab>
+      </mat-tab>
     }
   </mat-tab-group>
   <div class="flex flex-auto overflow-auto -mt-3">
@@ -63,78 +94,106 @@
       <div class="grid overflow-auto">
         <div
           class="inventory-grid z-10 sticky top-0 grid gap-1 py-2 px-1 md:px-2 shadow text-md font-semibold text-secondary bg-gray-50 dark:bg-black dark:bg-opacity-5"
-          matSort matSortDisableClear>
-
+          matSort
+          matSortDisableClear
+        >
           @for (header of headers; track header) {
-          <div [id]="header.key">
-            @if (header.label!=='file_name_original') {
-            <span>
-              {{ header.label }}
-            </span>
-            }
-            @if (header.label ==='file_name_original') {
-            <span>
-              {{ header.label }}
-            </span>
-            }
-          </div>
+            <div [id]="header.key">
+              @if (header.label !== "file_name_original") {
+                <span>
+                  {{ header.label }}
+                </span>
+              }
+              @if (header.label === "file_name_original") {
+                <span>
+                  {{ header.label }}
+                </span>
+              }
+            </div>
           }
         </div>
         @if (amzInventoryFormInput | async; as amzInventoryList) {
-        @if (amzInventoryList.length > 0) {
-        @for (
-        inventory of amzInventoryList; track trackByFn(i,
-        inventory); let i = $index) {
-        <div class="inventory-grid grid items-center gap-1 py-2 px-1 md:px-2 border-b">
-          <div class="text-sm font-semibold">
-            {{
-            inventory.createdAt
-            ? (inventory.createdAt
-            | date : "dd-MM-yyyy, HH:mm")
-            : "-"
-            }}
-          </div>
-          <div class="truncate text-md font-semibold text-[#1A3D2F] cursor-pointer text-left"
-            [matTooltip]="inventory.tmp_product_ids" (click)="onRedirectByClick(inventory.masterProductIds)">
-            {{ inventory.file_name_original || 'Move to retail' }}
-          </div>
-          <div class="truncate" [matTooltip]="inventory.file_mime_type"
-            [ngClass]="{ 'text-center': !inventory.file_mime_type, 'text-left': inventory.file_mime_type }">
-            {{ inventory.file_mime_type || "-" }}
-          </div>
-          <div class="truncate text-lg font-semibold text-gray-800" [matTooltip]="inventory.total_record"
-            [ngClass]="{ 'text-center': !inventory.titleCount, 'text-left': inventory.titleCount }">
-            {{ inventory.titleCount}} /{{inventory.total_record || inventory.titleCount}}
-          </div>
-          <div class="text-sm font-semibold text-center">
-            {{
-            inventory.updatedAt
-            ? (inventory.updatedAt
-            | date : "dd-MM-yyyy, HH:mm")
-            : "-"
-            }}
-          </div>
-        </div>
-        }
-        } @else {
-        <div class="p-8 sm:p-16 border-t text-4xl font-semibold tracking-tight text-center">
-          <mat-icon class="icon-size-10" [svgIcon]="'heroicons_outline:archive'"></mat-icon>
-          <p>Oops! No notification is currently available.</p>
-        </div>
-        }
+          @if (amzInventoryList.length > 0) {
+            @for (
+              inventory of amzInventoryList;
+              track trackByFn(i, inventory);
+              let i = $index
+            ) {
+              <div
+                class="inventory-grid grid items-center gap-1 py-2 px-1 md:px-2 border-b"
+              >
+                <div class="text-sm font-semibold">
+                  {{
+                    inventory.createdAt
+                      ? (inventory.createdAt | date: "dd-MM-yyyy, HH:mm")
+                      : "-"
+                  }}
+                </div>
+                <div
+                  class="truncate text-md font-semibold text-[#1A3D2F] cursor-pointer text-left"
+                  [matTooltip]="inventory.tmp_product_ids"
+                  (click)="onRedirectByClick(inventory.masterProductIds)"
+                >
+                  {{ inventory.file_name_original || "Move to retail" }}
+                </div>
+                <div
+                  class="truncate"
+                  [matTooltip]="inventory.file_mime_type"
+                  [ngClass]="{
+                    'text-center': !inventory.file_mime_type,
+                    'text-left': inventory.file_mime_type,
+                  }"
+                >
+                  {{ inventory.file_mime_type || "-" }}
+                </div>
+                <div
+                  class="truncate text-lg font-semibold text-gray-800"
+                  [matTooltip]="inventory.total_record"
+                  [ngClass]="{
+                    'text-center': !inventory.titleCount,
+                    'text-left': inventory.titleCount,
+                  }"
+                >
+                  {{ inventory.titleCount }} /{{
+                    inventory.total_record || inventory.titleCount
+                  }}
+                </div>
+                <div class="text-sm font-semibold text-center">
+                  {{
+                    inventory.updatedAt
+                      ? (inventory.updatedAt | date: "dd-MM-yyyy, HH:mm")
+                      : "-"
+                  }}
+                </div>
+              </div>
+            }
+          } @else {
+            <div
+              class="p-8 sm:p-16 border-t text-4xl font-semibold tracking-tight text-center"
+            >
+              <mat-icon
+                class="icon-size-10"
+                [svgIcon]="'heroicons_outline:archive'"
+              ></mat-icon>
+              <p>Oops! No notification is currently available.</p>
+            </div>
+          }
         }
       </div>
 
       @if (amzInventoryFormInput | async; as amzInventoryList) {
-      <!-- <ng-container *ngIf="sellerList.length > 0"> -->
-      <mat-paginator
-        class="sm:absolute mt-auto sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
-        [ngClass]="{ 'pointer-events-none': isLoading }" [length]="pagination?.length"
-        [pageSize]="pagination?.size||100" [pageSizeOptions]="[5, 10, 25, 100]" [pageIndex]="pagination?.page - 1"
-        [showFirstLastButtons]="true"></mat-paginator>
-      <!-- </ng-container> -->
+        <!-- <ng-container *ngIf="sellerList.length > 0"> -->
+        <mat-paginator
+          class="sm:absolute mt-auto sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+          [ngClass]="{ 'pointer-events-none': isLoading }"
+          [length]="pagination?.length"
+          [pageSize]="pagination?.size || 100"
+          [pageSizeOptions]="[5, 10, 25, 100]"
+          [pageIndex]="pagination?.page - 1"
+          [showFirstLastButtons]="true"
+        ></mat-paginator>
+        <!-- </ng-container> -->
       }
-
     </div>
   </div>
 </div>

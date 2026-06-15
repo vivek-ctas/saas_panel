@@ -1,25 +1,42 @@
 <div class="flex flex-col flex-auto min-w-0">
   <div class="bg-card">
     <div class="flex flex-col w-full max-w-screen-xl">
-      <div class="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 my-2  ">
+      <div
+        class="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 my-2"
+      >
         <!-- Avatar and name -->
         <div class="flex flex-auto items-center min-w-0">
           <div class="ml-2 w-20 h-20">
-
-            @if (sellerInfo.profileImgUrl && sellerInfo.profileImgUrl.length > 0) {
-            <img class="w-full h-full rounded-full items-center p-2"
-              [src]="transformAvatarUrl(sellerInfo.profileImgUrl)" alt="sellerInfo profile photo" />
+            @if (
+              sellerInfo.profileImgUrl && sellerInfo.profileImgUrl.length > 0
+            ) {
+              <img
+                class="w-full h-full rounded-full items-center p-2"
+                [src]="transformAvatarUrl(sellerInfo.profileImgUrl)"
+                alt="sellerInfo profile photo"
+              />
             } @else {
-            <img class="w-full h-full rounded-full items-center p-2"
-              [src]="sellerInfo.avatar && sellerInfo.avatar.length > 0 ? (sellerInfo.avatar.startsWith('http') ? sellerInfo.avatar : imagePath + sellerInfo.avatar) : ''"
-              alt="sellerInfo profile photo" />
+              <img
+                class="w-full h-full rounded-full items-center p-2"
+                [src]="
+                  sellerInfo.avatar && sellerInfo.avatar.length > 0
+                    ? sellerInfo.avatar.startsWith('http')
+                      ? sellerInfo.avatar
+                      : imagePath + sellerInfo.avatar
+                    : ''
+                "
+                alt="sellerInfo profile photo"
+              />
             }
           </div>
-          <div class="flex flex-col min-w-0 ml-4 ">
-            <button type="button" id="gotoTop" style="border: none;"></button>
+          <div class="flex flex-col min-w-0 ml-4">
+            <button type="button" id="gotoTop" style="border: none"></button>
             <ng-container>
-              <div class="text-xl md:text-3xl font-semibold tracking-tight leading-5 md:leading-snug truncate">
-                Welcome back, {{sellerInfo.first_name + ' ' + sellerInfo.last_name}}!
+              <div
+                class="text-xl md:text-3xl font-semibold tracking-tight leading-5 md:leading-snug truncate"
+              >
+                Welcome back,
+                {{ sellerInfo.first_name + " " + sellerInfo.last_name }}!
               </div>
             </ng-container>
           </div>
@@ -28,209 +45,316 @@
     </div>
   </div>
   @if (isSuperAdmin || isPremisesUser) {
-  <div class="flex-auto border-t -mt-px pt-4 sm:pt-6 p-4">
-    <div class="flex flex-col xl:flex-row gap-4">
-      <!-- Profile Section - Modern Rose Theme -->
-      <div
-        class="w-full xl:flex-[0.4] bg-gradient-to-br from-white to-rose-50 rounded-2xl shadow-xl border border-rose-200 overflow-hidden relative">
+    <div class="flex-auto border-t -mt-px pt-4 sm:pt-6 p-4">
+      <div class="flex flex-col xl:flex-row gap-4">
+        <!-- Profile Section - Modern Rose Theme -->
         <div
-          class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-rose-200 to-transparent rounded-bl-full opacity-50">
-        </div>
-        <div class="px-4 py-4">
-          <div class="flex flex-col items-center relative z-10">
-            <!-- Profile Picture with ring -->
-            <div class="relative">
-              <div class="w-16 h-16 rounded-full overflow-hidden ring-3 ring-rose-100 shadow-lg bg-white">
-                @if (sellerInfo.profileImgUrl && sellerInfo.profileImgUrl.length > 0) {
-                <img class="w-full h-full object-cover" [src]="transformAvatarUrl(sellerInfo.profileImgUrl)"
-                  alt="sellerInfo profile photo" />
-                } @else {
-                <img alt="Profile Picture"
-                  [src]="sellerInfo.avatar && sellerInfo.avatar.length > 0 ? (sellerInfo.avatar.startsWith('http') ? sellerInfo.avatar : imagePath + sellerInfo.avatar) : ''"
-                  class="w-full h-full object-cover" />
-                }
+          class="w-full xl:flex-[0.4] bg-gradient-to-br from-white to-rose-50 rounded-2xl shadow-xl border border-rose-200 overflow-hidden relative"
+        >
+          <div
+            class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-rose-200 to-transparent rounded-bl-full opacity-50"
+          ></div>
+          <div class="px-4 py-4">
+            <div class="flex flex-col items-center relative z-10">
+              <!-- Profile Picture with ring -->
+              <div class="relative">
+                <div
+                  class="w-16 h-16 rounded-full overflow-hidden ring-3 ring-rose-100 shadow-lg bg-white"
+                >
+                  @if (
+                    sellerInfo.profileImgUrl &&
+                    sellerInfo.profileImgUrl.length > 0
+                  ) {
+                    <img
+                      class="w-full h-full object-cover"
+                      [src]="transformAvatarUrl(sellerInfo.profileImgUrl)"
+                      alt="sellerInfo profile photo"
+                    />
+                  } @else {
+                    <img
+                      alt="Profile Picture"
+                      [src]="
+                        sellerInfo.avatar && sellerInfo.avatar.length > 0
+                          ? sellerInfo.avatar.startsWith('http')
+                            ? sellerInfo.avatar
+                            : imagePath + sellerInfo.avatar
+                          : ''
+                      "
+                      class="w-full h-full object-cover"
+                    />
+                  }
+                </div>
+                <div
+                  class="absolute bottom-0 right-0 w-4 h-4 bg-rose-500 rounded-full border-2 border-white shadow-md"
+                ></div>
               </div>
-              <div class="absolute bottom-0 right-0 w-4 h-4 bg-rose-500 rounded-full border-2 border-white shadow-md">
-              </div>
-            </div>
-            <!-- Profile Details -->
-            <div class="mt-3 text-center">
-              <h1 class="text-base font-bold text-gray-800">{{ sellerInfo.first_name }} {{ sellerInfo.last_name }}</h1>
-              <p class="text-gray-500 text-xs mt-0.5">{{ sellerInfo.email }}</p>
-            </div>
-            <!-- Upgrade Button -->
-            <button
-              class="mt-3 w-full bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 text-white px-3 py-2 rounded-lg font-semibold shadow-lg shadow-rose-200 transition-all duration-300 transform hover:scale-105">
-              Upgrade Plan
-            </button>
-            <!-- Mini stats -->
-            <div class="flex justify-center gap-4 mt-3 pt-3 border-t border-rose-100 w-full">
-              <div class="text-center">
-                <div class="text-lg font-bold text-rose-600">Pro</div>
-                <div class="text-[10px] text-gray-400 uppercase tracking-wide">Plan</div>
-              </div>
-              <div class="w-px bg-rose-200"></div>
-              <div class="text-center">
-                <div class="text-lg font-bold text-rose-500">Active</div>
-                <div class="text-[10px] text-gray-400 uppercase tracking-wide">Status</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sellers Listing Section - Modern Amber Theme -->
-      <div
-        class="w-full xl:flex-[1.2] bg-gradient-to-br from-white to-amber-50 rounded-2xl shadow-xl border border-amber-200 overflow-hidden">
-        <div class="p-4 border-b border-amber-100">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <div
-                class="w-9 h-9 bg-gradient-to-br from-amber-400 to-amber-500 rounded-xl flex items-center justify-center shadow-md shadow-amber-200">
-                <mat-icon class="text-white text-lg">people</mat-icon>
-              </div>
-              <div>
-                <h2 class="text-base font-bold text-gray-800">Team Members</h2>
-                <p class="text-amber-600 text-xs font-medium">{{sellers.length}} active sellers</p>
-              </div>
-            </div>
-            <button mat-flat-button [routerLink]="['../master/seller']"
-              class="bg-amber-50 hover:bg-amber-100 text-amber-700 px-3 py-1.5 rounded-lg font-medium transition-all duration-300 hover:shadow-lg">
-              <span class="font-semibold text-sm">View All</span>
-              <mat-icon [svgIcon]="'heroicons_outline:arrow-right'" class="icon-size-4 ml-1"></mat-icon>
-            </button>
-          </div>
-        </div>
-        <div class="p-4">
-          @if (sellers.length > 0) {
-          <div class="space-y-2">
-            @for (seller of sellers; track seller; let i = $index) {
-            <div
-              class="flex items-center p-3 rounded-xl bg-white hover:bg-amber-50 border border-amber-100 hover:border-amber-200 transition-all duration-300 group shadow-sm hover:shadow-md">
-              <!-- Seller Avatar -->
-              <div
-                class="w-9 h-9 rounded-lg overflow-hidden mr-3 bg-gradient-to-br from-amber-200 to-amber-300 flex items-center justify-center shadow-inner">
-                @if (!seller.avatar) {
-                <span class="text-base font-bold text-amber-700">{{ seller.first_name.charAt(0) }}</span>
-                } @else {
-                <img alt="Seller Picture" [src]="imagePath + seller.avatar" class="w-full h-full object-cover" />
-                }
-              </div>
-              <!-- Seller Details -->
-              <div class="flex-1 min-w-0">
-                <h3 class="text-sm font-bold text-gray-800 truncate group-hover:text-amber-700 transition-colors">
-                  <a [routerLink]="['../master/seller/', seller._id]">{{ seller.first_name }} {{ seller.last_name }}</a>
-                </h3>
-                <p class="text-gray-500 text-xs truncate">
-                  <a href="mailto:{{ seller.email }}">{{ seller.email }}</a>
+              <!-- Profile Details -->
+              <div class="mt-3 text-center">
+                <h1 class="text-base font-bold text-gray-800">
+                  {{ sellerInfo.first_name }} {{ sellerInfo.last_name }}
+                </h1>
+                <p class="text-gray-500 text-xs mt-0.5">
+                  {{ sellerInfo.email }}
                 </p>
               </div>
-              <mat-icon
-                class="text-amber-300 group-hover:text-amber-500 transition-colors text-lg">chevron_right</mat-icon>
+              <!-- Upgrade Button -->
+              <button
+                class="mt-3 w-full bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 text-white px-3 py-2 rounded-lg font-semibold shadow-lg shadow-rose-200 transition-all duration-300 transform hover:scale-105"
+              >
+                Upgrade Plan
+              </button>
+              <!-- Mini stats -->
+              <div
+                class="flex justify-center gap-4 mt-3 pt-3 border-t border-rose-100 w-full"
+              >
+                <div class="text-center">
+                  <div class="text-lg font-bold text-rose-600">Pro</div>
+                  <div
+                    class="text-[10px] text-gray-400 uppercase tracking-wide"
+                  >
+                    Plan
+                  </div>
+                </div>
+                <div class="w-px bg-rose-200"></div>
+                <div class="text-center">
+                  <div class="text-lg font-bold text-rose-500">Active</div>
+                  <div
+                    class="text-[10px] text-gray-400 uppercase tracking-wide"
+                  >
+                    Status
+                  </div>
+                </div>
+              </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Sellers Listing Section - Modern Amber Theme -->
+        <div
+          class="w-full xl:flex-[1.2] bg-gradient-to-br from-white to-amber-50 rounded-2xl shadow-xl border border-amber-200 overflow-hidden"
+        >
+          <div class="p-4 border-b border-amber-100">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-9 h-9 bg-gradient-to-br from-amber-400 to-amber-500 rounded-xl flex items-center justify-center shadow-md shadow-amber-200"
+                >
+                  <mat-icon class="text-white text-lg">people</mat-icon>
+                </div>
+                <div>
+                  <h2 class="text-base font-bold text-gray-800">
+                    Team Members
+                  </h2>
+                  <p class="text-amber-600 text-xs font-medium">
+                    {{ sellers.length }} active sellers
+                  </p>
+                </div>
+              </div>
+              <button
+                mat-flat-button
+                [routerLink]="['../master/seller']"
+                class="bg-amber-50 hover:bg-amber-100 text-amber-700 px-3 py-1.5 rounded-lg font-medium transition-all duration-300 hover:shadow-lg"
+              >
+                <span class="font-semibold text-sm">View All</span>
+                <mat-icon
+                  [svgIcon]="'heroicons_outline:arrow-right'"
+                  class="icon-size-4 ml-1"
+                ></mat-icon>
+              </button>
+            </div>
+          </div>
+          <div class="p-4">
+            @if (sellers.length > 0) {
+              <div class="space-y-2">
+                @for (seller of sellers; track seller; let i = $index) {
+                  <div
+                    class="flex items-center p-3 rounded-xl bg-white hover:bg-amber-50 border border-amber-100 hover:border-amber-200 transition-all duration-300 group shadow-sm hover:shadow-md"
+                  >
+                    <!-- Seller Avatar -->
+                    <div
+                      class="w-9 h-9 rounded-lg overflow-hidden mr-3 bg-gradient-to-br from-amber-200 to-amber-300 flex items-center justify-center shadow-inner"
+                    >
+                      @if (!seller.avatar) {
+                        <span class="text-base font-bold text-amber-700">{{
+                          seller.first_name.charAt(0)
+                        }}</span>
+                      } @else {
+                        <img
+                          alt="Seller Picture"
+                          [src]="imagePath + seller.avatar"
+                          class="w-full h-full object-cover"
+                        />
+                      }
+                    </div>
+                    <!-- Seller Details -->
+                    <div class="flex-1 min-w-0">
+                      <h3
+                        class="text-sm font-bold text-gray-800 truncate group-hover:text-amber-700 transition-colors"
+                      >
+                        <a [routerLink]="['../master/seller/', seller._id]"
+                          >{{ seller.first_name }} {{ seller.last_name }}</a
+                        >
+                      </h3>
+                      <p class="text-gray-500 text-xs truncate">
+                        <a href="mailto:{{ seller.email }}">{{
+                          seller.email
+                        }}</a>
+                      </p>
+                    </div>
+                    <mat-icon
+                      class="text-amber-300 group-hover:text-amber-500 transition-colors text-lg"
+                      >chevron_right</mat-icon
+                    >
+                  </div>
+                }
+              </div>
+            } @else {
+              <div class="text-center py-8">
+                <div
+                  class="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mx-auto mb-3 shadow-inner"
+                >
+                  <mat-icon class="text-amber-400 text-3xl">people</mat-icon>
+                </div>
+                <p class="text-amber-600 font-medium text-sm">
+                  No sellers found.
+                </p>
+              </div>
             }
           </div>
-          } @else {
-          <div class="text-center py-8">
-            <div class="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mx-auto mb-3 shadow-inner">
-              <mat-icon class="text-amber-400 text-3xl">people</mat-icon>
-            </div>
-            <p class="text-amber-600 font-medium text-sm">No sellers found.</p>
-          </div>
-          }
         </div>
-      </div>
 
-      <!-- Stats Section - Modern Emerald Theme -->
-      <div
-        class="w-full xl:flex-1 bg-gradient-to-br from-white to-emerald-50 rounded-2xl shadow-xl border border-emerald-200 overflow-hidden">
-        <div class="p-4 border-b border-emerald-100">
-          <div class="flex items-center gap-3">
-            <div
-              class="w-9 h-9 bg-gradient-to-br from-emerald-400 to-emerald-500 rounded-xl flex items-center justify-center shadow-md shadow-emerald-200">
-              <mat-icon class="text-white text-lg">insights</mat-icon>
-            </div>
-            <h2 class="text-base font-bold text-gray-800">Statistics</h2>
-          </div>
-        </div>
-        <div class="p-4 space-y-2.5">
-          <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-emerald-100 shadow-sm">
-            <div class="flex items-center gap-3">
-              <div
-                class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center shadow-md shadow-emerald-200">
-                <mat-icon class="text-white text-sm">groups</mat-icon>
-              </div>
-              <span class="text-xs font-semibold text-gray-700">Total Sellers</span>
-            </div>
-            <span class="text-lg font-bold text-emerald-700">{{numberOfSellers||0}}</span>
-          </div>
-          <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-emerald-100 shadow-sm">
-            <div class="flex items-center gap-3">
-              <div
-                class="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center shadow-md shadow-teal-200">
-                <mat-icon class="text-white text-sm">verified</mat-icon>
-              </div>
-              <span class="text-xs font-semibold text-gray-700">Authorised</span>
-            </div>
-            <span class="text-lg font-bold text-teal-700">{{authorizedSeller||0}}</span>
-          </div>
-          <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-emerald-100 shadow-sm">
-            <div class="flex items-center gap-3">
-              <div
-                class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center shadow-md shadow-cyan-200">
-                <mat-icon class="text-white text-sm">card_membership</mat-icon>
-              </div>
-              <span class="text-xs font-semibold text-gray-700">Subscriptions</span>
-            </div>
-            <span class="text-lg font-bold text-cyan-700">0</span>
-          </div>
-        </div>
-        <!-- Seller Completion Section -->
+        <!-- Stats Section - Modern Emerald Theme -->
         <div
-          class="mx-4 mb-4 p-3 rounded-xl bg-gradient-to-br from-emerald-100 to-teal-100 border border-emerald-200 shadow-inner">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-emerald-800">Completion Rate</span>
-            <span class="text-base font-bold text-emerald-700">{{ amazonAuthorizedPercentage | number: '1.2-2'
-              }}%</span>
-          </div>
-          <div class="bg-white rounded-full h-2 overflow-hidden shadow-inner">
-            <div
-              class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-500 shadow-lg"
-              [style.width.%]="amazonAuthorizedPercentage"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Chart Section (Sellers Overview) - Modern Sky Theme -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full mt-4">
-      <!-- Sellers Overview -->
-      @if (sellerInventoryCount && sellerInventoryCount.length > 0) {
-      <div
-        class="sm:col-span-2 lg:col-span-3 bg-gradient-to-br from-white to-sky-50 rounded-2xl shadow-xl border border-sky-200 overflow-hidden">
-        <div class="p-4 border-b border-sky-100">
-          <div class="flex items-center justify-between">
+          class="w-full xl:flex-1 bg-gradient-to-br from-white to-emerald-50 rounded-2xl shadow-xl border border-emerald-200 overflow-hidden"
+        >
+          <div class="p-4 border-b border-emerald-100">
             <div class="flex items-center gap-3">
               <div
-                class="w-9 h-9 bg-gradient-to-br from-sky-400 to-sky-500 rounded-xl flex items-center justify-center shadow-md shadow-sky-200">
-                <mat-icon class="text-white text-lg">bar_chart</mat-icon>
+                class="w-9 h-9 bg-gradient-to-br from-emerald-400 to-emerald-500 rounded-xl flex items-center justify-center shadow-md shadow-emerald-200"
+              >
+                <mat-icon class="text-white text-lg">insights</mat-icon>
               </div>
-              <div>
-                <div class="text-base font-bold text-gray-800">Sellers Overview</div>
-                <div class="text-xs text-sky-600 font-medium">Inventory distribution by seller</div>
+              <h2 class="text-base font-bold text-gray-800">Statistics</h2>
+            </div>
+          </div>
+          <div class="p-4 space-y-2.5">
+            <div
+              class="flex items-center justify-between p-3 rounded-xl bg-white border border-emerald-100 shadow-sm"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center shadow-md shadow-emerald-200"
+                >
+                  <mat-icon class="text-white text-sm">groups</mat-icon>
+                </div>
+                <span class="text-xs font-semibold text-gray-700"
+                  >Total Sellers</span
+                >
               </div>
+              <span class="text-lg font-bold text-emerald-700">{{
+                numberOfSellers || 0
+              }}</span>
+            </div>
+            <div
+              class="flex items-center justify-between p-3 rounded-xl bg-white border border-emerald-100 shadow-sm"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center shadow-md shadow-teal-200"
+                >
+                  <mat-icon class="text-white text-sm">verified</mat-icon>
+                </div>
+                <span class="text-xs font-semibold text-gray-700"
+                  >Authorised</span
+                >
+              </div>
+              <span class="text-lg font-bold text-teal-700">{{
+                authorizedSeller || 0
+              }}</span>
+            </div>
+            <div
+              class="flex items-center justify-between p-3 rounded-xl bg-white border border-emerald-100 shadow-sm"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center shadow-md shadow-cyan-200"
+                >
+                  <mat-icon class="text-white text-sm"
+                    >card_membership</mat-icon
+                  >
+                </div>
+                <span class="text-xs font-semibold text-gray-700"
+                  >Subscriptions</span
+                >
+              </div>
+              <span class="text-lg font-bold text-cyan-700">0</span>
+            </div>
+          </div>
+          <!-- Seller Completion Section -->
+          <div
+            class="mx-4 mb-4 p-3 rounded-xl bg-gradient-to-br from-emerald-100 to-teal-100 border border-emerald-200 shadow-inner"
+          >
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-emerald-800"
+                >Completion Rate</span
+              >
+              <span class="text-base font-bold text-emerald-700"
+                >{{ amazonAuthorizedPercentage | number: "1.2-2" }}%</span
+              >
+            </div>
+            <div class="bg-white rounded-full h-2 overflow-hidden shadow-inner">
+              <div
+                class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-500 shadow-lg"
+                [style.width.%]="amazonAuthorizedPercentage"
+              ></div>
             </div>
           </div>
         </div>
-        <div class="flex flex-col flex-auto h-64 p-4">
-          <apx-chart class="flex-auto w-full h-full" [chart]="chartVisitors.chart" [series]="chartVisitors.series"
-            [xaxis]="chartVisitors.xaxis" [tooltip]="chartVisitors.tooltip" [colors]="chartVisitors.colors"
-            [dataLabels]="chartVisitors.dataLabels">
-          </apx-chart>
-        </div>
       </div>
-      }
-      <!-- <div *ngFor="let seller of sellerInventoryDateWiseCount"
+
+      <!-- Chart Section (Sellers Overview) - Modern Sky Theme -->
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full mt-4"
+      >
+        <!-- Sellers Overview -->
+        @if (sellerInventoryCount && sellerInventoryCount.length > 0) {
+          <div
+            class="sm:col-span-2 lg:col-span-3 bg-gradient-to-br from-white to-sky-50 rounded-2xl shadow-xl border border-sky-200 overflow-hidden"
+          >
+            <div class="p-4 border-b border-sky-100">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-9 h-9 bg-gradient-to-br from-sky-400 to-sky-500 rounded-xl flex items-center justify-center shadow-md shadow-sky-200"
+                  >
+                    <mat-icon class="text-white text-lg">bar_chart</mat-icon>
+                  </div>
+                  <div>
+                    <div class="text-base font-bold text-gray-800">
+                      Sellers Overview
+                    </div>
+                    <div class="text-xs text-sky-600 font-medium">
+                      Inventory distribution by seller
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col flex-auto h-64 p-4">
+              <apx-chart
+                class="flex-auto w-full h-full"
+                [chart]="chartVisitors.chart"
+                [series]="chartVisitors.series"
+                [xaxis]="chartVisitors.xaxis"
+                [tooltip]="chartVisitors.tooltip"
+                [colors]="chartVisitors.colors"
+                [dataLabels]="chartVisitors.dataLabels"
+              >
+              </apx-chart>
+            </div>
+          </div>
+        }
+        <!-- <div *ngFor="let seller of sellerInventoryDateWiseCount"
         class="sm:col-span-2 lg:col-span-1 flex flex-col flex-auto bg-card shadow rounded-2xl overflow-hidden">
         <div class="flex items-start justify-between m-6 mb-0">
           <div class="text-lg font-medium tracking-tight leading-6 truncate">{{ seller.sellerName }}</div>
@@ -263,434 +387,669 @@
           </apx-chart>
         </div>
       </div> -->
-
-
+      </div>
     </div>
-  </div>
   }
 
-  @if (!isSuperAdmin&& !isPremisesUser && !isCustomerAuthorized) {
-  <div class="mx-4 mt-4">
-    <div class="rounded-2xl shadow-xl overflow-hidden border bg-white border-white/50">
-      <div class="flex flex-col lg:flex-row items-center">
-        <div class="w-full lg:w-3/5 p-8 lg:p-10">
-          <div class="flex items-center gap-4 mb-6">
-            <div class="p-3 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl shadow-lg">
-              <mat-icon class="text-white text-3xl">login</mat-icon>
+  @if (!isSuperAdmin && !isPremisesUser && !isCustomerAuthorized) {
+    <div class="mx-4 mt-4">
+      <div
+        class="rounded-2xl shadow-xl overflow-hidden border bg-white border-white/50"
+      >
+        <div class="flex flex-col lg:flex-row items-center">
+          <div class="w-full lg:w-3/5 p-8 lg:p-10">
+            <div class="flex items-center gap-4 mb-6">
+              <div
+                class="p-3 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl shadow-lg"
+              >
+                <mat-icon class="text-white text-3xl">login</mat-icon>
+              </div>
+              <div class="h-px flex-1"></div>
             </div>
-            <div class="h-px flex-1"></div>
-          </div>
-          <h2 class="font-bold text-3xl lg:text-4xl text-gray-800 mb-4 leading-tight">
-            Have you Logged in to Your Amazon Seller Central Account?
-          </h2>
-          <p class="text-lg text-gray-600 leading-relaxed mb-8">
-            Before proceeding, ensure you're logged in to your Amazon Seller Central account. This will grant you access
-            to
-            manage your Amazon seller activities, including inventory management, order processing, and account
-            settings. Once logged in, you can proceed with the necessary actions to connect external services, set up
-            fulfillment options, or manage your product listings efficiently.
-          </p>
-          <button mat-flat-button [routerLink]="'/authorization-workflow'"
-            class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold px-10 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-            <span class="flex items-center gap-2">
-              Authorization
-              <mat-icon class="text-xl">arrow_forward</mat-icon>
-            </span>
-          </button>
-        </div>
-        <div class="w-full lg:w-2/5 flex justify-center items-center p-8 lg:p-10 ">
-          <div class="relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-blue-400/20 to-indigo-400/20 rounded-full blur-3xl">
-            </div>
-            <img src="assets/images/dashboard.svg" class="relative w-80 h-80 object-contain" alt="dashboard" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  }
-
-  @if (!isSuperAdmin && !isPremisesUser) {
-  <div class="grid-container mx-2 mt-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
-
-    @if (!isLoadingSellerWiseInventoryCount) {
-    <div class="relative bg-white rounded-lg shadow-sm hover:shadow border border-gray-100 overflow-hidden group">
-      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600"></div>
-      <div class="p-2">
-        <div class="flex items-center justify-between">
-          <div>
-            <div
-              class="text-2xl font-black bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent tracking-tight">
-              {{ totalSellerWiseInventoryCounts?.sellerWiseInventoryCount || 0 }}
-            </div>
-            <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wide leading-tight">Total Products</div>
+            <h2
+              class="font-bold text-3xl lg:text-4xl text-gray-800 mb-4 leading-tight"
+            >
+              Have you Logged in to Your Amazon Seller Central Account?
+            </h2>
+            <p class="text-lg text-gray-600 leading-relaxed mb-8">
+              Before proceeding, ensure you're logged in to your Amazon Seller
+              Central account. This will grant you access to manage your Amazon
+              seller activities, including inventory management, order
+              processing, and account settings. Once logged in, you can proceed
+              with the necessary actions to connect external services, set up
+              fulfillment options, or manage your product listings efficiently.
+            </p>
+            <button
+              mat-flat-button
+              [routerLink]="'/authorization-workflow'"
+              class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold px-10 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+            >
+              <span class="flex items-center gap-2">
+                Authorization
+                <mat-icon class="text-xl">arrow_forward</mat-icon>
+              </span>
+            </button>
           </div>
           <div
-            class="w-8 h-8 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-            <mat-icon class="text-blue-600 !text-lg !w-4 !h-4 flex items-center justify-center">inventory_2</mat-icon>
-          </div>
-        </div>
-        <div class="mt-1 flex items-center gap-1.5 text-[10px] text-slate-500 font-medium">
-          <div class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></div>
-          <span>Live Inventory</span>
-        </div>
-      </div>
-    </div>
-    } @else {
-    <ng-container [ngTemplateOutlet]="skeletonLoader"></ng-container>
-    }
-
-    @if (!isLoadingSellerWiseInventoryCount) {
-    <div class="relative bg-white rounded-lg shadow-sm hover:shadow border border-gray-100 overflow-hidden group">
-      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 via-emerald-500 to-emerald-600">
-      </div>
-      <div class="p-2">
-        <div class="flex items-center justify-between">
-          <div>
-            <div
-              class="text-2xl font-black bg-gradient-to-r from-emerald-600 to-emerald-800 bg-clip-text text-transparent tracking-tight">
-              {{ totalSellerWiseInventoryCounts?.inStockInventory || 0 }}
+            class="w-full lg:w-2/5 flex justify-center items-center p-8 lg:p-10"
+          >
+            <div class="relative">
+              <div
+                class="absolute inset-0 bg-gradient-to-br from-blue-400/20 to-indigo-400/20 rounded-full blur-3xl"
+              ></div>
+              <img
+                src="assets/images/dashboard.svg"
+                class="relative w-80 h-80 object-contain"
+                alt="dashboard"
+              />
             </div>
-            <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wide leading-tight">In Stock</div>
           </div>
-          <div
-            class="w-8 h-8 bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-lg flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-            <mat-icon
-              class="text-emerald-600 !text-lg !w-4 !h-4 flex items-center justify-center">check_circle</mat-icon>
-          </div>
-        </div>
-        <div class="mt-1 flex items-center gap-1 text-[10px] text-emerald-600 font-bold">
-          <mat-icon class="!text-xs !w-3 !h-3 flex items-center justify-center">trending_up</mat-icon>
-          <span>Available Now</span>
         </div>
       </div>
     </div>
-    } @else {
-    <ng-container [ngTemplateOutlet]="skeletonLoader"></ng-container>
-    }
-
-    @if (!isLoadingSellerWiseInventoryCount) {
-    <div class="relative bg-white rounded-lg shadow-sm hover:shadow border border-gray-100 overflow-hidden group">
-      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-rose-400 via-rose-500 to-rose-600"></div>
-      <div class="p-2">
-        <div class="flex items-center justify-between">
-          <div>
-            <div
-              class="text-2xl font-black bg-gradient-to-r from-rose-600 to-rose-800 bg-clip-text text-transparent tracking-tight">
-              {{ totalSellerWiseInventoryCounts?.outOFStockInventory || 0 }}
-            </div>
-            <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wide leading-tight">Out of Stock</div>
-          </div>
-          <div
-            class="w-8 h-8 bg-gradient-to-br from-rose-50 to-rose-100 rounded-lg flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-            <mat-icon class="text-rose-600 !text-lg !w-4 !h-4 flex items-center justify-center">error_outline</mat-icon>
-          </div>
-        </div>
-        <div class="mt-1 flex items-center gap-1 text-[10px] text-rose-600 font-bold">
-          <mat-icon class="!text-xs !w-3 !h-3 flex items-center justify-center">priority_high</mat-icon>
-          <span>Needs Attention</span>
-        </div>
-      </div>
-    </div>
-    } @else {
-    <ng-container [ngTemplateOutlet]="skeletonLoader"></ng-container>
-    }
-
-    @if (!isLoadingSellerWiseInventoryCount) {
-    <div class="relative bg-white rounded-lg shadow-sm hover:shadow border border-gray-100 overflow-hidden group">
-      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 via-amber-50 to-amber-600"></div>
-      <div class="p-2">
-        <div class="flex items-center justify-between">
-          <div>
-            <div
-              class="text-2xl font-black bg-gradient-to-r from-amber-600 to-amber-800 bg-clip-text text-transparent tracking-tight">
-              {{ totalSellerWiseInventoryCounts?.activeProductsCount || 0 }}
-            </div>
-            <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wide leading-tight">Active</div>
-          </div>
-          <div
-            class="w-8 h-8 bg-gradient-to-br from-amber-50 to-amber-100 rounded-lg flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-            <mat-icon class="text-amber-600 !text-lg !w-4 !h-4 flex items-center justify-center">play_arrow</mat-icon>
-          </div>
-        </div>
-        <div class="mt-1 flex items-center gap-1 text-[10px] text-amber-600 font-bold">
-          <mat-icon class="!text-xs !w-3 !h-3 flex items-center justify-center">bolt</mat-icon>
-          <span>Live on Amazon</span>
-        </div>
-      </div>
-    </div>
-    } @else {
-    <ng-container [ngTemplateOutlet]="skeletonLoader"></ng-container>
-    }
-
-    @if (!isLoadingSellerWiseInventoryCount) {
-    <div class="relative bg-white rounded-lg shadow-sm hover:shadow border border-gray-100 overflow-hidden group">
-      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-slate-400 via-slate-500 to-slate-600"></div>
-      <div class="p-2">
-        <div class="flex items-center justify-between">
-          <div>
-            <div
-              class="text-2xl font-black bg-gradient-to-r from-slate-600 to-slate-800 bg-clip-text text-transparent tracking-tight">
-              {{ totalSellerWiseInventoryCounts?.stoppedProductsCount || 0 }}
-            </div>
-            <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wide leading-tight">Inactive</div>
-          </div>
-          <div
-            class="w-8 h-8 bg-gradient-to-br from-slate-50 to-slate-100 rounded-lg flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-            <mat-icon class="text-slate-600 !text-lg !w-4 !h-4 flex items-center justify-center">pause_circle</mat-icon>
-          </div>
-        </div>
-        <div class="mt-1 flex items-center gap-1 text-[10px] text-slate-500 font-bold">
-          <mat-icon class="!text-xs !w-3 !h-3 flex items-center justify-center">pause</mat-icon>
-          <span>Paused</span>
-        </div>
-      </div>
-    </div>
-    } @else {
-    <ng-container [ngTemplateOutlet]="skeletonLoader"></ng-container>
-    }
-  </div>
   }
 
   @if (!isSuperAdmin && !isPremisesUser) {
-  <div class="w-full space-y-4 p-2">
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
-
-      <div
-        class="bg-white rounded-xl shadow border-l-4 border-red-500 overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+    <div
+      class="grid-container mx-2 mt-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5"
+    >
+      @if (!isLoadingSellerWiseInventoryCount) {
         <div
-          class="flex items-center justify-between p-3 bg-gradient-to-r from-red-50 via-white to-orange-50 border-b border-gray-100">
-          <div class="flex items-center gap-2.5">
-            <div class="p-2 bg-gradient-to-br from-red-500 to-orange-500 rounded-lg shadow-sm shrink-0">
-              <mat-icon
-                class="text-white text-xl !h-5 !w-5 text-sm flex items-center justify-center">local_shipping</mat-icon>
+          class="relative bg-white rounded-lg shadow-sm hover:shadow border border-gray-100 overflow-hidden group"
+        >
+          <div
+            class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600"
+          ></div>
+          <div class="p-2">
+            <div class="flex items-center justify-between">
+              <div>
+                <div
+                  class="text-2xl font-black bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent tracking-tight"
+                >
+                  {{
+                    totalSellerWiseInventoryCounts?.sellerWiseInventoryCount ||
+                      0
+                  }}
+                </div>
+                <div
+                  class="text-[11px] font-bold text-slate-600 uppercase tracking-wide leading-tight"
+                >
+                  Total Products
+                </div>
+              </div>
+              <div
+                class="w-8 h-8 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"
+              >
+                <mat-icon
+                  class="text-blue-600 !text-lg !w-4 !h-4 flex items-center justify-center"
+                  >inventory_2</mat-icon
+                >
+              </div>
             </div>
-            <div>
-              <h3 class="text-base font-bold text-gray-800 leading-tight">Fulfillment Type</h3>
-              <p class="text-xs text-red-600 font-medium">FBM vs FBA Distribution</p>
+            <div
+              class="mt-1 flex items-center gap-1.5 text-[10px] text-slate-500 font-medium"
+            >
+              <div
+                class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"
+              ></div>
+              <span>Live Inventory</span>
             </div>
           </div>
         </div>
-        <div class="p-2 bg-gradient-to-b from-white to-red-50/10 flex-1 flex flex-col justify-center min-h-[220px]">
-          @if (isLoadBarChart) {
-          <div class="w-full">
-            @if (!isFullfilmentLoading && isLoadBarChart) {
-            <ng-container id="chart">
-              <apx-chart [series]="chartOptions.series" [chart]="chartOptions.chart" [xaxis]="chartOptions.xaxis"
-                [yaxis]="chartOptions.yaxis" [colors]="chartOptions.colors" [plotOptions]="chartOptions.plotOptions"
-                [dataLabels]="chartOptions.dataLabels" [responsive]="chartOptions.responsive"
-                (loaded)="onChartLoaded()">
-              </apx-chart>
-            </ng-container>
-            } @else {
-            <ng-container [ngTemplateOutlet]="noChart"></ng-container>
-            }
-          </div>
-          } @else {
-          <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
-          }
-        </div>
-      </div>
+      } @else {
+        <ng-container [ngTemplateOutlet]="skeletonLoader"></ng-container>
+      }
 
-      <div
-        class="bg-white rounded-xl shadow border-l-4 border-emerald-500 overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+      @if (!isLoadingSellerWiseInventoryCount) {
         <div
-          class="flex items-center justify-between p-3 bg-gradient-to-r from-emerald-50 via-white to-emerald-50 border-b border-gray-100">
-          <div class="flex items-center gap-2.5">
-            <div class="p-2 bg-emerald-500 rounded-lg shadow-sm shrink-0">
+          class="relative bg-white rounded-lg shadow-sm hover:shadow border border-gray-100 overflow-hidden group"
+        >
+          <div
+            class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 via-emerald-500 to-emerald-600"
+          ></div>
+          <div class="p-2">
+            <div class="flex items-center justify-between">
+              <div>
+                <div
+                  class="text-2xl font-black bg-gradient-to-r from-emerald-600 to-emerald-800 bg-clip-text text-transparent tracking-tight"
+                >
+                  {{ totalSellerWiseInventoryCounts?.inStockInventory || 0 }}
+                </div>
+                <div
+                  class="text-[11px] font-bold text-slate-600 uppercase tracking-wide leading-tight"
+                >
+                  In Stock
+                </div>
+              </div>
+              <div
+                class="w-8 h-8 bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-lg flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"
+              >
+                <mat-icon
+                  class="text-emerald-600 !text-lg !w-4 !h-4 flex items-center justify-center"
+                  >check_circle</mat-icon
+                >
+              </div>
+            </div>
+            <div
+              class="mt-1 flex items-center gap-1 text-[10px] text-emerald-600 font-bold"
+            >
               <mat-icon
-                class="text-white text-xl !h-5 !w-5 text-sm flex items-center justify-center">category</mat-icon>
-            </div>
-            <div>
-              <h3 class="text-base font-bold text-gray-800 leading-tight">Product Type</h3>
-              <p class="text-xs text-emerald-600 font-medium">Retail & White Label</p>
+                class="!text-xs !w-3 !h-3 flex items-center justify-center"
+                >trending_up</mat-icon
+              >
+              <span>Available Now</span>
             </div>
           </div>
         </div>
-        <div class="p-2 bg-gradient-to-b from-white to-emerald-50/10 flex-1 flex flex-col justify-center min-h-[220px]">
-          @if (!isLoadingProductTypeChartData) {
-          <div id="chart" class="w-full">
-            @if (chartOptions2.series.length) {
-            <apx-chart [series]="chartOptions2.series" [chart]="chartOptions2.chart" [labels]="chartOptions2.labels"
-              [responsive]="chartOptions2.responsive" [legend]="chartOptions2.legend">
-            </apx-chart>
-            } @else {
-            <ng-container [ngTemplateOutlet]="noChart"></ng-container>
-            }
-          </div>
-          } @else {
-          <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
-          }
-        </div>
-      </div>
+      } @else {
+        <ng-container [ngTemplateOutlet]="skeletonLoader"></ng-container>
+      }
 
-      <div
-        class="bg-white rounded-xl shadow border-l-4 border-yellow-500 overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+      @if (!isLoadingSellerWiseInventoryCount) {
         <div
-          class="flex items-center justify-between p-3 bg-gradient-to-r from-yellow-50 via-white to-amber-50 border-b border-gray-100">
-          <div class="flex items-center gap-2.5">
-            <div class="p-2 bg-gradient-to-br from-yellow-500 to-amber-500 rounded-lg shadow-sm shrink-0">
+          class="relative bg-white rounded-lg shadow-sm hover:shadow border border-gray-100 overflow-hidden group"
+        >
+          <div
+            class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-rose-400 via-rose-500 to-rose-600"
+          ></div>
+          <div class="p-2">
+            <div class="flex items-center justify-between">
+              <div>
+                <div
+                  class="text-2xl font-black bg-gradient-to-r from-rose-600 to-rose-800 bg-clip-text text-transparent tracking-tight"
+                >
+                  {{ totalSellerWiseInventoryCounts?.outOFStockInventory || 0 }}
+                </div>
+                <div
+                  class="text-[11px] font-bold text-slate-600 uppercase tracking-wide leading-tight"
+                >
+                  Out of Stock
+                </div>
+              </div>
+              <div
+                class="w-8 h-8 bg-gradient-to-br from-rose-50 to-rose-100 rounded-lg flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"
+              >
+                <mat-icon
+                  class="text-rose-600 !text-lg !w-4 !h-4 flex items-center justify-center"
+                  >error_outline</mat-icon
+                >
+              </div>
+            </div>
+            <div
+              class="mt-1 flex items-center gap-1 text-[10px] text-rose-600 font-bold"
+            >
               <mat-icon
-                class="text-white text-xl !h-5 !w-5 text-sm flex items-center justify-center">inventory_2</mat-icon>
+                class="!text-xs !w-3 !h-3 flex items-center justify-center"
+                >priority_high</mat-icon
+              >
+              <span>Needs Attention</span>
             </div>
-            <div>
-              <h3 class="text-base font-bold text-gray-800 leading-tight">Total Products</h3>
-              <p class="text-xs text-yellow-600 font-medium">Stock Status Overview</p>
+          </div>
+        </div>
+      } @else {
+        <ng-container [ngTemplateOutlet]="skeletonLoader"></ng-container>
+      }
+
+      @if (!isLoadingSellerWiseInventoryCount) {
+        <div
+          class="relative bg-white rounded-lg shadow-sm hover:shadow border border-gray-100 overflow-hidden group"
+        >
+          <div
+            class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 via-amber-50 to-amber-600"
+          ></div>
+          <div class="p-2">
+            <div class="flex items-center justify-between">
+              <div>
+                <div
+                  class="text-2xl font-black bg-gradient-to-r from-amber-600 to-amber-800 bg-clip-text text-transparent tracking-tight"
+                >
+                  {{ totalSellerWiseInventoryCounts?.activeProductsCount || 0 }}
+                </div>
+                <div
+                  class="text-[11px] font-bold text-slate-600 uppercase tracking-wide leading-tight"
+                >
+                  Active
+                </div>
+              </div>
+              <div
+                class="w-8 h-8 bg-gradient-to-br from-amber-50 to-amber-100 rounded-lg flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"
+              >
+                <mat-icon
+                  class="text-amber-600 !text-lg !w-4 !h-4 flex items-center justify-center"
+                  >play_arrow</mat-icon
+                >
+              </div>
+            </div>
+            <div
+              class="mt-1 flex items-center gap-1 text-[10px] text-amber-600 font-bold"
+            >
+              <mat-icon
+                class="!text-xs !w-3 !h-3 flex items-center justify-center"
+                >bolt</mat-icon
+              >
+              <span>Live on Amazon</span>
             </div>
           </div>
         </div>
-        <div class="p-2 bg-gradient-to-b from-white to-yellow-50/10 flex-1 flex flex-col justify-center min-h-[220px]">
-          @if (!isLoadingBrandsBarChart5) {
-          <div class="w-full">
-            @if (!!chartOptions5.series.length) {
-            <apx-chart [series]="chartOptions5.series" [chart]="chartOptions5.chart" [xaxis]="chartOptions5.xaxis"
-              [yaxis]="chartOptions5.yaxis" [colors]="chartOptions5.colors" [plotOptions]="chartOptions5.plotOptions"
-              [dataLabels]="chartOptions5.dataLabels" [responsive]="chartOptions5.responsive">
-            </apx-chart>
-            } @else {
-            <ng-container [ngTemplateOutlet]="noChart"></ng-container>
-            }
-          </div>
-          } @else {
-          <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
-          }
-        </div>
-      </div>
+      } @else {
+        <ng-container [ngTemplateOutlet]="skeletonLoader"></ng-container>
+      }
 
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full">
-
-      <div class="bg-white rounded-xl shadow p-3 flex flex-col justify-between">
-        <div class="flex items-center justify-between pb-2 border-b border-gray-100 mb-2">
-          <div class="text-base font-bold text-gray-800 flex items-center gap-1.5">
-            <span class="inline-block w-2 h-2 rounded-full bg-blue-500"></span>
-            Inventory Count of High Stock Brands
-          </div>
-        </div>
-        <div class="flex-1 flex flex-col justify-center min-h-[260px]">
-          @if (!isLoadingBrandsBarChart) {
-          <div class="w-full">
-            @if (chartOptions6.series[0] && chartOptions6.series[0].data.length > 0) {
-            <apx-chart [series]="chartOptions6.series" [chart]="chartOptions6.chart"
-              [plotOptions]="chartOptions6.plotOptions" [dataLabels]="chartOptions6.dataLabels"
-              [xaxis]="chartOptions6.xaxis" [title]="chartOptions6.title">
-            </apx-chart>
-            } @else {
-            <ng-container [ngTemplateOutlet]="noChart"></ng-container>
-            }
-          </div>
-          } @else {
-          <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
-          }
-        </div>
-      </div>
-
-      <div class="bg-white rounded-xl shadow p-3 flex flex-col justify-between">
-        <div class="flex items-center justify-between pb-2 border-b border-gray-100 mb-2">
-          <div class="text-base font-bold text-gray-800 flex items-center gap-1.5">
-            <span class="inline-block w-2 h-2 rounded-full bg-orange-500"></span>
-            Inventory Count of Least Stock Brands
-          </div>
-        </div>
-        <div class="flex-1 flex flex-col justify-center min-h-[260px]">
-          @if (!isLoadingBrandsBarChart2) {
-          <div class="w-full">
-            @if (chartOptions7.series && chartOptions7.series.length && chartOptions7.series[0].data.length) {
-            <apx-chart [series]="chartOptions7.series" [chart]="chartOptions7.chart"
-              [plotOptions]="chartOptions7.plotOptions" [dataLabels]="chartOptions6.dataLabels"
-              [xaxis]="chartOptions7.xaxis" [title]="chartOptions7.title">
-            </apx-chart>
-            } @else {
-            <ng-container [ngTemplateOutlet]="noChart"></ng-container>
-            }
-          </div>
-          } @else {
-          <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
-          }
-        </div>
-      </div>
-
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full">
-
-      <div class="bg-white rounded-xl shadow p-3 flex flex-col justify-between">
-        <div class="flex items-center justify-between pb-2 border-b border-gray-100 mb-2">
-          <div class="text-base font-bold text-gray-800 flex items-center gap-1.5">
-            <span class="inline-block w-2 h-2 rounded-full bg-purple-500"></span>
-            Marketplace-Wise Inventory Count
-          </div>
-        </div>
-        <div class="p-1 flex-1 flex flex-col justify-center min-h-[260px]">
-          @if (isLoadBarChart) {
-          <div id="chart" class="w-full">
-            @if (chartOptions3.series) {
-            <apx-chart [series]="chartOptions3.series" [chart]="chartOptions3.chart"
-              [dataLabels]="chartOptions3.dataLabels" [plotOptions]="chartOptions3.plotOptions"
-              [responsive]="chartOptions3.responsive" [legend]="chartOptions3.legend" [fill]="chartOptions3.fill"
-              [colors]="chartOptions3.colors">
-            </apx-chart>
-            } @else {
-            <ng-container [ngTemplateOutlet]="noChart"></ng-container>
-            }
-          </div>
-          } @else {
-          <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
-          }
-        </div>
-      </div>
-
-      <div class="bg-white rounded-xl shadow p-3 flex flex-col justify-between">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-gray-100 mb-2 gap-2">
-          <div class="text-base font-bold text-gray-800 flex items-center gap-1.5">
-            <span class="inline-block w-2 h-2 rounded-full bg-teal-500"></span>
-            Weekly Inventory Count
-          </div>
-
-          <div class="w-full sm:w-auto min-w-[230px]">
-            <mat-form-field class="fuse-mat-dense w-full fuse-mat-no-subscript">
-              <mat-date-range-input [formGroup]="range" [rangePicker]="picker">
-                <input matStartDate formControlName="startDate" placeholder="Start date">
-                <input matEndDate formControlName="endDate" placeholder="End date" (dateChange)="endDateSelection()">
-              </mat-date-range-input>
-              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-              <mat-date-range-picker #picker></mat-date-range-picker>
-              @if (range.controls.startDate.hasError('matStartDateInvalid')) {
-              <mat-error>Invalid start date</mat-error>
-              }
-              @if (range.controls.endDate.hasError('matEndDateInvalid')) {
-              <mat-error>Invalid end date</mat-error>
-              }
-            </mat-form-field>
-          </div>
-        </div>
-
-        <div class="p-1 flex-1 flex flex-col justify-center min-h-[260px]">
-          @if (isLoadBarChart) {
-          <div id="chart" class="w-full">
-            <apx-chart [series]="chartOptions4.series" [chart]="chartOptions4.chart"
-              [dataLabels]="chartOptions4.dataLabels" [plotOptions]="chartOptions4.plotOptions"
-              [responsive]="chartOptions4.responsive" [xaxis]="chartOptions4.xaxis" [legend]="chartOptions4.legend"
-              [fill]="chartOptions4.fill">
-            </apx-chart>
-          </div>
-          } @else {
-          <ng-container [ngTemplateOutlet]="noInventoryChart"></ng-container>
-          }
-
-          <ng-template #noInventoryChart>
-            <div class="p-6 text-xl font-semibold tracking-tight text-center text-gray-400 my-auto">
-              <h3>No inventory found!</h3>
+      @if (!isLoadingSellerWiseInventoryCount) {
+        <div
+          class="relative bg-white rounded-lg shadow-sm hover:shadow border border-gray-100 overflow-hidden group"
+        >
+          <div
+            class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-slate-400 via-slate-500 to-slate-600"
+          ></div>
+          <div class="p-2">
+            <div class="flex items-center justify-between">
+              <div>
+                <div
+                  class="text-2xl font-black bg-gradient-to-r from-slate-600 to-slate-800 bg-clip-text text-transparent tracking-tight"
+                >
+                  {{
+                    totalSellerWiseInventoryCounts?.stoppedProductsCount || 0
+                  }}
+                </div>
+                <div
+                  class="text-[11px] font-bold text-slate-600 uppercase tracking-wide leading-tight"
+                >
+                  Inactive
+                </div>
+              </div>
+              <div
+                class="w-8 h-8 bg-gradient-to-br from-slate-50 to-slate-100 rounded-lg flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"
+              >
+                <mat-icon
+                  class="text-slate-600 !text-lg !w-4 !h-4 flex items-center justify-center"
+                  >pause_circle</mat-icon
+                >
+              </div>
             </div>
-          </ng-template>
+            <div
+              class="mt-1 flex items-center gap-1 text-[10px] text-slate-500 font-bold"
+            >
+              <mat-icon
+                class="!text-xs !w-3 !h-3 flex items-center justify-center"
+                >pause</mat-icon
+              >
+              <span>Paused</span>
+            </div>
+          </div>
+        </div>
+      } @else {
+        <ng-container [ngTemplateOutlet]="skeletonLoader"></ng-container>
+      }
+    </div>
+  }
+
+  @if (!isSuperAdmin && !isPremisesUser) {
+    <div class="w-full space-y-4 p-2">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
+        <div
+          class="bg-white rounded-xl shadow border-l-4 border-red-500 overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+        >
+          <div
+            class="flex items-center justify-between p-3 bg-gradient-to-r from-red-50 via-white to-orange-50 border-b border-gray-100"
+          >
+            <div class="flex items-center gap-2.5">
+              <div
+                class="p-2 bg-gradient-to-br from-red-500 to-orange-500 rounded-lg shadow-sm shrink-0"
+              >
+                <mat-icon
+                  class="text-white text-xl !h-5 !w-5 text-sm flex items-center justify-center"
+                  >local_shipping</mat-icon
+                >
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-gray-800 leading-tight">
+                  Fulfillment Type
+                </h3>
+                <p class="text-xs text-red-600 font-medium">
+                  FBM vs FBA Distribution
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="p-2 bg-gradient-to-b from-white to-red-50/10 flex-1 flex flex-col justify-center min-h-[220px]"
+          >
+            @if (isLoadBarChart) {
+              <div class="w-full">
+                @if (!isFullfilmentLoading && isLoadBarChart) {
+                  <ng-container id="chart">
+                    <apx-chart
+                      [series]="chartOptions.series"
+                      [chart]="chartOptions.chart"
+                      [xaxis]="chartOptions.xaxis"
+                      [yaxis]="chartOptions.yaxis"
+                      [colors]="chartOptions.colors"
+                      [plotOptions]="chartOptions.plotOptions"
+                      [dataLabels]="chartOptions.dataLabels"
+                      [responsive]="chartOptions.responsive"
+                      (loaded)="onChartLoaded()"
+                    >
+                    </apx-chart>
+                  </ng-container>
+                } @else {
+                  <ng-container [ngTemplateOutlet]="noChart"></ng-container>
+                }
+              </div>
+            } @else {
+              <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
+            }
+          </div>
+        </div>
+
+        <div
+          class="bg-white rounded-xl shadow border-l-4 border-emerald-500 overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+        >
+          <div
+            class="flex items-center justify-between p-3 bg-gradient-to-r from-emerald-50 via-white to-emerald-50 border-b border-gray-100"
+          >
+            <div class="flex items-center gap-2.5">
+              <div class="p-2 bg-emerald-500 rounded-lg shadow-sm shrink-0">
+                <mat-icon
+                  class="text-white text-xl !h-5 !w-5 text-sm flex items-center justify-center"
+                  >category</mat-icon
+                >
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-gray-800 leading-tight">
+                  Product Type
+                </h3>
+                <p class="text-xs text-emerald-600 font-medium">
+                  Retail & White Label
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="p-2 bg-gradient-to-b from-white to-emerald-50/10 flex-1 flex flex-col justify-center min-h-[220px]"
+          >
+            @if (!isLoadingProductTypeChartData) {
+              <div id="chart" class="w-full">
+                @if (chartOptions2.series.length) {
+                  <apx-chart
+                    [series]="chartOptions2.series"
+                    [chart]="chartOptions2.chart"
+                    [labels]="chartOptions2.labels"
+                    [responsive]="chartOptions2.responsive"
+                    [legend]="chartOptions2.legend"
+                  >
+                  </apx-chart>
+                } @else {
+                  <ng-container [ngTemplateOutlet]="noChart"></ng-container>
+                }
+              </div>
+            } @else {
+              <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
+            }
+          </div>
+        </div>
+
+        <div
+          class="bg-white rounded-xl shadow border-l-4 border-yellow-500 overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+        >
+          <div
+            class="flex items-center justify-between p-3 bg-gradient-to-r from-yellow-50 via-white to-amber-50 border-b border-gray-100"
+          >
+            <div class="flex items-center gap-2.5">
+              <div
+                class="p-2 bg-gradient-to-br from-yellow-500 to-amber-500 rounded-lg shadow-sm shrink-0"
+              >
+                <mat-icon
+                  class="text-white text-xl !h-5 !w-5 text-sm flex items-center justify-center"
+                  >inventory_2</mat-icon
+                >
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-gray-800 leading-tight">
+                  Total Products
+                </h3>
+                <p class="text-xs text-yellow-600 font-medium">
+                  Stock Status Overview
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="p-2 bg-gradient-to-b from-white to-yellow-50/10 flex-1 flex flex-col justify-center min-h-[220px]"
+          >
+            @if (!isLoadingBrandsBarChart5) {
+              <div class="w-full">
+                @if (!!chartOptions5.series.length) {
+                  <apx-chart
+                    [series]="chartOptions5.series"
+                    [chart]="chartOptions5.chart"
+                    [xaxis]="chartOptions5.xaxis"
+                    [yaxis]="chartOptions5.yaxis"
+                    [colors]="chartOptions5.colors"
+                    [plotOptions]="chartOptions5.plotOptions"
+                    [dataLabels]="chartOptions5.dataLabels"
+                    [responsive]="chartOptions5.responsive"
+                  >
+                  </apx-chart>
+                } @else {
+                  <ng-container [ngTemplateOutlet]="noChart"></ng-container>
+                }
+              </div>
+            } @else {
+              <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
+            }
+          </div>
         </div>
       </div>
 
-    </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full">
+        <div
+          class="bg-white rounded-xl shadow p-3 flex flex-col justify-between"
+        >
+          <div
+            class="flex items-center justify-between pb-2 border-b border-gray-100 mb-2"
+          >
+            <div
+              class="text-base font-bold text-gray-800 flex items-center gap-1.5"
+            >
+              <span
+                class="inline-block w-2 h-2 rounded-full bg-blue-500"
+              ></span>
+              Inventory Count of High Stock Brands
+            </div>
+          </div>
+          <div class="flex-1 flex flex-col justify-center min-h-[260px]">
+            @if (!isLoadingBrandsBarChart) {
+              <div class="w-full">
+                @if (
+                  chartOptions6.series[0] &&
+                  chartOptions6.series[0].data.length > 0
+                ) {
+                  <apx-chart
+                    [series]="chartOptions6.series"
+                    [chart]="chartOptions6.chart"
+                    [plotOptions]="chartOptions6.plotOptions"
+                    [dataLabels]="chartOptions6.dataLabels"
+                    [xaxis]="chartOptions6.xaxis"
+                    [title]="chartOptions6.title"
+                  >
+                  </apx-chart>
+                } @else {
+                  <ng-container [ngTemplateOutlet]="noChart"></ng-container>
+                }
+              </div>
+            } @else {
+              <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
+            }
+          </div>
+        </div>
 
-  </div>
+        <div
+          class="bg-white rounded-xl shadow p-3 flex flex-col justify-between"
+        >
+          <div
+            class="flex items-center justify-between pb-2 border-b border-gray-100 mb-2"
+          >
+            <div
+              class="text-base font-bold text-gray-800 flex items-center gap-1.5"
+            >
+              <span
+                class="inline-block w-2 h-2 rounded-full bg-orange-500"
+              ></span>
+              Inventory Count of Least Stock Brands
+            </div>
+          </div>
+          <div class="flex-1 flex flex-col justify-center min-h-[260px]">
+            @if (!isLoadingBrandsBarChart2) {
+              <div class="w-full">
+                @if (
+                  chartOptions7.series &&
+                  chartOptions7.series.length &&
+                  chartOptions7.series[0].data.length
+                ) {
+                  <apx-chart
+                    [series]="chartOptions7.series"
+                    [chart]="chartOptions7.chart"
+                    [plotOptions]="chartOptions7.plotOptions"
+                    [dataLabels]="chartOptions6.dataLabels"
+                    [xaxis]="chartOptions7.xaxis"
+                    [title]="chartOptions7.title"
+                  >
+                  </apx-chart>
+                } @else {
+                  <ng-container [ngTemplateOutlet]="noChart"></ng-container>
+                }
+              </div>
+            } @else {
+              <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full">
+        <div
+          class="bg-white rounded-xl shadow p-3 flex flex-col justify-between"
+        >
+          <div
+            class="flex items-center justify-between pb-2 border-b border-gray-100 mb-2"
+          >
+            <div
+              class="text-base font-bold text-gray-800 flex items-center gap-1.5"
+            >
+              <span
+                class="inline-block w-2 h-2 rounded-full bg-purple-500"
+              ></span>
+              Marketplace-Wise Inventory Count
+            </div>
+          </div>
+          <div class="p-1 flex-1 flex flex-col justify-center min-h-[260px]">
+            @if (isLoadBarChart) {
+              <div id="chart" class="w-full">
+                @if (chartOptions3.series) {
+                  <apx-chart
+                    [series]="chartOptions3.series"
+                    [chart]="chartOptions3.chart"
+                    [dataLabels]="chartOptions3.dataLabels"
+                    [plotOptions]="chartOptions3.plotOptions"
+                    [responsive]="chartOptions3.responsive"
+                    [legend]="chartOptions3.legend"
+                    [fill]="chartOptions3.fill"
+                    [colors]="chartOptions3.colors"
+                  >
+                  </apx-chart>
+                } @else {
+                  <ng-container [ngTemplateOutlet]="noChart"></ng-container>
+                }
+              </div>
+            } @else {
+              <ng-container [ngTemplateOutlet]="chartLoader"></ng-container>
+            }
+          </div>
+        </div>
+
+        <div
+          class="bg-white rounded-xl shadow p-3 flex flex-col justify-between"
+        >
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-gray-100 mb-2 gap-2"
+          >
+            <div
+              class="text-base font-bold text-gray-800 flex items-center gap-1.5"
+            >
+              <span
+                class="inline-block w-2 h-2 rounded-full bg-teal-500"
+              ></span>
+              Weekly Inventory Count
+            </div>
+
+            <div class="w-full sm:w-auto min-w-[230px]">
+              <mat-form-field
+                class="fuse-mat-dense w-full fuse-mat-no-subscript"
+              >
+                <mat-date-range-input
+                  [formGroup]="range"
+                  [rangePicker]="picker"
+                >
+                  <input
+                    matStartDate
+                    formControlName="startDate"
+                    placeholder="Start date"
+                  />
+                  <input
+                    matEndDate
+                    formControlName="endDate"
+                    placeholder="End date"
+                    (dateChange)="endDateSelection()"
+                  />
+                </mat-date-range-input>
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="picker"
+                ></mat-datepicker-toggle>
+                <mat-date-range-picker #picker></mat-date-range-picker>
+                @if (range.controls.startDate.hasError("matStartDateInvalid")) {
+                  <mat-error>Invalid start date</mat-error>
+                }
+                @if (range.controls.endDate.hasError("matEndDateInvalid")) {
+                  <mat-error>Invalid end date</mat-error>
+                }
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="p-1 flex-1 flex flex-col justify-center min-h-[260px]">
+            @if (isLoadBarChart) {
+              <div id="chart" class="w-full">
+                <apx-chart
+                  [series]="chartOptions4.series"
+                  [chart]="chartOptions4.chart"
+                  [dataLabels]="chartOptions4.dataLabels"
+                  [plotOptions]="chartOptions4.plotOptions"
+                  [responsive]="chartOptions4.responsive"
+                  [xaxis]="chartOptions4.xaxis"
+                  [legend]="chartOptions4.legend"
+                  [fill]="chartOptions4.fill"
+                >
+                </apx-chart>
+              </div>
+            } @else {
+              <ng-container
+                [ngTemplateOutlet]="noInventoryChart"
+              ></ng-container>
+            }
+
+            <ng-template #noInventoryChart>
+              <div
+                class="p-6 text-xl font-semibold tracking-tight text-center text-gray-400 my-auto"
+              >
+                <h3>No inventory found!</h3>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
   }
 
   <!-- third row -->
@@ -732,7 +1091,9 @@
 
   <ng-template #chartLoader>
     <div class="flex justify-center items-center p-16">
-      <div class="animate-spin border-t-4 border-green-800 rounded-full w-16 h-16"></div>
+      <div
+        class="animate-spin border-t-4 border-green-800 rounded-full w-16 h-16"
+      ></div>
     </div>
   </ng-template>
 
@@ -788,17 +1149,15 @@
 </div>
 -->
 
-
-
-
-
   <!-- Skeleton Loader Template -->
   <ng-template #skeletonLoader>
     <div
-      class="dashboard-card bg-gray-200 rounded-lg p-6 flex flex-col items-center justify-center transition duration-300 ease-in-out w-full h-40 sm:w-auto">
+      class="dashboard-card bg-gray-200 rounded-lg p-6 flex flex-col items-center justify-center transition duration-300 ease-in-out w-full h-40 sm:w-auto"
+    >
       <!-- Linear skeleton loader content -->
       <div class="w-full h-15 bg-gray-300 rounded animate-pulse mb-2"></div>
       <div class="w-full h-15 bg-gray-300 rounded animate-pulse mb-2"></div>
       <div class="w-full h-15 bg-gray-300 rounded animate-pulse"></div>
     </div>
   </ng-template>
+</div>

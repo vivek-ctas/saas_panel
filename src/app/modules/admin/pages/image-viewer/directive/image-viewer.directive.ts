@@ -1,13 +1,12 @@
-import { Directive, ElementRef, HostListener, Input } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { ImageViewerComponent } from '../component/image-viewer.component';
+import { Directive, ElementRef, HostListener, Input } from "@angular/core";
+import { MatDialog } from "@angular/material/dialog";
+import { ImageViewerComponent } from "../component/image-viewer.component";
 
 @Directive({
-    standalone: false,
-  selector: '[imageViewer]'
+  standalone: false,
+  selector: "[imageViewer]",
 })
 export class ImageViewerDirective {
-
   /**
    * @description Image source URL
    */
@@ -22,31 +21,33 @@ export class ImageViewerDirective {
 
   private _customSrc: string;
 
-  constructor(private _elRef: ElementRef,
-    private _dialog: MatDialog) {
-  }
+  constructor(
+    private _elRef: ElementRef,
+    private _dialog: MatDialog,
+  ) {}
 
-  @Input('imageViewer')
+  @Input("imageViewer")
   set customSrc(v: string) {
-    if (!v) { return; }
+    if (!v) {
+      return;
+    }
     this._customSrc = v;
   }
 
-  @HostListener('click')
+  @HostListener("click")
   public viewImage(): void {
-    if (this._disabled) { return; }
+    if (this._disabled) {
+      return;
+    }
 
-    this._dialog.open(
-      ImageViewerComponent,
-      {
-        autoFocus: false,
-        data: {
-          src: this._customSrc || this.src,
-          alt: this.alt
-        },
-        panelClass: 'ctas-image-viewer',
-        backdropClass: 'ctas-image-viewer-backdrop'
-      }
-    );
+    this._dialog.open(ImageViewerComponent, {
+      autoFocus: false,
+      data: {
+        src: this._customSrc || this.src,
+        alt: this.alt,
+      },
+      panelClass: "ctas-image-viewer",
+      backdropClass: "ctas-image-viewer-backdrop",
+    });
   }
 }

@@ -1,29 +1,48 @@
 <div class="absolute inset-0 flex flex-col min-w-0 sm:overflow-hidden">
-
-  <mat-drawer-container class="flex-auto h-full bg-card dark:bg-transparent" (backdropClick)="onBackdropClicked()">
-
+  <mat-drawer-container
+    class="flex-auto h-full bg-card dark:bg-transparent"
+    (backdropClick)="onBackdropClicked()"
+  >
     <!-- Drawer -->
-    <mat-drawer class="w-full md:w-160 dark:bg-gray-900" [mode]="drawerMode" [opened]="false" [position]="'end'"
-      [disableClose]="true" #matDrawer>
+    <mat-drawer
+      class="w-full md:w-160 dark:bg-gray-900"
+      [mode]="drawerMode"
+      [opened]="false"
+      [position]="'end'"
+      [disableClose]="true"
+      #matDrawer
+    >
       <router-outlet></router-outlet>
     </mat-drawer>
 
     <mat-drawer-content class="flex flex-col">
-
       <!-- Main -->
       <div class="flex flex-col flex-auto overflow-hidden">
         <!-- Header -->
         <div
-          class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-1 sm:px-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+          class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-1 sm:px-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm"
+        >
           <div class="flex items-center gap-3">
-
-            <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
-              <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
-                <mat-icon class="icon-size-7 mb-0 mr-1 text-black" [svgIcon]="'heroicons_solid:users'"></mat-icon>
+            <div
+              class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center"
+            >
+              <a
+                (click)="$event.preventDefault()"
+                mat-icon-button
+                [matTooltip]="tooltip"
+              >
+                <mat-icon
+                  class="icon-size-7 mb-0 mr-1 text-black"
+                  [svgIcon]="'heroicons_solid:users'"
+                ></mat-icon>
               </a>
             </div>
             <div>
-              <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Sellers</h1>
+              <h1
+                class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white"
+              >
+                Sellers
+              </h1>
               <!-- <p class="text-sm text-gray-500 dark:text-gray-400">
               {{sellersCount | i18nPlural: {'=0' : 'No sellers', '=1' : '1 seller', 'other':
               sellersCount + ' sellers'} }}
@@ -32,25 +51,55 @@
           </div>
           <div class="flex flex-wrap items-center gap-1 mt-1 sm:mt-0">
             <!-- Search -->
-            <form class="flex flex-wrap items-center gap-2" [formGroup]="sellerStatusfromGroup">
-              <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-48 -mb-5">
-                <mat-icon class="icon-size-5 text-gray-400" matPrefix [svgIcon]="'heroicons_solid:search'"></mat-icon>
-                <input matInput [formControl]="searchInputControl" [autocomplete]="'off'"
-                  [placeholder]="'Search sellers...'">
+            <form
+              class="flex flex-wrap items-center gap-2"
+              [formGroup]="sellerStatusfromGroup"
+            >
+              <mat-form-field
+                class="fuse-mat-dense fuse-mat-no-subscript min-w-48 -mb-5"
+              >
+                <mat-icon
+                  class="icon-size-5 text-gray-400"
+                  matPrefix
+                  [svgIcon]="'heroicons_solid:search'"
+                ></mat-icon>
+                <input
+                  matInput
+                  [formControl]="searchInputControl"
+                  [autocomplete]="'off'"
+                  [placeholder]="'Search sellers...'"
+                />
               </mat-form-field>
-              <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36 -mb-5">
-                <mat-icon svgIcon="heroicons_outline:building-storefront" class="icon-size-5 text-gray-400"
-                  matPrefix></mat-icon>
-                <mat-select formControlName="shops" placeholder="All Shops" multiple>
+              <mat-form-field
+                class="fuse-mat-dense fuse-mat-no-subscript min-w-36 -mb-5"
+              >
+                <mat-icon
+                  svgIcon="heroicons_outline:building-storefront"
+                  class="icon-size-5 text-gray-400"
+                  matPrefix
+                ></mat-icon>
+                <mat-select
+                  formControlName="shops"
+                  placeholder="All Shops"
+                  multiple
+                >
                   @if (portalList && portalList.length) {
-                  @for (portal of portalList; track portal) {
-                  <mat-option [value]="portal?._id||portal?.id">{{portal.portal_name}}</mat-option>
-                  }
+                    @for (portal of portalList; track portal) {
+                      <mat-option [value]="portal?._id || portal?.id">{{
+                        portal.portal_name
+                      }}</mat-option>
+                    }
                   }
                 </mat-select>
               </mat-form-field>
-              <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-32 -mb-5">
-                <mat-icon svgIcon="mat_outline:filter_alt" class="icon-size-5 text-gray-400" matPrefix></mat-icon>
+              <mat-form-field
+                class="fuse-mat-dense fuse-mat-no-subscript min-w-32 -mb-5"
+              >
+                <mat-icon
+                  svgIcon="mat_outline:filter_alt"
+                  class="icon-size-5 text-gray-400"
+                  matPrefix
+                ></mat-icon>
                 <mat-select [formControlName]="'status'" placeholder="Status">
                   <mat-option [value]="3">All</mat-option>
                   <mat-option [value]="1">Active</mat-option>
@@ -59,52 +108,124 @@
               </mat-form-field>
             </form>
             <!-- Refresh Button -->
-            <button type="button" mat-mini-fab (click)="refresh()"
+            <button
+              type="button"
+              mat-mini-fab
+              (click)="refresh()"
               class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center bg-primary text-white justify-center search-bar-btn -mt-1"
-              matTooltip="Refresh">
-              <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
+              matTooltip="Refresh"
+            >
+              <mat-icon
+                class="icon-size-5"
+                svgIcon="mat_outline:refresh"
+              ></mat-icon>
             </button>
-            <button type="button" mat-mini-fab (click)="showFilter=!showFilter"
-              class="rounded-md
-                            min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn -mt-1 bg-primary text-white" matTooltip="Toggle filters">
-              <mat-icon class="icon-size-5" svgIcon="mat_outline:filter_alt"></mat-icon>
+            <button
+              type="button"
+              mat-mini-fab
+              (click)="showFilter = !showFilter"
+              class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn -mt-1 bg-primary text-white"
+              matTooltip="Toggle filters"
+            >
+              <mat-icon
+                class="icon-size-5"
+                svgIcon="mat_outline:filter_alt"
+              ></mat-icon>
             </button>
             @if (canAdd) {
-            <button type="button" [routerLink]="['./add']"
-              class="flex items-center gap-2 px-4 py-2 bg-primary -mt-1 text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
-              mat-flat-button>
-              <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
-              <span>Add Seller</span>
-            </button>
+              <button
+                type="button"
+                [routerLink]="['./add']"
+                class="flex items-center gap-2 px-4 py-2 bg-primary -mt-1 text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
+                mat-flat-button
+              >
+                <mat-icon
+                  class="icon-size-5"
+                  [svgIcon]="'heroicons_outline:plus'"
+                ></mat-icon>
+                <span>Add Seller</span>
+              </button>
             }
           </div>
         </div>
 
         <!-- Filter Panel -->
         @if (showFilter) {
-        <div
-          class="flex flex-wrap items-center gap-2 p-4 bg-gray-50/80 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700">
-          <form class="flex flex-wrap items-center gap-2" [formGroup]="sellerStatusfromGroup">
-            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-32">
-              <input matInput formControlName="minProduct" min="0" max="1000000" [placeholder]="'Min Products'">
-            </mat-form-field>
-            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-32">
-              <input matInput formControlName="maxProduct" min="0" max="1000000" [placeholder]="'Max Products'">
-            </mat-form-field>
-            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36">
-              <input matInput formControlName="eqProduct" min="0" max="1000000" [placeholder]="'Exact Products'">
-            </mat-form-field>
-            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-32">
-              <input matInput formControlName="minOrder" min="0" max="1000000" [placeholder]="'Min Orders'">
-            </mat-form-field>
-            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-32">
-              <input matInput formControlName="maxOrder" min="0" max="1000000" [placeholder]="'Max Orders'">
-            </mat-form-field>
-            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36">
-              <input matInput formControlName="eqOrder" min="0" max="1000000" [placeholder]="'Exact Orders'">
-            </mat-form-field>
-          </form>
-        </div>
+          <div
+            class="flex flex-wrap items-center gap-2 p-4 bg-gray-50/80 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700"
+          >
+            <form
+              class="flex flex-wrap items-center gap-2"
+              [formGroup]="sellerStatusfromGroup"
+            >
+              <mat-form-field
+                class="fuse-mat-dense fuse-mat-no-subscript min-w-32"
+              >
+                <input
+                  matInput
+                  formControlName="minProduct"
+                  min="0"
+                  max="1000000"
+                  [placeholder]="'Min Products'"
+                />
+              </mat-form-field>
+              <mat-form-field
+                class="fuse-mat-dense fuse-mat-no-subscript min-w-32"
+              >
+                <input
+                  matInput
+                  formControlName="maxProduct"
+                  min="0"
+                  max="1000000"
+                  [placeholder]="'Max Products'"
+                />
+              </mat-form-field>
+              <mat-form-field
+                class="fuse-mat-dense fuse-mat-no-subscript min-w-36"
+              >
+                <input
+                  matInput
+                  formControlName="eqProduct"
+                  min="0"
+                  max="1000000"
+                  [placeholder]="'Exact Products'"
+                />
+              </mat-form-field>
+              <mat-form-field
+                class="fuse-mat-dense fuse-mat-no-subscript min-w-32"
+              >
+                <input
+                  matInput
+                  formControlName="minOrder"
+                  min="0"
+                  max="1000000"
+                  [placeholder]="'Min Orders'"
+                />
+              </mat-form-field>
+              <mat-form-field
+                class="fuse-mat-dense fuse-mat-no-subscript min-w-32"
+              >
+                <input
+                  matInput
+                  formControlName="maxOrder"
+                  min="0"
+                  max="1000000"
+                  [placeholder]="'Max Orders'"
+                />
+              </mat-form-field>
+              <mat-form-field
+                class="fuse-mat-dense fuse-mat-no-subscript min-w-36"
+              >
+                <input
+                  matInput
+                  formControlName="eqOrder"
+                  min="0"
+                  max="1000000"
+                  [placeholder]="'Exact Orders'"
+                />
+              </mat-form-field>
+            </form>
+          </div>
         }
 
         <!-- Sellers list -->
@@ -113,217 +234,351 @@
             <div class="grid">
               <div
                 class="seller-grid-1 sticky top-0 z-10 py-1 px-2 sm:px-2 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
-                matSort matSortDisableClear>
+                matSort
+                matSortDisableClear
+              >
                 @for (header of headers; track header; let i = $index) {
-                @if (header?.sortBy) {
-                <div class="flex items-center" [mat-sort-header]="header.sortBy">{{header.key}}</div>
-                } @else {
-                <div class="flex items-center">{{header.key}}</div>
-                }
+                  @if (header?.sortBy) {
+                    <div
+                      class="flex items-center"
+                      [mat-sort-header]="header.sortBy"
+                    >
+                      {{ header.key }}
+                    </div>
+                  } @else {
+                    <div class="flex items-center">{{ header.key }}</div>
+                  }
                 }
               </div>
 
               @if (sellerFormInput | async; as sellers) {
-              @if (sellers.length) {
-              @for (contact of sellers; track trackByFn(i, contact); let i = $index) {
-
-              <div class="col-span-full grid grid-cols-1">
-
-                <div
-                  class="seller-grid-1 py-1 px-2 sm:px-2 border-b border-gray-100 dark:border-gray-800 transition-colors duration-200 group"
-                  [ngClass]="{'hover:bg-primary/5 dark:hover:bg-primary/10': !selectedSeller || selectedSeller._id !== contact._id,
-                                  'bg-primary/10 dark:bg-primary/20': selectedSeller && selectedSeller._id === contact._id}">
-
-                  <div class="flex items-center justify-center">
-                    @if(contact?.seller_users?.length){
-                    <button mat-icon-button (click)="toggleExpand(contact._id); $event.stopPropagation()"
-                      class="w-8 h-8 min-w-8">
-                      <mat-icon class="icon-size-5" [svgIcon]="expandedSeller === contact._id
-                                  ? 'heroicons_outline:chevron-down'
-                                  : 'heroicons_outline:chevron-right'">
-                      </mat-icon>
-                    </button>
-                    }
-                  </div>
-
-                  <div class="flex items-center gap-3 min-w-0">
-                    <div
-                      class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full overflow-hidden bg-gray-100 dark:bg-gray-800 ring-2 ring-transparent group-hover:ring-primary/20 transition-all">
-                      @if (contact.avatar) {
-                      <img class="object-cover w-full h-full" [src]="imgPath + contact.avatar" alt="Seller avatar" />
-                      } @else if (contact.profileImgUrl) {
-                      <img class="object-cover w-full h-full" [src]="transformAvatarUrl(contact.profileImgUrl)"
-                        alt="Seller avatar" />
-                      } @else {
+                @if (sellers.length) {
+                  @for (
+                    contact of sellers;
+                    track trackByFn(i, contact);
+                    let i = $index
+                  ) {
+                    <div class="col-span-full grid grid-cols-1">
                       <div
-                        class="w-full h-full flex items-center justify-center bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">
-                        <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:user'"></mat-icon>
+                        class="seller-grid-1 py-1 px-2 sm:px-2 border-b border-gray-100 dark:border-gray-800 transition-colors duration-200 group"
+                        [ngClass]="{
+                          'hover:bg-primary/5 dark:hover:bg-primary/10':
+                            !selectedSeller ||
+                            selectedSeller._id !== contact._id,
+                          'bg-primary/10 dark:bg-primary/20':
+                            selectedSeller &&
+                            selectedSeller._id === contact._id,
+                        }"
+                      >
+                        <div class="flex items-center justify-center">
+                          @if (contact?.seller_users?.length) {
+                            <button
+                              mat-icon-button
+                              (click)="
+                                toggleExpand(contact._id);
+                                $event.stopPropagation()
+                              "
+                              class="w-8 h-8 min-w-8"
+                            >
+                              <mat-icon
+                                class="icon-size-5"
+                                [svgIcon]="
+                                  expandedSeller === contact._id
+                                    ? 'heroicons_outline:chevron-down'
+                                    : 'heroicons_outline:chevron-right'
+                                "
+                              >
+                              </mat-icon>
+                            </button>
+                          }
+                        </div>
+
+                        <div class="flex items-center gap-3 min-w-0">
+                          <div
+                            class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full overflow-hidden bg-gray-100 dark:bg-gray-800 ring-2 ring-transparent group-hover:ring-primary/20 transition-all"
+                          >
+                            @if (contact.avatar) {
+                              <img
+                                class="object-cover w-full h-full"
+                                [src]="imgPath + contact.avatar"
+                                alt="Seller avatar"
+                              />
+                            } @else if (contact.profileImgUrl) {
+                              <img
+                                class="object-cover w-full h-full"
+                                [src]="
+                                  transformAvatarUrl(contact.profileImgUrl)
+                                "
+                                alt="Seller avatar"
+                              />
+                            } @else {
+                              <div
+                                class="w-full h-full flex items-center justify-center bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400"
+                              >
+                                <mat-icon
+                                  class="icon-size-5"
+                                  [svgIcon]="'heroicons_outline:user'"
+                                ></mat-icon>
+                              </div>
+                            }
+                          </div>
+                          <div class="min-w-0 cursor-pointer">
+                            <div
+                              class="font-medium truncate"
+                              [matTooltip]="
+                                contact.first_name + ' ' + contact.last_name
+                              "
+                            >
+                              {{ contact.first_name }} {{ contact.last_name }}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="flex items-center gap-1 min-w-0">
+                          <span
+                            class="text-sm text-gray-600 dark:text-gray-400 truncate"
+                            [matTooltip]="contact?.email"
+                            >{{ contact?.email || "-" }}</span
+                          >
+                          @if (contact?.email) {
+                            <button
+                              mat-icon-button
+                              class="w-6 h-6 flex-shrink-0 flex items-center justify-center text-gray-400 hover:text-primary transition-colors"
+                              [cdkCopyToClipboard]="contact?.email"
+                              matTooltip="Copy email"
+                            >
+                              <mat-icon
+                                svgIcon="mat_outline:content_copy"
+                                class="icon-size-4"
+                              ></mat-icon>
+                            </button>
+                          }
+                        </div>
+
+                        <div class="flex items-center gap-1 min-w-0">
+                          <span
+                            class="text-sm text-gray-600 dark:text-gray-400 truncate"
+                            [matTooltip]="contact?.contact_no"
+                            >{{ contact?.contact_no || "-" }}</span
+                          >
+                          @if (contact?.contact_no) {
+                            <button
+                              mat-icon-button
+                              class="w-6 h-6 flex-shrink-0 flex items-center justify-center text-gray-400 hover:text-primary transition-colors"
+                              [cdkCopyToClipboard]="contact?.contact_no"
+                              matTooltip="Copy phone"
+                            >
+                              <mat-icon
+                                svgIcon="mat_outline:content_copy"
+                                class="icon-size-4"
+                              ></mat-icon>
+                            </button>
+                          }
+                        </div>
+
+                        <div class="flex items-center">
+                          <span
+                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium"
+                            [ngClass]="{
+                              'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400':
+                                contact?.order_count < 10,
+                              'bg-primary/10 text-primary dark:bg-primary/20':
+                                contact?.order_count >= 10,
+                            }"
+                          >
+                            {{ contact?.order_count || 0 }}
+                          </span>
+                        </div>
+
+                        <div class="flex items-center">
+                          <span
+                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium"
+                            [ngClass]="{
+                              'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400':
+                                contact?.product_count < 1,
+                              'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400':
+                                contact?.product_count >= 1 &&
+                                contact?.product_count < 10,
+                              'bg-primary/10 text-primary dark:bg-primary/20':
+                                contact?.product_count >= 10,
+                            }"
+                          >
+                            {{ contact?.product_count || 0 }}
+                          </span>
+                        </div>
+
+                        <div class="flex items-center">
+                          <span class="text-sm font-medium">
+                            {{ portalMap[contact?.portal_id] || "-" }}
+                          </span>
+                        </div>
+
+                        <div class="flex items-center">
+                          @if (canUpdate) {
+                            <mat-slide-toggle
+                              [color]="'primary'"
+                              [checked]="getStatus(contact.status)"
+                              (change)="toggleSellerStatus(contact, $event)"
+                              class="scale-90"
+                            >
+                            </mat-slide-toggle>
+                          }
+                        </div>
+                        <div class="flex items-center justify-end gap-2">
+                          <button
+                            mat-icon-button
+                            class="hover:text-primary hover:bg-primary/10 transition-all"
+                            (click)="openInNewTab(contact._id)"
+                            matTooltip="View seller"
+                          >
+                            <mat-icon
+                              class="icon-size-5 text-blue-500"
+                              [svgIcon]="'heroicons_outline:eye'"
+                            ></mat-icon>
+                          </button>
+                          @if (canUpdate) {
+                            <button
+                              type="button"
+                              mat-icon-button
+                              class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
+                              [routerLink]="['./edit', contact._id]"
+                              matTooltip="Edit plan"
+                            >
+                              <mat-icon
+                                class="icon-size-5"
+                                [svgIcon]="'heroicons_outline:pencil'"
+                              ></mat-icon>
+                            </button>
+                          }
+                          @if (canDelete) {
+                            <button
+                              mat-icon-button
+                              class="text-red-400 hover:text-red-500 hover:bg-red-50 transition-all"
+                              (click)="deleteSelectedseller(contact._id)"
+                              matTooltip="Delete seller"
+                            >
+                              <mat-icon
+                                class="icon-size-5 text-red-400 hover:text-red-500"
+                                [svgIcon]="'heroicons_outline:trash'"
+                              ></mat-icon>
+                            </button>
+                          }
+                        </div>
                       </div>
+
+                      @if (
+                        expandedSeller === contact._id &&
+                        contact?.seller_users?.length
+                      ) {
+                        <div
+                          class="col-span-full bg-gray-50/60 dark:bg-gray-900/30 border-b border-gray-100 dark:border-gray-800"
+                        >
+                          @for (user of contact.seller_users; track user._id) {
+                            <div
+                              class="seller-grid-1 py-1 px-2 sm:px-2 hover:bg-gray-100/50 dark:hover:bg-gray-800/40 transition-colors"
+                            >
+                              <div></div>
+
+                              <div class="flex items-center gap-2 pl-4 min-w-0">
+                                <mat-icon
+                                  class="icon-size-3.5 text-gray-400 flex-shrink-0"
+                                  [svgIcon]="'heroicons_outline:arrow-turn-down-right'"
+                                ></mat-icon>
+                                <span
+                                  class="font-medium text-gray-700 dark:text-gray-300 text-sm truncate"
+                                >
+                                  {{ user.first_name }} {{ user.last_name }}
+                                </span>
+                              </div>
+
+                              <div class="flex items-center min-w-0">
+                                <span
+                                  class="text-xs text-gray-500 dark:text-gray-400 truncate"
+                                  >{{ user.email }}</span
+                                >
+                              </div>
+
+                              <div class="flex items-center">
+                                <span
+                                  class="py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400 border border-blue-100 dark:border-blue-900/60"
+                                >
+                                  {{ user.role }}
+                                </span>
+                              </div>
+
+                              <div class="flex items-center">
+                                <button
+                                  mat-icon-button
+                                  class="text-gray-500 hover:text-primary hover:bg-primary/10 transition-all"
+                                  (click)="openInNewTab(user._id)"
+                                  matTooltip="View seller"
+                                >
+                                  <mat-icon
+                                    class="icon-size-5"
+                                    [svgIcon]="'heroicons_outline:eye'"
+                                  ></mat-icon>
+                                </button>
+                              </div>
+                              <div></div>
+                              <div></div>
+                              <div></div>
+                            </div>
+                          }
+                        </div>
                       }
                     </div>
-                    <div class="min-w-0 cursor-pointer">
-                      <div class="font-medium truncate" [matTooltip]="contact.first_name+' '+contact.last_name">
-                        {{contact.first_name}} {{contact.last_name}}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="flex items-center gap-1 min-w-0">
-                    <span class="text-sm text-gray-600 dark:text-gray-400 truncate"
-                      [matTooltip]="contact?.email">{{contact?.email || '-'}}</span>
-                    @if (contact?.email) {
-                    <button mat-icon-button
-                      class="w-6 h-6 flex-shrink-0 flex items-center justify-center text-gray-400 hover:text-primary transition-colors"
-                      [cdkCopyToClipboard]="contact?.email" matTooltip="Copy email">
-                      <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-4"></mat-icon>
-                    </button>
-                    }
-                  </div>
-
-                  <div class="flex items-center gap-1 min-w-0">
-                    <span class="text-sm text-gray-600 dark:text-gray-400 truncate"
-                      [matTooltip]="contact?.contact_no">{{contact?.contact_no ||
-                      '-'}}</span>
-                    @if (contact?.contact_no) {
-                    <button mat-icon-button
-                      class="w-6 h-6 flex-shrink-0 flex items-center justify-center text-gray-400 hover:text-primary transition-colors"
-                      [cdkCopyToClipboard]="contact?.contact_no" matTooltip="Copy phone">
-                      <mat-icon svgIcon="mat_outline:content_copy" class="icon-size-4"></mat-icon>
-                    </button>
-                    }
-                  </div>
-
-                  <div class="flex items-center">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium" [ngClass]="{
-                            'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400': contact?.order_count < 10,
-                            'bg-primary/10 text-primary dark:bg-primary/20': contact?.order_count >= 10}">
-                      {{contact?.order_count || 0}}
-                    </span>
-                  </div>
-
-                  <div class="flex items-center">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium" [ngClass]="{
-                            'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400': contact?.product_count < 1,
-                            'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400': contact?.product_count >= 1 && contact?.product_count < 10,
-                            'bg-primary/10 text-primary dark:bg-primary/20': contact?.product_count >= 10}">
-                      {{contact?.product_count || 0}}
-                    </span>
-                  </div>
-
-                  <div class="flex items-center">
-                    <span class="text-sm font-medium">
-                      {{ portalMap[contact?.portal_id] || '-' }}
-                    </span>
-                  </div>
-
-                  <div class="flex items-center">
-                    @if (canUpdate) {
-                    <mat-slide-toggle [color]="'primary'" [checked]="getStatus(contact.status)"
-                      (change)="toggleSellerStatus(contact, $event)" class="scale-90">
-                    </mat-slide-toggle>
-                    }
-                  </div>
-                  <div class="flex items-center justify-end gap-2">
-
-                    <button mat-icon-button class="hover:text-primary hover:bg-primary/10 transition-all"
-                      (click)="openInNewTab(contact._id)" matTooltip="View seller">
-                      <mat-icon class="icon-size-5 text-blue-500" [svgIcon]="'heroicons_outline:eye'"></mat-icon>
-                    </button>
-                    @if (canUpdate) {
-                    <button type="button" mat-icon-button
-                      class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
-                      [routerLink]="['./edit',contact._id]" matTooltip="Edit plan">
-                      <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:pencil'"></mat-icon>
-                    </button>
-                    }
-                    @if (canDelete) {
-                    <button mat-icon-button class="text-red-400 hover:text-red-500 hover:bg-red-50 transition-all"
-                      (click)="deleteSelectedseller(contact._id)" matTooltip="Delete seller">
-                      <mat-icon class="icon-size-5 text-red-400 hover:text-red-500"
-                        [svgIcon]="'heroicons_outline:trash'"></mat-icon>
-                    </button>
-                    }
-
-
-                  </div>
-                </div>
-
-                @if(expandedSeller === contact._id && contact?.seller_users?.length){
-                <div
-                  class="col-span-full bg-gray-50/60 dark:bg-gray-900/30 border-b border-gray-100 dark:border-gray-800">
-                  @for(user of contact.seller_users; track user._id){
-                  <div
-                    class="seller-grid-1 py-1 px-2 sm:px-2 hover:bg-gray-100/50 dark:hover:bg-gray-800/40 transition-colors">
-
-                    <div></div>
-
-                    <div class="flex items-center gap-2 pl-4 min-w-0">
-                      <mat-icon class="icon-size-3.5 text-gray-400 flex-shrink-0"
-                        [svgIcon]="'heroicons_outline:arrow-turn-down-right'"></mat-icon>
-                      <span class="font-medium text-gray-700 dark:text-gray-300 text-sm truncate">
-                        {{user.first_name}} {{user.last_name}}
-                      </span>
-                    </div>
-
-                    <div class="flex items-center min-w-0">
-                      <span class="text-xs text-gray-500 dark:text-gray-400 truncate">{{user.email}}</span>
-                    </div>
-
-                    <div class="flex items-center">
-                      <span
-                        class="py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400 border border-blue-100 dark:border-blue-900/60">
-                        {{user.role}}
-                      </span>
-                    </div>
-
-                    <div class="flex items-center"><button mat-icon-button
-                        class="text-gray-500 hover:text-primary hover:bg-primary/10 transition-all"
-                        (click)="openInNewTab(user._id)" matTooltip="View seller">
-                        <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:eye'"></mat-icon>
-                      </button></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                  </div>
                   }
-                </div>
+                } @else {
+                  <ng-container [ngTemplateOutlet]="nosellers"></ng-container>
                 }
-
-              </div>
-              }
-              } @else {
-              <ng-container [ngTemplateOutlet]="nosellers"></ng-container>
-              }
               }
 
               <ng-template #nosellers>
-                <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
-                  <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                    <mat-icon class="icon-size-12 text-primary" [svgIcon]="'heroicons_outline:users'"></mat-icon>
+                <div
+                  class="flex flex-col items-center justify-center p-12 sm:p-20 text-center"
+                >
+                  <div
+                    class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4"
+                  >
+                    <mat-icon
+                      class="icon-size-12 text-primary"
+                      [svgIcon]="'heroicons_outline:users'"
+                    ></mat-icon>
                   </div>
-                  <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No sellers found</h3>
-                  <p class="text-gray-500 dark:text-gray-400 max-w-sm">Get started by adding your first seller to manage
-                    your
-                    marketplace.</p>
+                  <h3
+                    class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
+                  >
+                    No sellers found
+                  </h3>
+                  <p class="text-gray-500 dark:text-gray-400 max-w-sm">
+                    Get started by adding your first seller to manage your
+                    marketplace.
+                  </p>
                 </div>
               </ng-template>
             </div>
           </div>
 
           @if (sellerFormInput | async; as sellers) {
-          @if (sellers.length) {
-          <div
-            class="flex-shrink-0 w-full border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-transparent z-20">
-            <mat-paginator class="seller-list-paginator w-full bg-gray-50 dark:bg-transparent"
-              [ngClass]="{'pointer-events-none': isLoading}" [length]="pagination?.length" [pageSize]="pagination?.size"
-              [pageSizeOptions]="[5, 10, 25, 100]" [pageIndex]="pagination?.page - 1" [showFirstLastButtons]="true">
-            </mat-paginator>
-          </div>
-          }
+            @if (sellers.length) {
+              <div
+                class="flex-shrink-0 w-full border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-transparent z-20"
+              >
+                <mat-paginator
+                  class="seller-list-paginator w-full bg-gray-50 dark:bg-transparent"
+                  [ngClass]="{ 'pointer-events-none': isLoading }"
+                  [length]="pagination?.length"
+                  [pageSize]="pagination?.size"
+                  [pageSizeOptions]="[5, 10, 25, 100]"
+                  [pageIndex]="pagination?.page - 1"
+                  [showFirstLastButtons]="true"
+                >
+                </mat-paginator>
+              </div>
+            }
           }
         </div>
       </div>
     </mat-drawer-content>
   </mat-drawer-container>
-
 </div>

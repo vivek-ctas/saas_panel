@@ -1,12 +1,11 @@
-import { Injectable } from '@angular/core';
-import { StorageService } from './storage.service';
+import { Injectable } from "@angular/core";
+import { StorageService } from "./storage.service";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class SessionStorageService {
-
-  constructor(private storage: StorageService) { }
+  constructor(private storage: StorageService) {}
   /**Creates HASH of the key
    * @param key string
    * @returns string
@@ -14,7 +13,6 @@ export class SessionStorageService {
   hash(key: string): string {
     return this.storage.hash(key);
   }
-
 
   /**
    * This function sets an encrypted data in the session storage using a hashed key and JSON data.
@@ -47,7 +45,7 @@ export class SessionStorageService {
       return;
     }
     const decrypted = this.storage.decrypt(is_stored);
-    return JSON.parse(decrypted)['data'] || null;
+    return JSON.parse(decrypted)["data"] || null;
   }
 
   /**

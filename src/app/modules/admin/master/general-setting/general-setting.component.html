@@ -1,10 +1,23 @@
-<div class="sm:relative sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden overflow-auto ">
+<div
+  class="sm:relative sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden overflow-auto"
+>
   <div
-    class="relative flex flex-col sm:flex-row flex-0 sm:items-center bg-card sm:justify-between px-0 py-2 md:px-8 flex-wrap ">
+    class="relative flex flex-col sm:flex-row flex-0 sm:items-center bg-card sm:justify-between px-0 py-2 md:px-8 flex-wrap"
+  >
     <!-- Title -->
-    <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
-      <a class="z-20" (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
-        <mat-icon class="icon-size-7 mb-0 mr-1 text-black" [svgIcon]="'mat_outline:settings'">
+    <div
+      class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center"
+    >
+      <a
+        class="z-20"
+        (click)="$event.preventDefault()"
+        mat-icon-button
+        [matTooltip]="tooltip"
+      >
+        <mat-icon
+          class="icon-size-7 mb-0 mr-1 text-black"
+          [svgIcon]="'mat_outline:settings'"
+        >
         </mat-icon>
       </a>
       <span>General Settings</span>
@@ -13,57 +26,83 @@
 
   <!-- Main -->
   @if (isSuperAdmin || rolePermission?.view) {
-  <div class="flex-auto overflow-auto">
-    <button type="button" id="gotoTop" style="border: none"></button>
-    <div class="flex flex-col bg-card shadow-lg rounded overflow-hidden mx-2 sm:mx-4">
-      <div class="flex flex-col p-4">
-        <div class="flex flex-col md:flex-row items-center justify-between w-full">
-          <span class="flex items-center">
-            <img src="assets/amazon-white.jpg" class="w-10 h-10 rounded-md" />
-            <p class="ml-3 text-lg font-semibold">Amazon Settings</p>
-          </span>
-          @if (isFormVisible && (isSuperAdmin || rolePermission?.update)) {
-          <div class="ml-auto mt-3 md:mt-0">
-            <mat-slide-toggle id="accountStatusToggle" [checked]="getStatus(amzStatus)"
-              [matTooltip]="getStatus(amzStatus) ? 'Active Account' : 'Deactivate Account'"
-              (change)="toggleCompleted($event)" aria-label="Toggle account status">
-              <span class="px-2 font-bold" [ngClass]="{
-                                        'text-green-800': getStatus(amzStatus),
-                                        'text-red-800': !getStatus(amzStatus)
-                                    }">
-                {{ getStatus(amzStatus) ?
-                'Your account is currently active.' :
-                'Your account is currently inactive.' }}
-              </span>
-            </mat-slide-toggle>
+    <div class="flex-auto overflow-auto">
+      <button type="button" id="gotoTop" style="border: none"></button>
+      <div
+        class="flex flex-col bg-card shadow-lg rounded overflow-hidden mx-2 sm:mx-4"
+      >
+        <div class="flex flex-col p-4">
+          <div
+            class="flex flex-col md:flex-row items-center justify-between w-full"
+          >
+            <span class="flex items-center">
+              <img src="assets/amazon-white.jpg" class="w-10 h-10 rounded-md" />
+              <p class="ml-3 text-lg font-semibold">Amazon Settings</p>
+            </span>
+            @if (isFormVisible && (isSuperAdmin || rolePermission?.update)) {
+              <div class="ml-auto mt-3 md:mt-0">
+                <mat-slide-toggle
+                  id="accountStatusToggle"
+                  [checked]="getStatus(amzStatus)"
+                  [matTooltip]="
+                    getStatus(amzStatus)
+                      ? 'Active Account'
+                      : 'Deactivate Account'
+                  "
+                  (change)="toggleCompleted($event)"
+                  aria-label="Toggle account status"
+                >
+                  <span
+                    class="px-2 font-bold"
+                    [ngClass]="{
+                      'text-green-800': getStatus(amzStatus),
+                      'text-red-800': !getStatus(amzStatus),
+                    }"
+                  >
+                    {{
+                      getStatus(amzStatus)
+                        ? "Your account is currently active."
+                        : "Your account is currently inactive."
+                    }}
+                  </span>
+                </mat-slide-toggle>
+              </div>
+            }
           </div>
-          }
         </div>
-      </div>
-      @if (!isFormVisible) {
-      <div>
-        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg shadow-lg mt-3">
-          <p class="text-black text-lg mb-4">
-            <strong>To proceed with Amazon settings, you must first authorize your Amazon
-              account.</strong>
-            This will allow us to connect your store and configure the required settings.
-          </p>
-          <p class="text-red-600 mb-4">
-            Please click the "Authorize Amazon" button below to complete the authorization process.
-          </p>
-          <div class="flex justify-center">
-            <button mat-flat-button class="bg-primary text-white text-lg py-2 px-6 rounded-full shadow-lg"
-              [routerLink]="'/authorization-workflow'">
-              Authorize Amazon
-            </button>
+        @if (!isFormVisible) {
+          <div>
+            <div
+              class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg shadow-lg mt-3"
+            >
+              <p class="text-black text-lg mb-4">
+                <strong
+                  >To proceed with Amazon settings, you must first authorize
+                  your Amazon account.</strong
+                >
+                This will allow us to connect your store and configure the
+                required settings.
+              </p>
+              <p class="text-red-600 mb-4">
+                Please click the "Authorize Amazon" button below to complete the
+                authorization process.
+              </p>
+              <div class="flex justify-center">
+                <button
+                  mat-flat-button
+                  class="bg-primary text-white text-lg py-2 px-6 rounded-full shadow-lg"
+                  [routerLink]="'/authorization-workflow'"
+                >
+                  Authorize Amazon
+                </button>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-      }
-      @if (isFormVisible) {
-      <form [formGroup]="marketPlaceFormGroup">
-        <div class="bg-gray-100 py-2 px-2 mt-3 gap-2">
-          <!-- <div class="flex flex-row items-center mb-4">
+        }
+        @if (isFormVisible) {
+          <form [formGroup]="marketPlaceFormGroup">
+            <div class="bg-gray-100 py-2 px-2 mt-3 gap-2">
+              <!-- <div class="flex flex-row items-center mb-4">
               <mat-label class="py-2 mt-2 px-2 font-bold">Account Status</mat-label>
               <mat-slide-toggle [checked]="getStatus(amzStatus)"
                 (change)="toggleCompleted($event)">
@@ -73,145 +112,244 @@
                 </span>
               </mat-slide-toggle>
             </div> -->
-          <div class="flex flex-col md:flex-row my-2 gap-2 md:gap-4">
-            <div class="flex flex-col w-full md:w-1/2 gap-4">
-              <!-- First Row -->
-              <div class="flex flex-col md:flex-row gap-4">
-                <!-- Product Type Section -->
-                <div class="flex flex-col p-4 w-full md:w-1/2 shadow bg-white rounded-md">
-                  <mat-radio-group aria-label="Select an option" formControlName="amz_product_type"
-                    class="fuse-mat-dense">
-                    <label class="text-lg font-bold text-center">Product Type</label>
-                    <div class="border border-slate-500 mt-1"></div>
-                    <div class="flex flex-col md:flex-row mt-2 gap-2 md:gap-4 ml-0 md:ml-5">
-                      <mat-radio-button value="retail">Retail</mat-radio-button>
-                      <mat-radio-button value="white_label">White Label</mat-radio-button>
+              <div class="flex flex-col md:flex-row my-2 gap-2 md:gap-4">
+                <div class="flex flex-col w-full md:w-1/2 gap-4">
+                  <!-- First Row -->
+                  <div class="flex flex-col md:flex-row gap-4">
+                    <!-- Product Type Section -->
+                    <div
+                      class="flex flex-col p-4 w-full md:w-1/2 shadow bg-white rounded-md"
+                    >
+                      <mat-radio-group
+                        aria-label="Select an option"
+                        formControlName="amz_product_type"
+                        class="fuse-mat-dense"
+                      >
+                        <label class="text-lg font-bold text-center"
+                          >Product Type</label
+                        >
+                        <div class="border border-slate-500 mt-1"></div>
+                        <div
+                          class="flex flex-col md:flex-row mt-2 gap-2 md:gap-4 ml-0 md:ml-5"
+                        >
+                          <mat-radio-button value="retail"
+                            >Retail</mat-radio-button
+                          >
+                          <mat-radio-button value="white_label"
+                            >White Label</mat-radio-button
+                          >
+                        </div>
+                      </mat-radio-group>
                     </div>
-                  </mat-radio-group>
-                </div>
-                <!-- Fulfillment Section -->
-                <div class="flex flex-col p-4 w-full md:w-1/2 shadow bg-white rounded-md">
-                  <mat-radio-group aria-label="Select an option" formControlName="amz_fullfillment_by"
-                    class="fuse-mat-dense">
-                    <label class="text-lg font-bold text-center">Fulfillment By</label>
-                    <div class="border border-slate-500 mt-1"></div>
-                    <div class="flex flex-col md:flex-row mt-2 gap-2 md:gap-4 ml-0 md:ml-5">
-                      <mat-radio-button value="FBM">FBM (Merchant)</mat-radio-button>
-                      <mat-radio-button value="FBA">FBA (Fulfillment by
-                        Amazon)</mat-radio-button>
+                    <!-- Fulfillment Section -->
+                    <div
+                      class="flex flex-col p-4 w-full md:w-1/2 shadow bg-white rounded-md"
+                    >
+                      <mat-radio-group
+                        aria-label="Select an option"
+                        formControlName="amz_fullfillment_by"
+                        class="fuse-mat-dense"
+                      >
+                        <label class="text-lg font-bold text-center"
+                          >Fulfillment By</label
+                        >
+                        <div class="border border-slate-500 mt-1"></div>
+                        <div
+                          class="flex flex-col md:flex-row mt-2 gap-2 md:gap-4 ml-0 md:ml-5"
+                        >
+                          <mat-radio-button value="FBM"
+                            >FBM (Merchant)</mat-radio-button
+                          >
+                          <mat-radio-button value="FBA"
+                            >FBA (Fulfillment by Amazon)</mat-radio-button
+                          >
+                        </div>
+                      </mat-radio-group>
                     </div>
-                  </mat-radio-group>
-                </div>
-              </div>
-              <!-- Second Row -->
-              <div class="flex flex-col md:flex-row gap-4">
-                <!-- Margin Mode Section -->
-                <div class="flex flex-col p-4 w-full md:w-1/2 shadow bg-white rounded-md">
-                  <mat-radio-group aria-label="Select an option" formControlName="amz_margin_mode"
-                    class="fuse-mat-dense">
-                    <label class="text-lg font-bold text-center">Margin Mode</label>
-                    <div class="border border-slate-500 mt-1"></div>
-                    <div class="flex flex-col md:flex-row mt-2 gap-2 md:gap-4 ml-0 md:ml-5">
-                      <mat-radio-button value="FIX">Fix</mat-radio-button>
-                      <mat-radio-button value="PERCENTAGE">Percentage</mat-radio-button>
+                  </div>
+                  <!-- Second Row -->
+                  <div class="flex flex-col md:flex-row gap-4">
+                    <!-- Margin Mode Section -->
+                    <div
+                      class="flex flex-col p-4 w-full md:w-1/2 shadow bg-white rounded-md"
+                    >
+                      <mat-radio-group
+                        aria-label="Select an option"
+                        formControlName="amz_margin_mode"
+                        class="fuse-mat-dense"
+                      >
+                        <label class="text-lg font-bold text-center"
+                          >Margin Mode</label
+                        >
+                        <div class="border border-slate-500 mt-1"></div>
+                        <div
+                          class="flex flex-col md:flex-row mt-2 gap-2 md:gap-4 ml-0 md:ml-5"
+                        >
+                          <mat-radio-button value="FIX">Fix</mat-radio-button>
+                          <mat-radio-button value="PERCENTAGE"
+                            >Percentage</mat-radio-button
+                          >
+                        </div>
+                      </mat-radio-group>
+                      <mat-form-field
+                        class="fuse-mat-dense w-full md:w-40 ml-0 md:ml-7 mt-2"
+                        floatLabel="always"
+                      >
+                        <mat-label>Margin</mat-label>
+                        <input
+                          matInput
+                          formControlName="amz_margin"
+                          type="number"
+                          placeholder="Margin"
+                          (wheel)="stopScrollingWheel($event)"
+                          min="0"
+                          (keydown.enter)="$event.preventDefault()"
+                          (input)="onMarginInput($event, 'amz_margin')"
+                        />
+                        <mat-error>Margin is required!</mat-error>
+                      </mat-form-field>
                     </div>
-                  </mat-radio-group>
-                  <mat-form-field class="fuse-mat-dense w-full md:w-40 ml-0 md:ml-7 mt-2" floatLabel="always">
-                    <mat-label>Margin</mat-label>
-                    <input matInput formControlName="amz_margin" type="number" placeholder="Margin"
-                      (wheel)="stopScrollingWheel($event)" min="0" (keydown.enter)="$event.preventDefault()"
-                      (input)="onMarginInput($event, 'amz_margin')" />
-                    <mat-error>Margin is required!</mat-error>
-                  </mat-form-field>
+                    <!-- Handling Time Section -->
+                    <div
+                      class="flex flex-col p-4 w-full md:w-1/2 shadow bg-white rounded-md"
+                    >
+                      <label class="text-lg font-bold">Handling Time</label>
+                      <div class="border border-slate-500 mt-1"></div>
+                      <mat-form-field
+                        class="fuse-mat-dense w-full md:w-40 ml-0 md:ml-7 mt-5 text-center"
+                        floatLabel="always"
+                      >
+                        <input
+                          matInput
+                          formControlName="amz_handling_time"
+                          type="number"
+                          placeholder="Handling Time"
+                          (wheel)="stopScrollingWheel($event)"
+                          min="0"
+                          (keydown.enter)="$event.preventDefault()"
+                          (input)="onMarginInput($event, 'amz_handling_time')"
+                        />
+                        <mat-error>Handling Time is required!</mat-error>
+                      </mat-form-field>
+                    </div>
+                  </div>
                 </div>
-                <!-- Handling Time Section -->
-                <div class="flex flex-col p-4 w-full md:w-1/2 shadow bg-white rounded-md">
-                  <label class="text-lg font-bold">Handling Time</label>
+                <!-- Right Column - Shipping Settings -->
+                <div
+                  class="flex flex-col w-full md:w-1/2 p-4 shadow bg-white rounded-md"
+                >
+                  <label class="text-lg font-bold">Shipping Settings</label>
+                  <span class="text-gray-600 italic"
+                    >Configure shipping settings for each authorized marketplace
+                  </span>
                   <div class="border border-slate-500 mt-1"></div>
-                  <mat-form-field class="fuse-mat-dense w-full md:w-40 ml-0 md:ml-7 mt-5 text-center"
-                    floatLabel="always">
-                    <input matInput formControlName="amz_handling_time" type="number" placeholder="Handling Time"
-                      (wheel)="stopScrollingWheel($event)" min="0" (keydown.enter)="$event.preventDefault()"
-                      (input)="onMarginInput($event, 'amz_handling_time')" />
-                    <mat-error>Handling Time is required!</mat-error>
-                  </mat-form-field>
-                </div>
-              </div>
-            </div>
-            <!-- Right Column - Shipping Settings -->
-            <div class="flex flex-col w-full md:w-1/2 p-4 shadow bg-white rounded-md">
-              <label class="text-lg font-bold">Shipping Settings</label>
-              <span class=" text-gray-600 italic">Configure shipping settings for each
-                authorized
-                marketplace
-              </span>
-              <div class="border border-slate-500 mt-1"></div>
-              <div formArrayName="marketplaces"
-                class="flex flex-col mb-10 mt-3  min-w-full overflow-x-auto overflow-y-hidden">
-                <div class="w-full font-semibold bg-slate-200 px-2 border-gray-300  grid manage-grid py-3 gap-2">
-                  <div class="fuse-mat-no-subscript">
-                    Marketplace ID
-                  </div>
-                  <div class="fuse-mat-no-subscript">
-                    Shipping Configuration
-                  </div>
-                  <div class="fuse-mat-no-subscript ml-2 w-full ">
-                    Rate
-                  </div>
-                </div>
-                @for (item of marketPlaceFormGroup.get('marketplaces')['controls']; track item; let i = $index) {
-                <fieldset class="border">
-                  <div class="w-full grid manage-grid gap-2 mt-2" formGroupName="{{ i }}">
-                    <div class="text-center p-2 font-semibold">
-                      #{{
-                      getOriginalCountyNameAndCurrency(
-                      marketPlaceFormGroup.get('marketplaces')['controls'][i].get('marketplace_name').value
-                      ) }}
+                  <div
+                    formArrayName="marketplaces"
+                    class="flex flex-col mb-10 mt-3 min-w-full overflow-x-auto overflow-y-hidden"
+                  >
+                    <div
+                      class="w-full font-semibold bg-slate-200 px-2 border-gray-300 grid manage-grid py-3 gap-2"
+                    >
+                      <div class="fuse-mat-no-subscript">Marketplace ID</div>
+                      <div class="fuse-mat-no-subscript">
+                        Shipping Configuration
+                      </div>
+                      <div class="fuse-mat-no-subscript ml-2 w-full">Rate</div>
                     </div>
-                    <mat-radio-group formControlName="shipping_config">
-                      <mat-radio-button value="inclusive">
-                        Inclusive</mat-radio-button>
-                      <mat-radio-button value="exclusive">
-                        Exclusive</mat-radio-button>
-                    </mat-radio-group>
-                    @if (marketPlaceFormGroup.get('marketplaces')['controls'][i].get('shipping_config').value ===
-                    'exclusive') {
-                    <mat-form-field class="fuse-mat-dense w-full m-0" floatLabel="always">
-                      <input matInput [formControlName]="'shipping_rate'" (wheel)="stopScrollingWheel($event)" min="0"
-                        max="100" type="number" placeholder="Shipping Rate" />
-
-                    </mat-form-field>
-                    } @else {
-                    <div> </div>
+                    @for (
+                      item of marketPlaceFormGroup.get("marketplaces")[
+                        "controls"
+                      ];
+                      track item;
+                      let i = $index
+                    ) {
+                      <fieldset class="border">
+                        <div
+                          class="w-full grid manage-grid gap-2 mt-2"
+                          formGroupName="{{ i }}"
+                        >
+                          <div class="text-center p-2 font-semibold">
+                            #{{
+                              getOriginalCountyNameAndCurrency(
+                                marketPlaceFormGroup
+                                  .get("marketplaces")
+                                  ["controls"][i].get("marketplace_name").value
+                              )
+                            }}
+                          </div>
+                          <mat-radio-group formControlName="shipping_config">
+                            <mat-radio-button value="inclusive">
+                              Inclusive</mat-radio-button
+                            >
+                            <mat-radio-button value="exclusive">
+                              Exclusive</mat-radio-button
+                            >
+                          </mat-radio-group>
+                          @if (
+                            marketPlaceFormGroup
+                              .get("marketplaces")
+                              ["controls"][i].get("shipping_config").value ===
+                            "exclusive"
+                          ) {
+                            <mat-form-field
+                              class="fuse-mat-dense w-full m-0"
+                              floatLabel="always"
+                            >
+                              <input
+                                matInput
+                                [formControlName]="'shipping_rate'"
+                                (wheel)="stopScrollingWheel($event)"
+                                min="0"
+                                max="100"
+                                type="number"
+                                placeholder="Shipping Rate"
+                              />
+                            </mat-form-field>
+                          } @else {
+                            <div></div>
+                          }
+                        </div>
+                      </fieldset>
                     }
                   </div>
-                </fieldset>
+                </div>
+              </div>
+              <!-- Save Button -->
+              <div class="flex justify-end mt-4">
+                @if (isSuperAdmin || rolePermission?.update) {
+                  <button
+                    mat-flat-button
+                    class="bg-primary-900 text-white w-full md:w-auto"
+                    (click)="updateSettingBySeller()"
+                  >
+                    Save
+                  </button>
                 }
               </div>
             </div>
-          </div>
-          <!-- Save Button -->
-          <div class="flex justify-end mt-4">
-            @if (isSuperAdmin || rolePermission?.update) {
-            <button mat-flat-button class="bg-primary-900 text-white w-full md:w-auto"
-              (click)="updateSettingBySeller()">
-              Save
-            </button>
-            }
-          </div>
-        </div>
-      </form>
-      }
+          </form>
+        }
+      </div>
     </div>
-  </div>
   } @else {
-  <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
-    <div class="w-24 h-24 rounded-full bg-amber-100 flex items-center justify-center mb-4">
-      <mat-icon class="icon-size-12 text-amber-600" [svgIcon]="'heroicons_outline:lock-closed'"></mat-icon>
+    <div
+      class="flex flex-col items-center justify-center p-12 sm:p-20 text-center"
+    >
+      <div
+        class="w-24 h-24 rounded-full bg-amber-100 flex items-center justify-center mb-4"
+      >
+        <mat-icon
+          class="icon-size-12 text-amber-600"
+          [svgIcon]="'heroicons_outline:lock-closed'"
+        ></mat-icon>
+      </div>
+      <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+        No permission to view general setting
+      </h3>
+      <p class="text-gray-500 dark:text-gray-400 max-w-sm">
+        This seller role does not have view access for the general setting
+        section.
+      </p>
     </div>
-    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No permission to view general setting</h3>
-    <p class="text-gray-500 dark:text-gray-400 max-w-sm">This seller role does not have view access for the general
-      setting section.</p>
-  </div>
   }
 </div>

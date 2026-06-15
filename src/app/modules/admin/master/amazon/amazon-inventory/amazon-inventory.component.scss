@@ -1,39 +1,55 @@
 .inventory-grid {
-    grid-template-columns:10px 40px 80px 60px 200px 120px 120px 100px 100px 100px 70px 80px 70px minmax(250px,auto)
+  grid-template-columns:
+    10px 40px 80px 60px 200px 120px 120px 100px 100px 100px 70px 80px 70px minmax(
+      250px,
+      auto
+    )
     35px 35px 37px 50px 70px 30px;
 
-    @screen sm {
-        grid-template-columns:10px 40px 80px 60px 200px 120px 120px 100px 100px 100px 70px 80px 70px minmax(250px,auto)
-        35px 35px 37px 50px 70px 30px;
-    }
+  @screen sm {
+    grid-template-columns:
+      10px 40px 80px 60px 200px 120px 120px 100px 100px 100px 70px 80px 70px minmax(
+        250px,
+        auto
+      )
+      35px 35px 37px 50px 70px 30px;
+  }
 
-    @screen md {
-        grid-template-columns:10px 40px 80px 60px 200px 120px 120px 100px 100px 100px 70px 80px 70px minmax(250px,auto)
-        35px 35px 37px 50px 70px 30px;
-    }
+  @screen md {
+    grid-template-columns:
+      10px 40px 80px 60px 200px 120px 120px 100px 100px 100px 70px 80px 70px minmax(
+        250px,
+        auto
+      )
+      35px 35px 37px 50px 70px 30px;
+  }
 
-    @screen lg {
-        grid-template-columns:10px 40px 80px 60px 200px 120px 120px 100px 100px 100px 70px 80px 70px minmax(250px,auto)
- 35px 35px 37px 50px 70px 30px;
-    }
+  @screen lg {
+    grid-template-columns:
+      10px 40px 80px 60px 200px 120px 120px 100px 100px 100px 70px 80px 70px minmax(
+        250px,
+        auto
+      )
+      35px 35px 37px 50px 70px 30px;
+  }
 }
 
 ::ng-deep .custom-field .mat-mdc-form-field-subscript-wrapper {
-    height: 0px;
+  height: 0px;
 }
 
 ::ng-deep .mat-sort-header-container {
-    justify-content: center;
+  justify-content: center;
 }
 
 .mat-mdc-tab-body-content {
-    padding: 24px;
+  padding: 24px;
 }
 
 .bg-custom {
-    background-color: rgb(8 78 62 / 89%);
-    /* Apply RGB with opacity 0.8 */
-    /* Apply RGB with opacity */
+  background-color: rgb(8 78 62 / 89%);
+  /* Apply RGB with opacity 0.8 */
+  /* Apply RGB with opacity */
 }
 
 // // off switch thumb css
@@ -55,48 +71,51 @@
 //     background-color: #c8ffc1 !important;
 // }
 .border-left {
-    border-left: 2px solid #d8d7d7;
+  border-left: 2px solid #d8d7d7;
 }
 
 .border-btm {
-    border-bottom: 2px solid #d8d7d7;
+  border-bottom: 2px solid #d8d7d7;
 }
 
 .border-top {
-    border-top: 2px solid #d8d7d7;
+  border-top: 2px solid #d8d7d7;
 }
 
 .border-right {
-    border-right: 2px solid #d8d7d7;
+  border-right: 2px solid #d8d7d7;
 }
 
 .itemAmz {
-    background-color: #f3e8ff;
+  background-color: #f3e8ff;
 }
 
 .itemAbebooks {
-    background-color: #f8e1c0;
+  background-color: #f8e1c0;
 }
 
 .itemKaufland {
-    background-color: #f3dde9;
+  background-color: #f3dde9;
 }
 
 .itemEbay {
-    background-color: #ccf3c9;
+  background-color: #ccf3c9;
 }
 
 .itemWorten {
-    background-color: #f7977f;
+  background-color: #f7977f;
 }
 
-::ng-deep .custom-field-mb .mat-form-field.mat-form-field-appearance-fill .mat-form-field-wrapper {
-    margin-bottom: -1.25em !important;
-    height: 8px;
+::ng-deep
+  .custom-field-mb
+  .mat-form-field.mat-form-field-appearance-fill
+  .mat-form-field-wrapper {
+  margin-bottom: -1.25em !important;
+  height: 8px;
 }
 
 .mat-accordion .mat-expansion-panel {
-    margin-bottom: 10px;
+  margin-bottom: 10px;
 }
 
 // .custom-dialog .mat-mdc-dialog-container .mdc-dialog__surface {
@@ -107,8 +126,8 @@
 // }
 
 ::ng-deep .custom-dialog .mat-mdc-dialog-container .mdc-dialog__surface {
-    border-radius: 0 !important;
-    padding: 0 !important;
-    box-shadow: none !important;
-    /* Optional: Removes default shadow */
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  /* Optional: Removes default shadow */
 }

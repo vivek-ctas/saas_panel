@@ -1,296 +1,255 @@
- 
- 
-import { Location } from '@angular/common';
-import { ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
-import { fuseAnimations } from '@fuse/animations';
-import { FuseUtilsService } from '@fuse/services/utils';
-import { CreatePlan, Currency, Feature, Plan } from 'app/core/manage-plan/plan.model';
-import { PlanService } from 'app/core/manage-plan/plan.service';
-import _ from 'lodash';
-import { Observable, Subject, takeUntil } from 'rxjs';
-
+import { Location } from "@angular/common";
+import {
+  ChangeDetectorRef,
+  Component,
+  HostListener,
+  OnDestroy,
+  OnInit,
+} from "@angular/core";
+import {
+  FormArray,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
+import { ActivatedRoute, Router } from "@angular/router";
+import { fuseAnimations } from "@fuse/animations";
+import { FuseUtilsService } from "@fuse/services/utils";
+import {
+  CreatePlan,
+  Currency,
+  Feature,
+  Plan,
+} from "app/core/manage-plan/plan.model";
+import { PlanService } from "app/core/manage-plan/plan.service";
+import _ from "lodash";
+import { Observable, Subject, takeUntil } from "rxjs";
 
 @Component({
-	standalone: false,
-	selector: 'app-manage-plan',
-	templateUrl: './manage-plan.component.html',
-	animations: fuseAnimations,
+  standalone: false,
+  selector: "app-manage-plan",
+  templateUrl: "./manage-plan.component.html",
+  animations: fuseAnimations,
 })
 export class ManagePlanComponent implements OnInit, OnDestroy {
-	btnDisable: boolean = false;
-	planFormGroup: FormGroup = null;
-	isLoading: boolean = false;
-	planId = '';
-	sections: any[];
-	selectedSection = [];
-	planFormInput: Observable<Plan[]>;
-	featurList: Observable<Feature[]>;
-	currencyList: Currency[] = [];
-	featureIds: { [key: string]: string[] } = {};
+  btnDisable: boolean = false;
+  planFormGroup: FormGroup = null;
+  isLoading: boolean = false;
+  planId = "";
+  sections: any[];
+  selectedSection = [];
+  planFormInput: Observable<Plan[]>;
+  featurList: Observable<Feature[]>;
+  currencyList: Currency[] = [];
+  featureIds: { [key: string]: string[] } = {};
 
+  private _unsubscribeAll: Subject<any> = new Subject<void>();
 
-	private _unsubscribeAll: Subject<any> = new Subject<void>();
+  constructor(
+    private _planService: PlanService,
+    private _changeDetectorRef: ChangeDetectorRef,
+    private _route: ActivatedRoute,
+    private _location: Location,
+    private _router: Router,
+    private _utilSevice: FuseUtilsService,
+    private fb: FormBuilder,
+  ) {
+    this.featurList = this._planService.features$;
+    this._planService.features$.subscribe();
+  }
 
-	constructor(
-		private _planService: PlanService,
-		private _changeDetectorRef: ChangeDetectorRef,
-		private _route: ActivatedRoute,
-		private _location: Location,
-		private _router: Router,
-		private _utilSevice: FuseUtilsService,
-		private fb: FormBuilder,
-	) {
-		this.featurList = this._planService.features$;
-		this._planService.features$.subscribe()
-	}
+  ngOnInit(): void {
+    this.planFormGroup = this.fb.group({
+      name: ["", [Validators.required, Validators.maxLength(20)]],
+      desc: [""],
+      price: [
+        0,
+        [
+          Validators.required,
+          Validators.min(0),
+          Validators.pattern("^[0-9]{1,10}(\\.[0-9]{1,2})?$"), // Limits whole number up to 10 digits
+        ],
+      ],
+      currency: ["inr", Validators.required],
+      interval: ["month", Validators.required],
+      trial_days: [14],
+      is_custom_plan: [false],
+      is_popular: [false],
 
-	ngOnInit(): void {
+      marketing_features: this.fb.array([]),
 
-		this.planFormGroup = this.fb.group({
-			name: ['', [
-				Validators.required,
-				Validators.maxLength(20)
-			]],
-			desc: [''],
-			price: [0, [
-				Validators.required,
-				Validators.min(0),
-				Validators.pattern('^[0-9]{1,10}(\\.[0-9]{1,2})?$') // Limits whole number up to 10 digits
-			]],
-			currency: ['inr', Validators.required],
-			interval: ['month', Validators.required],
-			trial_days: [14],
-			is_custom_plan: [false],
-			is_popular: [false],
+      features: this.fb.array([]),
+    });
 
-			marketing_features: this.fb.array([]),
+    this._planService.currencies$
+      .pipe(takeUntil(this._unsubscribeAll))
+      .subscribe((currencies) => {
+        if (currencies) {
+          this.currencyList = currencies;
+        }
+      });
 
-			features: this.fb.array([])
-		});
+    if (this._route.snapshot.paramMap.get("id")) {
+      this.planId = this._route.snapshot.paramMap.get("id");
 
-		this._planService.currencies$
-			.pipe(takeUntil(this._unsubscribeAll))
-			.subscribe((currencies) => {
-				if (currencies) {
-					this.currencyList = currencies;
-				}
-			});
+      this._planService.getPlanById(this.planId).subscribe((res: any) => {
+        if (res.status === 200) {
+          this.patchPlan(res.data);
+        }
+        this._changeDetectorRef.markForCheck();
+      });
+    }
+  }
+  get marketingFeatures(): FormArray {
+    return this.planFormGroup.get("marketing_features") as FormArray;
+  }
 
-		if (this._route.snapshot.paramMap.get('id')) {
+  get featureList(): FormArray {
+    return this.planFormGroup.get("features") as FormArray;
+  }
 
-			this.planId = this._route.snapshot.paramMap.get('id');
+  addMarketingFeature(): void {
+    this.marketingFeatures.push(this.fb.control("", Validators.required));
+  }
 
-			this._planService.getPlanById(this.planId)
-				.subscribe((res: any) => {
+  removeMarketingFeature(index: number): void {
+    this.marketingFeatures.removeAt(index);
+  }
 
-					if (res.status === 200) {
-						this.patchPlan(res.data);
-					}
-					this._changeDetectorRef.markForCheck();
-				});
-		}
-	}
-	get marketingFeatures(): FormArray {
+  addFeatureRow(): void {
+    this.featureList.push(
+      this.fb.group({
+        feature_id: ["", Validators.required],
+        usage_count: [0, [Validators.required, Validators.min(0)]],
+      }),
+    );
+  }
 
-		return this.planFormGroup.get(
-			'marketing_features'
-		) as FormArray;
-	}
+  removeFeatureRow(index: number): void {
+    this.featureList.removeAt(index);
+  }
 
-	get featureList(): FormArray {
+  ngOnDestroy(): void {
+    // Unsubscribe from all subscriptions
+    this._unsubscribeAll.next(0);
+    this._unsubscribeAll.complete();
+  }
 
-		return this.planFormGroup.get(
-			'features'
-		) as FormArray;
-	}
+  // -----------------------------------------------------------------------------------------------------
+  // @ Public methods
+  // -----------------------------------------------------------------------------------------------------
 
-	addMarketingFeature(): void {
+  fillDataForEdit(data: Plan) {
+    this.planFormGroup.patchValue({
+      price_cents: _.get(data, "price_cents", ""),
+      currency: `${_.get(data, "currency")}|${_.get(data, "currency_id")}`,
+      interval: _.get(data, "interval", ""),
+      interval_count: _.get(data, "interval_count", ""),
+      name: _.get(data, "name", ""),
+      is_custom_plan: _.get(data, "is_custom_plan", false),
+      is_popular: _.get(data, "is_popular", false),
+    });
 
-		this.marketingFeatures.push(
-			this.fb.control('', Validators.required)
-		);
-	}
+    // Load shop data from database with proper plan ID
+    console.log("Loading shop data for plan:", this.planId);
+  }
+  addPlan(): void {
+    if (this.planFormGroup.invalid) {
+      this.planFormGroup.markAllAsTouched();
+      return;
+    }
 
-	removeMarketingFeature(index: number): void {
+    const payload: CreatePlan = this.planFormGroup.getRawValue();
 
-		this.marketingFeatures.removeAt(index);
-	}
+    if (!this.planId) {
+      this._planService.addPlan(payload).subscribe({
+        next: (res: any) => {
+          this._utilSevice.onSuccess(res.message);
 
+          this._router.navigate(["master/manage-plan"]);
+          this._changeDetectorRef.markForCheck();
+        },
 
-	addFeatureRow(): void {
+        error: (err) => {
+          this._utilSevice.onError(
+            err?.error?.message || "Something went wrong",
+          );
+        },
+      });
+    } else {
+      this._planService.updatePlan(payload, this.planId).subscribe({
+        next: (res: any) => {
+          this._utilSevice.onSuccess(res.message);
 
-		this.featureList.push(
-			this.fb.group({
-				feature_id: ['', Validators.required],
-				usage_count: [
-					0,
-					[
-						Validators.required,
-						Validators.min(0)
-					]
-				]
-			})
-		);
-	}
+          this._router.navigate(["master/manage-plan"]);
+          this._changeDetectorRef.markForCheck();
+        },
 
-	removeFeatureRow(index: number): void {
+        error: (err) => {
+          this._utilSevice.onError(
+            err?.error?.message || "Something went wrong",
+          );
+        },
+      });
+    }
+  }
 
-		this.featureList.removeAt(index);
-	}
+  goBack(): void {
+    this._location.back();
+  }
+  patchPlan(plan: any): void {
+    this.planFormGroup.patchValue({
+      name: plan.name,
+      desc: plan.desc,
+      price: plan.price,
+      currency: plan.currency,
+      interval: plan.interval,
+      trial_days: plan.trial_days,
+      is_custom_plan: plan.is_custom_plan,
+      is_popular: plan.is_popular,
+    });
 
-	ngOnDestroy(): void {
-		// Unsubscribe from all subscriptions
-		this._unsubscribeAll.next(0);
-		this._unsubscribeAll.complete();
-	}
+    if (plan.marketing_features?.length) {
+      plan.marketing_features.forEach((feature: string) => {
+        this.marketingFeatures.push(this.fb.control(feature));
+      });
+    }
 
-	// -----------------------------------------------------------------------------------------------------
-	// @ Public methods
-	// -----------------------------------------------------------------------------------------------------
+    if (plan.features?.length) {
+      plan.features.forEach((item: any) => {
+        this.featureList.push(
+          this.fb.group({
+            feature_id: item.feature_id,
+            usage_count: item.usage_count,
+          }),
+        );
+      });
+    }
+  }
 
+  trackByFn(index: number, item: any): any {
+    return item._id || index;
+  }
 
-	fillDataForEdit(data: Plan) {
-		this.planFormGroup.patchValue({
-			price_cents: _.get(data, "price_cents", ''),
-			currency: `${_.get(data, "currency")}|${_.get(data, "currency_id")}`,
-			interval: _.get(data, "interval", ''),
-			interval_count: _.get(data, "interval_count", ''),
-			name: _.get(data, "name", ''),
-			is_custom_plan: _.get(data, "is_custom_plan", false),
-			is_popular: _.get(data, "is_popular", false)
-		})
+  @HostListener("keydown", ["$event"])
+  onKeydown(event: KeyboardEvent) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+    }
+  }
 
-		// Load shop data from database with proper plan ID
-		console.log('Loading shop data for plan:', this.planId);
-	}
-	addPlan(): void {
+  isFormValid(): boolean {
+    return Object.keys(this.selectedSection).length > 0;
+  }
 
-		if (this.planFormGroup.invalid) {
-			this.planFormGroup.markAllAsTouched();
-			return;
-		}
-
-
-		const payload: CreatePlan = this.planFormGroup.getRawValue();
-
-		if (!this.planId) {
-
-			this._planService
-				.addPlan(payload)
-				.subscribe({
-
-					next: (res: any) => {
-
-						this._utilSevice.onSuccess(res.message);
-
-						this._router.navigate([
-							'master/manage-plan'
-						]);
-						this._changeDetectorRef.markForCheck();
-					},
-
-					error: (err) => {
-
-						this._utilSevice.onError(
-							err?.error?.message || 'Something went wrong'
-						);
-					}
-				});
-
-		} else {
-
-			this._planService
-				.updatePlan(payload, this.planId)
-				.subscribe({
-
-					next: (res: any) => {
-
-						this._utilSevice.onSuccess(res.message);
-
-						this._router.navigate([
-							'master/manage-plan'
-						]);
-						this._changeDetectorRef.markForCheck();
-					},
-
-					error: (err) => {
-
-						this._utilSevice.onError(
-							err?.error?.message || 'Something went wrong'
-						);
-					}
-				});
-		}
-	}
-
-	goBack(): void {
-		this._location.back();
-	}
-	patchPlan(plan: any): void {
-
-		this.planFormGroup.patchValue({
-			name: plan.name,
-			desc: plan.desc,
-			price: plan.price,
-			currency: plan.currency,
-			interval: plan.interval,
-			trial_days: plan.trial_days,
-			is_custom_plan: plan.is_custom_plan,
-			is_popular: plan.is_popular
-		});
-
-		if (plan.marketing_features?.length) {
-
-			plan.marketing_features.forEach((feature: string) => {
-
-				this.marketingFeatures.push(
-					this.fb.control(feature)
-				);
-			});
-		}
-
-		if (plan.features?.length) {
-
-			plan.features.forEach((item: any) => {
-
-				this.featureList.push(
-					this.fb.group({
-						feature_id: item.feature_id,
-						usage_count: item.usage_count
-					})
-				);
-			});
-		}
-	}
-
-	trackByFn(index: number, item: any): any {
-		return item._id || index;
-	}
-
-	@HostListener('keydown', ['$event'])
-	onKeydown(event: KeyboardEvent) {
-		if (event.key === 'Enter') {
-			event.preventDefault();
-		}
-	}
-
-	isFormValid(): boolean {
-		return Object.keys(this.selectedSection).length > 0;
-	}
-
-	/**
-	 * Get if current plan is custom plan
-	 */
-	get is_custom_plan(): boolean {
-		return this.planFormGroup.get('is_custom_plan')?.value as boolean;
-	}
-	get is_popular(): boolean {
-		return this.planFormGroup.get('is_popular')?.value as boolean;
-	}
-
-
-
-
+  /**
+   * Get if current plan is custom plan
+   */
+  get is_custom_plan(): boolean {
+    return this.planFormGroup.get("is_custom_plan")?.value as boolean;
+  }
+  get is_popular(): boolean {
+    return this.planFormGroup.get("is_popular")?.value as boolean;
+  }
 }

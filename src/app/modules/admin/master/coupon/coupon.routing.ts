@@ -1,26 +1,26 @@
-import { Route } from '@angular/router';
-import { CouponListComponent } from './list/list.component';
-import { CouponManageComponent } from './manage/manage.component';
-import { CouponResolver, CouponsResolver } from './coupon.resolvers';
+import { Route } from "@angular/router";
+import { CouponListComponent } from "./list/list.component";
+import { CouponManageComponent } from "./manage/manage.component";
+import { CouponResolver, CouponsResolver } from "./coupon.resolvers";
 
 export const couponRoutes: Route[] = [
-    {
-        path: '',
-        pathMatch: 'full',
-        component: CouponListComponent,
-        resolve: {
-            coupons: CouponsResolver,
-        },
+  {
+    path: "",
+    pathMatch: "full",
+    component: CouponListComponent,
+    resolve: {
+      coupons: CouponsResolver,
     },
-    {
-        path: 'add',
-        component: CouponManageComponent,
+  },
+  {
+    path: "add",
+    component: CouponManageComponent,
+  },
+  {
+    path: "edit/:id",
+    component: CouponManageComponent,
+    resolve: {
+      coupon: CouponResolver,
     },
-    {
-        path: 'edit/:id',
-        component: CouponManageComponent,
-        resolve: {
-            coupon: CouponResolver,
-        },
-    },
+  },
 ];

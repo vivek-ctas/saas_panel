@@ -1,35 +1,36 @@
-import { Component, Inject, ViewEncapsulation } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { FuseConfirmationConfig } from '@fuse/services/confirmation/confirmation.types';
+import { Component, Inject, ViewEncapsulation } from "@angular/core";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
+import { FuseConfirmationConfig } from "@fuse/services/confirmation/confirmation.types";
 
 @Component({
-    standalone: false,
-    selector: 'fuse-confirmation-dialog',
-    templateUrl: './dialog.component.html',
-    // styles: [
-    //     `
-    //         .fuse-confirmation-dialog-panel {
+  standalone: false,
+  selector: "fuse-confirmation-dialog",
+  templateUrl: "./dialog.component.html",
+  // styles: [
+  //     `
+  //         .fuse-confirmation-dialog-panel {
 
-    //             @screen md {
-    //                 @apply w-128;
-    //             }
+  //             @screen md {
+  //                 @apply w-128;
+  //             }
 
-    //             .mat-mdc-dialog-container {
+  //             .mat-mdc-dialog-container {
 
-    //                 .mat-mdc-dialog-surface {
-    //                     padding: 0 !important;
-    //                 }
-    //             }
-    //         }
-    //     `
-    // ],
-    encapsulation: ViewEncapsulation.None
+  //                 .mat-mdc-dialog-surface {
+  //                     padding: 0 !important;
+  //                 }
+  //             }
+  //         }
+  //     `
+  // ],
+  encapsulation: ViewEncapsulation.None,
 })
 export class FuseConfirmationDialogComponent {
-    /**
-     * Constructor
-     */
-    constructor(@Inject(MAT_DIALOG_DATA) public data: FuseConfirmationConfig, public matDialogRef: MatDialogRef<FuseConfirmationDialogComponent>) {
-    }
-
+  /**
+   * Constructor
+   */
+  constructor(
+    @Inject(MAT_DIALOG_DATA) public data: FuseConfirmationConfig,
+    public matDialogRef: MatDialogRef<FuseConfirmationDialogComponent>,
+  ) {}
 }

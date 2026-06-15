@@ -1,18 +1,19 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+} from "@angular/core";
 
 @Component({
-    standalone: false,
-    selector       : 'error-404',
-    templateUrl    : './error-404.component.html',
-    encapsulation  : ViewEncapsulation.None,
-    changeDetection: ChangeDetectionStrategy.OnPush
+  standalone: false,
+  selector: "error-404",
+  templateUrl: "./error-404.component.html",
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Error404Component
-{
-    /**
-     * Constructor
-     */
-    constructor()
-    {
-    }
+export class Error404Component {
+  /**
+   * Constructor
+   */
+  constructor() {}
 }

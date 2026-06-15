@@ -4,151 +4,153 @@
 /* ----------------------------------------------------------------------------------------------------- */
 
 :root {
-    --brand-primary: #1e3a8a;
-    --brand-secondary: #312e81;
+  --brand-primary: #1e3a8a;
+  --brand-secondary: #312e81;
 }
 
 /* Global checkbox theme */
 .mat-mdc-checkbox {
-    --mdc-checkbox-selected-checkmark-color: #fff;
-    --mdc-checkbox-selected-focus-icon-color: var(--fuse-primary);
-    --mdc-checkbox-selected-hover-icon-color: var(--fuse-primary);
-    --mdc-checkbox-selected-icon-color: var(--fuse-primary);
-    --mdc-checkbox-selected-pressed-icon-color: var(--fuse-primary);
-    --mdc-checkbox-unselected-focus-icon-color: #475569;
-    --mdc-checkbox-unselected-hover-icon-color: #475569;
-    --mdc-checkbox-unselected-icon-color: #475569;
-    --mdc-checkbox-unselected-pressed-icon-color: #475569;
+  --mdc-checkbox-selected-checkmark-color: #fff;
+  --mdc-checkbox-selected-focus-icon-color: var(--fuse-primary);
+  --mdc-checkbox-selected-hover-icon-color: var(--fuse-primary);
+  --mdc-checkbox-selected-icon-color: var(--fuse-primary);
+  --mdc-checkbox-selected-pressed-icon-color: var(--fuse-primary);
+  --mdc-checkbox-unselected-focus-icon-color: #475569;
+  --mdc-checkbox-unselected-hover-icon-color: #475569;
+  --mdc-checkbox-unselected-icon-color: #475569;
+  --mdc-checkbox-unselected-pressed-icon-color: #475569;
 }
 
 /* Shared navigation dropdown / flyout panels */
 .fuse-horizontal-navigation-menu-panel {
-    background: #fff !important;
-    border: 1px solid #dbe4f0;
-    border-radius: 10px !important;
-    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.14) !important;
+  background: #fff !important;
+  border: 1px solid #dbe4f0;
+  border-radius: 10px !important;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.14) !important;
 
-    .mat-mdc-menu-content {
-        padding: 0.4rem;
+  .mat-mdc-menu-content {
+    padding: 0.4rem;
+  }
+
+  .fuse-horizontal-navigation-item-wrapper {
+    border-radius: 8px;
+  }
+
+  .fuse-horizontal-navigation-item {
+    color: #0f172a !important;
+
+    .fuse-horizontal-navigation-item-icon,
+    .fuse-horizontal-navigation-item-arrow,
+    .fuse-horizontal-navigation-item-title,
+    .fuse-horizontal-navigation-item-subtitle {
+      color: inherit !important;
     }
+  }
 
-    .fuse-horizontal-navigation-item-wrapper {
-        border-radius: 8px;
+  .fuse-horizontal-navigation-item-active,
+  .fuse-horizontal-navigation-item-active-forced,
+  .fuse-horizontal-navigation-menu-active,
+  .fuse-horizontal-navigation-menu-active-forced,
+  .fuse-horizontal-navigation-item:hover {
+    background: rgba(var(--fuse-primary-rgb), 0.08) !important;
+  }
+
+  .fuse-horizontal-navigation-item-active,
+  .fuse-horizontal-navigation-item-active-forced {
+    .fuse-horizontal-navigation-item-icon,
+    .fuse-horizontal-navigation-item-title,
+    .fuse-horizontal-navigation-item-subtitle,
+    .fuse-horizontal-navigation-item-arrow {
+      color: var(--fuse-primary) !important;
     }
-
-    .fuse-horizontal-navigation-item {
-        color: #0f172a !important;
-
-        .fuse-horizontal-navigation-item-icon,
-        .fuse-horizontal-navigation-item-arrow,
-        .fuse-horizontal-navigation-item-title,
-        .fuse-horizontal-navigation-item-subtitle {
-            color: inherit !important;
-        }
-    }
-
-    .fuse-horizontal-navigation-item-active,
-    .fuse-horizontal-navigation-item-active-forced,
-    .fuse-horizontal-navigation-menu-active,
-    .fuse-horizontal-navigation-menu-active-forced,
-    .fuse-horizontal-navigation-item:hover {
-        background: rgba(var(--fuse-primary-rgb), 0.08) !important;
-    }
-
-    .fuse-horizontal-navigation-item-active,
-    .fuse-horizontal-navigation-item-active-forced {
-
-        .fuse-horizontal-navigation-item-icon,
-        .fuse-horizontal-navigation-item-title,
-        .fuse-horizontal-navigation-item-subtitle,
-        .fuse-horizontal-navigation-item-arrow {
-            color: var(--fuse-primary) !important;
-        }
-    }
+  }
 }
 
 fuse-vertical-navigation {
-    .fuse-vertical-navigation-aside-wrapper {
-        background: #fff !important;
-        color: #0f172a !important;
-        border-left: 1px solid #dbe4f0;
-        box-shadow: 14px 0 36px rgba(15, 23, 42, 0.12);
-    }
+  .fuse-vertical-navigation-aside-wrapper {
+    background: #fff !important;
+    color: #0f172a !important;
+    border-left: 1px solid #dbe4f0;
+    box-shadow: 14px 0 36px rgba(15, 23, 42, 0.12);
+  }
 
-    .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item {
-        color: #0f172a !important;
-    }
+  .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item {
+    color: #0f172a !important;
+  }
 
-    .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item-icon,
-    .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item-title,
-    .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item-subtitle,
-    .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item-arrow,
-    .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item-badge-content {
-        color: inherit !important;
-    }
+  .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item-icon,
+  .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item-title,
+  .fuse-vertical-navigation-aside-wrapper
+    .fuse-vertical-navigation-item-subtitle,
+  .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item-arrow,
+  .fuse-vertical-navigation-aside-wrapper
+    .fuse-vertical-navigation-item-badge-content {
+    color: inherit !important;
+  }
 
-    .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item:hover,
-    .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item-active,
-    .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item-active-forced {
-        background: rgba(var(--fuse-primary-rgb), 0.08) !important;
-    }
+  .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item:hover,
+  .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item-active,
+  .fuse-vertical-navigation-aside-wrapper
+    .fuse-vertical-navigation-item-active-forced {
+    background: rgba(var(--fuse-primary-rgb), 0.08) !important;
+  }
 
-    .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item-active,
-    .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item-active-forced {
-        box-shadow: inset 3px 0 0 var(--fuse-primary) !important;
-        color: var(--fuse-primary) !important;
-    }
+  .fuse-vertical-navigation-aside-wrapper .fuse-vertical-navigation-item-active,
+  .fuse-vertical-navigation-aside-wrapper
+    .fuse-vertical-navigation-item-active-forced {
+    box-shadow: inset 3px 0 0 var(--fuse-primary) !important;
+    color: var(--fuse-primary) !important;
+  }
 }
 
 /* Common Primary Button */
 .btn-primary {
-    @apply inline-flex items-center justify-center bg-primary-900 text-white font-semibold px-5 py-3 rounded-lg shadow-lg shadow-primary-200 transition hover:brightness-110;
+  @apply inline-flex items-center justify-center bg-primary-900 text-white font-semibold px-5 py-3 rounded-lg shadow-lg shadow-primary-200 transition hover:brightness-110;
 }
 
 /* Optional full width */
 .btn-full {
-    @apply w-full;
+  @apply w-full;
 }
 
 /* Optional equal width in flex */
 .btn-flex {
-    @apply flex-1;
+  @apply flex-1;
 }
-
 
 /* Common Primary Delete Button */
 .cancel-btn-primary {
-    @apply inline-flex items-center justify-center bg-red-700 text-white font-semibold px-5 py-3 rounded-lg shadow-lg shadow-primary-200 transition hover:brightness-110;
+  @apply inline-flex items-center justify-center bg-red-700 text-white font-semibold px-5 py-3 rounded-lg shadow-lg shadow-primary-200 transition hover:brightness-110;
 }
 
 /* Optional full width */
 .cancel-btn-full {
-    @apply w-full;
+  @apply w-full;
 }
 
 /* Optional equal width in flex */
 .cancel-btn-flex {
-    @apply flex-1;
+  @apply flex-1;
 }
 
 /* Global Date Picker styling - Ensure white background */
 .mat-datepicker-content {
-    background-color: white !important;
+  background-color: white !important;
 }
 
 .mat-calendar {
-    background-color: white !important;
+  background-color: white !important;
 }
 
 .mat-calendar-body-cell {
-    background-color: white !important;
+  background-color: white !important;
 }
 
 .mat-datepicker-toggle-default {
-    background-color: transparent;
+  background-color: transparent;
 }
 
 /* Global mat-menu styling - white background */
 .mat-mdc-menu-panel {
-    background-color: white !important;
+  background-color: white !important;
 }
