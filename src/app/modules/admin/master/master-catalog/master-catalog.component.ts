@@ -1,8 +1,8 @@
 
 import { AmazonService } from '../../../../core/amazon/amazon.service';
 import { GeneralSettingService } from '../../../../core/general-setting/general-setting.service';
-/* eslint-disable no-restricted-syntax */
-/* eslint-disable @typescript-eslint/explicit-function-return-type */
+ 
+ 
 import {
     AfterViewInit,
     ChangeDetectorRef,

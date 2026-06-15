@@ -14,11 +14,11 @@ import { BooleanInput, coerceBooleanProperty } from '@angular/cdk/coercion';
     exportAs: 'fuseDrawer'
 })
 export class FuseDrawerComponent implements OnChanges, OnInit, OnDestroy {
-    /* eslint-disable @typescript-eslint/naming-convention */
+     
     static ngAcceptInputType_fixed: BooleanInput;
     static ngAcceptInputType_opened: BooleanInput;
     static ngAcceptInputType_transparentOverlay: BooleanInput;
-    /* eslint-enable @typescript-eslint/naming-convention */
+     
 
     @Input() fixed: boolean = false;
     @Input() mode: FuseDrawerMode = 'side';

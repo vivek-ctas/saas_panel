@@ -29,12 +29,12 @@ export class GeneralSettingComponent implements OnInit, OnDestroy {
     isSuperAdmin: boolean = false;
     marketPlaceId = '';
     repricerMode: boolean;
-    amzStatus: Number;
+    amzStatus: number;
     tooltip = Constants.settingDetails;
     rolePermission: any = {};
     updateStatusConfirm: FormGroup;
     isFormVisible = false;
-    marketplaceData: Array<any> = ([] = []);
+    marketplaceData: any[] = [];
     seller: any;
     marketplaceConstants = Constants.amazonMarketplaces;
     imporsonatePageId: any;

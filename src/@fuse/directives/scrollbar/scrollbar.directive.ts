@@ -17,9 +17,9 @@ import { ScrollbarGeometry, ScrollbarPosition } from '@fuse/directives/scrollbar
 })
 export class FuseScrollbarDirective implements OnChanges, OnInit, OnDestroy
 {
-    /* eslint-disable @typescript-eslint/naming-convention */
+     
     static ngAcceptInputType_fuseScrollbar: BooleanInput;
-    /* eslint-enable @typescript-eslint/naming-convention */
+     
 
     @Input() fuseScrollbar = true;
     @Input() fuseScrollbarOptions: PerfectScrollbar.Options;

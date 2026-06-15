@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/explicit-function-return-type */
+ 
 import { AbstractControl } from '@angular/forms';
 export class PasswordValidation {
 

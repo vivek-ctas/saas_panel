@@ -71,7 +71,7 @@ export class AuthUtils
             );
         }
 
-        /* eslint-disable */
+         
         for (
             // initialize result and counters
             let bc = 0, bs: any, buffer: any, idx = 0;
@@ -92,7 +92,7 @@ export class AuthUtils
             // try to find character in table (0-63, not found => -1)
             buffer = chars.indexOf(buffer);
         }
-        /* eslint-enable */
+         
 
         return output;
     }

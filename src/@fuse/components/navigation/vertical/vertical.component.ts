@@ -23,11 +23,11 @@ import { NavigationService } from 'app/core/navigation/navigation.service';
     exportAs: 'fuseVerticalNavigation'
 })
 export class FuseVerticalNavigationComponent implements OnChanges, OnInit, AfterViewInit, OnDestroy {
-    /* eslint-disable @typescript-eslint/naming-convention */
+     
     static ngAcceptInputType_inner: BooleanInput;
     static ngAcceptInputType_opened: BooleanInput;
     static ngAcceptInputType_transparentOverlay: BooleanInput;
-    /* eslint-enable @typescript-eslint/naming-convention */
+     
 
     @Input() appearance: FuseVerticalNavigationAppearance = 'default';
     @Input() autoCollapse = true;
@@ -92,7 +92,7 @@ export class FuseVerticalNavigationComponent implements OnChanges, OnInit, After
      * Host binding for component classes
      */
     @HostBinding('class') get classList(): any {
-        /* eslint-disable @typescript-eslint/naming-convention */
+         
         return {
             'fuse-vertical-navigation-animations-enabled': this._animationsEnabled,
             [`fuse-vertical-navigation-appearance-${ this.appearance }`]: true,
@@ -104,7 +104,7 @@ export class FuseVerticalNavigationComponent implements OnChanges, OnInit, After
             'fuse-vertical-navigation-position-left': this.position === 'left',
             'fuse-vertical-navigation-position-right': this.position === 'right'
         };
-        /* eslint-enable @typescript-eslint/naming-convention */
+         
     }
 
     /**

@@ -2057,7 +2057,7 @@ export class ManageProductComponent implements OnInit, AfterViewInit, OnDestroy 
     delay(ms: number): Promise<void> {
         return new Promise(resolve => setTimeout(resolve, ms));
     }
-    async assignValuesToFormGroup(valueItems: Object, formGroup: FormGroup) {
+    async assignValuesToFormGroup(valueItems: object, formGroup: FormGroup) {
         await this.delay(100); // Wait for 100ms before executing further
         Object.keys(valueItems).forEach((i) => {
             if (formGroup?.get(i)) {

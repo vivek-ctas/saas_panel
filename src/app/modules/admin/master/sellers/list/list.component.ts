@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ViewEncapsulation, AfterViewInit } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
@@ -29,7 +29,7 @@ import { NavigationService } from 'app/core/navigation/navigation.service';
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class SellersListComponent implements OnInit, OnDestroy {
+export class SellersListComponent implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild('matDrawer', { static: true }) matDrawer: MatDrawer;
     @ViewChildren(MatPaginator) private _paginators: QueryList<MatPaginator>;
     @ViewChild(MatSort) private _sort: MatSort;

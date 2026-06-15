@@ -1,4 +1,4 @@
-/* eslint-disable prefer-arrow/prefer-arrow-functions */
+
 import { AbstractControl, ValidatorFn } from '@angular/forms';
 
 export function urlValidator(): ValidatorFn {

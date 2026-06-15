@@ -16,9 +16,9 @@ import { FuseNavigationItem } from '@fuse/components/navigation/navigation.types
 })
 export class FuseVerticalNavigationCollapsableItemComponent implements OnInit, OnDestroy
 {
-    /* eslint-disable @typescript-eslint/naming-convention */
+     
     static ngAcceptInputType_autoCollapse: BooleanInput;
-    /* eslint-enable @typescript-eslint/naming-convention */
+     
 
     @Input() autoCollapse: boolean;
     @Input() item: FuseNavigationItem;
@@ -49,12 +49,12 @@ export class FuseVerticalNavigationCollapsableItemComponent implements OnInit, O
      */
     @HostBinding('class') get classList(): any
     {
-        /* eslint-disable @typescript-eslint/naming-convention */
+         
         return {
             'fuse-vertical-navigation-item-collapsed': this.isCollapsed,
             'fuse-vertical-navigation-item-expanded' : this.isExpanded
         };
-        /* eslint-enable @typescript-eslint/naming-convention */
+         
     }
 
     // -----------------------------------------------------------------------------------------------------

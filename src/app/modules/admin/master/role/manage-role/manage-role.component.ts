@@ -1,5 +1,5 @@
-/* eslint-disable @typescript-eslint/member-ordering */
-/* eslint-disable @typescript-eslint/explicit-function-return-type */
+ 
+ 
 import { Location } from '@angular/common';
 import { ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -222,7 +222,7 @@ export class ManageRoleComponent implements OnInit, OnDestroy {
 		this._changeDetectorRef.markForCheck();
 	}
 	togglePermissionMatrix(event: any, section: any, key: 'view' | 'update' | 'delete' | 'add'): void {
-		event = !Boolean(event);
+		event = !event;
 		const sectionId = section?._id;
 
 		if (!this.sectionPermissions[sectionId]) { return; }

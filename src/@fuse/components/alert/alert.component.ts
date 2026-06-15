@@ -17,11 +17,11 @@ import { FuseUtilsService } from '@fuse/services/utils/utils.service';
     exportAs: 'fuseAlert'
 })
 export class FuseAlertComponent implements OnChanges, OnInit, OnDestroy {
-    /* eslint-disable @typescript-eslint/naming-convention */
+     
     static ngAcceptInputType_dismissible: BooleanInput;
     static ngAcceptInputType_dismissed: BooleanInput;
     static ngAcceptInputType_showIcon: BooleanInput;
-    /* eslint-enable @typescript-eslint/naming-convention */
+     
 
     @Input() appearance: FuseAlertAppearance = 'soft';
     @Input() dismissed = false;
