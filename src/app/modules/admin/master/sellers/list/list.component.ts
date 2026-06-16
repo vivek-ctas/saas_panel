@@ -79,6 +79,7 @@ export class SellersListComponent implements OnInit, OnDestroy, AfterViewInit {
   countBasedFilter: Record<string, string> = {};
   permissionGuard: any = {};
   portalMap: Record<string, string> = {};
+  imageErrors: { [key: string]: boolean } = {};
 
   private _unsubscribeAll: Subject<any> = new Subject<any>();
   p: (...data: any[]) => void = console.log;
@@ -540,6 +541,15 @@ export class SellersListComponent implements OnInit, OnDestroy, AfterViewInit {
     return profileImgUrl.replace(/background=084f08/gi, "background=1e3a8a");
   }
 
+  onImageError(contact: any): void {
+    this.imageErrors[contact._id] = true;
+  }
+
+  getInitials(contact: any): string {
+    const first = contact?.first_name?.charAt(0)?.toUpperCase() || "";
+    const last = contact?.last_name?.charAt(0)?.toUpperCase() || "";
+    return first + last;
+  }
   toggleExpand(id: string): void {
     this.expandedSeller = this.expandedSeller === id ? null : id;
   }

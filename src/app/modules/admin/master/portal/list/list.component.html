@@ -138,94 +138,137 @@
                 }
                 <div class="text-center">Actions</div>
               </div>
-              @if (portalFormInput | async; as portalList) {
-                @if (portalList.length > 0) {
-                  @for (
-                    portal of portalList;
-                    track trackByFn(i, portal);
-                    let i = $index
-                  ) {
+
+              @if (isLoading) {
+                @for (item of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track $index) {
+                  <div
+                    class="user-grid grid items-center gap-4 py-4 px-4 sm:px-6 border-b border-gray-100 dark:border-gray-800 animate-pulse"
+                  >
                     <div
-                      class="user-grid grid items-center gap-4 py-1 px-4 sm:px-6 border-b border-gray-100 dark:border-gray-800 hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors duration-200 group"
-                    >
-                      <div class="text-sm text-gray-600 dark:text-gray-400">
-                        {{
-                          portal.createdAt | date: "dd-MM-yyyy, HH:mm" || "-"
-                        }}
-                      </div>
-                      <div class="flex items-center justify-center pr-10">
-                        <!-- imageViewer="{{portal.image_url}}" -->
-                        <button
-                          type="button"
-                          class="relative rounded-lg overflow-hidden w-8 h-8 bg-gray-100 dark:bg-gray-800 flex items-center justify-center ring-2 ring-transparent group-hover:ring-primary/20 transition-all"
-                        >
-                          @if (
-                            portal.image_url &&
-                            portal.image_url !== "" &&
-                            portal.image_url !== "undefined"
-                          ) {
-                            <img
-                              class="w-full h-full object-contain"
-                              src="{{ portal.image_url }}"
-                              alt="portal image"
-                              onerror="
-                                this.onerror = null;
-                                this.src =
-                                  '../../../../../../assets/images/no-image-icon.png';
-                              "
-                            />
-                          } @else {
-                            <mat-icon
-                              class="text-gray-400 icon-size-6"
-                              [svgIcon]="'heroicons_outline:building-storefront'"
-                            ></mat-icon>
-                          }
-                        </button>
-                      </div>
+                      class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-28"
+                    ></div>
+
+                    <div class="flex items-center justify-center pr-10">
                       <div
-                        class="truncate font-medium text-gray-900 dark:text-white"
-                        [matTooltip]="portal.portal_name"
-                      >
-                        {{ portal.portal_name || "-" }}
-                      </div>
-                      <div
-                        class="truncate text-sm text-gray-600 dark:text-gray-400"
-                        [matTooltip]="portal.portal_number"
-                      >
-                        {{ portal.portal_number || "-" }}
-                      </div>
-                      <div class="text-sm text-gray-600 dark:text-gray-400">
-                        {{
-                          portal.updatedAt | date: "dd-MM-yyyy, HH:mm" || "-"
-                        }}
-                      </div>
-                      <div class="flex justify-center">
-                        <mat-slide-toggle
-                          [color]="'primary'"
-                          [checked]="getStatus(portal.status)"
-                          (change)="toggleCompleted($event, portal._id)"
-                          class="scale-90"
-                        >
-                        </mat-slide-toggle>
-                      </div>
-                      <div class="flex items-center justify-center gap-1">
-                        <button
-                          type="button"
-                          mat-icon-button
-                          class="text-gray-500 hover:text-primary hover:bg-primary/10 transition-all"
-                          (click)="openDrawer(portal._id)"
-                          matTooltip="Edit shop"
-                        >
-                          <mat-icon
-                            class="icon-size-5"
-                            svgIcon="heroicons_outline:pencil"
-                          ></mat-icon>
-                        </button>
-                      </div>
+                        class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-lg"
+                      ></div>
                     </div>
+
+                    <div
+                      class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4"
+                    ></div>
+
+                    <div
+                      class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2"
+                    ></div>
+
+                    <div
+                      class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-28"
+                    ></div>
+
+                    <div class="flex justify-center">
+                      <div
+                        class="w-10 h-5 bg-gray-200 dark:bg-gray-700 rounded-full"
+                      ></div>
+                    </div>
+
+                    <div class="flex items-center justify-center">
+                      <div
+                        class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full"
+                      ></div>
+                    </div>
+                  </div>
+                }
+              } @else {
+                @if (portalFormInput | async; as portalList) {
+                  @if (portalList.length > 0) {
+                    @for (
+                      portal of portalList;
+                      track trackByFn(i, portal);
+                      let i = $index
+                    ) {
+                      <div
+                        class="user-grid grid items-center gap-4 py-1 px-4 sm:px-6 border-b border-gray-100 dark:border-gray-800 hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors duration-200 group"
+                      >
+                        <div class="text-sm text-gray-600 dark:text-gray-400">
+                          {{
+                            portal.createdAt | date: "dd-MM-yyyy, HH:mm" || "-"
+                          }}
+                        </div>
+                        <div class="flex items-center justify-center pr-10">
+                          <!-- imageViewer="{{portal.image_url}}" -->
+                          <button
+                            type="button"
+                            class="relative rounded-lg overflow-hidden w-8 h-8 bg-gray-100 dark:bg-gray-800 flex items-center justify-center ring-2 ring-transparent group-hover:ring-primary/20 transition-all"
+                          >
+                            @if (
+                              portal.image_url &&
+                              portal.image_url !== "" &&
+                              portal.image_url !== "undefined"
+                            ) {
+                              <img
+                                class="w-full h-full object-contain"
+                                src="{{ portal.image_url }}"
+                                alt="portal image"
+                                onerror="
+                                  this.onerror = null;
+                                  this.src =
+                                    '../../../../../../assets/images/no-image-icon.png';
+                                "
+                              />
+                            } @else {
+                              <mat-icon
+                                class="text-gray-400 icon-size-6"
+                                [svgIcon]="'heroicons_outline:building-storefront'"
+                              ></mat-icon>
+                            }
+                          </button>
+                        </div>
+                        <div
+                          class="truncate font-medium text-gray-900 dark:text-white"
+                          [matTooltip]="portal.portal_name"
+                        >
+                          {{ portal.portal_name || "-" }}
+                        </div>
+                        <div
+                          class="truncate text-sm text-gray-600 dark:text-gray-400"
+                          [matTooltip]="portal.portal_number"
+                        >
+                          {{ portal.portal_number || "-" }}
+                        </div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">
+                          {{
+                            portal.updatedAt | date: "dd-MM-yyyy, HH:mm" || "-"
+                          }}
+                        </div>
+                        <div class="flex justify-center">
+                          <mat-slide-toggle
+                            [color]="'primary'"
+                            [checked]="getStatus(portal.status)"
+                            (change)="toggleCompleted($event, portal._id)"
+                            class="scale-90"
+                          >
+                          </mat-slide-toggle>
+                        </div>
+                        <div class="flex items-center justify-center gap-1">
+                          <button
+                            type="button"
+                            mat-icon-button
+                            class="text-gray-500 hover:text-primary hover:bg-primary/10 transition-all"
+                            (click)="openDrawer(portal._id)"
+                            matTooltip="Edit shop"
+                          >
+                            <mat-icon
+                              class="icon-size-5"
+                              svgIcon="heroicons_outline:pencil"
+                            ></mat-icon>
+                          </button>
+                        </div>
+                      </div>
+                    }
+                  } @else {
+                    <ng-container [ngTemplateOutlet]="noPortal"></ng-container>
                   }
-                } @else {
-                  <ng-container [ngTemplateOutlet]="noPortal"></ng-container>
                 }
               }
             </div>
@@ -240,8 +283,7 @@
                   <mat-icon
                     class="icon-size-12 text-primary"
                     [svgIcon]="'heroicons_outline:shopping-cart'"
-                  >
-                  </mat-icon>
+                  ></mat-icon>
                 </div>
                 <h3
                   class="text-xl font-semibold text-gray-900 dark:text-white mb-2"

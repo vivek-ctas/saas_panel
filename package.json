@@ -19,7 +19,10 @@
         "lint:fix": "ng lint --fix",
         "dev": "ng serve --open",
         "prettier": "prettier --write \"src/**/*.{ts,html,scss}\"",
-        "prettier-check": "prettier --list-different \"src/**/*.{ts,html,scss}\""
+        "prettier-check": "prettier --list-different \"src/**/*.{ts,html,scss}\"",
+        "docker:dev": "docker compose up dev",
+        "docker:build": "docker compose run --rm build",
+        "docker:down": "docker compose down"
     },
     "dependencies": {
         "@angular/animations": "21",

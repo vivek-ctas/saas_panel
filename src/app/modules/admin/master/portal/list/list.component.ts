@@ -269,6 +269,7 @@ export class portalListComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   getPortalSettings(): void {
+    this.isLoading = true;
     this._portalService
       .getAllPOrtalList(
         1,
@@ -280,6 +281,7 @@ export class portalListComponent implements OnInit, AfterViewInit, OnDestroy {
       )
       .subscribe((data: any) => {
         this.portalFormInput = this._portalService.portal$;
+        this.isLoading = false;
         this._changeDetectorRef.markForCheck();
       });
   }

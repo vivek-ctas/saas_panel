@@ -125,6 +125,7 @@
             class="divide-y-2 flex flex-col flex-auto overflow-auto sm:overflow-y-auto"
           >
             <div class="grid overflow-auto">
+              <!-- Table Header -->
               <div
                 class="py-1 px-4 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 dark:border-gray-700"
                 [ngClass]="{
@@ -149,160 +150,232 @@
                   }
                 }
               </div>
-              @if (sellerFormInput | async; as sellers) {
-                @if (sellers.length) {
-                  @for (
-                    contact of sellers;
-                    track trackByFn(i, contact);
-                    let i = $index
-                  ) {
-                    <div
-                      class="border-b"
-                      [ngClass]="{
-                        'hover:bg-primary/5 dark:hover:bg-primary/10':
-                          !selectedSeller || selectedSeller._id !== contact._id,
-                        'bg-primary/10 dark:bg-primary/20':
-                          selectedSeller && selectedSeller._id === contact._id,
-                        'seller-no-update-control': !canUpdate,
-                        'seller-grid': canUpdate,
-                      }"
-                    >
-                      <div class="z-20 flex items-center py-1">
+
+              <!-- SKELETON LOADER STATE (10 Rows) -->
+              @if (isLoading) {
+                @for (item of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track $index) {
+                  <div
+                    class="border-b py-2 items-center animate-pulse"
+                    [ngClass]="{
+                      'seller-no-update-control': !canUpdate,
+                      'seller-grid': canUpdate,
+                    }"
+                  >
+                    <!-- Avatar & Name Skeleton -->
+                    <div class="z-20 flex items-center py-1">
+                      <div
+                        class="flex-shrink-0 w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700"
+                      ></div>
+                      <div
+                        class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-28 ml-4"
+                      ></div>
+                    </div>
+
+                    <!-- Email Skeleton -->
+                    <div class="flex justify-start items-center">
+                      <div
+                        class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-40"
+                      ></div>
+                    </div>
+
+                    <!-- Phone Skeleton -->
+                    <div class="flex justify-start items-center">
+                      <div
+                        class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-32"
+                      ></div>
+                    </div>
+
+                    <!-- Role Badge Skeleton -->
+                    <div class="flex justify-start items-center">
+                      <div
+                        class="h-6 bg-gray-200 dark:bg-gray-700 rounded-full w-20"
+                      ></div>
+                    </div>
+
+                    <!-- Optional Actions Column Skeleton -->
+                    @if (canUpdate) {
+                      <div class="flex justify-start items-center gap-3">
+                        <div class="flex justify-start items-center gap-5">
+                          <!-- Slide Toggle Mask -->
+                          <div
+                            class="w-9 h-5 bg-gray-200 dark:bg-gray-700 rounded-full"
+                          ></div>
+                          <!-- Delete Button Mask -->
+                          @if (isSuperAdmin || canDelete) {
+                            <div
+                              class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full"
+                            ></div>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+                }
+              } @else {
+                <!-- ACTUAL DATA STATE -->
+                @if (sellerFormInput | async; as sellers) {
+                  @if (sellers.length) {
+                    @for (
+                      contact of sellers;
+                      track trackByFn(i, contact);
+                      let i = $index
+                    ) {
+                      <div
+                        class="border-b"
+                        [ngClass]="{
+                          'hover:bg-primary/5 dark:hover:bg-primary/10':
+                            !selectedSeller ||
+                            selectedSeller._id !== contact._id,
+                          'bg-primary/10 dark:bg-primary/20':
+                            selectedSeller &&
+                            selectedSeller._id === contact._id,
+                          'seller-no-update-control': !canUpdate,
+                          'seller-grid': canUpdate,
+                        }"
+                      >
+                        <div class="z-20 flex items-center py-1">
+                          <div
+                            class="flex flex-0 items-center justify-center w-8 h-8 rounded-full overflow-hidden"
+                            [ngClass]="{
+                              'bg-primary':
+                                imageErrors[contact._id] ||
+                                (!contact.avatar && !contact.profileImgUrl),
+                            }"
+                          >
+                            @if (contact.avatar && !imageErrors[contact._id]) {
+                              <img
+                                class="object-cover w-full h-full"
+                                [src]="imgPath + contact.avatar"
+                                alt="User avatar"
+                                (error)="onImageError(contact._id)"
+                              />
+                            } @else if (
+                              contact.profileImgUrl && !imageErrors[contact._id]
+                            ) {
+                              <img
+                                class="object-cover w-full h-full"
+                                [src]="
+                                  transformAvatarUrl(contact.profileImgUrl)
+                                "
+                                alt="User avatar"
+                                (error)="onImageError(contact._id)"
+                              />
+                            } @else {
+                              <span class="text-xs font-bold text-white">
+                                {{ getInitials(contact) }}
+                              </span>
+                            }
+                          </div>
+                          <div
+                            class="min-w-0 ml-4 cursor-pointer truncate"
+                            [routerLink]="['./', contact._id]"
+                          >
+                            <div
+                              class="font-medium leading-5 truncate"
+                              [matTooltip]="
+                                contact.first_name +
+                                '
+                        ' +
+                                contact.last_name
+                              "
+                            >
+                              {{
+                                contact.first_name +
+                                  "
+                      " +
+                                  contact.last_name
+                              }}
+                            </div>
+                          </div>
+                        </div>
                         <div
-                          class="flex flex-0 items-center justify-center w-8 h-8 rounded-full overflow-hidden"
-                          [ngClass]="{
-                            'bg-primary':
-                              !contact.avatar && !contact.profileImgUrl,
-                          }"
+                          class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center"
+                          [matTooltip]="contact?.email"
                         >
-                          @if (contact.avatar) {
-                            <img
-                              class="object-cover w-full h-full"
-                              [src]="imgPath + contact.avatar"
-                              alt="User avatar"
-                            />
-                          } @else if (contact.profileImgUrl) {
-                            <img
-                              class="object-cover w-full h-full"
-                              [src]="transformAvatarUrl(contact.profileImgUrl)"
-                              alt="User avatar"
-                            />
-                          } @else {
-                            <span class="text-xs font-bold text-white">{{
-                              (contact.first_name?.charAt(0) || "") +
-                                (contact.last_name?.charAt(0) || "")
-                            }}</span>
+                          <span class="!max-w-[80%] truncate"
+                            >{{ contact?.email || "" }}
+                          </span>
+                          @if (contact?.email) {
+                            <button [cdkCopyToClipboard]="contact?.email || ''">
+                              <mat-icon
+                                svgIcon="mat_outline:content_copy"
+                                class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors"
+                              >
+                              </mat-icon>
+                            </button>
                           }
                         </div>
                         <div
-                          class="min-w-0 ml-4 cursor-pointer truncate"
-                          [routerLink]="['./', contact._id]"
+                          class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center space-x-1"
                         >
-                          <div
-                            class="font-medium leading-5 truncate"
-                            [matTooltip]="
-                              contact.first_name +
-                              '
-                      ' +
-                              contact.last_name
-                            "
-                          >
-                            {{
-                              contact.first_name +
-                                "
-                      " +
-                                contact.last_name
-                            }}
-                          </div>
-                        </div>
-                      </div>
-                      <div
-                        class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center"
-                        [matTooltip]="contact?.email"
-                      >
-                        <span class="!max-w-[80%] truncate"
-                          >{{ contact?.email || "" }}
-                        </span>
-                        @if (contact?.email) {
-                          <button [cdkCopyToClipboard]="contact?.email || ''">
-                            <mat-icon
-                              svgIcon="mat_outline:content_copy"
-                              class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors"
-                            >
-                            </mat-icon>
-                          </button>
-                        }
-                      </div>
-                      <div
-                        class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center space-x-1"
-                      >
-                        <span
-                          class="!max-w-[80%] truncate"
-                          [matTooltip]="contact?.contact_no"
-                          >{{ contact?.contact_no || "" }}
-                        </span>
-                        @if (contact?.contact_no) {
-                          <button
-                            [cdkCopyToClipboard]="contact?.contact_no || ''"
-                          >
-                            <mat-icon
-                              svgIcon="mat_outline:content_copy"
-                              class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors"
-                            >
-                            </mat-icon>
-                          </button>
-                        }
-                      </div>
-                      <div
-                        class="flex justify-start items-center"
-                        [matTooltip]="contact?.role"
-                      >
-                        @if (contact?.role) {
                           <span
-                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary"
-                          >
-                            {{ contact.role }}
+                            class="!max-w-[80%] truncate"
+                            [matTooltip]="contact?.contact_no"
+                            >{{ contact?.contact_no || "" }}
                           </span>
-                        } @else {
-                          <span class="text-sm text-gray-400">-</span>
+                          @if (contact?.contact_no) {
+                            <button
+                              [cdkCopyToClipboard]="contact?.contact_no || ''"
+                            >
+                              <mat-icon
+                                svgIcon="mat_outline:content_copy"
+                                class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors"
+                              >
+                              </mat-icon>
+                            </button>
+                          }
+                        </div>
+                        <div
+                          class="flex justify-start items-center"
+                          [matTooltip]="contact?.role"
+                        >
+                          @if (contact?.role) {
+                            <span
+                              class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary"
+                            >
+                              {{ contact.role }}
+                            </span>
+                          } @else {
+                            <span class="text-sm text-gray-400">-</span>
+                          }
+                        </div>
+                        @if (canUpdate) {
+                          <div class="flex justify-start items-center gap-3">
+                            <div class="flex justify-start items-center gap-5">
+                              <mat-slide-toggle
+                                class="mt-2 sm:mt-0 sm:ml-auto"
+                                [color]="'primary'"
+                                [checked]="getStatus(contact.status)"
+                                (change)="toggleSellerStatus(contact, $event)"
+                              >
+                              </mat-slide-toggle>
+
+                              @if (isSuperAdmin || canDelete) {
+                                <button
+                                  type="button"
+                                  mat-icon-button
+                                  class="hover:text-red-500 hover:bg-red-50 transition-all"
+                                  (click)="deleteSelectedseller(contact._id)"
+                                  matTooltip="Delete user"
+                                >
+                                  <mat-icon
+                                    class="icon-size-5 text-red-700 hover:text-red-800"
+                                    [svgIcon]="'heroicons_outline:trash'"
+                                  ></mat-icon>
+                                </button>
+                              }
+                            </div>
+                          </div>
                         }
                       </div>
-                      @if (canUpdate) {
-                        <div class="flex justify-start items-center gap-3">
-                          <div class="flex justify-start items-center gap-5">
-                            <mat-slide-toggle
-                              class="mt-2 sm:mt-0 sm:ml-auto"
-                              [color]="'primary'"
-                              [checked]="getStatus(contact.status)"
-                              (change)="toggleSellerStatus(contact, $event)"
-                            >
-                            </mat-slide-toggle>
-
-                            @if (isSuperAdmin || canDelete) {
-                              <button
-                                type="button"
-                                mat-icon-button
-                                class="hover:text-red-500 hover:bg-red-50 transition-all"
-                                (click)="deleteSelectedseller(contact._id)"
-                                matTooltip="Delete user"
-                              >
-                                <mat-icon
-                                  class="icon-size-5 text-red-700 hover:text-red-800"
-                                  [svgIcon]="'heroicons_outline:trash'"
-                                ></mat-icon>
-                              </button>
-                            }
-                          </div>
-                        </div>
-                      }
-                    </div>
+                    }
+                  } @else {
+                    <ng-container [ngTemplateOutlet]="nosellers"></ng-container>
                   }
-                } @else {
-                  <ng-container [ngTemplateOutlet]="nosellers"></ng-container>
                 }
               }
 
-              <!-- No sellers -->
+              <!-- No sellers template -->
               <ng-template #nosellers>
                 <div
                   class="flex flex-col items-center justify-center p-12 sm:p-20 text-center"
@@ -327,6 +400,8 @@
               </ng-template>
             </div>
           </div>
+
+          <!-- Footer Paginator -->
           @if (sellerFormInput | async; as sellers) {
             @if (sellers.length) {
               <div

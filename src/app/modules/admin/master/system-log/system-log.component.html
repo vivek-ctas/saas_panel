@@ -166,6 +166,7 @@
           class="flex flex-col flex-auto sm:mb-18 overflow-hidden sm:overflow-y-auto"
         >
           <div class="grid overflow-auto">
+            <!-- Header Matrix -->
             <div
               class="system-log-grid z-10 sticky top-0 grid gap-2 py-2 px-3 md:px-4 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
               matSort
@@ -185,65 +186,108 @@
               </div>
               <div class="flex items-center">Action</div>
             </div>
-            @if (isSuperAdmin || permission?.view) {
-              @if (systemLogFormInput | async; as systemLogList) {
-                @if (systemLogList.length > 0) {
-                  @for (
-                    systemLog of systemLogList;
-                    track $index;
-                    let i = $index
-                  ) {
+
+            <!-- SKELETON LOADER STATE (10 Rows) -->
+            @if (isLoading) {
+              @for (item of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track $index) {
+                <div
+                  class="system-log-grid grid items-center gap-2 py-3 px-3 md:px-4 border-b animate-pulse"
+                >
+                  <!-- Operation Key Mask -->
+                  <div
+                    class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-36"
+                  ></div>
+
+                  <!-- Updated By Mask -->
+                  <div
+                    class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-28"
+                  ></div>
+
+                  <!-- IP Address Mask -->
+                  <div
+                    class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-24"
+                  ></div>
+
+                  <!-- Created Date Mask -->
+                  <div
+                    class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-32"
+                  ></div>
+
+                  <!-- Action Eye Icon Mask -->
+                  <div class="flex items-center">
                     <div
-                      class="system-log-grid grid items-center gap-2 py-2 px-3 md:px-4 border-b hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors"
-                      [ngClass]="{
-                        'bg-primary/10 dark:bg-primary/20':
-                          systemLog._id === selectedRow,
-                      }"
-                    >
-                      <div class="truncate">
-                        {{ systemLog.key || "-" }}
+                      class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full"
+                    ></div>
+                  </div>
+                </div>
+              }
+            } @else {
+              <!-- ACTUAL DATA STATE -->
+              @if (isSuperAdmin || permission?.view) {
+                @if (systemLogFormInput | async; as systemLogList) {
+                  @if (systemLogList.length > 0) {
+                    @for (
+                      systemLog of systemLogList;
+                      track $index;
+                      let i = $index
+                    ) {
+                      <div
+                        class="system-log-grid grid items-center gap-2 py-2 px-3 md:px-4 border-b hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors"
+                        [ngClass]="{
+                          'bg-primary/10 dark:bg-primary/20':
+                            systemLog._id === selectedRow,
+                        }"
+                      >
+                        <div class="truncate">
+                          {{ systemLog.key || "-" }}
+                        </div>
+                        <div class="truncate">
+                          {{ systemLog.first_name || "-" }}
+                          {{ systemLog.last_name || "-" }}
+                        </div>
+                        <div class="truncate">
+                          {{ systemLog.ip_address || "-" }}
+                        </div>
+                        <div class="truncate">
+                          {{
+                            systemLog.createdAt
+                              | date: "dd-MM-yyyy, HH:mm" || "-"
+                          }}
+                        </div>
+                        <div class="flex">
+                          <button
+                            mat-icon-button
+                            class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
+                            (click)="
+                              openDialog(
+                                systemLog._id,
+                                systemLog.key,
+                                systemLog.operation
+                              )
+                            "
+                            matTooltip="View details"
+                          >
+                            <mat-icon
+                              class="icon-size-5"
+                              [svgIcon]="'heroicons_outline:eye'"
+                            ></mat-icon>
+                          </button>
+                        </div>
                       </div>
-                      <div class="truncate">
-                        {{ systemLog.first_name || "-" }}
-                        {{ systemLog.last_name || "-" }}
-                      </div>
-                      <div class="truncate">
-                        {{ systemLog.ip_address || "-" }}
-                      </div>
-                      <div class="truncate">
-                        {{
-                          systemLog.createdAt | date: "dd-MM-yyyy, HH:mm" || "-"
-                        }}
-                      </div>
-                      <div class="flex">
-                        <button
-                          mat-icon-button
-                          class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
-                          (click)="
-                            openDialog(
-                              systemLog._id,
-                              systemLog.key,
-                              systemLog.operation
-                            )
-                          "
-                          matTooltip="View details"
-                        >
-                          <mat-icon
-                            class="icon-size-5"
-                            [svgIcon]="'heroicons_outline:eye'"
-                          ></mat-icon>
-                        </button>
-                      </div>
-                    </div>
+                    }
+                  } @else {
+                    <ng-container
+                      [ngTemplateOutlet]="noSystemLog"
+                    ></ng-container>
                   }
                 } @else {
                   <ng-container [ngTemplateOutlet]="noSystemLog"></ng-container>
                 }
-              } @else {
-                <ng-container [ngTemplateOutlet]="noSystemLog"></ng-container>
               }
             }
           </div>
+
+          <!-- Footer Paginator Element -->
           @if (isSuperAdmin || permission?.view) {
             @if (systemLogFormInput | async; as systemLogList) {
               <mat-paginator
@@ -260,6 +304,7 @@
             }
           }
 
+          <!-- No Records Template -->
           <ng-template #noSystemLog>
             <div
               class="flex flex-col items-center justify-center p-12 sm:p-20 text-center"
@@ -270,8 +315,7 @@
                 <mat-icon
                   class="icon-size-12 text-primary"
                   [svgIcon]="'heroicons_outline:document-text'"
-                >
-                </mat-icon>
+                ></mat-icon>
               </div>
               <h3
                 class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
@@ -288,249 +332,262 @@
     } @else {
       <ng-container [ngTemplateOutlet]="noSystemLogPermission"></ng-container>
     }
-  </div>
-
-  <ng-template #noSystemLogPermission>
-    <div
-      class="flex flex-col items-center justify-center p-12 sm:p-20 text-center"
-    >
+    <ng-template #noSystemLogPermission>
       <div
-        class="w-24 h-24 rounded-full bg-amber-100 flex items-center justify-center mb-4"
+        class="flex flex-col items-center justify-center p-12 sm:p-20 text-center"
       >
-        <mat-icon
-          class="icon-size-12 text-amber-600"
-          [svgIcon]="'heroicons_outline:lock-closed'"
-        ></mat-icon>
-      </div>
-      <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-        No permission to view system log
-      </h3>
-      <p class="text-gray-500 dark:text-gray-400 max-w-sm">
-        This seller role does not have view access for the system log section.
-      </p>
-    </div>
-  </ng-template>
-
-  <ng-template #viewDataTemplate>
-    <div class="flex flex-col max-w-240 md:min-w-160 -m-6 overflow-hidden">
-      <div
-        class="flex flex-0 items-center justify-between h-14 pr-4 sm:pr-6 pl-6 sm:pl-8 bg-primary text-white border-b border-gray-200 dark:border-gray-700"
-      >
-        <div class="text-lg font-semibold flex items-center gap-2">
-          <mat-icon
-            class="icon-size-5"
-            [svgIcon]="'heroicons_outline:information-circle'"
-          ></mat-icon>
-          <span>{{ data?.first_name || "" }} {{ data?.last_name || "" }}</span>
-          <span class="text-white/70 text-sm font-normal">{{
-            data?.createdAt | date: "dd-MM-yy HH:mm:ss"
-          }}</span>
-        </div>
-        <button
-          mat-icon-button
-          (click)="closeDialog()"
-          class="text-white hover:bg-white/10 transition-colors"
-        >
-          <mat-icon [svgIcon]="'heroicons_outline:x'"></mat-icon>
-        </button>
-      </div>
-      @if (!isLoadingData) {
         <div
-          role="status"
-          class="flex flex-auto items-center justify-center mt-10"
+          class="w-24 h-24 rounded-full bg-amber-100 flex items-center justify-center mb-4"
         >
           <mat-icon
-            aria-hidden="true"
-            class="w-8 h-8 icon-size-9 text-blue-600 animate-spin dark:text-blue-600"
-          >
-            autorenew
-          </mat-icon>
-          <span class="sr-only">Loading...</span>
+            class="icon-size-12 text-amber-600"
+            [svgIcon]="'heroicons_outline:lock-closed'"
+          ></mat-icon>
         </div>
-      }
-      @if (data?.operation !== "UPDATE" && data?.operation !== "BULK_UPDATE") {
-        <div class="mt-2 p-3 max-h-100 max-w-200 overflow-auto">
-          @if (data?.operation_data?.length) {
-            @for (item of data?.operation_data[0] | keyvalue; track item) {
-              @if (
-                item.value &&
-                item.key !== "_id" &&
-                item.key !== "__v" &&
-                item.key !== "seller_id" &&
-                item.key !== "password"
-              ) {
-                <div class="text-lg flex flex-row">
-                  <div class="flex flex-col w-2/3 font-semibold">
-                    {{ item.key }} :
+        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+          No permission to view system log
+        </h3>
+        <p class="text-gray-500 dark:text-gray-400 max-w-sm">
+          This seller role does not have view access for the system log section.
+        </p>
+      </div>
+    </ng-template>
+
+    <ng-template #viewDataTemplate>
+      <div class="flex flex-col max-w-240 md:min-w-160 -m-6 overflow-hidden">
+        <div
+          class="flex flex-0 items-center justify-between h-14 pr-4 sm:pr-6 pl-6 sm:pl-8 bg-primary text-white border-b border-gray-200 dark:border-gray-700"
+        >
+          <div class="text-lg font-semibold flex items-center gap-2">
+            <mat-icon
+              class="icon-size-5"
+              [svgIcon]="'heroicons_outline:information-circle'"
+            ></mat-icon>
+            <span
+              >{{ data?.first_name || "" }} {{ data?.last_name || "" }}</span
+            >
+            <span class="text-white/70 text-sm font-normal">{{
+              data?.createdAt | date: "dd-MM-yy HH:mm:ss"
+            }}</span>
+          </div>
+          <button
+            mat-icon-button
+            (click)="closeDialog()"
+            class="text-white hover:bg-white/10 transition-colors"
+          >
+            <mat-icon [svgIcon]="'heroicons_outline:x'"></mat-icon>
+          </button>
+        </div>
+        @if (!isLoadingData) {
+          <div
+            role="status"
+            class="flex flex-auto items-center justify-center mt-10"
+          >
+            <mat-icon
+              aria-hidden="true"
+              class="w-8 h-8 icon-size-9 text-blue-600 animate-spin dark:text-blue-600"
+            >
+              autorenew
+            </mat-icon>
+            <span class="sr-only">Loading...</span>
+          </div>
+        }
+        @if (
+          data?.operation !== "UPDATE" && data?.operation !== "BULK_UPDATE"
+        ) {
+          <div class="mt-2 p-3 max-h-100 max-w-200 overflow-auto">
+            @if (data?.operation_data?.length) {
+              @for (item of data?.operation_data[0] | keyvalue; track item) {
+                @if (
+                  item.value &&
+                  item.key !== "_id" &&
+                  item.key !== "__v" &&
+                  item.key !== "seller_id" &&
+                  item.key !== "password"
+                ) {
+                  <div class="text-lg flex flex-row">
+                    <div class="flex flex-col w-2/3 font-semibold">
+                      {{ item.key }} :
+                    </div>
+                    <div class="flex flex-col w-full">
+                      {{ getNestedKeyValuePairs(item.value) }}
+                    </div>
                   </div>
-                  <div class="flex flex-col w-full">
-                    {{ getNestedKeyValuePairs(item.value) }}
-                  </div>
-                </div>
-                <div class="w-25 h-1 mt-1 border-t-2"></div>
+                  <div class="w-25 h-1 mt-1 border-t-2"></div>
+                }
               }
             }
-          }
-        </div>
-      }
+          </div>
+        }
 
-      @if (
-        (data?.operation === "UPDATE" || data?.operation === "BULK_UPDATE") &&
-        data?.key !== "update-role"
-      ) {
-        <div class="text-lg p-3 max-w-200 max-h-100 overflow-auto">
-          <table class="w-full border-collapse border">
-            <thead class="bg-gray-100">
-              <tr>
-                <th class="border p-2">Old Data</th>
-                <th class="border p-2">New Data</th>
-              </tr>
-            </thead>
-            <tbody>
-              @if (!isLoadingData) {
+        @if (
+          (data?.operation === "UPDATE" || data?.operation === "BULK_UPDATE") &&
+          data?.key !== "update-role"
+        ) {
+          <div class="text-lg p-3 max-w-200 max-h-100 overflow-auto">
+            <table class="w-full border-collapse border">
+              <thead class="bg-gray-100">
                 <tr>
-                  <td colspan="2" class="text-center py-5">
-                    <div
-                      role="status"
-                      class="flex flex-auto items-center justify-center ml-10 mt-5"
-                    >
-                      <mat-icon
-                        aria-hidden="true"
-                        class="w-8 h-8 icon-size-9 text-blue-600 animate-spin dark:text-blue-600"
-                      >
-                        autorenew
-                      </mat-icon>
-                      <span class="sr-only">Loading...</span>
-                    </div>
-                  </td>
+                  <th class="border p-2">Old Data</th>
+                  <th class="border p-2">New Data</th>
                 </tr>
-              }
-              <tr>
-                @if (oldData) {
-                  <td class="border p-2">
-                    @for (item of oldData | keyvalue; track item) {
-                      @if (
-                        item.value &&
-                        item.key !== "_id" &&
-                        item.key !== "__v" &&
-                        item.key !== "password"
-                      ) {
-                        <div class="text-lg flex flex-row">
-                          <div class="font-semibold mr-2">{{ item.key }}:</div>
-                          <div
-                            [innerHTML]="getNestedKeyValuePairs(item.value)"
-                          ></div>
-                        </div>
-                      }
-                    }
-                  </td>
+              </thead>
+              <tbody>
+                @if (!isLoadingData) {
+                  <tr>
+                    <td colspan="2" class="text-center py-5">
+                      <div
+                        role="status"
+                        class="flex flex-auto items-center justify-center ml-10 mt-5"
+                      >
+                        <mat-icon
+                          aria-hidden="true"
+                          class="w-8 h-8 icon-size-9 text-blue-600 animate-spin dark:text-blue-600"
+                        >
+                          autorenew
+                        </mat-icon>
+                        <span class="sr-only">Loading...</span>
+                      </div>
+                    </td>
+                  </tr>
                 }
-                @if (updateData) {
-                  <td class="border p-2">
-                    @for (item of updateData | keyvalue; track item) {
-                      @if (
-                        item.value &&
-                        item.key !== "_id" &&
-                        item.key !== "__v" &&
-                        item.key !== "password"
-                      ) {
-                        <div class="text-lg flex flex-row">
-                          <div class="font-semibold mr-2">{{ item.key }}:</div>
-                          <div
-                            [innerHTML]="getNestedKeyValuePairs(item.value)"
-                          ></div>
-                        </div>
+                <tr>
+                  @if (oldData) {
+                    <td class="border p-2">
+                      @for (item of oldData | keyvalue; track item) {
+                        @if (
+                          item.value &&
+                          item.key !== "_id" &&
+                          item.key !== "__v" &&
+                          item.key !== "password"
+                        ) {
+                          <div class="text-lg flex flex-row">
+                            <div class="font-semibold mr-2">
+                              {{ item.key }}:
+                            </div>
+                            <div
+                              [innerHTML]="getNestedKeyValuePairs(item.value)"
+                            ></div>
+                          </div>
+                        }
                       }
-                    }
-                  </td>
-                }
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      }
+                    </td>
+                  }
+                  @if (updateData) {
+                    <td class="border p-2">
+                      @for (item of updateData | keyvalue; track item) {
+                        @if (
+                          item.value &&
+                          item.key !== "_id" &&
+                          item.key !== "__v" &&
+                          item.key !== "password"
+                        ) {
+                          <div class="text-lg flex flex-row">
+                            <div class="font-semibold mr-2">
+                              {{ item.key }}:
+                            </div>
+                            <div
+                              [innerHTML]="getNestedKeyValuePairs(item.value)"
+                            ></div>
+                          </div>
+                        }
+                      }
+                    </td>
+                  }
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        }
 
-      @if (data?.operation === "UPDATE" && data?.key === "update-role") {
-        <div class="text-lg p-3 max-w-200 max-h-100 overflow-auto">
-          <table class="w-full border-collapse border">
-            <thead class="bg-gray-100">
-              <tr>
-                <th class="border p-2">Old Data</th>
-                <th class="border p-2">New Data</th>
-              </tr>
-            </thead>
-            <tbody>
-              @if (!isLoadingData) {
+        @if (data?.operation === "UPDATE" && data?.key === "update-role") {
+          <div class="text-lg p-3 max-w-200 max-h-100 overflow-auto">
+            <table class="w-full border-collapse border">
+              <thead class="bg-gray-100">
                 <tr>
-                  <td colspan="2" class="text-center py-5">
-                    <div
-                      role="status"
-                      class="flex flex-auto items-center justify-center ml-10 mt-5"
-                    >
-                      <mat-icon
-                        aria-hidden="true"
-                        class="w-8 h-8 icon-size-9 text-blue-600 animate-spin dark:text-blue-600"
-                      >
-                        autorenew
-                      </mat-icon>
-                      <span class="sr-only">Loading...</span>
-                    </div>
-                  </td>
+                  <th class="border p-2">Old Data</th>
+                  <th class="border p-2">New Data</th>
                 </tr>
-              }
-              <tr>
-                @if (oldData) {
-                  <td class="border p-2">
-                    @for (item of oldData | keyvalue; track item) {
-                      @if (
-                        item.value &&
-                        item.key !== "_id" &&
-                        item.key !== "__v" &&
-                        item.key !== "password"
-                      ) {
-                        <div class="text-lg">
-                          <div class="font-bold">{{ item.key }}:</div>
-                          <div
-                            [innerHTML]="getNestedKeyValuePairRole(item.value)"
-                          ></div>
-                        </div>
-                      }
-                    }
-                  </td>
+              </thead>
+              <tbody>
+                @if (!isLoadingData) {
+                  <tr>
+                    <td colspan="2" class="text-center py-5">
+                      <div
+                        role="status"
+                        class="flex flex-auto items-center justify-center ml-10 mt-5"
+                      >
+                        <mat-icon
+                          aria-hidden="true"
+                          class="w-8 h-8 icon-size-9 text-blue-600 animate-spin dark:text-blue-600"
+                        >
+                          autorenew
+                        </mat-icon>
+                        <span class="sr-only">Loading...</span>
+                      </div>
+                    </td>
+                  </tr>
                 }
-                @if (updateData) {
-                  <td class="border p-2">
-                    @for (item of updateData | keyvalue; track item) {
-                      @if (
-                        item.value &&
-                        item.key !== "_id" &&
-                        item.key !== "__v" &&
-                        item.key !== "password"
-                      ) {
-                        <div class="text-lg">
-                          <div class="font-bold">{{ item.key }}:</div>
-                          <div
-                            [innerHTML]="getNestedKeyValuePairRole(item.value)"
-                          ></div>
-                        </div>
+                <tr>
+                  @if (oldData) {
+                    <td class="border p-2">
+                      @for (item of oldData | keyvalue; track item) {
+                        @if (
+                          item.value &&
+                          item.key !== "_id" &&
+                          item.key !== "__v" &&
+                          item.key !== "password"
+                        ) {
+                          <div class="text-lg">
+                            <div class="font-bold">{{ item.key }}:</div>
+                            <div
+                              [innerHTML]="
+                                getNestedKeyValuePairRole(item.value)
+                              "
+                            ></div>
+                          </div>
+                        }
                       }
-                    }
-                  </td>
-                }
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      }
-    </div>
-    <div class="flex flex-col sm:flex-row sm:items-center justify-end p-2 mt-5">
-      <button
-        class="px-4 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary-600 transition-colors"
-        mat-flat-button
-        (click)="closeDialog()"
+                    </td>
+                  }
+                  @if (updateData) {
+                    <td class="border p-2">
+                      @for (item of updateData | keyvalue; track item) {
+                        @if (
+                          item.value &&
+                          item.key !== "_id" &&
+                          item.key !== "__v" &&
+                          item.key !== "password"
+                        ) {
+                          <div class="text-lg">
+                            <div class="font-bold">{{ item.key }}:</div>
+                            <div
+                              [innerHTML]="
+                                getNestedKeyValuePairRole(item.value)
+                              "
+                            ></div>
+                          </div>
+                        }
+                      }
+                    </td>
+                  }
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-end p-2 mt-5"
       >
-        OK
-      </button>
-    </div>
-  </ng-template>
+        <button
+          class="px-4 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary-600 transition-colors"
+          mat-flat-button
+          (click)="closeDialog()"
+        >
+          OK
+        </button>
+      </div>
+    </ng-template>
+  </div>
 </div>

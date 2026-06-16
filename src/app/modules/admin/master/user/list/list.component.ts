@@ -66,6 +66,7 @@ export class UserListComponent implements OnInit, OnDestroy, AfterViewInit {
   sellerStatusfromGroup: FormGroup;
   imgPath = environment.uploadPath;
   searchValue: any = "";
+  imageErrors: Record<string, boolean> = {};
   private _unsubscribeAll: Subject<any> = new Subject<any>();
   p: (...data: any[]) => void = console.log;
   readonly headers: Record<string, string>[] = [
@@ -476,5 +477,14 @@ export class UserListComponent implements OnInit, OnDestroy, AfterViewInit {
    */
   transformAvatarUrl(profileImgUrl: string): string {
     return this._userService.transformAvatarUrl(profileImgUrl);
+  }
+  onImageError(contactId: string): void {
+    this.imageErrors[contactId] = true;
+  }
+
+  getInitials(contact: any): string {
+    const first = contact?.first_name?.charAt(0) || "";
+    const last = contact?.last_name?.charAt(0) || "";
+    return (first + last).toUpperCase();
   }
 }
