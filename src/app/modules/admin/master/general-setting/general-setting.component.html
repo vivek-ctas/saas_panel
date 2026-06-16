@@ -191,6 +191,7 @@
                           >
                         </div>
                       </mat-radio-group>
+
                       <mat-form-field
                         class="fuse-mat-dense w-full md:w-40 ml-0 md:ml-7 mt-2"
                         floatLabel="always"
@@ -206,7 +207,31 @@
                           (keydown.enter)="$event.preventDefault()"
                           (input)="onMarginInput($event, 'amz_margin')"
                         />
-                        <mat-error>Margin is required!</mat-error>
+
+                        @if (
+                          marketPlaceFormGroup
+                            .get("amz_margin")
+                            ?.hasError("required")
+                        ) {
+                          <mat-error>Margin is required!</mat-error>
+                        }
+
+                        @if (
+                          marketPlaceFormGroup
+                            .get("amz_margin")
+                            ?.hasError("max")
+                        ) {
+                          <mat-error>
+                            @if (
+                              marketPlaceFormGroup.get("amz_margin_mode")
+                                ?.value === "PERCENTAGE"
+                            ) {
+                              Percentage cannot exceed 100!
+                            } @else {
+                              Fixed margin cannot exceed 1000!
+                            }
+                          </mat-error>
+                        }
                       </mat-form-field>
                     </div>
                     <!-- Handling Time Section -->
@@ -229,7 +254,34 @@
                           (keydown.enter)="$event.preventDefault()"
                           (input)="onMarginInput($event, 'amz_handling_time')"
                         />
-                        <mat-error>Handling Time is required!</mat-error>
+
+                        @if (
+                          marketPlaceFormGroup
+                            .get("amz_handling_time")
+                            ?.hasError("required")
+                        ) {
+                          <mat-error> Handling Time is required! </mat-error>
+                        }
+
+                        @if (
+                          marketPlaceFormGroup
+                            .get("amz_handling_time")
+                            ?.hasError("min")
+                        ) {
+                          <mat-error>
+                            Handling Time must be at least 1 day.
+                          </mat-error>
+                        }
+
+                        @if (
+                          marketPlaceFormGroup
+                            .get("amz_handling_time")
+                            ?.hasError("max")
+                        ) {
+                          <mat-error>
+                            Handling Time cannot be more than 50 days.
+                          </mat-error>
+                        }
                       </mat-form-field>
                     </div>
                   </div>
@@ -291,20 +343,50 @@
                               ["controls"][i].get("shipping_config").value ===
                             "exclusive"
                           ) {
-                            <mat-form-field
-                              class="fuse-mat-dense w-full m-0"
-                              floatLabel="always"
+                            <!-- Wrap in a flex container to place input and error side-by-side -->
+                            <div
+                              class="flex items-center gap-2 w-full min-w-[280px]"
                             >
-                              <input
-                                matInput
-                                [formControlName]="'shipping_rate'"
-                                (wheel)="stopScrollingWheel($event)"
-                                min="0"
-                                max="100"
-                                type="number"
-                                placeholder="Shipping Rate"
-                              />
-                            </mat-form-field>
+                              <!-- Added 'fuse-mat-no-subscript' to kill the bottom error padding -->
+                              <mat-form-field
+                                class="fuse-mat-dense fuse-mat-no-subscript w-36 m-0"
+                                floatLabel="always"
+                              >
+                                <input
+                                  matInput
+                                  formControlName="shipping_rate"
+                                  type="number"
+                                  placeholder="Shipping Rate"
+                                  min="0"
+                                  max="100"
+                                  (wheel)="stopScrollingWheel($event)"
+                                />
+                              </mat-form-field>
+
+                              <!-- RIGHT-SIDE ERROR MESSAGE CONTAINER -->
+                              <div
+                                class="flex-1 text-left text-xs font-semibold text-red-600 dark:text-red-400 parse-error-container whitespace-normal leading-tight"
+                              >
+                                @if (
+                                  item
+                                    .get("shipping_rate")
+                                    ?.hasError("required") &&
+                                  item.get("shipping_rate")?.touched
+                                ) {
+                                  <span>Required!</span>
+                                }
+                                @if (
+                                  item.get("shipping_rate")?.hasError("min")
+                                ) {
+                                  <span>Cannot be less than 0.</span>
+                                }
+                                @if (
+                                  item.get("shipping_rate")?.hasError("max")
+                                ) {
+                                  <span>Max is 100.</span>
+                                }
+                              </div>
+                            </div>
                           } @else {
                             <div></div>
                           }

@@ -10,8 +10,6 @@ import {
 import { ActivatedRoute } from "@angular/router";
 import { FuseConfirmationService } from "@fuse/services/confirmation";
 import { FuseUtilsService } from "@fuse/services/utils";
-import { LocalStorageService } from "app/core/local/local-storage.service";
-import { SessionStorageService } from "app/core/local/session-storage.service";
 import { UserSessionsService } from "app/core/session/user-sessions.service";
 import { Constants } from "app/shared/constants";
 import { Subject } from "rxjs";
@@ -81,7 +79,11 @@ export class GeneralSettingComponent implements OnInit, OnDestroy {
       amz_product_type: new FormControl("retail", Validators.required),
       amz_fullfillment_by: new FormControl("FBM", Validators.required),
       amz_margin: new FormControl(0, Validators.required),
-      amz_handling_time: new FormControl(1, Validators.required),
+      amz_handling_time: new FormControl(1, [
+        Validators.required,
+        Validators.min(1),
+        Validators.max(50),
+      ]),
       marketplaces: this._formBuilder.array([]),
     });
     this.updateStatusConfirm = this._utilService.confirmMessage(
@@ -148,6 +150,27 @@ export class GeneralSettingComponent implements OnInit, OnDestroy {
           if (data.data.length > 0) {
             this.isFormVisible = true;
             this.amzStatus = data.data[0].amz_status;
+
+            // Adjust validation constraints depending on database value before patching
+            const marginControl = this.marketPlaceFormGroup.get("amz_margin");
+            if (marginControl && data.data[0].amz_margin_mode) {
+              marginControl.clearValidators();
+              if (data.data[0].amz_margin_mode === "PERCENTAGE") {
+                marginControl.setValidators([
+                  Validators.required,
+                  Validators.min(0),
+                  Validators.max(100),
+                ]);
+              } else {
+                marginControl.setValidators([
+                  Validators.required,
+                  Validators.min(0),
+                  Validators.max(1000),
+                ]);
+              }
+              marginControl.updateValueAndValidity();
+            }
+
             this.marketPlaceFormGroup.patchValue(data.data[0]);
             this.manageMarketplaces(data.data[0].marketplaces);
           } else {
