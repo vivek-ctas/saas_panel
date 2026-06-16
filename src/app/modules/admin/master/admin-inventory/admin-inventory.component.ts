@@ -1,56 +1,72 @@
-/* eslint-disable no-restricted-syntax */
-/* eslint-disable @typescript-eslint/explicit-function-return-type */
-import { AfterViewInit, ChangeDetectorRef, Component, OnInit, QueryList, TemplateRef, ViewChild, ViewChildren } from '@angular/core';
-import { FormControl, Validators } from '@angular/forms';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { Router } from '@angular/router';
-import { Inventory } from 'app/core/inventory/inventory.model';
-import { InventoryService } from 'app/core/inventory/inventory.service';
-import { LocalStorageService } from 'app/core/local/local-storage.service';
-import { SessionStorageService } from 'app/core/local/session-storage.service';
-import { Pagination } from 'app/core/pagination/pagination.types';
-import { UserSessionsService } from 'app/core/session/user-sessions.service';
-import { UserService } from 'app/core/user/user.service';
-import { ClassyService } from 'app/layout/layouts/vertical/classy/classy.service';
-import { Constants } from 'app/shared/constants';
-import { getPageSize } from 'app/shared/pagination.util';
-import { BehaviorSubject, Observable, Subject, debounceTime, map, merge, switchMap, takeUntil } from 'rxjs';
+import {
+  AfterViewInit,
+  ChangeDetectorRef,
+  Component,
+  OnInit,
+  QueryList,
+  TemplateRef,
+  ViewChild,
+  ViewChildren,
+} from "@angular/core";
+import { FormControl, Validators } from "@angular/forms";
+import { MatDialog, MatDialogRef } from "@angular/material/dialog";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { Router } from "@angular/router";
+import { Inventory } from "app/core/inventory/inventory.model";
+import { InventoryService } from "app/core/inventory/inventory.service";
+import { LocalStorageService } from "app/core/local/local-storage.service";
+import { SessionStorageService } from "app/core/local/session-storage.service";
+import { Pagination } from "app/core/pagination/pagination.types";
+import { UserSessionsService } from "app/core/session/user-sessions.service";
+import { UserService } from "app/core/user/user.service";
+import { ClassyService } from "app/layout/layouts/vertical/classy/classy.service";
+import { Constants } from "app/shared/constants";
+import { getPageSize } from "app/shared/pagination.util";
+import {
+  BehaviorSubject,
+  Observable,
+  Subject,
+  debounceTime,
+  map,
+  merge,
+  switchMap,
+  takeUntil,
+} from "rxjs";
 
 @Component({
-    standalone: false,
-  selector: 'app-admin-inventory',
-  templateUrl: './admin-inventory.component.html',
-  styleUrls: ['./admin-inventory.component.scss']
+  standalone: false,
+  selector: "app-admin-inventory",
+  templateUrl: "./admin-inventory.component.html",
+  styleUrls: ["./admin-inventory.component.scss"],
 })
 export class AdminInventoryComponent implements OnInit, AfterViewInit {
-  @ViewChild('sellerListTemplate') sellerListTemplate: TemplateRef<any>;
-  @ViewChild('bulletPoint') bulletPoint: TemplateRef<any>;
+  @ViewChild("sellerListTemplate") sellerListTemplate: TemplateRef<any>;
+  @ViewChild("bulletPoint") bulletPoint: TemplateRef<any>;
   @ViewChildren(MatPaginator) private _paginators: QueryList<MatPaginator>;
   @ViewChild(MatSort) private _sort: MatSort;
   _matDialogRef: MatDialogRef<any>;
 
   headers: { key: string; label: string; sortKey?: string }[] = [
-    { key: 'createdAt', label: 'Created dt', sortKey: 'createdAt' },
-    { key: 'main_image_url', label: 'Image' },
-    { key: 'asin', label: 'ASIN', sortKey: 'asin' },
-    { key: 'sku', label: 'Sku/EAN', sortKey: 'sku' },
-    { key: 'title', label: 'Title', sortKey: 'title' },
-    { key: 'stock', label: 'Stock', sortKey: 'stock' },
-    { key: 'price', label: 'Price', sortKey: 'price' },
+    { key: "createdAt", label: "Created dt", sortKey: "createdAt" },
+    { key: "main_image_url", label: "Image" },
+    { key: "asin", label: "ASIN", sortKey: "asin" },
+    { key: "sku", label: "Sku/EAN", sortKey: "sku" },
+    { key: "title", label: "Title", sortKey: "title" },
+    { key: "stock", label: "Stock", sortKey: "stock" },
+    { key: "price", label: "Price", sortKey: "price" },
     // { key: 'model_name', label: 'Model', sortKey: 'model_name' },
     // { key: 'amz_product_type', label: 'Product Type', sortKey: 'amz_product_type' },
-    { key: 'bullet_points', label: 'Bullet Point', sortKey: 'bullet_points' },
-    { key: 'description', label: 'Description', sortKey: 'description' },
-    { key: 'updatedAt', label: 'Updated dt', sortKey: 'updatedAt' },
+    { key: "bullet_points", label: "Bullet Point", sortKey: "bullet_points" },
+    { key: "description", label: "Description", sortKey: "description" },
+    { key: "updatedAt", label: "Updated dt", sortKey: "updatedAt" },
   ];
 
   inventoryFormInput: Observable<Inventory[]>;
   pagination: Pagination;
   tooltip = Constants.inventoryDetails;
   searchInputControl: FormControl = new FormControl();
-  searchValue: any = '';
+  searchValue: any = "";
   pageLimit: number = Constants.pageLimit;
   tmpQry: object = {};
   isLoading: boolean = false;
@@ -60,13 +76,13 @@ export class AdminInventoryComponent implements OnInit, AfterViewInit {
   fileNM: string;
   selectedDeleteFile: File;
   deletefileNM: string;
-  fileControl = new FormControl('', Validators.required);
+  fileControl = new FormControl("", Validators.required);
   isDisableFlow: boolean = false;
   isDisableDeleteFlow: boolean = false;
-  fileTypeControl = new FormControl('retail_amazon_inventory');
-  fileFormatControl = new FormControl('csv');
-  selectedCategory: string = 'retail';  // Default category
-  selectedFileType: string = 'csv';
+  fileTypeControl = new FormControl("retail_amazon_inventory");
+  fileFormatControl = new FormControl("csv");
+  selectedCategory: string = "retail"; // Default category
+  selectedFileType: string = "csv";
   isProductType: any;
   selectedValue: any;
   selectedSeller: any;
@@ -85,12 +101,12 @@ export class AdminInventoryComponent implements OnInit, AfterViewInit {
     private _matDialog: MatDialog,
     private _router: Router,
     private _classyService: ClassyService,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.getSellerNameList();
-    this.selectedSeller = this._localService.getItem('sellerId') || '';
-    this.tmpQry['seller_id'] = this._localService.getItem('sellerId') || '';
+    this.selectedSeller = this._localService.getItem("sellerId") || "";
+    this.tmpQry["seller_id"] = this._localService.getItem("sellerId") || "";
     this._changeDetectorRef.markForCheck();
     this._inventoryService.pagination$
       .pipe(takeUntil(this._unsubscribeAll))
@@ -110,18 +126,17 @@ export class AdminInventoryComponent implements OnInit, AfterViewInit {
           return this._inventoryService.getAllInventoryForAdmin(
             1,
             (this.pageLimit = this._paginators.first.pageSize),
-            'createdAt',
-            'desc',
+            "createdAt",
+            "desc",
             this.searchValue,
             this.tmpQry,
           );
         }),
         map(() => {
           this.isLoading = false;
-        })
+        }),
       )
       .subscribe();
-
   }
 
   ngAfterViewInit(): void {
@@ -149,31 +164,30 @@ export class AdminInventoryComponent implements OnInit, AfterViewInit {
                 this._sort.active,
                 this._sort.direction,
                 this.searchValue,
-                this.tmpQry
+                this.tmpQry,
               );
             }),
             map(() => {
               this.isLoading = false;
-            })
+            }),
           )
           .subscribe();
       }
     });
     if (this.sellerListTemplate && !this.selectedSeller) {
-      this.OpenSellerListPopup(this.sellerListTemplate, 'superAdmin');
-    }
-    else {
+      this.OpenSellerListPopup(this.sellerListTemplate, "superAdmin");
+    } else {
       this.fetchInventoryAdmin();
     }
   }
 
   onChangeSellerReference(seller: any): void {
     if (seller) {
-      this.tmpQry['seller_id'] = seller;
+      this.tmpQry["seller_id"] = seller;
       this.selectedSeller = seller;
       this.closeSellerDialog();
     } else {
-      delete this.tmpQry['seller_id'];
+      delete this.tmpQry["seller_id"];
     }
     this.fetchInventoryAdmin();
   }
@@ -187,10 +201,17 @@ export class AdminInventoryComponent implements OnInit, AfterViewInit {
 
   fetchInventoryAdmin(): void {
     this._inventoryService
-      .getAllInventoryForAdmin(1, getPageSize(this._paginators?.first), 'createdAt', 'desc', this.searchValue, this.tmpQry)
+      .getAllInventoryForAdmin(
+        1,
+        getPageSize(this._paginators?.first),
+        "createdAt",
+        "desc",
+        this.searchValue,
+        this.tmpQry,
+      )
       .subscribe((data: any) => {
         if (data && data.data) {
-          this._sessionService.setItem('user', data.data);
+          this._sessionService.setItem("user", data.data);
           this._classyService.updateObserver();
           setTimeout(() => {
             this._router.navigate([`/${data.data.id}/master/amazon-inventory`]);
@@ -213,23 +234,24 @@ export class AdminInventoryComponent implements OnInit, AfterViewInit {
   // Get the selected seller's name (using their id)
   getSelectedSellerName(selectedSellerId: any): string {
     if (this.sellerNameList) {
-      const seller = this.sellerNameList.find(s => s.id === selectedSellerId);
-      return seller ? `${seller.first_name} ${seller.last_name}` : 'No seller selected';
+      const seller = this.sellerNameList.find((s) => s.id === selectedSellerId);
+      return seller
+        ? `${seller.first_name} ${seller.last_name}`
+        : "No seller selected";
     }
   }
-
 
   goBack(): void {
     window.history.back();
   }
 
   refresh() {
-    this.searchInputControl.setValue('');
+    this.searchInputControl.setValue("");
     this.isProductType = null;
-    this.tmpQry['product_type'] = '';
+    this.tmpQry["product_type"] = "";
     this.selectedSeller = null;
-    this.tmpQry['seller_id'] = '';
-    this.OpenSellerListPopup(this.sellerListTemplate, 'superAdmin');
+    this.tmpQry["seller_id"] = "";
+    this.OpenSellerListPopup(this.sellerListTemplate, "superAdmin");
   }
 
   /**
@@ -237,22 +259,25 @@ export class AdminInventoryComponent implements OnInit, AfterViewInit {
    */
   saveAndClose(): void {
     this.selectedDeleteFile = null;
-    this.deletefileNM = '';
-    this.fileNM = '';
+    this.deletefileNM = "";
+    this.fileNM = "";
     this.selectedFile = null;
     this.fileControl.reset();
     this._matDialogRef.close();
   }
 
   closeDialog(): void {
-    this.fileNM = '';  // Clear the file name
-    this.fileTypeControl.reset();  // Reset file type control
-    this.fileFormatControl.reset();  // Reset file format control
+    this.fileNM = ""; // Clear the file name
+    this.fileTypeControl.reset(); // Reset file type control
+    this.fileFormatControl.reset(); // Reset file format control
     this.selectedValue = null; // Clear selected portal
     this._matDialogRef.close();
   }
 
-  OpenSellerListPopup(sellerListTemplate: TemplateRef<any>, flag: string): void {
+  OpenSellerListPopup(
+    sellerListTemplate: TemplateRef<any>,
+    flag: string,
+  ): void {
     if (sellerListTemplate) {
       this._matDialogRef = this._matDialog.open(sellerListTemplate, {
         // Configure dialog settings here
@@ -276,5 +301,4 @@ export class AdminInventoryComponent implements OnInit, AfterViewInit {
 
   flateAndFetchBulletsPoints = (bulletPoints: string[], index: number) =>
     bulletPoints.flat()[index];
-
 }

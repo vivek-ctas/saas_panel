@@ -1,35 +1,35 @@
-import { NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { SharedModule } from 'app/shared/shared.module';
-import { bannedRoute } from './banned.routing';
-import { BannedComponent } from './banned.component';
-import { MatTabsModule } from '@angular/material/tabs';
-import { CommonModule } from '@angular/common';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
-import { MatSortModule } from '@angular/material/sort';
-import { MatButtonModule } from '@angular/material/button';
-import { MatInputModule } from '@angular/material/input';
-import { MatDialogModule } from '@angular/material/dialog';
-import { MatPaginatorModule } from '@angular/material/paginator';
-import { MatTooltipModule } from '@angular/material/tooltip';
-import { ClipboardModule } from '@angular/cdk/clipboard';
+import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";
+import { SharedModule } from "app/shared/shared.module";
+import { bannedRoute } from "./banned.routing";
+import { BannedComponent } from "./banned.component";
+import { MatTabsModule } from "@angular/material/tabs";
+import { CommonModule } from "@angular/common";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatIconModule } from "@angular/material/icon";
+import { MatSortModule } from "@angular/material/sort";
+import { MatButtonModule } from "@angular/material/button";
+import { MatInputModule } from "@angular/material/input";
+import { MatDialogModule } from "@angular/material/dialog";
+import { MatPaginatorModule } from "@angular/material/paginator";
+import { MatTooltipModule } from "@angular/material/tooltip";
+import { ClipboardModule } from "@angular/cdk/clipboard";
 @NgModule({
-    declarations: [
-        BannedComponent,
-    ],
-    imports: [
-        RouterModule.forChild(bannedRoute), SharedModule, CommonModule,
-        MatTabsModule,
-        MatFormFieldModule
-        , MatIconModule
-        , MatSortModule
-        , MatButtonModule
-        , MatInputModule
-        , MatDialogModule
-        , MatPaginatorModule
-        , MatTooltipModule,
-        ClipboardModule
-    ],
+  declarations: [BannedComponent],
+  imports: [
+    RouterModule.forChild(bannedRoute),
+    SharedModule,
+    CommonModule,
+    MatTabsModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatSortModule,
+    MatButtonModule,
+    MatInputModule,
+    MatDialogModule,
+    MatPaginatorModule,
+    MatTooltipModule,
+    ClipboardModule,
+  ],
 })
-export class BannedModule { }
+export class BannedModule {}

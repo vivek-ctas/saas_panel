@@ -1,19 +1,19 @@
 .coupon-grid {
-    grid-template-columns:100px auto 120px 120px 130px 130px 120px 120px 120px 120px 120px;
+  grid-template-columns: 100px auto 120px 120px 130px 130px 120px 120px 120px 120px 120px;
 }
 
 @media (max-width: 1400px) {
-    .coupon-grid {
-        grid-template-columns:100px auto 120px 120px 130px 130px 120px 120px 120px 120px 120px;
-    }
+  .coupon-grid {
+    grid-template-columns: 100px auto 120px 120px 130px 130px 120px 120px 120px 120px 120px;
+  }
 }
 
 @media (max-width: 1280px) {
-    .coupon-grid {
-        grid-template-columns:100px auto 120px 120px 130px 130px 120px 120px 120px 120px 120px;
-    }
+  .coupon-grid {
+    grid-template-columns: 100px auto 120px 120px 130px 130px 120px 120px 120px 120px 120px;
+  }
 }
 
 .search-bar-btn {
-    @apply bg-gray-100 hover:bg-gray-200 text-gray-600;
+  @apply bg-gray-100 hover:bg-gray-200 text-gray-600;
 }

@@ -4,15 +4,25 @@
 <!-- Wrapper -->
 <div class="flex flex-col flex-auto w-full">
   @if (alertMessage) {
-    <fuse-alert [appearance]="'outline'" [dismissible]="true" [dismissed]="true" [name]="'alert_success'"
-      [type]="'success'">
+    <fuse-alert
+      [appearance]="'outline'"
+      [dismissible]="true"
+      [dismissed]="true"
+      [name]="'alert_success'"
+      [type]="'success'"
+    >
       <span fuseAlertTitle>Success</span>
       {{ alertMessage }}
     </fuse-alert>
   }
 
-  <fuse-alert [appearance]="'outline'" [dismissible]="true" [dismissed]="true" [name]="'alert_error'"
-    [type]="'error'">
+  <fuse-alert
+    [appearance]="'outline'"
+    [dismissible]="true"
+    [dismissed]="true"
+    [name]="'alert_error'"
+    [type]="'error'"
+  >
     <span fuseAlertTitle>Error</span>
     {{ alertMessage }}
   </fuse-alert>

@@ -1,37 +1,58 @@
-import { AfterViewInit, ChangeDetectorRef, Component, OnInit, QueryList, TemplateRef, ViewChild, ViewChildren } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { Router } from '@angular/router';
-import { LocalStorageService } from 'app/core/local/local-storage.service';
-import { NotificationService } from 'app/core/notification/notification.service';
-import { Pagination } from 'app/core/pagination/pagination.types';
-import { Constants } from 'app/shared/constants';
-import { Observable, BehaviorSubject, Subject, takeUntil, debounceTime, switchMap, map, merge } from 'rxjs';
+import {
+  AfterViewInit,
+  ChangeDetectorRef,
+  Component,
+  OnInit,
+  QueryList,
+  TemplateRef,
+  ViewChild,
+  ViewChildren,
+} from "@angular/core";
+import { FormGroup, FormControl } from "@angular/forms";
+import { MatDialogRef } from "@angular/material/dialog";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { Router } from "@angular/router";
+import { LocalStorageService } from "app/core/local/local-storage.service";
+import { NotificationService } from "app/core/notification/notification.service";
+import { Pagination } from "app/core/pagination/pagination.types";
+import { Constants } from "app/shared/constants";
+import {
+  Observable,
+  BehaviorSubject,
+  Subject,
+  takeUntil,
+  debounceTime,
+  switchMap,
+  map,
+  merge,
+} from "rxjs";
 
 @Component({
   standalone: false,
-  selector: 'app-notify-inventory',
-  templateUrl: './notify-inventory.component.html',
-  styleUrls: ['./notify-inventory.component.scss']
+  selector: "app-notify-inventory",
+  templateUrl: "./notify-inventory.component.html",
+  styleUrls: ["./notify-inventory.component.scss"],
 })
-
 export class NotifyInventoryComponent implements OnInit, AfterViewInit {
-  @ViewChild('inventoryTemplate') inventoryTemplate: TemplateRef<any>;
+  @ViewChild("inventoryTemplate") inventoryTemplate: TemplateRef<any>;
   @ViewChildren(MatPaginator) private _paginators: QueryList<MatPaginator>;
   @ViewChild(MatSort) private _sort: MatSort;
   _matDialogRef: MatDialogRef<any>;
 
   headers: { key: string; label: string; sortKey?: string }[] = [
-    { key: 'createdAt', label: 'Created', sortKey: 'createdAt' },
-    { key: 'file_name_original', label: 'File Name', sortKey: 'file_name_original' },
-    { key: 'file_mime_type', label: 'File Type', sortKey: 'file_mime_type' },
+    { key: "createdAt", label: "Created", sortKey: "createdAt" },
+    {
+      key: "file_name_original",
+      label: "File Name",
+      sortKey: "file_name_original",
+    },
+    { key: "file_mime_type", label: "File Type", sortKey: "file_mime_type" },
     // { key: 'sku', label: 'Sku', sortKey: 'sku' },
     // { key: 'stock', label: 'Stock', sortKey: 'stock' },
     // { key: 'price', label: 'Price', sortKey: 'price' },
-    { key: 'titleCount', label: 'Records', sortKey: 'titleCount' },
-    { key: 'updatedAt', label: 'Updated', sortKey: 'updatedAt' },
+    { key: "titleCount", label: "Records", sortKey: "titleCount" },
+    { key: "updatedAt", label: "Updated", sortKey: "updatedAt" },
   ];
 
   amzInventoryFormInput: Observable<any[]>;
@@ -39,7 +60,7 @@ export class NotifyInventoryComponent implements OnInit, AfterViewInit {
   tooltip = Constants.inventoryDetails;
   updateStatusConfirm: FormGroup;
   searchInputControl: FormControl = new FormControl();
-  searchValue: any = '';
+  searchValue: any = "";
   pageLimit: number = Constants.pageLimit;
   tmpQry: object = {};
   selectedIndex = 0;
@@ -51,11 +72,11 @@ export class NotifyInventoryComponent implements OnInit, AfterViewInit {
   storeNameList: any;
   inventoryId: any;
   btnDisable: boolean = false;
-  id: any = '';
+  id: any = "";
   isFullfillmentBy: any;
   sellerSetting: any;
   panels: any[] = [];
-  type: string = 'SUCCESS';
+  type: string = "SUCCESS";
   displayMessage: any;
   private _idSubject = new BehaviorSubject<string | null>(null);
   private _unsubscribeAll: Subject<any> = new Subject<any>();
@@ -65,24 +86,24 @@ export class NotifyInventoryComponent implements OnInit, AfterViewInit {
     private _changeDetectorRef: ChangeDetectorRef,
     private _localService: LocalStorageService,
     private _router: Router,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.panels = [
       {
-        id: 'SUCCESS',
-        icon: 'heroicons_outline:cog',
-        title: 'SUCCESS',
+        id: "SUCCESS",
+        icon: "heroicons_outline:cog",
+        title: "SUCCESS",
       },
       {
-        id: 'ACTION_REQUIRED',
-        icon: 'heroicons_outline:credit-card',
-        title: 'ACTION REQUIRED',
+        id: "ACTION_REQUIRED",
+        icon: "heroicons_outline:credit-card",
+        title: "ACTION REQUIRED",
       },
       {
-        id: 'ERROR',
-        icon: 'heroicons_outline:trash',
-        title: 'WARNING / ERROR',
+        id: "ERROR",
+        icon: "heroicons_outline:trash",
+        title: "WARNING / ERROR",
       },
     ];
     this.displayMsg(this.type);
@@ -108,20 +129,19 @@ export class NotifyInventoryComponent implements OnInit, AfterViewInit {
             this.type,
             1,
             (this.pageLimit = this._paginators.first.pageSize),
-            'createdAt',
-            'desc',
+            "createdAt",
+            "desc",
             this.searchValue,
             this.tmpQry,
           );
         }),
         map(() => {
           this.isLoading = false;
-        })
+        }),
       )
       .subscribe();
     this.fetchNotificationBySeller();
   }
-
 
   ngAfterViewInit(): void {
     this._paginators.changes.subscribe(() => {
@@ -142,21 +162,25 @@ export class NotifyInventoryComponent implements OnInit, AfterViewInit {
           .pipe(
             switchMap(() => {
               this.isLoading = true;
-              return this._idSubject.asObservable().pipe(
-                switchMap(() => this._notificationService.getNotifications(
-                  this.type,
-                  this._paginators.first.pageIndex + 1,
-                  this._paginators.first.pageSize,
-                  this._sort.active,
-                  this._sort.direction,
-                  this.searchValue,
-                  this.tmpQry
-                ))
-              );
+              return this._idSubject
+                .asObservable()
+                .pipe(
+                  switchMap(() =>
+                    this._notificationService.getNotifications(
+                      this.type,
+                      this._paginators.first.pageIndex + 1,
+                      this._paginators.first.pageSize,
+                      this._sort.active,
+                      this._sort.direction,
+                      this.searchValue,
+                      this.tmpQry,
+                    ),
+                  ),
+                );
             }),
             map(() => {
               this.isLoading = false;
-            })
+            }),
           )
           .subscribe();
       }
@@ -175,20 +199,31 @@ export class NotifyInventoryComponent implements OnInit, AfterViewInit {
   }
 
   displayMsg(type: string): void {
-    if (type === 'ACTION_REQUIRED') {
-      this.displayMessage = 'Action is required. Would you like to move this product to the Retail category? Please confirm.';
-    } else if (type === 'SUCCESS') {
-      this.displayMessage = 'The product has been successfully listed on Amazon.';
-    } else if (type === 'ERROR') {
-      this.displayMessage = 'An issue was found while uploading White Label products.';
+    if (type === "ACTION_REQUIRED") {
+      this.displayMessage =
+        "Action is required. Would you like to move this product to the Retail category? Please confirm.";
+    } else if (type === "SUCCESS") {
+      this.displayMessage =
+        "The product has been successfully listed on Amazon.";
+    } else if (type === "ERROR") {
+      this.displayMessage =
+        "An issue was found while uploading White Label products.";
     } else {
-      this.displayMessage = 'Unknown status. Please check and try again.';
+      this.displayMessage = "Unknown status. Please check and try again.";
     }
   }
 
   fetchAmazonInventoryBySeller(): void {
     this._notificationService
-      .getNotifications(this.type, 1, this.pageLimit = this._paginators?.first.pageSize, 'createdAt', 'desc', this.searchValue, this.tmpQry)
+      .getNotifications(
+        this.type,
+        1,
+        (this.pageLimit = this._paginators?.first.pageSize),
+        "createdAt",
+        "desc",
+        this.searchValue,
+        this.tmpQry,
+      )
       .subscribe(() => {
         this.amzInventoryFormInput = this._notificationService.notification$;
         this._changeDetectorRef.markForCheck();
@@ -201,13 +236,13 @@ export class NotifyInventoryComponent implements OnInit, AfterViewInit {
 
   onRedirectByClick(masterIds: any): void {
     if (masterIds) {
-      this._localService.setItem('masterIds', masterIds);
+      this._localService.setItem("masterIds", masterIds);
     }
-    this._router.navigate(['./master/amazon-inventory']);
+    this._router.navigate(["./master/amazon-inventory"]);
   }
 
   refresh(): void {
-    this.searchInputControl.setValue('');
+    this.searchInputControl.setValue("");
     this.isProductType = null;
     this.isProductStopped = null;
     this.isFullfillmentBy = null;
@@ -228,9 +263,8 @@ export class NotifyInventoryComponent implements OnInit, AfterViewInit {
   }
 
   getTabLabel(panel: any): string {
-    return panel.title + (panel.dataLength ? ` (${panel.dataLength})` : '(0)');
+    return panel.title + (panel.dataLength ? ` (${panel.dataLength})` : "(0)");
   }
-
 
   fetchNotificationBySeller(): void {
     const pageSize = this._paginators?.first?.pageSize || Constants.pageLimit;
@@ -241,10 +275,10 @@ export class NotifyInventoryComponent implements OnInit, AfterViewInit {
           panel.id,
           1,
           pageSize,
-          'createdAt',
-          'desc',
+          "createdAt",
+          "desc",
           this.searchValue,
-          this.tmpQry
+          this.tmpQry,
         )
         .subscribe({
           next: (response: any) => {
@@ -259,9 +293,8 @@ export class NotifyInventoryComponent implements OnInit, AfterViewInit {
           error: (err) => {
             console.error(err);
             panel.dataLength = 0;
-          }
+          },
         });
     });
   }
-
 }

@@ -1,276 +1,283 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Constants } from 'app/shared/constants';
-import { environment } from 'environments/environment';
-import { BehaviorSubject, Observable, of, switchMap, throwError } from 'rxjs';
-import { tap } from 'rxjs/operators';
-import { Pagination } from '../pagination/pagination.types';
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { Constants } from "app/shared/constants";
+import { environment } from "environments/environment";
+import { BehaviorSubject, Observable, of, switchMap, throwError } from "rxjs";
+import { tap } from "rxjs/operators";
+import { Pagination } from "../pagination/pagination.types";
 import {
-    Coupon,
-    CouponFilters,
-    CouponQueryOptions,
-    CouponResponse,
-    CouponsListResponse,
-    CouponStatsResponse,
-    CreateCoupon,
-    UpdateCoupon,
-    ValidateCouponRequest,
-    RedeemCouponRequest,
-    CouponValidationResponse,
-    SellersListResponse,
-} from './coupon.model';
-import { MasterService } from '../master.service';
+  Coupon,
+  CouponFilters,
+  CouponQueryOptions,
+  CouponResponse,
+  CouponsListResponse,
+  CouponStatsResponse,
+  CreateCoupon,
+  UpdateCoupon,
+  ValidateCouponRequest,
+  RedeemCouponRequest,
+  CouponValidationResponse,
+  SellersListResponse,
+} from "./coupon.model";
+import { MasterService } from "../master.service";
 
 @Injectable({
-    providedIn: 'root',
+  providedIn: "root",
 })
 export class CouponService {
-    pageSize: any = Constants.pageLimit;
-    private _pagination: BehaviorSubject<Pagination | null> = new BehaviorSubject(null);
-    private _coupons: BehaviorSubject<Coupon[] | null> = new BehaviorSubject(null);
-    private _stats: BehaviorSubject<any | null> = new BehaviorSubject(null);
+  pageSize: any = Constants.pageLimit;
+  private _pagination: BehaviorSubject<Pagination | null> = new BehaviorSubject(
+    null,
+  );
+  private _coupons: BehaviorSubject<Coupon[] | null> = new BehaviorSubject(
+    null,
+  );
+  private _stats: BehaviorSubject<any | null> = new BehaviorSubject(null);
 
-    constructor(
-        private _httpClient: HttpClient,
-        private _masterService: MasterService
-    ) { }
+  constructor(
+    private _httpClient: HttpClient,
+    private _masterService: MasterService,
+  ) {}
 
-    get pagination$(): Observable<Pagination> {
-        return this._pagination.asObservable();
+  get pagination$(): Observable<Pagination> {
+    return this._pagination.asObservable();
+  }
+
+  get coupons$(): Observable<Coupon[]> {
+    return this._coupons.asObservable();
+  }
+
+  get stats$(): Observable<any> {
+    return this._stats.asObservable();
+  }
+
+  /**
+   * Get all coupons with filters and pagination
+   */
+  getCoupons(
+    page: number = 1,
+    size: number = 100,
+    sort: string = "createdAt",
+    order: "asc" | "desc" | "" = "desc",
+    search: string = "",
+    filters: CouponFilters = {},
+  ): Observable<CouponsListResponse> {
+    const params: any = {
+      page,
+      limit: size,
+      sortBy: `${sort}:${order || "desc"}`,
+    };
+
+    if (search) {
+      params.search = search;
     }
 
-    get coupons$(): Observable<Coupon[]> {
-        return this._coupons.asObservable();
+    if (filters.type) {
+      params.type = filters.type;
     }
 
-    get stats$(): Observable<any> {
-        return this._stats.asObservable();
+    if (
+      filters.status !== undefined &&
+      filters.status !== null &&
+      filters.status !== ""
+    ) {
+      params.status = filters.status;
     }
 
-    /**
-     * Get all coupons with filters and pagination
-     */
-    getCoupons(
-        page: number = 1,
-        size: number = 100,
-        sort: string = 'createdAt',
-        order: 'asc' | 'desc' | '' = 'desc',
-        search: string = '',
-        filters: CouponFilters = {}
-    ): Observable<CouponsListResponse> {
-        const params: any = {
-            page,
-            limit: size,
-            sortBy: `${sort}:${order || 'desc'}`,
-        };
+    if (filters.valid_from) {
+      params.valid_from = filters.valid_from;
+    }
 
-        if (search) {
-            params.search = search;
+    if (filters.valid_until) {
+      params.valid_until = filters.valid_until;
+    }
+
+    return this._httpClient
+      .get<CouponsListResponse>(`${environment.apiBaseUrl}/coupons/get-all`, {
+        params,
+      })
+      .pipe(
+        tap((response: any) => {
+          // Handle pagination from response.pagination, response.data.pagination, or response.data
+          const paginationData =
+            response.pagination || response.data?.pagination || response.data;
+          if (paginationData) {
+            const pagination: Pagination = {
+              length: paginationData.length || paginationData.totalResults || 0,
+              size: paginationData.size || paginationData.limit || size,
+              page: paginationData.page || 1,
+              lastPage:
+                paginationData.lastPage || paginationData.totalPages || 1,
+            };
+            this._pagination.next(pagination);
+          }
+          // Handle results from response.data.results or response.data directly
+          const results = response.data?.results || response.data || [];
+          this._coupons.next(results);
+        }),
+      );
+  }
+
+  /**
+   * Get coupon by ID
+   */
+  getCouponById(couponId: string): Observable<CouponResponse> {
+    return this._httpClient.get<CouponResponse>(
+      `${environment.apiBaseUrl}/coupons/get/${couponId}`,
+    );
+  }
+
+  /**
+   * Create new coupon
+   */
+  createCoupon(formData: CreateCoupon): Observable<CouponResponse> {
+    return this._masterService.post("/coupons/create", formData).pipe(
+      switchMap((response: any) => {
+        if (response.status === 200) {
+          return of(response);
         }
+        return throwError(response);
+      }),
+    );
+  }
 
-        if (filters.type) {
-            params.type = filters.type;
+  /**
+   * Update coupon
+   */
+  updateCoupon(
+    couponId: string,
+    formData: UpdateCoupon,
+  ): Observable<CouponResponse> {
+    return this._masterService
+      .patch(`/coupons/update/${couponId}`, formData)
+      .pipe(
+        switchMap((response: any) => {
+          if (response.status === 200) {
+            return of(response);
+          }
+          return throwError(response);
+        }),
+      );
+  }
+
+  /**
+   * Delete coupon (soft delete)
+   */
+  deleteCoupon(couponId: string): Observable<CouponResponse> {
+    return this._masterService.delete(`/coupons/delete/${couponId}`).pipe(
+      switchMap((response: any) => {
+        if (response.status === 200) {
+          return of(response);
         }
+        return throwError(response);
+      }),
+    );
+  }
 
-        if (filters.status !== undefined && filters.status !== null && filters.status !== '') {
-            params.status = filters.status;
+  /**
+   * Revoke coupon
+   */
+  revokeCoupon(couponId: string): Observable<CouponResponse> {
+    return this._masterService.post(`/coupons/revoke/${couponId}`, {}).pipe(
+      switchMap((response: any) => {
+        if (response.status === 200) {
+          return of(response);
         }
+        return throwError(response);
+      }),
+    );
+  }
 
-        if (filters.valid_from) {
-            params.valid_from = filters.valid_from;
+  /**
+   * Activate coupon
+   */
+  activateCoupon(couponId: string): Observable<CouponResponse> {
+    return this._masterService.post(`/coupons/activate/${couponId}`, {}).pipe(
+      switchMap((response: any) => {
+        if (response.status === 200) {
+          return of(response);
         }
+        return throwError(response);
+      }),
+    );
+  }
 
-        if (filters.valid_until) {
-            params.valid_until = filters.valid_until;
-        }
+  /**
+   * Get all sellers for coupon assignment
+   */
+  getAllSellersForCoupon(): Observable<SellersListResponse> {
+    return this._httpClient.get<SellersListResponse>(
+      `${environment.apiBaseUrl}/coupons/all-sellers-list`,
+    );
+  }
 
-        return this._httpClient
-            .get<CouponsListResponse>(
-                `${environment.apiBaseUrl}/coupons/get-all`,
-                { params }
-            )
-            .pipe(
-                tap((response: any) => {
-                    // Handle pagination from response.pagination, response.data.pagination, or response.data
-                    const paginationData = response.pagination || response.data?.pagination || response.data;
-                    if (paginationData) {
-                        const pagination: Pagination = {
-                            length: paginationData.length || paginationData.totalResults || 0,
-                            size: paginationData.size || paginationData.limit || size,
-                            page: paginationData.page || 1,
-                            lastPage: paginationData.lastPage || paginationData.totalPages || 1,
-                        };
-                        this._pagination.next(pagination);
-                    }
-                    // Handle results from response.data.results or response.data directly
-                    const results = response.data?.results || response.data || [];
-                    this._coupons.next(results);
-                })
-            );
+  /**
+   * Get active public coupons
+   */
+  getActivePublicCoupons(): Observable<CouponResponse> {
+    return this._httpClient.get<CouponResponse>(
+      `${environment.apiBaseUrl}/coupons/public/active`,
+    );
+  }
+
+  /**
+   * Get coupons assigned to a specific seller
+   */
+  getSellerCoupons(sellerId: string): Observable<CouponResponse> {
+    return this._httpClient.get<CouponResponse>(
+      `${environment.apiBaseUrl}/coupons/seller/${sellerId}`,
+    );
+  }
+
+  /**
+   * Validate coupon
+   */
+  validateCoupon(
+    data: ValidateCouponRequest,
+  ): Observable<CouponValidationResponse> {
+    return this._httpClient.post<CouponValidationResponse>(
+      `${environment.apiBaseUrl}/coupons/validate`,
+      data,
+    );
+  }
+
+  /**
+   * Redeem coupon
+   */
+  redeemCoupon(data: RedeemCouponRequest): Observable<CouponResponse> {
+    return this._httpClient.post<CouponResponse>(
+      `${environment.apiBaseUrl}/coupons/redeem`,
+      data,
+    );
+  }
+
+  /**
+   * Get coupon statistics
+   */
+  getCouponStats(): Observable<CouponStatsResponse> {
+    return this._httpClient
+      .get<CouponStatsResponse>(`${environment.apiBaseUrl}/coupons/stats`)
+      .pipe(
+        tap((response) => {
+          if (response.data) {
+            this._stats.next(response.data);
+          }
+        }),
+      );
+  }
+
+  /**
+   * Update coupon status
+   */
+  updateCouponStatus(
+    couponId: string,
+    status: number,
+  ): Observable<CouponResponse> {
+    if (status === 1) {
+      return this.activateCoupon(couponId);
+    } else if (status === 3) {
+      return this.revokeCoupon(couponId);
     }
-
-    /**
-     * Get coupon by ID
-     */
-    getCouponById(couponId: string): Observable<CouponResponse> {
-        return this._httpClient.get<CouponResponse>(
-            `${environment.apiBaseUrl}/coupons/get/${couponId}`
-        );
-    }
-
-    /**
-     * Create new coupon
-     */
-    createCoupon(formData: CreateCoupon): Observable<CouponResponse> {
-        return this._masterService
-            .post('/coupons/create', formData)
-            .pipe(
-                switchMap((response: any) => {
-                    if (response.status === 200) {
-                        return of(response);
-                    }
-                    return throwError(response);
-                })
-            );
-    }
-
-    /**
-     * Update coupon
-     */
-    updateCoupon(couponId: string, formData: UpdateCoupon): Observable<CouponResponse> {
-        return this._masterService
-            .patch(`/coupons/update/${couponId}`, formData)
-            .pipe(
-                switchMap((response: any) => {
-                    if (response.status === 200) {
-                        return of(response);
-                    }
-                    return throwError(response);
-                })
-            );
-    }
-
-    /**
-     * Delete coupon (soft delete)
-     */
-    deleteCoupon(couponId: string): Observable<CouponResponse> {
-        return this._masterService
-            .delete(`/coupons/delete/${couponId}`)
-            .pipe(
-                switchMap((response: any) => {
-                    if (response.status === 200) {
-                        return of(response);
-                    }
-                    return throwError(response);
-                })
-            );
-    }
-
-    /**
-     * Revoke coupon
-     */
-    revokeCoupon(couponId: string): Observable<CouponResponse> {
-        return this._masterService
-            .post(`/coupons/revoke/${couponId}`, {})
-            .pipe(
-                switchMap((response: any) => {
-                    if (response.status === 200) {
-                        return of(response);
-                    }
-                    return throwError(response);
-                })
-            );
-    }
-
-    /**
-     * Activate coupon
-     */
-    activateCoupon(couponId: string): Observable<CouponResponse> {
-        return this._masterService
-            .post(`/coupons/activate/${couponId}`, {})
-            .pipe(
-                switchMap((response: any) => {
-                    if (response.status === 200) {
-                        return of(response);
-                    }
-                    return throwError(response);
-                })
-            );
-    }
-
-    /**
-     * Get all sellers for coupon assignment
-     */
-    getAllSellersForCoupon(): Observable<SellersListResponse> {
-        return this._httpClient.get<SellersListResponse>(
-            `${environment.apiBaseUrl}/coupons/all-sellers-list`
-        );
-    }
-
-    /**
-     * Get active public coupons
-     */
-    getActivePublicCoupons(): Observable<CouponResponse> {
-        return this._httpClient.get<CouponResponse>(
-            `${environment.apiBaseUrl}/coupons/public/active`
-        );
-    }
-
-    /**
-     * Get coupons assigned to a specific seller
-     */
-    getSellerCoupons(sellerId: string): Observable<CouponResponse> {
-        return this._httpClient.get<CouponResponse>(
-            `${environment.apiBaseUrl}/coupons/seller/${sellerId}`
-        );
-    }
-
-    /**
-     * Validate coupon
-     */
-    validateCoupon(data: ValidateCouponRequest): Observable<CouponValidationResponse> {
-        return this._httpClient.post<CouponValidationResponse>(
-            `${environment.apiBaseUrl}/coupons/validate`,
-            data
-        );
-    }
-
-    /**
-     * Redeem coupon
-     */
-    redeemCoupon(data: RedeemCouponRequest): Observable<CouponResponse> {
-        return this._httpClient.post<CouponResponse>(
-            `${environment.apiBaseUrl}/coupons/redeem`,
-            data
-        );
-    }
-
-    /**
-     * Get coupon statistics
-     */
-    getCouponStats(): Observable<CouponStatsResponse> {
-        return this._httpClient
-            .get<CouponStatsResponse>(
-                `${environment.apiBaseUrl}/coupons/stats`
-            )
-            .pipe(
-                tap((response) => {
-                    if (response.data) {
-                        this._stats.next(response.data);
-                    }
-                })
-            );
-    }
-
-    /**
-     * Update coupon status
-     */
-    updateCouponStatus(couponId: string, status: number): Observable<CouponResponse> {
-        if (status === 1) {
-            return this.activateCoupon(couponId);
-        } else if (status === 3) {
-            return this.revokeCoupon(couponId);
-        }
-        return this.updateCoupon(couponId, { status });
-    }
+    return this.updateCoupon(couponId, { status });
+  }
 }

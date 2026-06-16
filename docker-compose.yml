@@ -1,0 +1,21 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: saas-panel-dev
+    ports:
+      - "4200:4200"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: ng serve --host 0.0.0.0
+
+  build:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: saas-panel-build
+    volumes:
+      - ./dist:/app/dist
+    command: ng build --configuration production

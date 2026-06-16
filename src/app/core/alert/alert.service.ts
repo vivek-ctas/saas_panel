@@ -1,16 +1,16 @@
-import { Injectable } from '@angular/core';
-import { Observable, ReplaySubject } from 'rxjs';
+import { Injectable } from "@angular/core";
+import { Observable, ReplaySubject } from "rxjs";
 
-@Injectable({ providedIn: 'root' })
+@Injectable({ providedIn: "root" })
 export class AlertService {
-    private _message: ReplaySubject<string> = new ReplaySubject<string>(1);
+  private _message: ReplaySubject<string> = new ReplaySubject<string>(1);
 
-    constructor() { }
-    get message$(): Observable<string> {
-        return this._message.asObservable();
-    }
+  constructor() {}
+  get message$(): Observable<string> {
+    return this._message.asObservable();
+  }
 
-    set message(value: string) {
-        this._message.next(value);
-    }
+  set message(value: string) {
+    this._message.next(value);
+  }
 }

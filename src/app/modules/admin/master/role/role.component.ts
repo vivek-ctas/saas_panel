@@ -1,41 +1,55 @@
-/* eslint-disable @typescript-eslint/explicit-function-return-type */
-import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { Router } from '@angular/router';
-import { FuseAlertService } from '@fuse/components/alert';
-import { FuseConfirmationService } from '@fuse/services/confirmation';
-import { AlertService } from 'app/core/alert/alert.service';
-import { Role } from 'app/core/manage-role/role.model';
-import { RoleService } from 'app/core/manage-role/role.service';
-import { NavigationService } from 'app/core/navigation/navigation.service';
-import { Pagination } from 'app/core/pagination/pagination.types';
-import { Constants } from 'app/shared/constants';
-import { getPageSize } from 'app/shared/pagination.util';
-import { Observable, Subject, debounceTime, map, merge, switchMap, takeUntil } from 'rxjs';
+import {
+  AfterViewInit,
+  ChangeDetectorRef,
+  Component,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+} from "@angular/core";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { Router } from "@angular/router";
+import { FuseAlertService } from "@fuse/components/alert";
+import { FuseConfirmationService } from "@fuse/services/confirmation";
+import { AlertService } from "app/core/alert/alert.service";
+import { Role } from "app/core/manage-role/role.model";
+import { RoleService } from "app/core/manage-role/role.service";
+import { NavigationService } from "app/core/navigation/navigation.service";
+import { Pagination } from "app/core/pagination/pagination.types";
+import { Constants } from "app/shared/constants";
+import { getPageSize } from "app/shared/pagination.util";
+import {
+  Observable,
+  Subject,
+  debounceTime,
+  map,
+  merge,
+  switchMap,
+  takeUntil,
+} from "rxjs";
 
 @Component({
   standalone: false,
-  selector: 'app-role',
-  templateUrl: './role.component.html',
-  styleUrls: ['./role.component.scss']
+  selector: "app-role",
+  templateUrl: "./role.component.html",
+  styleUrls: ["./role.component.scss"],
 })
 export class RoleListComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild(MatPaginator) private _paginator: MatPaginator;
   @ViewChild(MatSort) private _sort: MatSort;
   btnDisable: boolean = false;
 
-  tooltip = 'Constants.roleDetails';
+  tooltip = "Constants.roleDetails";
   isLoading: boolean = false;
   pagination: Pagination;
   searchInputControl: FormControl = new FormControl();
   roleFormInput: Observable<Role[]>;
   isSuperAdmin: boolean;
   permission: any;
-  tmpQry: any = '';
+  tmpQry: any = "";
   filterQry: any = {};
-  searchValue: any = '';
+  searchValue: any = "";
   roleSearchFromGroup: FormGroup;
   removeRoleConfirm: FormGroup;
   toggleRoleStatusConfirm: FormGroup;
@@ -55,70 +69,78 @@ export class RoleListComponent implements OnInit, OnDestroy, AfterViewInit {
     private _alertService: AlertService,
     private _navigationService: NavigationService,
   ) {
-    if (this._navigationService.isSuperAdmin || this._navigationService.isPremisesUser) {
+    if (
+      this._navigationService.isSuperAdmin ||
+      this._navigationService.isPremisesUser
+    ) {
       this.isSuperAdmin = this._navigationService.isSuperAdmin;
       this.premisesUser = this._navigationService.isPremisesUser;
       this;
     } else {
-      this._router.navigate(['/404-not-found']);
+      this._router.navigate(["/404-not-found"]);
     }
   }
 
   ngOnInit(): void {
     this._navigationService.userRoleData.subscribe((data) => {
-      if (data && data?.permissions && Array.isArray(data?.permissions) && data?.permissions.find((item: any) => item?.section_name === 'Role')) {
-        this.permissionGuard = data?.permissions.find(item => item?.section_name === 'Role');
+      if (
+        data &&
+        data?.permissions &&
+        Array.isArray(data?.permissions) &&
+        data?.permissions.find((item: any) => item?.section_name === "Role")
+      ) {
+        this.permissionGuard = data?.permissions.find(
+          (item) => item?.section_name === "Role",
+        );
       }
     });
     this.removeRoleConfirm = this._formBuilder.group({
-      title: 'Remove Role',
-      message:
-        'Are you sure you want to remove Role permission permanently?',
+      title: "Remove Role",
+      message: "Are you sure you want to remove Role permission permanently?",
       icon: this._formBuilder.group({
         show: true,
-        name: 'heroicons_outline:exclamation',
-        color: 'warn',
+        name: "heroicons_outline:exclamation",
+        color: "warn",
       }),
       actions: this._formBuilder.group({
         confirm: this._formBuilder.group({
           show: true,
-          label: 'Remove',
-          color: 'warn',
+          label: "Remove",
+          color: "warn",
         }),
         cancel: this._formBuilder.group({
           show: true,
-          label: 'Cancel',
+          label: "Cancel",
         }),
       }),
       dismissible: true,
     });
 
     this.roleSearchFromGroup = this._formBuilder.group({
-      status: [''],
+      status: [""],
     });
 
     this.toggleRoleStatusConfirm = this._formBuilder.group({
-      title: 'Change Role Status',
-      message: 'Are you sure you want to change status of Role?',
+      title: "Change Role Status",
+      message: "Are you sure you want to change status of Role?",
       icon: this._formBuilder.group({
         show: true,
-        name: 'heroicons_outline:exclamation',
-        color: 'warn',
+        name: "heroicons_outline:exclamation",
+        color: "warn",
       }),
       actions: this._formBuilder.group({
         confirm: this._formBuilder.group({
           show: true,
-          label: 'Change Status',
-          color: 'warn',
+          label: "Change Status",
+          color: "warn",
         }),
         cancel: this._formBuilder.group({
           show: true,
-          label: 'Cancel',
+          label: "Cancel",
         }),
       }),
       dismissible: true,
     });
-
 
     // Get the pagination
     this._roleService.pagination$
@@ -143,15 +165,15 @@ export class RoleListComponent implements OnInit, OnDestroy, AfterViewInit {
           return this._roleService.getRoles(
             1,
             getPageSize(this._paginator),
-            'createdAt',
-            'desc',
+            "createdAt",
+            "desc",
             this.tmpQry,
-            this.filterQry
+            this.filterQry,
           );
         }),
         map(() => {
           this.isLoading = false;
-        })
+        }),
       )
       .subscribe();
 
@@ -165,29 +187,36 @@ export class RoleListComponent implements OnInit, OnDestroy, AfterViewInit {
           return this._roleService.getRoles(
             1,
             getPageSize(this._paginator),
-            'createdAt',
-            'desc',
+            "createdAt",
+            "desc",
             this.tmpQry,
-            this.filterQry
+            this.filterQry,
           );
         }),
         map(() => {
           this.isLoading = false;
-        })
+        }),
       )
       .subscribe();
   }
 
   getRoles(): any {
-    this.tmpQry = this.searchInputControl.value || '';
+    this.tmpQry = this.searchInputControl.value || "";
     this.filterQry = this.roleSearchFromGroup.value || {};
     return this._roleService
-      .getRoles(1, getPageSize(this._paginator), 'createdAt', 'desc', this.tmpQry, this.filterQry)
+      .getRoles(
+        1,
+        getPageSize(this._paginator),
+        "createdAt",
+        "desc",
+        this.tmpQry,
+        this.filterQry,
+      )
       .pipe(
         takeUntil(this._unsubscribeAll),
         map(() => {
           this.roleFormInput = this._roleService.roles$;
-        })
+        }),
       )
       .subscribe();
   }
@@ -216,12 +245,12 @@ export class RoleListComponent implements OnInit, OnDestroy, AfterViewInit {
               this._sort.active,
               this._sort.direction,
               this.tmpQry,
-              this.filterQry
+              this.filterQry,
             );
           }),
           map(() => {
             this.isLoading = false;
-          })
+          }),
         )
         .subscribe();
     }
@@ -238,16 +267,20 @@ export class RoleListComponent implements OnInit, OnDestroy, AfterViewInit {
   // -----------------------------------------------------------------------------------------------------
 
   addRole(): void {
-    this._router.navigate(['master/manage-role/add']);
+    this._router.navigate(["master/manage-role/add"]);
   }
   get canUpdate(): boolean {
     if (this._navigationService.isSuperAdmin) {
       return true;
     }
-    if (typeof this.permissionGuard === 'object' && Array.isArray(this.permissionGuard) && !Object.keys(this.permissionGuard).length) {
+    if (
+      typeof this.permissionGuard === "object" &&
+      Array.isArray(this.permissionGuard) &&
+      !Object.keys(this.permissionGuard).length
+    ) {
       return true;
-    } else if (this.permissionGuard && 'update' in this.permissionGuard) {
-      return Boolean(this.permissionGuard?.['update']);
+    } else if (this.permissionGuard && "update" in this.permissionGuard) {
+      return Boolean(this.permissionGuard?.["update"]);
     }
     return true;
   }
@@ -255,10 +288,14 @@ export class RoleListComponent implements OnInit, OnDestroy, AfterViewInit {
     if (this._navigationService.isSuperAdmin) {
       return true;
     }
-    if (typeof this.permissionGuard === 'object' && Array.isArray(this.permissionGuard) && !Object.keys(this.permissionGuard).length) {
+    if (
+      typeof this.permissionGuard === "object" &&
+      Array.isArray(this.permissionGuard) &&
+      !Object.keys(this.permissionGuard).length
+    ) {
       return true;
-    } else if (this.permissionGuard && 'delete' in this.permissionGuard) {
-      return Boolean(this.permissionGuard?.['delete']);
+    } else if (this.permissionGuard && "delete" in this.permissionGuard) {
+      return Boolean(this.permissionGuard?.["delete"]);
     }
     return true;
   }
@@ -266,41 +303,45 @@ export class RoleListComponent implements OnInit, OnDestroy, AfterViewInit {
     if (this._navigationService.isSuperAdmin) {
       return true;
     }
-    if (typeof this.permissionGuard === 'object' && Array.isArray(this.permissionGuard) && !Object.keys(this.permissionGuard).length) {
+    if (
+      typeof this.permissionGuard === "object" &&
+      Array.isArray(this.permissionGuard) &&
+      !Object.keys(this.permissionGuard).length
+    ) {
       return true;
-    } else if (this.permissionGuard && 'add' in this.permissionGuard) {
-      return Boolean(this.permissionGuard?.['add']);
+    } else if (this.permissionGuard && "add" in this.permissionGuard) {
+      return Boolean(this.permissionGuard?.["add"]);
     }
     return true;
   }
 
   deleteSelectedRole(id: string): void {
     const dialogRef = this._confirmationService.open(
-      this.removeRoleConfirm.value
+      this.removeRoleConfirm.value,
     );
     // Subscribe to afterClosed from the dialog reference
     dialogRef.afterClosed().subscribe((result) => {
-      if (result === 'confirmed') {
+      if (result === "confirmed") {
         // Delete the role from the DB
-        this._roleService
-          .deleteRole(id)
-          .subscribe(() => {
+        this._roleService.deleteRole(id).subscribe(
+          () => {
             this.getRoles();
-            this._alertService.message =
-              'Role has been deleted successfully!';
-            this._fuseAlertService.show('alert_success');
+            this._alertService.message = "Role has been deleted successfully!";
+            this._fuseAlertService.show("alert_success");
             setTimeout(() => {
-              this._fuseAlertService.dismiss('alert_success');
+              this._fuseAlertService.dismiss("alert_success");
             }, 2500);
             this._changeDetectorRef.markForCheck();
-          }, ({ error }) => {
+          },
+          ({ error }) => {
             this._alertService.message = error.message;
-            this._fuseAlertService.show('alert_error');
+            this._fuseAlertService.show("alert_error");
             setTimeout(() => {
-              this._fuseAlertService.dismiss('alert_error');
+              this._fuseAlertService.dismiss("alert_error");
             }, 2500);
             this._changeDetectorRef.markForCheck();
-          });
+          },
+        );
         this.getRoles();
         this._changeDetectorRef.markForCheck();
       }
@@ -309,33 +350,34 @@ export class RoleListComponent implements OnInit, OnDestroy, AfterViewInit {
 
   toggleRoleStatus(id, event): void {
     const dialogRef = this._confirmationService.open(
-      this.toggleRoleStatusConfirm.value
+      this.toggleRoleStatusConfirm.value,
     );
     // Subscribe to afterClosed from the dialog reference
     dialogRef.afterClosed().subscribe((result) => {
-      if (result === 'confirmed') {
+      if (result === "confirmed") {
         this._roleService
-          .updateRoleStatus(
-            id,
-            { status: event.checked ? 1 : 0 }
-          ).subscribe(() => {
-            this.getRoles();
-            this._alertService.message = (
-              'Role status has been changed successfully!');
-            this._fuseAlertService.show('alert_success');
-            setTimeout(() => {
-              this._fuseAlertService.dismiss('alert_success');
-            }, 2500);
-            this._changeDetectorRef.markForCheck();
-          }, ({ error }) => {
-            this._alertService.message = error.message;
-            this._fuseAlertService.show('alert_error');
-            setTimeout(() => {
-              this._fuseAlertService.dismiss('alert_error');
-            }, 2500);
-            event.source.checked = !event.source.checked;
-            this._changeDetectorRef.markForCheck();
-          });
+          .updateRoleStatus(id, { status: event.checked ? 1 : 0 })
+          .subscribe(
+            () => {
+              this.getRoles();
+              this._alertService.message =
+                "Role status has been changed successfully!";
+              this._fuseAlertService.show("alert_success");
+              setTimeout(() => {
+                this._fuseAlertService.dismiss("alert_success");
+              }, 2500);
+              this._changeDetectorRef.markForCheck();
+            },
+            ({ error }) => {
+              this._alertService.message = error.message;
+              this._fuseAlertService.show("alert_error");
+              setTimeout(() => {
+                this._fuseAlertService.dismiss("alert_error");
+              }, 2500);
+              event.source.checked = !event.source.checked;
+              this._changeDetectorRef.markForCheck();
+            },
+          );
       } else {
         event.source.checked = !event.source.checked;
         this._changeDetectorRef.markForCheck();
@@ -348,8 +390,7 @@ export class RoleListComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   refresh() {
-    this.searchInputControl.setValue('');
-    this.roleSearchFromGroup.get('status').setValue(1);
+    this.searchInputControl.setValue("");
+    this.roleSearchFromGroup.get("status").setValue(1);
   }
-
 }

@@ -1,35 +1,35 @@
 .border-btm {
-    border-bottom: 3px solid #d8d7d7;
+  border-bottom: 3px solid #d8d7d7;
 }
 
 .banned-asin-grid {
+  grid-template-columns: 120px auto 100px 50px;
+
+  @screen sm {
     grid-template-columns: 120px auto 100px 50px;
+  }
 
-    @screen sm {
-        grid-template-columns: 120px auto 100px 50px;
-    }
+  @screen md {
+    grid-template-columns: 120px auto 100px 50px;
+  }
 
-    @screen md {
-        grid-template-columns: 120px auto 100px 50px;
-    }
-
-    @screen lg {
-        grid-template-columns: 120px auto 100px 50px;
-    }
+  @screen lg {
+    grid-template-columns: 120px auto 100px 50px;
+  }
 }
 
 .banned-keyword-grid {
+  grid-template-columns: 120px auto 100px 50px;
+
+  @screen sm {
     grid-template-columns: 120px auto 100px 50px;
+  }
 
-    @screen sm {
-        grid-template-columns: 120px auto 100px 50px;
-    }
+  @screen md {
+    grid-template-columns: 120px auto 100px 50px;
+  }
 
-    @screen md {
-        grid-template-columns: 120px auto 100px 50px;
-    }
-
-    @screen lg {
-        grid-template-columns: 120px auto 100px 50px;
-    }
+  @screen lg {
+    grid-template-columns: 120px auto 100px 50px;
+  }
 }

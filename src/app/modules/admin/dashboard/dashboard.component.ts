@@ -1,16 +1,29 @@
-import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
-import { DashbordService } from 'app/core/dashbord/dashbord.service';
-import { LocalStorageService } from 'app/core/local/local-storage.service';
-import { Subject } from 'rxjs';
-import { ApexAxisChartSeries, ApexChart, ApexDataLabels, ApexFill, ApexLegend, ApexOptions, ApexPlotOptions, ApexResponsive, ApexTitleSubtitle, ApexXAxis, ApexYAxis, ChartComponent } from 'ng-apexcharts';
-import { AmazonService } from 'app/core/amazon/amazon.service';
-import { ActivatedRoute } from '@angular/router';
-import { environment } from 'environments/environment';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { User } from 'app/core/user/user.types';
-import { Constants } from 'app/shared/constants';
-import { UserSessionsService } from 'app/core/session/user-sessions.service';
-import { NavigationService } from 'app/core/navigation/navigation.service';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from "@angular/core";
+import { DashbordService } from "app/core/dashbord/dashbord.service";
+import { LocalStorageService } from "app/core/local/local-storage.service";
+import { Subject } from "rxjs";
+import {
+  ApexAxisChartSeries,
+  ApexChart,
+  ApexDataLabels,
+  ApexFill,
+  ApexLegend,
+  ApexOptions,
+  ApexPlotOptions,
+  ApexResponsive,
+  ApexTitleSubtitle,
+  ApexXAxis,
+  ApexYAxis,
+  ChartComponent,
+} from "ng-apexcharts";
+import { AmazonService } from "app/core/amazon/amazon.service";
+import { ActivatedRoute } from "@angular/router";
+import { environment } from "environments/environment";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { User } from "app/core/user/user.types";
+import { Constants } from "app/shared/constants";
+import { UserSessionsService } from "app/core/session/user-sessions.service";
+import { NavigationService } from "app/core/navigation/navigation.service";
 
 export type ChartOptions = {
   series: ApexAxisChartSeries | number[]; // Pie chart uses number[]
@@ -65,17 +78,16 @@ export type ChartOptions4 = {
   legend: ApexLegend;
   fill: ApexFill;
   title: ApexTitleSubtitle;
-
 };
 
 @Component({
   standalone: false,
-  selector: 'app-dashboard',
-  templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.scss'],
+  selector: "app-dashboard",
+  templateUrl: "./dashboard.component.html",
+  styleUrls: ["./dashboard.component.scss"],
 })
 export class DashboardComponent implements OnInit {
-  @ViewChild('chart') chart: ChartComponent;
+  @ViewChild("chart") chart: ChartComponent;
   public chartOptions: Partial<ChartOptions>;
   public chartOptions2: Partial<ChartOptions2>;
   public chartOptions3: Partial<ChartOptions3>;
@@ -101,7 +113,7 @@ export class DashboardComponent implements OnInit {
   form: FormGroup;
   authData: any;
   isCustomerAuthorized: boolean = false;
-  selectedMarketPlace: any = '';
+  selectedMarketPlace: any = "";
   marcketPlaceConfirmation: FormGroup;
   noAuthorised: any;
   storeDetailsList: any;
@@ -115,11 +127,11 @@ export class DashboardComponent implements OnInit {
   totalSellerWiseInventoryCounts: any;
   range = new FormGroup({
     startDate: new FormControl(),
-    endDate: new FormControl()
+    endDate: new FormControl(),
   });
   range1 = new FormGroup({
     start_date: new FormControl(),
-    end_date: new FormControl()
+    end_date: new FormControl(),
   });
   chartData: any[] = [];
   inventoryData: any;
@@ -133,10 +145,11 @@ export class DashboardComponent implements OnInit {
   isLoadingBrandsBarChart2: boolean = true;
   isLoadingBrandsBarChart3: boolean = true;
   isLoadingBrandsBarChart5: boolean = true;
-  defaultColorsForCharts = [{
-    'amazon': '#ffce30'
-  },
-  { 'eBay': '#f794c6' },
+  defaultColorsForCharts = [
+    {
+      amazon: "#ffce30",
+    },
+    { eBay: "#f794c6" },
   ];
   sellerInventoryCount: any;
   sellerInventoryDateWiseCount: any;
@@ -152,8 +165,7 @@ export class DashboardComponent implements OnInit {
     private _userSessionService: UserSessionsService,
     private _navigationService: NavigationService,
   ) {
-
-    this.sellerInfo = this._localService.getItem('user');
+    this.sellerInfo = this._localService.getItem("user");
     this.isSuperAdmin = this.sellerInfo.isSuperAdmin;
     this.isPremisesUser = !!this.sellerInfo?.isPremisesUser;
     this._userSessionService.currentSellerId$.subscribe((data) => {
@@ -169,14 +181,14 @@ export class DashboardComponent implements OnInit {
     this.chartOptions3 = {
       series: [],
       chart: {
-        type: 'treemap',
+        type: "treemap",
         height: 350,
       },
       plotOptions: {
         treemap: {
           distributed: true,
           enableShades: false,
-        }
+        },
       },
       responsive: [
         {
@@ -186,54 +198,56 @@ export class DashboardComponent implements OnInit {
               width: 300,
             },
             legend: {
-              position: 'bottom',
+              position: "bottom",
             },
           },
         },
       ],
       legend: {
-        position: 'right',
+        position: "right",
         offsetY: 40,
       },
     };
     /* For Fulfillment Type Chart - Red-Orange Theme */
     this.chartOptions = {
-      series: [{
-        name: 'Count',
-        data: []
-      }],
+      series: [
+        {
+          name: "Count",
+          data: [],
+        },
+      ],
       chart: {
-        type: 'bar',
+        type: "bar",
         height: 280,
         toolbar: {
-          show: false
-        }
+          show: false,
+        },
       },
-      colors: ['#EF4444', '#F97316'], // Red-Orange shades
+      colors: ["#EF4444", "#F97316"], // Red-Orange shades
       plotOptions: {
         bar: {
           horizontal: false,
-          columnWidth: '25%',
+          columnWidth: "25%",
           borderRadius: 4,
-          borderRadiusApplication: 'end'
-        }
+          borderRadiusApplication: "end",
+        },
       },
       dataLabels: {
         enabled: true,
-        formatter: (val: number): string => `${val}`
+        formatter: (val: number): string => `${val}`,
       },
       xaxis: {
         categories: [],
         labels: {
           style: {
-            fontSize: '12px'
-          }
-        }
+            fontSize: "12px",
+          },
+        },
       },
       yaxis: {
         labels: {
-          formatter: (val: number): string => `${val}`
-        }
+          formatter: (val: number): string => `${val}`,
+        },
       },
       responsive: [
         {
@@ -243,29 +257,29 @@ export class DashboardComponent implements OnInit {
               width: 300,
             },
             legend: {
-              position: 'bottom',
+              position: "bottom",
             },
           },
         },
       ],
       legend: {
-        show: false
+        show: false,
       },
     };
     /* For Product Type Chart - Emerald Theme */
     this.chartOptions2 = {
       series: [], // Data will be set dynamically
       chart: {
-        type: 'donut',
+        type: "donut",
         height: 280,
       },
-      colors: ['#22C55E', '#84CC16'], // Green-Lime shades
+      colors: ["#22C55E", "#84CC16"], // Green-Lime shades
       plotOptions: {
         pie: {
           donut: {
-            size: '55%' // Thinner ring
-          }
-        }
+            size: "55%", // Thinner ring
+          },
+        },
       },
       labels: [], // Categories for the pie chart
       responsive: [
@@ -276,120 +290,122 @@ export class DashboardComponent implements OnInit {
               width: 300,
             },
             legend: {
-              position: 'bottom',
+              position: "bottom",
             },
           },
         },
       ],
       legend: {
-        position: 'right',
+        position: "right",
         offsetY: 40,
         labels: {
-          colors: '#000',
-          useSeriesColors: true
-        }
+          colors: "#000",
+          useSeriesColors: true,
+        },
       },
     };
     /* For Bar-chart */
     this.chartOptions4 = {
       series: [
         {
-          name: '-',
-          data: []
+          name: "-",
+          data: [],
         },
         {
-          name: '',
-          data: []
+          name: "",
+          data: [],
         },
         {
-          name: '',
-          data: []
+          name: "",
+          data: [],
         },
         {
-          name: '',
-          data: []
-        }
+          name: "",
+          data: [],
+        },
       ],
       chart: {
-        type: 'bar',
+        type: "bar",
         height: 350,
         stacked: true,
         toolbar: {
-          show: true
+          show: true,
         },
         zoom: {
-          enabled: true
-        }
+          enabled: true,
+        },
       },
       responsive: [
         {
           breakpoint: 480,
           options: {
             legend: {
-              position: 'bottom',
+              position: "bottom",
               offsetX: -10,
-              offsetY: 0
-            }
-          }
-        }
+              offsetY: 0,
+            },
+          },
+        },
       ],
       plotOptions: {
         bar: {
-          horizontal: false
-        }
+          horizontal: false,
+        },
       },
       xaxis: {
-        type: 'category',
-        categories: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+        type: "category",
+        categories: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
       },
       legend: {
-        position: 'right',
-        offsetY: 40
+        position: "right",
+        offsetY: 40,
       },
       fill: {
-        opacity: 1
-      }
+        opacity: 1,
+      },
     };
     /* For Total Products Chart - Yellow-Gold Theme */
     this.chartOptions5 = {
-      series: [{
-        name: 'Products',
-        data: []
-      }],
+      series: [
+        {
+          name: "Products",
+          data: [],
+        },
+      ],
       chart: {
-        type: 'bar',
+        type: "bar",
         height: 280,
         toolbar: {
-          show: false
-        }
+          show: false,
+        },
       },
-      colors: ['#EAB308', '#F59E0B'], // Yellow-Gold shades
+      colors: ["#EAB308", "#F59E0B"], // Yellow-Gold shades
       plotOptions: {
         bar: {
           horizontal: true,
-          columnWidth: '8%',
+          columnWidth: "8%",
           borderRadius: 4,
-          borderRadiusApplication: 'end'
-        }
+          borderRadiusApplication: "end",
+        },
       },
       dataLabels: {
         enabled: true,
-        formatter: (val: number): string => `${val}`
+        formatter: (val: number): string => `${val}`,
       },
       xaxis: {
         categories: [],
         labels: {
           style: {
-            fontSize: '12px'
-          }
-        }
+            fontSize: "12px",
+          },
+        },
       },
       yaxis: {
         labels: {
           style: {
-            fontSize: '12px'
-          }
-        }
+            fontSize: "12px",
+          },
+        },
       },
       responsive: [
         {
@@ -397,176 +413,188 @@ export class DashboardComponent implements OnInit {
           options: {
             chart: {
               width: 300,
-            }
+            },
           },
         },
       ],
       legend: {
-        show: false
-      }
+        show: false,
+      },
     };
     this.chartOptions6 = {
-      series: [{
-        data: []
-      }],
+      series: [
+        {
+          data: [],
+        },
+      ],
       chart: {
-        type: 'bar',
-        height: 350
+        type: "bar",
+        height: 350,
       },
-      colors: ['#1e3a8a'],
+      colors: ["#1e3a8a"],
       plotOptions: {
         bar: {
           borderRadius: 4,
-          borderRadiusApplication: 'end',
+          borderRadiusApplication: "end",
           horizontal: true,
-        }
+        },
       },
       dataLabels: {
-        enabled: true
+        enabled: true,
       },
       legend: {
-        show: true
+        show: true,
       },
       xaxis: {
         categories: [],
-      }
+      },
     };
     this.chartOptions7 = {
-      series: [{
-        data: []
-      }],
+      series: [
+        {
+          data: [],
+        },
+      ],
       chart: {
-        type: 'bar',
-        height: 350
+        type: "bar",
+        height: 350,
       },
-      colors: ['#1e3a8a'],
+      colors: ["#1e3a8a"],
       plotOptions: {
         bar: {
           borderRadius: 4,
-          borderRadiusApplication: 'end',
+          borderRadiusApplication: "end",
           horizontal: true,
-        }
+        },
       },
       dataLabels: {
-        enabled: true
+        enabled: true,
       },
       legend: {
-        show: true
+        show: true,
       },
       xaxis: {
         categories: [],
-      }
+      },
     };
     this.chartOptions8 = {
       series: [
         {
-          name: 'White Label',
-          data: this.mergeProductData('white-label')
+          name: "White Label",
+          data: this.mergeProductData("white-label"),
         },
         {
-          name: 'Retail',
-          data: this.mergeProductData('retail')
-        }
+          name: "Retail",
+          data: this.mergeProductData("retail"),
+        },
       ],
       chart: {
         height: 350,
-        type: 'line',
+        type: "line",
         dropShadow: {
           enabled: true,
-          color: '#000',
+          color: "#000",
           top: 18,
           left: 7,
           blur: 10,
-          opacity: 0.5
+          opacity: 0.5,
         },
         zoom: {
-          enabled: false
+          enabled: false,
         },
         toolbar: {
-          show: false
-        }
+          show: false,
+        },
       },
-      colors: ['#77B6EA', '#545454'],
+      colors: ["#77B6EA", "#545454"],
       dataLabels: {
         enabled: true,
       },
       stroke: {
-        curve: 'smooth'
+        curve: "smooth",
       },
       title: {
-        text: 'Average High & Low Temperature',
-        align: 'left'
+        text: "Average High & Low Temperature",
+        align: "left",
       },
       grid: {
-        borderColor: '#e7e7e7',
+        borderColor: "#e7e7e7",
         row: {
-          colors: ['#f3f3f3', 'transparent'], // takes an array which will be repeated on columns
-          opacity: 0.5
+          colors: ["#f3f3f3", "transparent"], // takes an array which will be repeated on columns
+          opacity: 0.5,
         },
       },
       markers: {
-        size: 1
+        size: 1,
       },
       xaxis: {
         categories: [
-          'Electronics',
-          'Clothing',
-          'Books',
-          'Toys',
-          'Home Appliances',
-          'Grocery',
-          'Beauty',
-          'Sports',
-          'Automotive',
-          'Food',
-          'Books',
-          'Health',
-          'Furniture',
-          'Jewelry',
-          'Pets',
-          'Books1'
+          "Electronics",
+          "Clothing",
+          "Books",
+          "Toys",
+          "Home Appliances",
+          "Grocery",
+          "Beauty",
+          "Sports",
+          "Automotive",
+          "Food",
+          "Books",
+          "Health",
+          "Furniture",
+          "Jewelry",
+          "Pets",
+          "Books1",
         ],
         title: {
-          text: 'Month'
-        }
+          text: "Month",
+        },
       },
       yaxis: {
         title: {
-          text: 'Temperature'
+          text: "Temperature",
         },
         min: 5,
       },
       legend: {
-        position: 'top',
-        horizontalAlign: 'right',
+        position: "top",
+        horizontalAlign: "right",
         floating: true,
         offsetY: -25,
-        offsetX: -5
-      }
+        offsetX: -5,
+      },
     };
   }
 
-
   ngOnInit(): void {
     this._navigationService.sellerRoleData$.subscribe((data) => {
-      this.permission = this._navigationService.getPermissionByRoute(data, '/dashboard');
+      this.permission = this._navigationService.getPermissionByRoute(
+        data,
+        "/dashboard",
+      );
     });
     this._navigationService.userRoleData.subscribe((data) => {
       if (!this.permission || !Object.keys(this.permission).length) {
-        this.permission = this._navigationService.getPermissionByRoute(data, '/dashboard');
+        this.permission = this._navigationService.getPermissionByRoute(
+          data,
+          "/dashboard",
+        );
       }
     });
     if (this.isSuperAdmin || this.isPremisesUser) {
       this.getDashboardStatistics();
-      this._dashboardService.getSellerBaseInventoryCount().subscribe(
-        (response: any) => {
+      this._dashboardService
+        .getSellerBaseInventoryCount()
+        .subscribe((response: any) => {
           this.sellerInventoryCount = response.data;
           this._prepareChartData();
         });
 
       this._dashboardService.getSellerAndDateBaseInventoryCount().subscribe(
         (response: any) => {
-          this.sellerInventoryDateWiseCount = Array.isArray(response.data) ? response.data : [];
+          this.sellerInventoryDateWiseCount = Array.isArray(response.data)
+            ? response.data
+            : [];
 
           this.sellerInventoryDateWiseCount.forEach((seller: any) => {
             // Assuming seller.date is an array of dates, and seller.totalCount is an array of corresponding counts
@@ -575,17 +603,17 @@ export class DashboardComponent implements OnInit {
                 animations: {
                   enabled: false,
                 },
-                fontFamily: 'inherit',
-                foreColor: 'inherit',
-                height: '100%',
-                type: 'area', // Type of chart (area chart in this case)
+                fontFamily: "inherit",
+                foreColor: "inherit",
+                height: "100%",
+                type: "area", // Type of chart (area chart in this case)
                 sparkline: {
                   enabled: true, // Enables sparkline for smaller charts
                 },
               },
-              colors: ['#0EA5E9'], // Chart color
+              colors: ["#0EA5E9"], // Chart color
               fill: {
-                colors: ['#0EA5E9'], // Sky-400l color for the area chart
+                colors: ["#0EA5E9"], // Sky-400l color for the area chart
                 opacity: 0.5, // Opacity of the fill
               },
               series: [
@@ -595,14 +623,14 @@ export class DashboardComponent implements OnInit {
                 },
               ],
               stroke: {
-                curve: 'smooth', // Smooth line stroke
+                curve: "smooth", // Smooth line stroke
               },
               tooltip: {
                 followCursor: true, // Tooltip follows the cursor
-                theme: 'dark', // Dark theme for the tooltip
+                theme: "dark", // Dark theme for the tooltip
               },
               xaxis: {
-                type: 'category', // Category type for x-axis (date-based)
+                type: "category", // Category type for x-axis (date-based)
                 categories: seller.date, // X-axis categories (array of dates)
               },
               yaxis: {
@@ -617,8 +645,8 @@ export class DashboardComponent implements OnInit {
         },
 
         (error) => {
-          console.error('Error fetching data', error);
-        }
+          console.error("Error fetching data", error);
+        },
       );
 
       // this.fetchAuthorizedStoreCounts()
@@ -629,14 +657,16 @@ export class DashboardComponent implements OnInit {
       this.fetchSellerWiseTotalInventoryCounts();
       this.fetchAndProcessChartData(this.sellerInfo.id);
       this.getDashboardStatisticsForrStockOfTopBrands(this.sellerInfo.id);
-      this.getDashboardStatisticsForrStockOfTopBrandsForLeastStocks(this.sellerInfo.id);
+      this.getDashboardStatisticsForrStockOfTopBrandsForLeastStocks(
+        this.sellerInfo.id,
+      );
       this.getInventoryStaticstForProductType(this.sellerInfo.id);
       this.fetchAndProcessInventoryChartData();
       this.fetchAndProcessProductTypeChartData();
       this.endDateSelection();
       // this.isCustomerAuthorized = this.sellerInfo?.seller_Stores.filter(x => x.is_amazon_authorized === true).length > 0 ? true : false;
       // this.noAuthorised = this.sellerInfo?.seller_Stores.filter(x => x.is_amazon_authorised === undefined);
-      const storedMarketplaceId = localStorage.getItem('selected-marketplace');
+      const storedMarketplaceId = localStorage.getItem("selected-marketplace");
       if (storedMarketplaceId) {
         this.selectedMarketplaceId = storedMarketplaceId;
       }
@@ -645,40 +675,40 @@ export class DashboardComponent implements OnInit {
   }
   mergeProductData(productType: string): number[] {
     const data = {
-      'retail': {
-        'Electronics': 0,
-        'Clothing': 0,
-        'Books': 0,
-        'Toys': 0,
-        'Home Appliances': 0,
-        'Grocery': 150,
-        'Beauty': 0,
-        'Sports': 0,
-        'Automotive': 0,
-        'Food': 0,
-        'Books1': 0,
-        'Health': 0,
-        'Furniture': 0,
-        'Jewelry': 0,
-        'Pets': 0
+      retail: {
+        Electronics: 0,
+        Clothing: 0,
+        Books: 0,
+        Toys: 0,
+        "Home Appliances": 0,
+        Grocery: 150,
+        Beauty: 0,
+        Sports: 0,
+        Automotive: 0,
+        Food: 0,
+        Books1: 0,
+        Health: 0,
+        Furniture: 0,
+        Jewelry: 0,
+        Pets: 0,
       },
-      'white-label': {
-        'Electronics': 0,
-        'Clothing': 0,
-        'Books': 0,
-        'Toys': 0,
-        'Home Appliances': 0,
-        'Grocery': 0,
-        'Beauty': 0,
-        'Sports': 0,
-        'Automotive': 0,
-        'Food': 0,
-        'Books1': 0,
-        'Health': 0,
-        'Furniture': 0,
-        'Jewelry': 0,
-        'Pets': 0
-      }
+      "white-label": {
+        Electronics: 0,
+        Clothing: 0,
+        Books: 0,
+        Toys: 0,
+        "Home Appliances": 0,
+        Grocery: 0,
+        Beauty: 0,
+        Sports: 0,
+        Automotive: 0,
+        Food: 0,
+        Books1: 0,
+        Health: 0,
+        Furniture: 0,
+        Jewelry: 0,
+        Pets: 0,
+      },
     };
 
     // Get the appropriate product data based on the productType (retail or white-label)
@@ -686,36 +716,44 @@ export class DashboardComponent implements OnInit {
 
     // Get all product types (categories) for consistency in both series
     const categories = [
-      'Electronics',
-      'Clothing',
-      'Books',
-      'Toys',
-      'Home Appliances',
-      'Grocery',
-      'Beauty',
-      'Sports',
-      'Automotive',
-      'Food',
-      'Books',
-      'Health',
-      'Furniture',
-      'Jewelry',
-      'Pets',
-      'Books1'];
+      "Electronics",
+      "Clothing",
+      "Books",
+      "Toys",
+      "Home Appliances",
+      "Grocery",
+      "Beauty",
+      "Sports",
+      "Automotive",
+      "Food",
+      "Books",
+      "Health",
+      "Furniture",
+      "Jewelry",
+      "Pets",
+      "Books1",
+    ];
 
     // Map the product data to match the order of categories and default to 0 if the product doesn't exist
-    return categories.map(category => productData[category] || 0);
+    return categories.map((category) => productData[category] || 0);
   }
   getDashboardStatistics(): any {
     return this._dashboardService.getDashboardStatistics().subscribe({
       next: (payload: any) => {
         this.isLoading = false;
-        const sellers = Array.isArray(payload?.data?.sellers) ? payload.data.sellers : [];
+        const sellers = Array.isArray(payload?.data?.sellers)
+          ? payload.data.sellers
+          : [];
         this.numberOfSellers = sellers.length;
         this.sellers = sellers.slice(0, 4);
-        this.authorizedSeller = sellers.filter((seller: any) => seller?.seller_stores?.some(store => store?.is_amazon_authorized))?.length ?? 0;
+        this.authorizedSeller =
+          sellers.filter((seller: any) =>
+            seller?.seller_stores?.some((store) => store?.is_amazon_authorized),
+          )?.length ?? 0;
 
-        this.amazonAuthorizedPercentage = this.calculatePercentage(this.authorizedSeller);
+        this.amazonAuthorizedPercentage = this.calculatePercentage(
+          this.authorizedSeller,
+        );
 
         this._changeDetectorRef.markForCheck();
       },
@@ -726,85 +764,91 @@ export class DashboardComponent implements OnInit {
   }
 
   getInventoryStaticstForProductType(seller_id: string): any {
-    return this._dashboardService.getSellerInventoryStatisticforProductType(seller_id).subscribe({
-      next: (payload: any) => {
+    return this._dashboardService
+      .getSellerInventoryStatisticforProductType(seller_id)
+      .subscribe({
+        next: (payload: any) => {
+          const productData = Array.isArray(payload?.data) ? payload.data : [];
 
-        const productData = Array.isArray(payload?.data) ? payload.data : [];
+          const categories = productData.map(
+            (item: any) => item?.product_type ?? "Unknown",
+          );
 
-        const categories = productData.map((item: any) => item?.product_type ?? 'Unknown');
+          const firstItem = productData[0] ?? {};
 
-        const firstItem = productData[0] ?? {};
+          const series = Object.keys(firstItem)
+            .filter((key) => key !== "product_type")
+            .map((key) => ({
+              name: key,
+              data: productData.map((item: any) => item?.[key] ?? 0),
+            }));
 
-        const series = Object.keys(firstItem)
-          .filter(key => key !== 'product_type')
-          .map(key => ({
-            name: key,
-            data: productData.map((item: any) => item?.[key] ?? 0),
-          }));
+          this.chartOptions8 = {
+            ...this.chartOptions8,
+            series,
+            xaxis: {
+              ...this.chartOptions8?.xaxis,
+              categories,
+            },
+          };
 
-        this.chartOptions8 = {
-          ...this.chartOptions8,
-          series,
-          xaxis: {
-            ...this.chartOptions8?.xaxis,
-            categories,
-          },
-        };
-
-        this.isLoadingBrandsBarChart3 = false;
-        this._changeDetectorRef.markForCheck();
-      },
-      error: ({ error }) => {
-        console.log('error: ', error);
-        this.isLoadingBrandsBarChart3 = false;
-      },
-    });
+          this.isLoadingBrandsBarChart3 = false;
+          this._changeDetectorRef.markForCheck();
+        },
+        error: ({ error }) => {
+          console.log("error: ", error);
+          this.isLoadingBrandsBarChart3 = false;
+        },
+      });
   }
-
 
   getDashboardStatisticsForrStockOfTopBrands(seller_id: string): any {
-    return this._dashboardService.getSellerInventoryStatisticForBrandsStock(seller_id).subscribe({
-      next: (payload: any) => {
-        this.isLoadingBrandsBarChart = true;
+    return this._dashboardService
+      .getSellerInventoryStatisticForBrandsStock(seller_id)
+      .subscribe({
+        next: (payload: any) => {
+          this.isLoadingBrandsBarChart = true;
 
-        const brands = payload.data.map((item: any) => item.brand);
-        const stockCounts = payload.data.map((item: any) => item.totalStock);
+          const brands = payload.data.map((item: any) => item.brand);
+          const stockCounts = payload.data.map((item: any) => item.totalStock);
 
-        // // Update the chart options
-        this.chartOptions6.series[0] = { data: [] };
-        this.chartOptions6.series[0].data = [...stockCounts || []];
-        this.chartOptions6.xaxis.categories = [...brands || []];
-        this.chartOptions6.colors = ['#0EA5E9']; // Sky-500 premium
-        this.isLoadingBrandsBarChart = false;
-        this._changeDetectorRef.markForCheck();
-      },
-      error: ({ error }) => {
-        console.log('error: ', error);
-
-      },
-    });
+          // // Update the chart options
+          this.chartOptions6.series[0] = { data: [] };
+          this.chartOptions6.series[0].data = [...(stockCounts || [])];
+          this.chartOptions6.xaxis.categories = [...(brands || [])];
+          this.chartOptions6.colors = ["#0EA5E9"]; // Sky-500 premium
+          this.isLoadingBrandsBarChart = false;
+          this._changeDetectorRef.markForCheck();
+        },
+        error: ({ error }) => {
+          console.log("error: ", error);
+        },
+      });
   }
-  getDashboardStatisticsForrStockOfTopBrandsForLeastStocks(seller_id: string): any {
-    return this._dashboardService.getSellerInventoryStatisticForBrandsStockWithLeastStock(seller_id).subscribe({
-      next: (payload: any) => {
-        this.isLoadingBrandsBarChart2 = true;
+  getDashboardStatisticsForrStockOfTopBrandsForLeastStocks(
+    seller_id: string,
+  ): any {
+    return this._dashboardService
+      .getSellerInventoryStatisticForBrandsStockWithLeastStock(seller_id)
+      .subscribe({
+        next: (payload: any) => {
+          this.isLoadingBrandsBarChart2 = true;
 
-        const brands = payload.data.map((item: any) => item.brand);
-        const stockCounts = payload.data.map((item: any) => item.totalStock);
+          const brands = payload.data.map((item: any) => item.brand);
+          const stockCounts = payload.data.map((item: any) => item.totalStock);
 
-        // // Update the chart options
-        this.chartOptions7.series[0] = { data: [] };
-        this.chartOptions7.series[0].data = [...(stockCounts || [])];
-        this.chartOptions7.xaxis.categories = [...brands || []];
-        this.chartOptions7.colors = ['#7DD3FC']; // Sky-300 for contrast
-        this.isLoadingBrandsBarChart2 = false;
-        this._changeDetectorRef.markForCheck();
-      },
-      error: ({ error }) => {
-        console.log('error: ', error);
-
-      },
-    });
+          // // Update the chart options
+          this.chartOptions7.series[0] = { data: [] };
+          this.chartOptions7.series[0].data = [...(stockCounts || [])];
+          this.chartOptions7.xaxis.categories = [...(brands || [])];
+          this.chartOptions7.colors = ["#7DD3FC"]; // Sky-300 for contrast
+          this.isLoadingBrandsBarChart2 = false;
+          this._changeDetectorRef.markForCheck();
+        },
+        error: ({ error }) => {
+          console.log("error: ", error);
+        },
+      });
   }
 
   // Calculate the percentage
@@ -845,24 +889,25 @@ export class DashboardComponent implements OnInit {
     }
   }
 
-
   handleSpapiOauthCode(params: any): any {
     this.isLoading = true;
-    this._amazonService.exchangeLWAAuthorizationCode({
-      selling_partner_id: params.selling_partner_id,
-      spapi_oauth_code: params.spapi_oauth_code,
-    }).subscribe({
-      next: ({ data }) => {
-        this.isLoading = false;
-        this.updateAuthData(data);
-        this._changeDetectorRef.markForCheck();
-        this.getStoreDetails();
-      },
-      error: ({ error }) => {
-        this.isCustomerAuthorized = false;
-        this._changeDetectorRef.markForCheck();
-      },
-    });
+    this._amazonService
+      .exchangeLWAAuthorizationCode({
+        selling_partner_id: params.selling_partner_id,
+        spapi_oauth_code: params.spapi_oauth_code,
+      })
+      .subscribe({
+        next: ({ data }) => {
+          this.isLoading = false;
+          this.updateAuthData(data);
+          this._changeDetectorRef.markForCheck();
+          this.getStoreDetails();
+        },
+        error: ({ error }) => {
+          this.isCustomerAuthorized = false;
+          this._changeDetectorRef.markForCheck();
+        },
+      });
   }
 
   updateAuthData(updatedData: any): any {
@@ -873,85 +918,110 @@ export class DashboardComponent implements OnInit {
 
   // Form initiate
   initForm(): any {
-    this.selectedMarketPlace = this._localService.getItem('selected-marketplace') || this.sellerStores && this.sellerStores.length > 0 ? this.sellerStores[0].marketplace_id : '';
+    this.selectedMarketPlace =
+      this._localService.getItem("selected-marketplace") ||
+      (this.sellerStores && this.sellerStores.length > 0)
+        ? this.sellerStores[0].marketplace_id
+        : "";
     this.form = this.fb.group({
-      selectedMarketplace: [
-        this.selectedMarketPlace,
-      ],
+      selectedMarketplace: [this.selectedMarketPlace],
     });
 
-    if (this._localService.getItem('selected-marketplace') === undefined) {
-      this.form.get('selectedMarketplace').setValue(this.sellerStores && this.sellerStores.length > 0 ? this.sellerStores[0].marketplace_id : '');
-      this._localService.setItem('selected-marketplace', this.form.get('selectedMarketplace').value);
+    if (this._localService.getItem("selected-marketplace") === undefined) {
+      this.form
+        .get("selectedMarketplace")
+        .setValue(
+          this.sellerStores && this.sellerStores.length > 0
+            ? this.sellerStores[0].marketplace_id
+            : "",
+        );
+      this._localService.setItem(
+        "selected-marketplace",
+        this.form.get("selectedMarketplace").value,
+      );
     } else {
-      this.form.get('selectedMarketplace').setValue(this._localService.getItem('selected-marketplace'));
+      this.form
+        .get("selectedMarketplace")
+        .setValue(this._localService.getItem("selected-marketplace"));
     }
   }
-
-
 
   getStoreDetails(): void {
     const { sellerInfo } = this;
     // Get the store details by seller ID
-    this._dashboardService.getAllStoreDetailsBySeller(sellerInfo.id).subscribe((response: any) => {
-      if (response.status === 200) {
-        if (response?.data && Array.isArray(response.data) && response.data.length) {
-          // Check if any store has is_amazon_authorized = true
-          this.isCustomerAuthorized = response?.data?.some((portal: any) => portal.is_amazon_authorized);
-          // Map the response data to fit your display structure
-          this.storeDetailsList = response.data.map((portal: any) => ({
-            _id: portal._id,
-            marketplace: portal.marketplace, // Use marketplace as the portal name
-            aws_region: portal.aws_region, // Display region
-            seller_central_url: portal.seller_central_url,
-            marketplace_id: portal.marketplace_id,
-            seller_id: portal.seller_id,
-            is_amazon_authorized: portal.is_amazon_authorized,
-            countryName: this.getMarketplaceName(portal.marketplace_id),
-          }));
+    this._dashboardService
+      .getAllStoreDetailsBySeller(sellerInfo.id)
+      .subscribe((response: any) => {
+        if (response.status === 200) {
+          if (
+            response?.data &&
+            Array.isArray(response.data) &&
+            response.data.length
+          ) {
+            // Check if any store has is_amazon_authorized = true
+            this.isCustomerAuthorized = response?.data?.some(
+              (portal: any) => portal.is_amazon_authorized,
+            );
+            // Map the response data to fit your display structure
+            this.storeDetailsList = response.data.map((portal: any) => ({
+              _id: portal._id,
+              marketplace: portal.marketplace, // Use marketplace as the portal name
+              aws_region: portal.aws_region, // Display region
+              seller_central_url: portal.seller_central_url,
+              marketplace_id: portal.marketplace_id,
+              seller_id: portal.seller_id,
+              is_amazon_authorized: portal.is_amazon_authorized,
+              countryName: this.getMarketplaceName(portal.marketplace_id),
+            }));
+          }
         }
-      }
-    });
+      });
   }
 
   getMarketplaceName(marketplaceId: string): string {
-    const marketplace = this.allMarketplaces.find(m => m.id === marketplaceId);
-    return marketplace ? marketplace.countryName : '-';
+    const marketplace = this.allMarketplaces.find(
+      (m) => m.id === marketplaceId,
+    );
+    return marketplace ? marketplace.countryName : "-";
   }
 
   // Store the selected marketplace in local storage
   onStoreSelect(store: any): void {
     this.selectedMarketplaceId = store.marketplace_id;
-    localStorage.setItem('selected-marketplace', store.marketplace_id);
+    localStorage.setItem("selected-marketplace", store.marketplace_id);
   }
 
   fetchSellerWiseTotalInventoryCounts(): void {
     const { sellerInfo } = this;
     this.isLoadingBrandsBarChart5 = true;
     this.isLoadingSellerWiseInventoryCount = true;
-    this._dashboardService.getSellerInventoryDashboardData(sellerInfo.id).subscribe(
-      (response: any) => {
-        this.totalSellerWiseInventoryCounts = response.data;
-        this.chartOptions5.series = [{
-          name: 'Products',
-          data: [
-            this.totalSellerWiseInventoryCounts.inStockInventory,
-            this.totalSellerWiseInventoryCounts.outOFStockInventory
-          ]
-        }];
-        this.chartOptions5.colors = ['#EAB308', '#F59E0B']; // Yellow-Gold
-        this.chartOptions5.xaxis = {
-          categories: ['In Stock', 'Out of Stock']
-        };
-        this.isLoadingBrandsBarChart5 = false;
-        this.isLoadingSellerWiseInventoryCount = false;
-      },
+    this._dashboardService
+      .getSellerInventoryDashboardData(sellerInfo.id)
+      .subscribe(
+        (response: any) => {
+          this.totalSellerWiseInventoryCounts = response.data;
+          this.chartOptions5.series = [
+            {
+              name: "Products",
+              data: [
+                this.totalSellerWiseInventoryCounts.inStockInventory,
+                this.totalSellerWiseInventoryCounts.outOFStockInventory,
+              ],
+            },
+          ];
+          this.chartOptions5.colors = ["#EAB308", "#F59E0B"]; // Yellow-Gold
+          this.chartOptions5.xaxis = {
+            categories: ["In Stock", "Out of Stock"],
+          };
+          this.isLoadingBrandsBarChart5 = false;
+          this.isLoadingSellerWiseInventoryCount = false;
+        },
 
-      (error) => {
-        this.isLoadingSellerWiseInventoryCount = false;
-        this.isLoadingBrandsBarChart5 = false;
-      }
-    );
+        (error) => {
+          this.isLoadingSellerWiseInventoryCount = false;
+          this.isLoadingBrandsBarChart5 = false;
+        },
+      );
   }
 
   // Start
@@ -964,7 +1034,7 @@ export class DashboardComponent implements OnInit {
         this.processChartData(fullfillmentData);
       },
       error: (err) => {
-        console.error('Error fetching fulfillment data:', err);
+        console.error("Error fetching fulfillment data:", err);
 
         // Handle errors by setting default chart data
         this.processChartData([]);
@@ -976,14 +1046,13 @@ export class DashboardComponent implements OnInit {
   }
 
   processChartData(fullfillmentData: any[]): void {
-    const labels = ['FBM', 'FBA']; // Categories for bar chart
+    const labels = ["FBM", "FBA"]; // Categories for bar chart
     const seriesData = [0, 0]; // Initialize counts for FBM and FBA
 
     // Check if fullfillmentData is valid
     if (fullfillmentData && fullfillmentData.length > 0) {
       // Iterate through the fulfillment data and update seriesData
       fullfillmentData.forEach((item) => {
-
         // Normalize fulfillmentType for comparison (to handle case and space mismatches)
         const fulfillmentType = item.fulfillmentType.trim().toUpperCase();
         const index = labels.indexOf(fulfillmentType);
@@ -995,15 +1064,16 @@ export class DashboardComponent implements OnInit {
     }
 
     // Update chart options with the populated data for bar chart
-    this.chartOptions.series = [{
-      name: 'Count',
-      data: seriesData
-    }];
+    this.chartOptions.series = [
+      {
+        name: "Count",
+        data: seriesData,
+      },
+    ];
     this.chartOptions.xaxis = {
-      categories: labels
+      categories: labels,
     };
-    this.chartOptions.colors = ['#EF4444', '#F97316']; // Red-Orange
-
+    this.chartOptions.colors = ["#EF4444", "#F97316"]; // Red-Orange
   }
   //end
 
@@ -1017,7 +1087,7 @@ export class DashboardComponent implements OnInit {
         this.processProductTypeChartData(productTypeData);
       },
       error: (err) => {
-        console.error('Error fetching product type data:', err);
+        console.error("Error fetching product type data:", err);
 
         this.processProductTypeChartData([]);
       },
@@ -1025,12 +1095,15 @@ export class DashboardComponent implements OnInit {
   }
 
   processProductTypeChartData(productTypeData: any[]): void {
-    const labels = ['retail', 'white label']; // Categories for pie chart
+    const labels = ["retail", "white label"]; // Categories for pie chart
     const seriesData = [0, 0]; // Initialize counts for retail and white label
 
     if (productTypeData && productTypeData.length > 0) {
       productTypeData.forEach((item) => {
-        const productType = item.productType.trim().toLowerCase().replace('_', ' ');
+        const productType = item.productType
+          .trim()
+          .toLowerCase()
+          .replace("_", " ");
         const index = labels.indexOf(productType);
         if (index > -1) {
           seriesData[index] = Number(item.count);
@@ -1044,7 +1117,7 @@ export class DashboardComponent implements OnInit {
     // Update chart options with the populated data
     this.chartOptions2.series = seriesData;
     this.chartOptions2.labels = labels;
-    this.chartOptions2.colors = ['#22C55E', '#84CC16']; // Green-Lime
+    this.chartOptions2.colors = ["#22C55E", "#84CC16"]; // Green-Lime
 
     // Set isLoading to false once data is processed
     this.isLoadingProductTypeChartData = false;
@@ -1053,40 +1126,46 @@ export class DashboardComponent implements OnInit {
   // start
   fetchAndProcessInventoryChartData(): void {
     // Call the API to get fulfillment data
-    this._dashboardService.getSellerInventoryData(this.sellerInfo.id).subscribe({
-      next: (response) => {
-        const inventoryData = response?.data ?? []; // Renamed from marketplaceWiseData to inventoryData
+    this._dashboardService
+      .getSellerInventoryData(this.sellerInfo.id)
+      .subscribe({
+        next: (response) => {
+          const inventoryData = response?.data ?? []; // Renamed from marketplaceWiseData to inventoryData
 
-        // Pass the fetched data to the processChartData method
-        this.processInventoryChartData(inventoryData);
-      },
-      error: (err) => {
-        console.error('Error fetching fulfillment data:', err);
+          // Pass the fetched data to the processChartData method
+          this.processInventoryChartData(inventoryData);
+        },
+        error: (err) => {
+          console.error("Error fetching fulfillment data:", err);
 
-        // Handle errors by setting default chart data
-        this.processInventoryChartData({});
-      },
-    });
+          // Handle errors by setting default chart data
+          this.processInventoryChartData({});
+        },
+      });
   }
 
   processInventoryChartData(inventoryData: any): void {
     // Dynamically define categories from inventoryData keys (e.g., 'amazon', 'eBay', etc.)
     const categories = Object.keys(inventoryData);
-    const values = categories.map(category => inventoryData[category] || 0); // Get the values for each category
+    const values = categories.map((category) => inventoryData[category] || 0); // Get the values for each category
 
     // Calculate the total inventory for percentage calculation
     const total = values.reduce((acc, value) => acc + value, 0);
-    const percentages = values.map(value => total > 0 ? (value / total * 100).toFixed(2) : 0);
+    const percentages = values.map((value) =>
+      total > 0 ? ((value / total) * 100).toFixed(2) : 0,
+    );
 
     // Dynamically generate series data for the treemap, including colors
     const seriesData = categories.map((category, index) => ({
       name: category,
-      data: [{
-        x: `${category} - ${percentages[index]}%`, // Label with percentage
-        y: values[index],
-        // Assign a random color for each category
-        fillColor: this.generateRandomColor(),
-      }],
+      data: [
+        {
+          x: `${category} - ${percentages[index]}%`, // Label with percentage
+          y: values[index],
+          // Assign a random color for each category
+          fillColor: this.generateRandomColor(),
+        },
+      ],
     }));
 
     // Update the series with dynamically generated data
@@ -1095,8 +1174,8 @@ export class DashboardComponent implements OnInit {
 
   // Function to generate random color in HEX format
   generateRandomColor = (): string => {
-    const letters = '0123456789ABCDEF';
-    let color = '#';
+    const letters = "0123456789ABCDEF";
+    let color = "#";
     for (let i = 0; i < 6; i++) {
       color += letters[Math.floor(Math.random() * 16)];
     }
@@ -1105,14 +1184,18 @@ export class DashboardComponent implements OnInit {
   // end
 
   // start
-  processWeeklySellerInventoryChartData(inventory: any[], seriesFields: string[]): void {
+  processWeeklySellerInventoryChartData(
+    inventory: any[],
+    seriesFields: string[],
+  ): void {
     // Check if inventory is defined and not empty
     if (inventory && inventory.length > 0) {
       // Initialize arrays for each day of the week
-      const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const daysOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
       // Create an object to store the counts for each series field
-      const inventoryCountsByDay: { [key: string]: { [day: string]: number } } = {};
+      const inventoryCountsByDay: { [key: string]: { [day: string]: number } } =
+        {};
 
       // Initialize the inventoryCountsByDay object with empty counts for each series field
       seriesFields.forEach((field) => {
@@ -1136,9 +1219,9 @@ export class DashboardComponent implements OnInit {
       });
 
       // Prepare the data for the chart
-      const seriesData = seriesFields.map(field => ({
+      const seriesData = seriesFields.map((field) => ({
         name: field,
-        data: daysOfWeek.map(day => inventoryCountsByDay[field][day] || 0)
+        data: daysOfWeek.map((day) => inventoryCountsByDay[field][day] || 0),
       }));
 
       // Update the chartOptions4 series with the new data
@@ -1148,7 +1231,7 @@ export class DashboardComponent implements OnInit {
       // Mark for check to update the chart in the template
       this._changeDetectorRef.markForCheck();
     }
-  };
+  }
 
   // Assuming you have a FormControl for startDate
   onDateChangeForBarChart(): void {
@@ -1157,7 +1240,7 @@ export class DashboardComponent implements OnInit {
     if (this.startDate.value) {
       // If the input is not empty, update the search value
       const tmpStart = new Date(this.startDate.value);
-      this.searchQry['startDate'] = tmpStart;
+      this.searchQry["startDate"] = tmpStart;
     } else {
       // If the input is empty, set the value to the current date
       const currentDate = new Date();
@@ -1166,7 +1249,7 @@ export class DashboardComponent implements OnInit {
     }
 
     //this.searchByDateAndDays();
-  };
+  }
 
   endDateSelection(): void {
     // Set chartData to an empty array to show a blank chart
@@ -1175,57 +1258,63 @@ export class DashboardComponent implements OnInit {
     let start: Date;
     // let end: Date;
 
-    if (this.range.controls['startDate'].value) {
-      start = new Date(this.range.controls['startDate'].value);
+    if (this.range.controls["startDate"].value) {
+      start = new Date(this.range.controls["startDate"].value);
     } else {
       // If no start date is provided, set it to the start of the current week
       start = new Date();
       start.setDate(start.getDate() - start.getDay()); // Move to the start of the week
     }
 
-    this.range.controls['startDate'].setValue(start);
+    this.range.controls["startDate"].setValue(start);
 
     // Calculate the end date as one week from the start date
     const end = new Date(start);
     end.setDate(start.getDate() + 6);
-    this.range.controls['endDate'].setValue(end);
+    this.range.controls["endDate"].setValue(end);
 
-
-    const tmpstart = this.range.controls['startDate'].value;
-    const tmpEnd = this.range.controls['endDate'].value;
+    const tmpstart = this.range.controls["startDate"].value;
+    const tmpEnd = this.range.controls["endDate"].value;
 
     // const sandeDate: string = tmpstart.toLocaleDateString().split('T')[0] + ' - ' + tmpEnd.toLocaleDateString().split('T')[0];
-    const sandeDate: string = tmpstart.toDateString() + ' - ' + tmpEnd.toDateString();
+    const sandeDate: string =
+      tmpstart.toDateString() + " - " + tmpEnd.toDateString();
     if (sandeDate) {
       this.isLoadBarChart = true;
       this.searchByDateAndDays(sandeDate);
     } else {
       this.isLoadBarChart = false;
     }
-  };
+  }
 
   searchByDateAndDays(sandeDate: any): any {
-    return this._dashboardService.getWeeklySellerInventoryData(sandeDate, this.sellerInfo?.id || '').subscribe((response) => {
-      const inventory = Array.isArray(response?.data) ? response.data : [];
-      this.inventoryData = inventory;
+    return this._dashboardService
+      .getWeeklySellerInventoryData(sandeDate, this.sellerInfo?.id || "")
+      .subscribe(
+        (response) => {
+          const inventory = Array.isArray(response?.data) ? response.data : [];
+          this.inventoryData = inventory;
 
-      // Safely extract keys from the first inventory item (if any), excluding 'date'
-      const seriesFields = inventory.length > 0
-        ? Object.keys(inventory[0] ?? {}).filter(key => key !== 'date')
-        : [];
+          // Safely extract keys from the first inventory item (if any), excluding 'date'
+          const seriesFields =
+            inventory.length > 0
+              ? Object.keys(inventory[0] ?? {}).filter((key) => key !== "date")
+              : [];
 
-      // Process the data and populate the chart with dynamic seriesFields
-      this.processWeeklySellerInventoryChartData(inventory, seriesFields);
-      this._changeDetectorRef.markForCheck();
-    }, (error) => {
-      this.isLoadBarChart = false;
-      console.error('Error fetching data:', error);
-    });
-  };
+          // Process the data and populate the chart with dynamic seriesFields
+          this.processWeeklySellerInventoryChartData(inventory, seriesFields);
+          this._changeDetectorRef.markForCheck();
+        },
+        (error) => {
+          this.isLoadBarChart = false;
+          console.error("Error fetching data:", error);
+        },
+      );
+  }
 
   private _prepareChartData(): void {
     const sellerNames = Array.isArray(this.sellerInventoryCount)
-      ? this.sellerInventoryCount.map((item: any) => item?.sellerName ?? '')
+      ? this.sellerInventoryCount.map((item: any) => item?.sellerName ?? "")
       : [];
 
     const totalCounts = Array.isArray(this.sellerInventoryCount)
@@ -1241,11 +1330,11 @@ export class DashboardComponent implements OnInit {
             enabled: false,
           },
         },
-        fontFamily: 'inherit',
-        foreColor: 'inherit',
-        width: '100%',
-        height: '100%',
-        type: 'bar', // Updated to 'bar' for seller data visualization
+        fontFamily: "inherit",
+        foreColor: "inherit",
+        width: "100%",
+        height: "100%",
+        type: "bar", // Updated to 'bar' for seller data visualization
         toolbar: {
           show: false,
         },
@@ -1253,38 +1342,38 @@ export class DashboardComponent implements OnInit {
           enabled: false,
         },
       },
-      colors: ['#0EA5E9'], // Sky-500 premium bar color
+      colors: ["#0EA5E9"], // Sky-500 premium bar color
       dataLabels: {
         enabled: true, // Enable data labels
         formatter: (val: number): string => `${val}`, // Format for data labels
         style: {
-          colors: ['#0369A1']
-        }
+          colors: ["#0369A1"],
+        },
       },
       fill: {
-        colors: ['#0EA5E9'], // Sky-500 fill
-        type: 'gradient',
+        colors: ["#0EA5E9"], // Sky-500 fill
+        type: "gradient",
         gradient: {
-          shade: 'light',
-          type: 'vertical',
+          shade: "light",
+          type: "vertical",
           shadeIntensity: 0.5,
-          gradientToColors: ['#38BDF8'], // Sky-400 lighter
+          gradientToColors: ["#38BDF8"], // Sky-400 lighter
           inverseColors: false,
           opacityFrom: 0.9,
           opacityTo: 1,
-          stops: [0, 100]
-        }
+          stops: [0, 100],
+        },
       },
       grid: {
         show: true,
-        borderColor: '#334155',
+        borderColor: "#334155",
         padding: {
           top: 10,
           bottom: -40,
           left: 0,
           right: 0,
         },
-        position: 'back',
+        position: "back",
         xaxis: {
           lines: {
             show: true,
@@ -1293,7 +1382,7 @@ export class DashboardComponent implements OnInit {
       },
       series: [
         {
-          name: 'Total Inventory', // Series label
+          name: "Total Inventory", // Series label
           data: totalCounts, // Seller inventory counts
         },
       ],
@@ -1320,7 +1409,7 @@ export class DashboardComponent implements OnInit {
         },
         crosshairs: {
           stroke: {
-            color: '#475569',
+            color: "#475569",
             dashArray: 0,
             width: 2,
           },
@@ -1328,9 +1417,9 @@ export class DashboardComponent implements OnInit {
         labels: {
           offsetY: -20,
           style: {
-            colors: '#050505', // Default label color
-            fontSize: '12px', // Adjust font size for readability
-            fontWeight: 'bold', // Normal weight for labels
+            colors: "#050505", // Default label color
+            fontSize: "12px", // Adjust font size for readability
+            fontWeight: "bold", // Normal weight for labels
           },
           // Optional: Rotate labels if they are long and not fitting
           rotate: 45, // Rotate labels to avoid overflow
@@ -1339,7 +1428,7 @@ export class DashboardComponent implements OnInit {
         tooltip: {
           enabled: false,
         },
-        type: 'category', // x-axis type updated to 'category'
+        type: "category", // x-axis type updated to 'category'
       },
       yaxis: {
         axisTicks: {
@@ -1362,7 +1451,6 @@ export class DashboardComponent implements OnInit {
       return profileImgUrl;
     }
     // Replace green background color with primary color
-    return profileImgUrl.replace(/background=084f08/gi, 'background=1e3a8a');
+    return profileImgUrl.replace(/background=084f08/gi, "background=1e3a8a");
   }
-
 }

@@ -1,31 +1,28 @@
-
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Constants } from 'app/shared/constants';
-import { environment } from 'environments/environment';
-import { BehaviorSubject, Observable } from 'rxjs';
-import { tap } from 'rxjs/operators';
-import { Pagination } from '../pagination/pagination.types';
-import { systemLogModel } from './system-log.model';
-import { LocalStorageService } from '../local/local-storage.service';
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { Constants } from "app/shared/constants";
+import { environment } from "environments/environment";
+import { BehaviorSubject, Observable } from "rxjs";
+import { tap } from "rxjs/operators";
+import { Pagination } from "../pagination/pagination.types";
+import { systemLogModel } from "./system-log.model";
+import { LocalStorageService } from "../local/local-storage.service";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class SystemLogService {
   pageLimit: number = Constants.pageLimit;
   // Private
-  private _systemLogs: BehaviorSubject<systemLogModel[] | null> = new BehaviorSubject(
-    null
-  );
+  private _systemLogs: BehaviorSubject<systemLogModel[] | null> =
+    new BehaviorSubject(null);
   private _pagination: BehaviorSubject<Pagination | null> = new BehaviorSubject(
-    null
+    null,
   );
   /**
    * Constructor
    */
-  constructor(private _httpClient: HttpClient) {
-  }
+  constructor(private _httpClient: HttpClient) {}
 
   // -----------------------------------------------------------------------------------------------------
   // @ Accessors
@@ -51,10 +48,10 @@ export class SystemLogService {
   getSystemLogList(
     page = 0,
     size: number = this.pageLimit,
-    sort = 'createdAt',
-    order: 'asc' | 'desc' | '' = 'desc',
-    search = '',
-    filterQry = {}
+    sort = "createdAt",
+    order: "asc" | "desc" | "" = "desc",
+    search = "",
+    filterQry = {},
   ): Observable<{
     pagination: Pagination;
     data: systemLogModel[];
@@ -63,25 +60,27 @@ export class SystemLogService {
       .get<{
         pagination: Pagination;
         data: systemLogModel[];
-      }>(environment.apiBaseUrl + '/system-log/get-system-log', {
+      }>(environment.apiBaseUrl + "/system-log/get-system-log", {
         params: {
           page: page,
           limit: size,
-          sortBy: `${ sort }:${ order || 'desc' }`,
+          sortBy: `${sort}:${order || "desc"}`,
           search,
-          ...filterQry
-        }
+          ...filterQry,
+        },
       })
       .pipe(
         tap((response: any) => {
           this._pagination.next(response.pagination);
           this._systemLogs.next(response.data);
-        })
+        }),
       );
   }
 
   getOperationListInSystemLog(): any {
-    return this._httpClient.get(environment.apiBaseUrl + '/system-log/get-all-operation-list');
+    return this._httpClient.get(
+      environment.apiBaseUrl + "/system-log/get-all-operation-list",
+    );
   }
 
   // getSystemLogById(id: string, key: string, operation: string): Observable<systemLogModel> {
@@ -90,10 +89,22 @@ export class SystemLogService {
   //   );
   // }
 
-  getSystemLogById(id: string, key: string, operation: string, type: any): Observable<systemLogModel> {
+  getSystemLogById(
+    id: string,
+    key: string,
+    operation: string,
+    type: any,
+  ): Observable<systemLogModel> {
     return this._httpClient.get<systemLogModel>(
-      environment.apiBaseUrl + '/system-log/get-by-id/' + id + '/' + key + '/' + operation + '/' + type,
+      environment.apiBaseUrl +
+        "/system-log/get-by-id/" +
+        id +
+        "/" +
+        key +
+        "/" +
+        operation +
+        "/" +
+        type,
     );
   }
 }
-

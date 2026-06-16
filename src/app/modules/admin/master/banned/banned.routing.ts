@@ -1,10 +1,10 @@
-import { Route, Routes } from '@angular/router';
-import { BannedComponent } from './banned.component';
+import { Route, Routes } from "@angular/router";
+import { BannedComponent } from "./banned.component";
 
 export const bannedRoute: Route[] = [
-    {
-        path: '',
-        pathMatch: 'full',
-        component: BannedComponent,
-    },
+  {
+    path: "",
+    pathMatch: "full",
+    component: BannedComponent,
+  },
 ];

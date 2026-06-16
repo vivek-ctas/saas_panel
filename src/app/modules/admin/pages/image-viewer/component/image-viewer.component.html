@@ -1,7 +1,12 @@
 @if (imageLoaded) {
   <figure>
-    <img loading="lazy" [src]="src" [alt]="alt" [style.width]="calculatedImageDimension?.width+'px'"
-      [style.height]="calculatedImageDimension?.height+'px'">
+    <img
+      loading="lazy"
+      [src]="src"
+      [alt]="alt"
+      [style.width]="calculatedImageDimension?.width + 'px'"
+      [style.height]="calculatedImageDimension?.height + 'px'"
+    />
   </figure>
 } @else {
   <div class="img-loading-spinner-container">
@@ -16,5 +21,3 @@
     </button>
   </div>
 }
-
-

@@ -1,9 +1,8 @@
-import { Component } from '@angular/core';
+import { Component } from "@angular/core";
 
 @Component({
-    standalone: false,
-    selector: 'seller-users',
-    template: '<router-outlet></router-outlet>',
+  standalone: false,
+  selector: "seller-users",
+  template: "<router-outlet></router-outlet>",
 })
-export class SellerUsersComponent {
-}
+export class SellerUsersComponent {}
