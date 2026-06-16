@@ -114,7 +114,7 @@
             </div>
 
             <div class="grid overflow-auto mb-13">
-              <!-- Header -->
+              <!-- Header Matrix -->
               <div
                 class="tag-setting-grid z-10 sticky top-0 grid gap-1 py-1 px-2 md:px-2 shadow text-sm font-semibold text-secondary bg-gray-100 dark:bg-black dark:bg-opacity-5"
                 matSort
@@ -136,100 +136,143 @@
                 }
                 <div>Action</div>
               </div>
-              @if (
-                (isSuperAdmin || rolePermission?.view) &&
-                  (tagFormInput | async);
-                as tagList
-              ) {
-                @if (tagList.length > 0) {
-                  @for (
-                    tags of tagList;
-                    track trackByFn(i, tags);
-                    let i = $index
-                  ) {
-                    <div
-                      class="tag-setting-grid grid items-center gap-1 py-1 px-2 md:px-2 border-b"
-                    >
-                      <div class="font-semibold text-sm">
-                        {{ tags.createdAt | date: "dd-MM-yyyy, HH:mm " || "-" }}
+
+              <!-- SKELETON LOADER STATE (Dynamic Columns based on headers length) -->
+              @if (isLoading) {
+                @for (row of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track $index) {
+                  <div
+                    class="tag-setting-grid grid items-center gap-1 py-3 px-2 md:px-2 border-b animate-pulse"
+                  >
+                    <!-- Dynamic data placeholders based on configuration schema array length -->
+                    @for (header of headers; track $index) {
+                      <div>
+                        <div
+                          class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-4/5"
+                        ></div>
                       </div>
-                      <div class="truncate" [matTooltip]="tags.tag">
-                        {{ tags.tag || "-" }}
-                      </div>
-                      <div class="truncate" [matTooltip]="tags.description">
-                        {{ tags.description || "-" }}
-                      </div>
-                      <div class="font-semibold text-sm">
-                        {{ tags.updatedAt | date: "dd-MM-yyyy,HH:mm " || "-" }}
-                      </div>
-                      <div class="flex items-center gap-2">
-                        @if (isSuperAdmin || rolePermission?.update) {
-                          <mat-slide-toggle
-                            class="custom-toggle"
-                            [checked]="getStatus(tags.status)"
-                            (change)="toggleCompleted($event, tags.id)"
-                          >
-                          </mat-slide-toggle>
-                        }
-                        @if (isSuperAdmin || rolePermission?.update) {
-                          <button
-                            type="button"
-                            class="h-8 w-8 flex items-center justify-center"
-                            (click)="openDrawer(tags.id)"
-                          >
-                            <mat-icon
-                              class="icon-size-5 text-green-800"
-                              svgIcon="feather:edit"
-                              title="Edit"
-                            ></mat-icon>
-                          </button>
-                        }
-                        @if (isSuperAdmin || rolePermission?.delete) {
-                          <button
-                            type="button"
-                            class="h-8 w-8 text-red-600 flex items-center justify-center"
-                            (click)="deleteSelectedTag(tags._id)"
-                          >
-                            <span
-                              class="inline-flex items-center justify-center"
+                    }
+
+                    <!-- Actions Panel Mask Controls -->
+                    <div class="flex items-center gap-2">
+                      @if (isSuperAdmin || rolePermission?.update) {
+                        <div
+                          class="w-8 h-4 bg-gray-200 dark:bg-gray-700 rounded-full"
+                        ></div>
+                        <div
+                          class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded ml-1"
+                        ></div>
+                      }
+                      @if (isSuperAdmin || rolePermission?.delete) {
+                        <div
+                          class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded ml-1"
+                        ></div>
+                      }
+                    </div>
+                  </div>
+                }
+              } @else {
+                <!-- ACTUAL DATA STATE -->
+                @if (
+                  (isSuperAdmin || rolePermission?.view) &&
+                    (tagFormInput | async);
+                  as tagList
+                ) {
+                  @if (tagList.length > 0) {
+                    @for (
+                      tags of tagList;
+                      track trackByFn(i, tags);
+                      let i = $index
+                    ) {
+                      <div
+                        class="tag-setting-grid grid items-center gap-1 py-1 px-2 md:px-2 border-b"
+                      >
+                        <div class="font-semibold text-sm">
+                          {{
+                            tags.createdAt | date: "dd-MM-yyyy, HH:mm " || "-"
+                          }}
+                        </div>
+                        <div class="truncate" [matTooltip]="tags.tag">
+                          {{ tags.tag || "-" }}
+                        </div>
+                        <div class="truncate" [matTooltip]="tags.description">
+                          {{ tags.description || "-" }}
+                        </div>
+                        <div class="font-semibold text-sm">
+                          {{
+                            tags.updatedAt | date: "dd-MM-yyyy,HH:mm " || "-"
+                          }}
+                        </div>
+                        <div class="flex items-center gap-2">
+                          @if (isSuperAdmin || rolePermission?.update) {
+                            <mat-slide-toggle
+                              class="custom-toggle"
+                              [checked]="getStatus(tags.status)"
+                              (change)="toggleCompleted($event, tags.id)"
+                            >
+                            </mat-slide-toggle>
+                          }
+                          @if (isSuperAdmin || rolePermission?.update) {
+                            <button
+                              type="button"
+                              class="h-8 w-8 flex items-center justify-center"
+                              (click)="openDrawer(tags.id)"
                             >
                               <mat-icon
-                                class="icon-size-5 text-red-600"
-                                [svgIcon]="'heroicons_solid:trash'"
-                                title="Delete"
+                                class="icon-size-5 text-green-800"
+                                svgIcon="feather:edit"
+                                title="Edit"
                               ></mat-icon>
-                            </span>
-                          </button>
-                        }
+                            </button>
+                          }
+                          @if (isSuperAdmin || rolePermission?.delete) {
+                            <button
+                              type="button"
+                              class="h-8 w-8 text-red-600 flex items-center justify-center"
+                              (click)="deleteSelectedTag(tags._id)"
+                            >
+                              <span
+                                class="inline-flex items-center justify-center"
+                              >
+                                <mat-icon
+                                  class="icon-size-5 text-red-600"
+                                  [svgIcon]="'heroicons_solid:trash'"
+                                  title="Delete"
+                                ></mat-icon>
+                              </span>
+                            </button>
+                          }
+                        </div>
                       </div>
+                    }
+                  } @else {
+                    <div
+                      class="flex flex-col items-center justify-center p-12 sm:p-20 text-center border-t"
+                    >
+                      <div
+                        class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4"
+                      >
+                        <mat-icon
+                          class="icon-size-12 text-primary"
+                          [svgIcon]="'heroicons_outline:tag'"
+                        ></mat-icon>
+                      </div>
+
+                      <h3
+                        class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
+                      >
+                        No Tags Found
+                      </h3>
+
+                      <p class="text-gray-500 dark:text-gray-400 max-w-sm">
+                        There are currently no tags available in the system.
+                      </p>
                     </div>
                   }
-                } @else {
-                  <div
-                    class="flex flex-col items-center justify-center p-12 sm:p-20 text-center border-t"
-                  >
-                    <div
-                      class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4"
-                    >
-                      <mat-icon
-                        class="icon-size-12 text-primary"
-                        [svgIcon]="'heroicons_outline:tag'"
-                      ></mat-icon>
-                    </div>
-
-                    <h3
-                      class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
-                    >
-                      No Tags Found
-                    </h3>
-
-                    <p class="text-gray-500 dark:text-gray-400 max-w-sm">
-                      There are currently no tags available in the system.
-                    </p>
-                  </div>
                 }
               }
             </div>
+
+            <!-- Pagination Actions Panel Footer -->
             @if (
               (isSuperAdmin || rolePermission?.view) && (tagFormInput | async);
               as bannerList
@@ -247,6 +290,7 @@
               ></mat-paginator>
             }
 
+            <!-- No View Permissions Block State -->
             @if (!(isSuperAdmin || rolePermission?.view)) {
               <div
                 class="flex flex-col items-center justify-center p-12 sm:p-20 text-center"

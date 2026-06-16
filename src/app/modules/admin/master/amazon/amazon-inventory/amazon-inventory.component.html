@@ -284,6 +284,7 @@
   <div class="flex flex-auto overflow-auto">
     <div class="flex flex-col flex-auto overflow-auto lg:overflow-x-hidden">
       <div class="grid overflow-auto lg:overflow-x-hidden">
+        <!-- Sticky Header Matrix Row -->
         <div
           class="inventory-grid z-10 sticky top-0 grid gap-1 py-1 px-1 md:px-2 shadow text-sm font-semibold text-secondary bg-gray-100 dark:bg-black dark:bg-opacity-5"
           matSort
@@ -321,585 +322,643 @@
           }
           <div>Action</div>
         </div>
-        <!-- Rows -->
 
-        @if (amzInventoryFormInput | async; as amzInventoryList) {
-          @if (amzInventoryList.length > 0) {
-            @for (
-              inventory of amzInventoryList;
-              track trackByFn($index, inventory)
-            ) {
+        <!-- SKELETON LOADER STATE (10 Rows) -->
+        @if (isLoading) {
+          @for (item of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track $index) {
+            <div
+              class="inventory-grid grid items-center gap-1 py-3 px-2 md:px-2 border-b animate-pulse"
+            >
+              <!-- Alert Icon Column Mask -->
               <div
-                [ngClass]="{
-                  'border-2 bg-red-100 border-red-700': inventory.is_banned,
-                }"
-                class="inventory-grid grid items-center gap-1 px-2 md:px-2 border-b"
-              >
-                <div>
-                  @if (inventory.issues && inventory.issues.length > 0) {
-                    <button
-                      class="w-1 p-1"
-                      mat-icon-button
-                      matTooltip="Listing issue"
-                      (click)="
-                        openIssuesPopup(
-                          inventory.issues,
-                          inventory.amz_product_type
-                        )
-                      "
-                    >
-                      <mat-icon
-                        class="icon-size-5 text-red-600"
-                        [svgIcon]="'heroicons_outline:exclamation-circle'"
-                      ></mat-icon>
-                    </button>
-                  }
-                </div>
-                <div class="text-sm font-semibold">
-                  <mat-checkbox
-                    class="block text-sm"
-                    [disabled]="inventory.is_banned"
-                    [checked]="selectedItems.has(inventory._id)"
-                    (change)="onCheckboxChange($event, inventory._id)"
-                  >
-                  </mat-checkbox>
-                  @if (inventory.is_move_to_retail === "PENDING") {
-                    <div class="text-primary text-xs">
-                      {{
-                        inventory.tmp_product_ids &&
-                        inventory.tmp_product_ids.length > 0
-                          ? "Product found!"
-                          : "Not found!"
-                      }}
-                    </div>
-                  }
-                </div>
-                <div class="text-xs font-semibold">
-                  {{
-                    inventory.createdAt
-                      ? (inventory.createdAt | date: "dd-MM-yyyy, HH:mm")
-                      : "-"
-                  }}
-                </div>
-                <div class="">
-                  <div class="h-fit w-fit">
-                    <button
-                      type="button"
-                      class="relative overflow-hidden"
-                      (click)="
-                        handleLightBoxProduct(
-                          inventory.white_label_products,
-                          inventory.main_image_url
-                        )
-                      "
-                    >
-                      <img
-                        class="w-10 h-10"
-                        [src]="getImageUrl(inventory.main_image_url)"
-                        alt="image"
-                        (error)="onImageError($event)"
-                      />
-                      @if (inventory.total_images > 1) {
-                        <span
-                          class="absolute top-0 right-0 bg-gray-600 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full border border-white shadow-md"
-                        >
-                          {{ inventory.total_images }}
-                        </span>
-                      }
-                    </button>
-                  </div>
-                </div>
-                <div>
-                  <div
-                    class="truncate text-sm font-semibold text-[#1A3D2F]"
-                    [matTooltip]="getVarientTitle(inventory)"
-                    [ngClass]="{
-                      'text-center': !getVarientTitle(inventory),
-                      'text-left': getVarientTitle(inventory),
-                    }"
-                  >
-                    {{ getVarientTitle(inventory) || "-" }}
-                  </div>
-                  @if (inventory.brand) {
-                    <div
-                      class="truncate text-gray-700 text-sm"
-                      [matTooltip]="inventory.brand"
-                      [ngClass]="{
-                        'text-center': !inventory.brand,
-                        'text-left': inventory.brand,
-                      }"
-                    >
-                      {{ inventory.brand || "-" }}
-                    </div>
-                  }
-                  @if (inventory.product_type) {
-                    <div
-                      class="truncate cursor-default font-serif font-semibold text-gray-600 text-xs"
-                      [matTooltip]="inventory.product_type"
-                      [ngClass]="{
-                        'text-center': !inventory.product_type,
-                        'text-left': inventory.product_type,
-                      }"
-                    >
-                      {{ inventory.product_type || " - " }}
-                    </div>
-                  }
-                </div>
-                <div class="flex flex-col">
-                  @if (inventory.asin) {
-                    <div
-                      class="truncate items-start px-1 py-0 text-yellow-600 bg-yellow-100 font-semibold"
-                    >
-                      {{ inventory.marketplace_id }}
-                      <div class="text-center text-xs mx-auto truncate">
-                        <a
-                          [href]="marketplaceData?.amazonLink + inventory.asin"
-                          target="_blank"
-                        >
-                          {{ inventory.asin }}
-                        </a>
-                        <button [cdkCopyToClipboard]="inventory.asin">
-                          <mat-icon
-                            svgIcon="mat_outline:content_copy"
-                            class="icon-size-3 ml-0.5"
-                          >
-                          </mat-icon>
-                        </button>
-                      </div>
-                    </div>
-                  }
-                  @if (!inventory.asin) {
-                    <div class="text-center text-md mx-auto truncate">-</div>
-                  }
-                </div>
-                <div class="flex flex-col">
-                  @if (inventory.sku) {
-                    <div
-                      class="items-start px-1 py-0 text-lime-900 font-semibold bg-lime-100 mx-auto"
-                    >
-                      <div class="text-center text-xs">
-                        <span class="mx-auto truncate">{{
-                          inventory.sku
-                        }}</span>
-                        <button [cdkCopyToClipboard]="inventory.sku">
-                          <mat-icon
-                            svgIcon="mat_outline:content_copy"
-                            class="icon-size-3 ml-0.5"
-                          >
-                          </mat-icon>
-                        </button>
-                      </div>
-                    </div>
-                  }
-                  <!-- Fallback when SKU is not available -->
-                  @if (!inventory.sku) {
-                    <div class="text-center text-xs mx-auto truncate">-</div>
-                  }
-                </div>
+                class="w-5 h-5 bg-gray-200 dark:bg-gray-700 rounded-full mx-auto"
+              ></div>
+
+              <!-- Checkbox Column Mask -->
+              <div
+                class="w-5 h-5 ml-2 bg-gray-200 dark:bg-gray-700 rounded"
+              ></div>
+
+              <!-- Created Date Column Mask -->
+              <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded w-20"></div>
+
+              <!-- Thumbnail Image Column Mask -->
+              <div>
                 <div
-                  class="py-2 px-0 text-center border-left itemAmz items-center"
+                  class="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded"
+                ></div>
+              </div>
+
+              <!-- Title / Brand / Type Column Mask -->
+              <div class="space-y-1.5">
+                <div
+                  class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-44"
+                ></div>
+                <div
+                  class="h-3 bg-gray-200 dark:bg-gray-700 rounded w-24"
+                ></div>
+                <div
+                  class="h-2.5 bg-gray-200 dark:bg-gray-700 rounded w-20"
+                ></div>
+              </div>
+
+              <!-- ASIN / Marketplace Block Mask -->
+              <div
+                class="h-6 bg-gray-200 dark:bg-gray-700 rounded w-24 mx-auto"
+              ></div>
+
+              <!-- SKU Block Mask -->
+              <div
+                class="h-5 bg-gray-200 dark:bg-gray-700 rounded w-24 mx-auto"
+              ></div>
+
+              <!-- Amazon Margin Field Mask -->
+              <div
+                class="h-8 bg-gray-200 dark:bg-gray-700 rounded w-16 mx-auto"
+              ></div>
+
+              <!-- Amazon Stock Field Mask -->
+              <div
+                class="h-8 bg-gray-200 dark:bg-gray-700 rounded w-16 mx-auto"
+              ></div>
+
+              <!-- Amazon Price Field Mask -->
+              <div
+                class="h-8 bg-gray-200 dark:bg-gray-700 rounded w-16 mx-auto"
+              ></div>
+
+              <!-- Product Type Badge / Sync Status Mask -->
+              <div class="space-y-1 text-center">
+                <div
+                  class="h-5 bg-gray-200 dark:bg-gray-700 rounded-full w-18 mx-auto"
+                ></div>
+                <div
+                  class="h-2.5 bg-gray-200 dark:bg-gray-700 rounded w-14 mx-auto"
+                ></div>
+              </div>
+
+              <!-- Source Origin Type Column Mask -->
+              <div
+                class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-16 mx-auto"
+              ></div>
+
+              <!-- Fulfillment Target Column Mask -->
+              <div
+                class="h-5 bg-gray-200 dark:bg-gray-700 rounded w-12 mx-auto"
+              ></div>
+
+              <!-- Variant Description String Column Mask -->
+              <div
+                class="h-3 bg-gray-200 dark:bg-gray-700 rounded w-full"
+              ></div>
+
+              <!-- Inventory Update Sync Status Mask -->
+              <div
+                class="w-5 h-5 bg-gray-200 dark:bg-gray-700 rounded-full mx-auto"
+              ></div>
+
+              <!-- Offer Status Verification Status Mask -->
+              <div
+                class="w-5 h-5 bg-gray-200 dark:bg-gray-700 rounded-full mx-auto"
+              ></div>
+
+              <!-- Stop/Run Target Slider Input Mask -->
+              <div
+                class="w-9 h-5 bg-gray-200 dark:bg-gray-700 rounded-full mx-auto"
+              ></div>
+
+              <!-- Child Variant Expand Dropdown Button Mask -->
+              <div
+                class="w-10 h-7 bg-gray-200 dark:bg-gray-700 rounded mx-auto"
+              ></div>
+
+              <!-- Modified Date Column Mask -->
+              <div
+                class="h-3 bg-gray-200 dark:bg-gray-700 rounded w-18 mx-auto"
+              ></div>
+
+              <!-- Context Operations Action Menu Trigger Mask -->
+              <div
+                class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full mx-auto"
+              ></div>
+            </div>
+          }
+        } @else {
+          <!-- ACTUAL DATA STATE -->
+          @if (amzInventoryFormInput | async; as amzInventoryList) {
+            @if (amzInventoryList.length > 0) {
+              @for (
+                inventory of amzInventoryList;
+                track trackByFn($index, inventory)
+              ) {
+                <div
                   [ngClass]="{
-                    'border-top': i === 0,
-                    'border-btm': i === amzInventoryList.length - 1,
+                    'border-2 bg-red-100 border-red-700': inventory.is_banned,
                   }"
+                  class="inventory-grid grid items-center gap-1 px-2 md:px-2 border-b"
                 >
-                  <!-- 'arshil' -->
-                  <mat-form-field
-                    class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-22 items-center text-sm"
-                  >
-                    <input
-                      matInput
-                      type="number"
-                      [disabled]="
-                        inventory.is_banned ||
-                        (inventory?.varients && inventory.varients.length > 0)
-                      "
-                      [value]="inventory.margin || 0"
-                      id="amz_margin_{{ inventory._id }}"
-                      (keyup.enter)="
-                        addUpdateSelectedAmzInventory(
-                          inventory._id,
-                          'amazon_margin'
-                        )
-                      "
-                      (wheel)="stopScrollingWheel($event)"
-                      min="0"
-                      max="999"
-                      oninput="
-                        if (this.value.length > 3)
-                          this.value = this.value.slice(0, 3);
-                        if (this.value < 0) this.value = 0;
-                      "
-                    />
-                  </mat-form-field>
-                </div>
-                <!-- Input Field for Updating Stock, with Enter Key Event -->
-                <div
-                  class="py-2 px-0 text-center border-left itemAmz items-center"
-                  [ngClass]="{
-                    'border-top': i === 0,
-                    'border-btm': i === amzInventoryList.length - 1,
-                  }"
-                >
-                  <mat-form-field
-                    class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-22 items-center text-sm"
-                  >
-                    <input
-                      matInput
-                      type="number"
-                      [value]="inventory.stock || 0"
-                      id="amz_stock_{{ inventory._id }}"
-                      [disabled]="
-                        inventory.is_banned ||
-                        (inventory?.varients && inventory.varients.length > 0)
-                      "
-                      (keyup.enter)="
-                        addUpdateSelectedAmzInventory(
-                          inventory._id,
-                          'amazon_stock'
-                        )
-                      "
-                      (wheel)="stopScrollingWheel($event)"
-                      min="0"
-                      [max]="inventory.master_stock"
-                      oninput="
-                        this.value = Math.min(
-                          Math.max(this.value, 0),
-                          this.getAttribute('max'),
-                        )
-                      "
-                    />
-                  </mat-form-field>
-                </div>
-                <div
-                  class="py-2 px-0 text-center border-right itemAmz items-center"
-                  [ngClass]="{
-                    'border-top': i === 0,
-                    'border-btm': i === amzInventoryList.length - 1,
-                  }"
-                >
-                  <mat-form-field
-                    class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-22 items-center text-sm"
-                  >
-                    <input
-                      matInput
-                      type="number"
-                      [value]="inventory.price || 0"
-                      id="amz_price_{{ inventory._id }}"
-                      [disabled]="
-                        inventory.is_banned ||
-                        (inventory?.varients && inventory.varients.length > 0)
-                      "
-                      (keyup.enter)="
-                        addUpdateSelectedAmzInventory(
-                          inventory._id,
-                          'amazon_price'
-                        )
-                      "
-                      (wheel)="stopScrollingWheel($event)"
-                      min="0"
-                      max="9999999"
-                      oninput="
-                        if (this.value.length > 7)
-                          this.value = this.value.slice(0, 7);
-                        if (this.value < 0) this.value = 0;
-                      "
-                    />
-                  </mat-form-field>
-                </div>
-                <div
-                  class="truncate font-semibold text-center"
-                  [matTooltip]="inventory.amz_product_type"
-                >
-                  <span
-                    class="px-2.5 py-0.5 rounded-full text-xs"
-                    [ngClass]="{
-                      'bg-[#BBE3CD] text-[#1A3D2F]':
-                        inventory.amz_product_type === 'retail',
-                      'bg-custom text-white':
-                        inventory.amz_product_type === 'white_label',
-                    }"
-                  >
-                    {{
-                      getProductTypeName(inventory.amz_product_type) ||
-                        "White Label"
-                    }}
-                  </span>
-                  @if (inventory.amz_product_type === "white_label") {
-                    <div class="text-xs">
-                      <!-- Show processing status -->
-                      @if (
-                        [4, 5, 6, 0].includes(inventory.amazon_script_status)
-                      ) {
-                        <mat-icon color="gray" class="icon-size-3"
-                          >hourglass_empty</mat-icon
-                        >
-                        <span
-                          class="text-[#1A3D2F] font-semibold text-sm upparcase mr-3"
-                          >Processing</span
-                        >
-                      }
-                      <!-- Show pending status -->
-                      @if (inventory.amazon_script_status === 3) {
-                        <mat-icon class="icon-size-3">pending</mat-icon>
-                        <span
-                          class="text-[#1A3D2F] font-semibold text-sm upparcase"
-                          >PENDING</span
-                        >
-                      }
-                      <!-- Show synced status -->
-                      @if (inventory.amazon_script_status === 7) {
-                        <mat-icon color="success" class="icon-size-3"
-                          >check_circle</mat-icon
-                        >
-                        <span class="text-[#1A3D2F] font-semibold">Done</span>
-                      }
-                    </div>
-                  }
-                </div>
-                <div
-                  class="truncate font-semibold flex items-center justify-center text-xs"
-                >
-                  <!-- <span
-                class="px-2.5 py-0.5 bg-blue-600 text-white rounded-full text-md flex items-center justify-center"> -->
-                  @if (inventory.import_from) {
-                    <mat-icon class="mr-1 icon-size-4">
-                      {{
-                        inventory.import_from === "File"
-                          ? "upload_file"
-                          : inventory.import_from === "Report"
-                            ? "description"
-                            : inventory.import_from === "Manual"
-                              ? "book"
-                              : "help_outline"
-                      }}
-                    </mat-icon>
-                  }
-                  <span>
-                    {{
-                      inventory.import_from
-                        ? inventory.import_from.toUpperCase()
-                        : "-"
-                    }}
-                  </span>
-                </div>
-                <div class="truncate font-semibold text-center">
-                  <span
-                    class="truncate mx-auto px-2 py-0.5 font-semibold transition-all duration-200 text-xs"
-                    [ngClass]="{
-                      'bg-pink-200 text-pink-800':
-                        inventory.amz_fullfillment_by &&
-                        inventory.amz_fullfillment_by !== '-',
-                    }"
-                  >
-                    {{ inventory.amz_fullfillment_by || "-" }}
-                  </span>
-                </div>
-                <div
-                  class="truncate italic text-gray-700 text-center text-sm"
-                  [matTooltip]="stripHtml(getVarientDescription(inventory))"
-                >
-                  {{ stripHtml(getVarientDescription(inventory)) || "" }}
-                </div>
-                <div class="text-center">
-                  @if (inventory.is_inventory_updated) {
-                    @if (
-                      !(
-                        inventory.amz_product_type === "retail" &&
-                        inventory.issues &&
-                        inventory.issues.length > 0
-                      )
-                    ) {
-                      <mat-icon
-                        class="icon-size-5 text-green-600"
-                        matTooltip="UPDATED"
-                        [svgIcon]="'mat_solid:thumb_up'"
-                      ></mat-icon>
-                    } @else {
-                      -
-                    }
-                  }
-                  @if (!inventory.is_inventory_updated) {
-                    @if (
-                      !(
-                        inventory.amz_product_type === "retail" &&
-                        inventory.issues &&
-                        inventory.issues.length > 0
-                      )
-                    ) {
-                      <mat-icon
-                        matTooltip="PROCESSING"
-                        class="icon-size-5 text-red-600"
-                        [svgIcon]="'mat_solid:thumb_down'"
-                      ></mat-icon>
-                    } @else {
-                      -
-                    }
-                  }
-                </div>
-                <div class="text-center">
-                  @if (inventory.is_offer_added) {
-                    @if (
-                      !(
-                        inventory.amz_product_type === "retail" &&
-                        inventory.issues &&
-                        inventory.issues.length > 0
-                      )
-                    ) {
-                      <mat-icon
-                        class="icon-size-5 text-green-700"
-                        matTooltip="ADDED"
-                        [svgIcon]="'heroicons_solid:bell'"
-                      ></mat-icon>
-                    } @else {
-                      -
-                    }
-                  }
-                  @if (!inventory.is_offer_added) {
-                    @if (
-                      !(
-                        inventory.amz_product_type === "retail" &&
-                        inventory.issues &&
-                        inventory.issues.length > 0
-                      )
-                    ) {
-                      <mat-icon
-                        matTooltip="PROCESSING"
-                        class="icon-size-5 text-red-700"
-                        [svgIcon]="'heroicons_solid:bell'"
-                      ></mat-icon>
-                    } @else {
-                      -
-                    }
-                  }
-                </div>
-                <div class="">
-                  <mat-slide-toggle
-                    class="custom-toggle sm:mt-0 sm:ml-auto"
-                    [disabled]="inventory.is_banned"
-                    [matTooltip]="
-                      getStatus(inventory.is_product_stopped)
-                        ? 'Enabled product'
-                        : 'Disabled product'
-                    "
-                    [checked]="getStatus(inventory.is_product_stopped)"
-                    (change)="productStopInAmz($event, inventory._id)"
-                  >
-                  </mat-slide-toggle>
-                </div>
-                <div class="flex justify-center items-center">
-                  <button
-                    class="min-w-10 min-h-7 h-7 px-2 leading-6"
-                    [disabled]="!inventory.varients && inventory.varients === 0"
-                    mat-stroked-button
-                    (click)="
-                      setProductId(
-                        selectedProduct === inventory._id ? '' : inventory._id
-                      )
-                    "
-                  >
-                    <mat-icon
-                      class="icon-size-5"
-                      [svgIcon]="
-                        selectedProduct === inventory._id
-                          ? 'heroicons_solid:chevron-up'
-                          : 'heroicons_solid:chevron-down'
-                      "
-                    >
-                    </mat-icon>
-                  </button>
-                </div>
-                <div class="text-xs font-semibold text-center">
-                  {{
-                    inventory.updatedAt
-                      ? (inventory.updatedAt | date: "dd-MM-yyyy, HH:mm")
-                      : "-"
-                  }}
-                </div>
-                <div class="flex flex-col md:px-0 text-center">
-                  <button
-                    mat-icon-button
-                    [matMenuTriggerFor]="menu"
-                    class="rounded-none hover:rounded-none"
-                  >
-                    <mat-icon
-                      [svgIcon]="'heroicons_outline:dots-vertical'"
-                    ></mat-icon>
-                  </button>
-                  <mat-menu
-                    #menu="matMenu"
-                    class="!shadow-2xl divide-y-2 bg-white"
-                  >
-                    <button
-                      mat-menu-item
-                      class="border border-b-2 text-black"
-                      (click)="
-                        inventory.amz_product_type === 'white_label'
-                          ? OpenUpdateProductPopup(
-                              updateProductTemplate,
-                              inventory._id,
-                              inventory.product_type,
-                              inventory
-                            )
-                          : null;
-                        inventory.amz_product_type === 'white_label'
-                          ? onUpdatePopupOpen(inventory.missing_attributes)
-                          : ''
-                      "
-                    >
-                      @if (inventory.amz_product_type === "white_label") {
-                        <mat-icon
-                          svgIcon="heroicons_solid:pencil"
-                          class="text-black cursor-pointer"
-                        ></mat-icon>
-                      } @else {
-                        <mat-icon
-                          svgIcon="edit_off"
-                          class="text-gray-600 cursor-pointer"
-                        ></mat-icon>
-                      }
-                      <span class flex flex-col justify-center item-center>
-                        <span> Edit Item </span>
-                      </span>
-                    </button>
-                    @if (inventory.amz_product_type === "white_label") {
+                  <div>
+                    @if (inventory.issues && inventory.issues.length > 0) {
                       <button
-                        mat-menu-item
-                        class="border border-b-2 text-black"
+                        class="w-1 p-1"
+                        mat-icon-button
+                        matTooltip="Listing issue"
                         (click)="
-                          onTemplateGenerate(
-                            inventory._id,
-                            inventory.product_type
+                          openIssuesPopup(
+                            inventory.issues,
+                            inventory.amz_product_type
                           )
                         "
                       >
                         <mat-icon
-                          svgIcon="heroicons_solid:plus-circle"
-                          class="text-black cursor-pointer"
+                          class="icon-size-5 text-red-600"
+                          [svgIcon]="'heroicons_outline:exclamation-circle'"
                         ></mat-icon>
-                        <span class="flex flex-col justify-center item-center">
-                          <span> Use this templates </span>
-                        </span>
                       </button>
                     }
+                  </div>
+                  <div class="text-sm font-semibold">
+                    <mat-checkbox
+                      class="block text-sm"
+                      [disabled]="inventory.is_banned"
+                      [checked]="selectedItems.has(inventory._id)"
+                      (change)="onCheckboxChange($event, inventory._id)"
+                    >
+                    </mat-checkbox>
+                    @if (inventory.is_move_to_retail === "PENDING") {
+                      <div class="text-primary text-xs">
+                        {{
+                          inventory.tmp_product_ids &&
+                          inventory.tmp_product_ids.length > 0
+                            ? "Product found!"
+                            : "Not found!"
+                        }}
+                      </div>
+                    }
+                  </div>
+                  <div class="text-xs font-semibold">
+                    {{
+                      inventory.createdAt
+                        ? (inventory.createdAt | date: "dd-MM-yyyy, HH:mm")
+                        : "-"
+                    }}
+                  </div>
+                  <div class="">
+                    <div class="h-fit w-fit">
+                      <button
+                        type="button"
+                        class="relative overflow-hidden"
+                        (click)="
+                          handleLightBoxProduct(
+                            inventory.white_label_products,
+                            inventory.main_image_url
+                          )
+                        "
+                      >
+                        <img
+                          class="w-10 h-10"
+                          [src]="getImageUrl(inventory.main_image_url)"
+                          alt="image"
+                          (error)="onImageError($event)"
+                        />
+                        @if (inventory.total_images > 1) {
+                          <span
+                            class="absolute top-0 right-0 bg-gray-600 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full border border-white shadow-md"
+                          >
+                            {{ inventory.total_images }}
+                          </span>
+                        }
+                      </button>
+                    </div>
+                  </div>
+                  <div>
+                    <div
+                      class="truncate text-sm font-semibold text-[#1A3D2F]"
+                      [matTooltip]="getVarientTitle(inventory)"
+                      [ngClass]="{
+                        'text-center': !getVarientTitle(inventory),
+                        'text-left': getVarientTitle(inventory),
+                      }"
+                    >
+                      {{ getVarientTitle(inventory) || "-" }}
+                    </div>
+                    @if (inventory.brand) {
+                      <div
+                        class="truncate text-gray-700 text-sm"
+                        [matTooltip]="inventory.brand"
+                        [ngClass]="{
+                          'text-center': !inventory.brand,
+                          'text-left': inventory.brand,
+                        }"
+                      >
+                        {{ inventory.brand || "-" }}
+                      </div>
+                    }
+                    @if (inventory.product_type) {
+                      <div
+                        class="truncate cursor-default font-serif font-semibold text-gray-600 text-xs"
+                        [matTooltip]="inventory.product_type"
+                        [ngClass]="{
+                          'text-center': !inventory.product_type,
+                          'text-left': inventory.product_type,
+                        }"
+                      >
+                        {{ inventory.product_type || " - " }}
+                      </div>
+                    }
+                  </div>
+                  <div class="flex flex-col">
+                    @if (inventory.asin) {
+                      <div
+                        class="truncate items-start px-1 py-0 text-yellow-600 bg-yellow-100 font-semibold"
+                      >
+                        {{ inventory.marketplace_id }}
+                        <div class="text-center text-xs mx-auto truncate">
+                          <a
+                            [href]="
+                              marketplaceData?.amazonLink + inventory.asin
+                            "
+                            target="_blank"
+                          >
+                            {{ inventory.asin }}
+                          </a>
+                          <button [cdkCopyToClipboard]="inventory.asin">
+                            <mat-icon
+                              svgIcon="mat_outline:content_copy"
+                              class="icon-size-3 ml-0.5"
+                            >
+                            </mat-icon>
+                          </button>
+                        </div>
+                      </div>
+                    }
+                    @if (!inventory.asin) {
+                      <div class="text-center text-md mx-auto truncate">-</div>
+                    }
+                  </div>
+                  <div class="flex flex-col">
+                    @if (inventory.sku) {
+                      <div
+                        class="items-start px-1 py-0 text-lime-900 font-semibold bg-lime-100 mx-auto"
+                      >
+                        <div class="text-center text-xs">
+                          <span class="mx-auto truncate">{{
+                            inventory.sku
+                          }}</span>
+                          <button [cdkCopyToClipboard]="inventory.sku">
+                            <mat-icon
+                              svgIcon="mat_outline:content_copy"
+                              class="icon-size-3 ml-0.5"
+                            >
+                            </mat-icon>
+                          </button>
+                        </div>
+                      </div>
+                    }
+                    <!-- Fallback when SKU is not available -->
+                    @if (!inventory.sku) {
+                      <div class="text-center text-xs mx-auto truncate">-</div>
+                    }
+                  </div>
+                  <div
+                    class="py-2 px-0 text-center border-left itemAmz items-center"
+                    [ngClass]="{
+                      'border-top': i === 0,
+                      'border-btm': i === amzInventoryList.length - 1,
+                    }"
+                  >
+                    <!-- 'arshil' -->
+                    <mat-form-field
+                      class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-22 items-center text-sm"
+                    >
+                      <input
+                        matInput
+                        type="number"
+                        [disabled]="
+                          inventory.is_banned ||
+                          (inventory?.varients && inventory.varients.length > 0)
+                        "
+                        [value]="inventory.margin || 0"
+                        id="amz_margin_{{ inventory._id }}"
+                        (keyup.enter)="
+                          addUpdateSelectedAmzInventory(
+                            inventory._id,
+                            'amazon_margin'
+                          )
+                        "
+                        (wheel)="stopScrollingWheel($event)"
+                        min="0"
+                        max="999"
+                        oninput="
+                          if (this.value.length > 3)
+                            this.value = this.value.slice(0, 3);
+                          if (this.value < 0) this.value = 0;
+                        "
+                      />
+                    </mat-form-field>
+                  </div>
+                  <!-- Input Field for Updating Stock, with Enter Key Event -->
+                  <div
+                    class="py-2 px-0 text-center border-left itemAmz items-center"
+                    [ngClass]="{
+                      'border-top': i === 0,
+                      'border-btm': i === amzInventoryList.length - 1,
+                    }"
+                  >
+                    <mat-form-field
+                      class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-22 items-center text-sm"
+                    >
+                      <input
+                        matInput
+                        type="number"
+                        [value]="inventory.stock || 0"
+                        id="amz_stock_{{ inventory._id }}"
+                        [disabled]="
+                          inventory.is_banned ||
+                          (inventory?.varients && inventory.varients.length > 0)
+                        "
+                        (keyup.enter)="
+                          addUpdateSelectedAmzInventory(
+                            inventory._id,
+                            'amazon_stock'
+                          )
+                        "
+                        (wheel)="stopScrollingWheel($event)"
+                        min="0"
+                        [max]="inventory.master_stock"
+                        oninput="
+                          this.value = Math.min(
+                            Math.max(this.value, 0),
+                            this.getAttribute('max'),
+                          )
+                        "
+                      />
+                    </mat-form-field>
+                  </div>
+                  <div
+                    class="py-2 px-0 text-center border-right itemAmz items-center"
+                    [ngClass]="{
+                      'border-top': i === 0,
+                      'border-btm': i === amzInventoryList.length - 1,
+                    }"
+                  >
+                    <mat-form-field
+                      class="fuse-mat-dense fuse-mat-no-subscript flex-wrap max-h-10 max-w-22 items-center text-sm"
+                    >
+                      <input
+                        matInput
+                        type="number"
+                        [value]="inventory.price || 0"
+                        id="amz_price_{{ inventory._id }}"
+                        [disabled]="
+                          inventory.is_banned ||
+                          (inventory?.varients && inventory.varients.length > 0)
+                        "
+                        (keyup.enter)="
+                          addUpdateSelectedAmzInventory(
+                            inventory._id,
+                            'amazon_price'
+                          )
+                        "
+                        (wheel)="stopScrollingWheel($event)"
+                        min="0"
+                        max="9999999"
+                        oninput="
+                          if (this.value.length > 7)
+                            this.value = this.value.slice(0, 7);
+                          if (this.value < 0) this.value = 0;
+                        "
+                      />
+                    </mat-form-field>
+                  </div>
+                  <div
+                    class="truncate font-semibold text-center"
+                    [matTooltip]="inventory.amz_product_type"
+                  >
+                    <span
+                      class="px-2.5 py-0.5 rounded-full text-xs"
+                      [ngClass]="{
+                        'bg-[#BBE3CD] text-[#1A3D2F]':
+                          inventory.amz_product_type === 'retail',
+                        'bg-custom text-white':
+                          inventory.amz_product_type === 'white_label',
+                      }"
+                    >
+                      {{
+                        getProductTypeName(inventory.amz_product_type) ||
+                          "White Label"
+                      }}
+                    </span>
+                    @if (inventory.amz_product_type === "white_label") {
+                      <div class="text-xs">
+                        <!-- Show processing status -->
+                        @if (
+                          [4, 5, 6, 0].includes(inventory.amazon_script_status)
+                        ) {
+                          <mat-icon color="gray" class="icon-size-3"
+                            >hourglass_empty</mat-icon
+                          >
+                          <span
+                            class="text-[#1A3D2F] font-semibold text-sm upparcase mr-3"
+                            >Processing</span
+                          >
+                        }
+                        <!-- Show pending status -->
+                        @if (inventory.amazon_script_status === 3) {
+                          <mat-icon class="icon-size-3">pending</mat-icon>
+                          <span
+                            class="text-[#1A3D2F] font-semibold text-sm upparcase"
+                            >PENDING</span
+                          >
+                        }
+                        <!-- Show synced status -->
+                        @if (inventory.amazon_script_status === 7) {
+                          <mat-icon color="success" class="icon-size-3"
+                            >check_circle</mat-icon
+                          >
+                          <span class="text-[#1A3D2F] font-semibold">Done</span>
+                        }
+                      </div>
+                    }
+                  </div>
+                  <div
+                    class="truncate font-semibold flex items-center justify-center text-xs"
+                  >
+                    <!-- <span
+                class="px-2.5 py-0.5 bg-blue-600 text-white rounded-full text-md flex items-center justify-center"> -->
+                    @if (inventory.import_from) {
+                      <mat-icon class="mr-1 icon-size-4">
+                        {{
+                          inventory.import_from === "File"
+                            ? "upload_file"
+                            : inventory.import_from === "Report"
+                              ? "description"
+                              : inventory.import_from === "Manual"
+                                ? "book"
+                                : "help_outline"
+                        }}
+                      </mat-icon>
+                    }
+                    <span>
+                      {{
+                        inventory.import_from
+                          ? inventory.import_from.toUpperCase()
+                          : "-"
+                      }}
+                    </span>
+                  </div>
+                  <div class="truncate font-semibold text-center">
+                    <span
+                      class="truncate mx-auto px-2 py-0.5 font-semibold transition-all duration-200 text-xs"
+                      [ngClass]="{
+                        'bg-pink-200 text-pink-800':
+                          inventory.amz_fullfillment_by &&
+                          inventory.amz_fullfillment_by !== '-',
+                      }"
+                    >
+                      {{ inventory.amz_fullfillment_by || "-" }}
+                    </span>
+                  </div>
+                  <div
+                    class="truncate italic text-gray-700 text-center text-sm"
+                    [matTooltip]="stripHtml(getVarientDescription(inventory))"
+                  >
+                    {{ stripHtml(getVarientDescription(inventory)) || "" }}
+                  </div>
+                  <div class="text-center">
+                    @if (inventory.is_inventory_updated) {
+                      @if (
+                        !(
+                          inventory.amz_product_type === "retail" &&
+                          inventory.issues &&
+                          inventory.issues.length > 0
+                        )
+                      ) {
+                        <mat-icon
+                          class="icon-size-5 text-green-600"
+                          matTooltip="UPDATED"
+                          [svgIcon]="'mat_solid:thumb_up'"
+                        ></mat-icon>
+                      } @else {
+                        -
+                      }
+                    }
+                    @if (!inventory.is_inventory_updated) {
+                      @if (
+                        !(
+                          inventory.amz_product_type === "retail" &&
+                          inventory.issues &&
+                          inventory.issues.length > 0
+                        )
+                      ) {
+                        <mat-icon
+                          matTooltip="PROCESSING"
+                          class="icon-size-5 text-red-600"
+                          [svgIcon]="'mat_solid:thumb_down'"
+                        ></mat-icon>
+                      } @else {
+                        -
+                      }
+                    }
+                  </div>
+                  <div class="text-center">
+                    @if (inventory.is_offer_added) {
+                      @if (
+                        !(
+                          inventory.amz_product_type === "retail" &&
+                          inventory.issues &&
+                          inventory.issues.length > 0
+                        )
+                      ) {
+                        <mat-icon
+                          class="icon-size-5 text-green-700"
+                          matTooltip="ADDED"
+                          [svgIcon]="'heroicons_solid:bell'"
+                        ></mat-icon>
+                      } @else {
+                        -
+                      }
+                    }
+                    @if (!inventory.is_offer_added) {
+                      @if (
+                        !(
+                          inventory.amz_product_type === "retail" &&
+                          inventory.issues &&
+                          inventory.issues.length > 0
+                        )
+                      ) {
+                        <mat-icon
+                          matTooltip="PROCESSING"
+                          class="icon-size-5 text-red-700"
+                          [svgIcon]="'heroicons_solid:bell'"
+                        ></mat-icon>
+                      } @else {
+                        -
+                      }
+                    }
+                  </div>
+                  <div class="">
+                    <mat-slide-toggle
+                      class="custom-toggle sm:mt-0 sm:ml-auto"
+                      [disabled]="inventory.is_banned"
+                      [matTooltip]="
+                        getStatus(inventory.is_product_stopped)
+                          ? 'Enabled product'
+                          : 'Disabled product'
+                      "
+                      [checked]="getStatus(inventory.is_product_stopped)"
+                      (change)="productStopInAmz($event, inventory._id)"
+                    >
+                    </mat-slide-toggle>
+                  </div>
+                  <div class="flex justify-center items-center">
                     <button
-                      mat-menu-item
-                      class="text-black"
-                      (click)="openDeleteConfirmationPopup(inventory._id)"
+                      class="min-w-10 min-h-7 h-7 px-2 leading-6"
+                      [disabled]="
+                        !inventory.varients && inventory.varients === 0
+                      "
+                      mat-stroked-button
+                      (click)="
+                        setProductId(
+                          selectedProduct === inventory._id ? '' : inventory._id
+                        )
+                      "
                     >
                       <mat-icon
-                        svgIcon="heroicons_solid:trash"
-                        class="text-black cursor-pointer"
-                      ></mat-icon>
-                      <span class="flex flex-col justify-center item-center">
-                        <span> Delete Listing </span>
-                      </span>
+                        class="icon-size-5"
+                        [svgIcon]="
+                          selectedProduct === inventory._id
+                            ? 'heroicons_solid:chevron-up'
+                            : 'heroicons_solid:chevron-down'
+                        "
+                      >
+                      </mat-icon>
                     </button>
-                    @if (inventory?.tag) {
+                  </div>
+                  <div class="text-xs font-semibold text-center">
+                    {{
+                      inventory.updatedAt
+                        ? (inventory.updatedAt | date: "dd-MM-yyyy, HH:mm")
+                        : "-"
+                    }}
+                  </div>
+                  <div class="flex flex-col md:px-0 text-center">
+                    <button
+                      mat-icon-button
+                      [matMenuTriggerFor]="menu"
+                      class="rounded-none hover:rounded-none"
+                    >
+                      <mat-icon
+                        [svgIcon]="'heroicons_outline:dots-vertical'"
+                      ></mat-icon>
+                    </button>
+                    <mat-menu
+                      #menu="matMenu"
+                      class="!shadow-2xl divide-y-2 bg-white"
+                    >
                       <button
                         mat-menu-item
-                        type="button"
-                        [matTooltip]="inventory?.tag"
+                        class="border border-b-2 text-black"
                         (click)="
                           inventory.amz_product_type === 'white_label'
                             ? OpenUpdateProductPopup(
@@ -909,93 +968,162 @@
                                 inventory
                               )
                             : null;
-                          isHaveTokeepDiable(inventory?.issue);
                           inventory.amz_product_type === 'white_label'
                             ? onUpdatePopupOpen(inventory.missing_attributes)
                             : ''
                         "
                       >
-                        <mat-icon
-                          class="text-red-400 cursor-pointer"
-                          svgIcon="heroicons_solid:trash"
-                        ></mat-icon>
-                        <span class="flex flex-col">
-                          <span> Remove Tag </span>
+                        @if (inventory.amz_product_type === "white_label") {
+                          <mat-icon
+                            svgIcon="heroicons_solid:pencil"
+                            class="text-black cursor-pointer"
+                          ></mat-icon>
+                        } @else {
+                          <mat-icon
+                            svgIcon="edit_off"
+                            class="text-gray-600 cursor-pointer"
+                          ></mat-icon>
+                        }
+                        <span class="flex flex-col justify-center item-center">
+                          <span> Edit Item </span>
                         </span>
                       </button>
-                    }
-                    @if (inventory.amz_product_type === "white_label") {
+                      @if (inventory.amz_product_type === "white_label") {
+                        <button
+                          mat-menu-item
+                          class="border border-b-2 text-black"
+                          (click)="
+                            onTemplateGenerate(
+                              inventory._id,
+                              inventory.product_type
+                            )
+                          "
+                        >
+                          <mat-icon
+                            svgIcon="heroicons_solid:plus-circle"
+                            class="text-black cursor-pointer"
+                          ></mat-icon>
+                          <span
+                            class="flex flex-col justify-center item-center"
+                          >
+                            <span> Use this templates </span>
+                          </span>
+                        </button>
+                      }
                       <button
-                        class="border border-b-2 text-black"
                         mat-menu-item
-                        type="button"
-                        (click)="
-                          OpenAddImagePopup(
-                            AddImages,
-                            inventory.main_image_url,
-                            inventory._id,
-                            inventory.white_label_products
-                          )
-                        "
+                        class="text-black"
+                        (click)="openDeleteConfirmationPopup(inventory._id)"
                       >
                         <mat-icon
+                          svgIcon="heroicons_solid:trash"
                           class="text-black cursor-pointer"
-                          svgIcon="feather:image"
                         ></mat-icon>
-                        <span class="flex flex-col">
-                          <span> Manage Images </span>
+                        <span class="flex flex-col justify-center item-center">
+                          <span> Delete Listing </span>
                         </span>
                       </button>
-                    }
-                  </mat-menu>
-                </div>
-              </div>
-              <div class="grid">
-                @if (
-                  inventory?._id === selectedProduct && inventory?.varients
-                ) {
-                  <ng-container
-                    *ngTemplateOutlet="
-                      rowDetailsTemplate;
-                      context: {
-                        $implicit: {
-                          inventory,
-                          amzInventoryList,
-                        },
+                      @if (inventory?.tag) {
+                        <button
+                          mat-menu-item
+                          type="button"
+                          [matTooltip]="inventory?.tag"
+                          (click)="
+                            inventory.amz_product_type === 'white_label'
+                              ? OpenUpdateProductPopup(
+                                  updateProductTemplate,
+                                  inventory._id,
+                                  inventory.product_type,
+                                  inventory
+                                )
+                              : null;
+                            isHaveTokeepDiable(inventory?.issue);
+                            inventory.amz_product_type === 'white_label'
+                              ? onUpdatePopupOpen(inventory.missing_attributes)
+                              : ''
+                          "
+                        >
+                          <mat-icon
+                            class="text-red-400 cursor-pointer"
+                            svgIcon="heroicons_solid:trash"
+                          ></mat-icon>
+                          <span class="flex flex-col">
+                            <span> Remove Tag </span>
+                          </span>
+                        </button>
                       }
-                    "
-                  >
-                  </ng-container>
-                }
+                      @if (inventory.amz_product_type === "white_label") {
+                        <button
+                          class="border border-b-2 text-black"
+                          mat-menu-item
+                          type="button"
+                          (click)="
+                            OpenAddImagePopup(
+                              AddImages,
+                              inventory.main_image_url,
+                              inventory._id,
+                              inventory.white_label_products
+                            )
+                          "
+                        >
+                          <mat-icon
+                            class="text-black cursor-pointer"
+                            svgIcon="feather:image"
+                          ></mat-icon>
+                          <span class="flex flex-col">
+                            <span> Manage Images </span>
+                          </span>
+                        </button>
+                      }
+                    </mat-menu>
+                  </div>
+                </div>
+                <div class="grid">
+                  @if (
+                    inventory?._id === selectedProduct && inventory?.varients
+                  ) {
+                    <ng-container
+                      *ngTemplateOutlet="
+                        rowDetailsTemplate;
+                        context: {
+                          $implicit: {
+                            inventory,
+                            amzInventoryList,
+                          },
+                        }
+                      "
+                    >
+                    </ng-container>
+                  }
+                </div>
+              }
+            } @else {
+              <div
+                class="flex flex-col items-center justify-center p-12 sm:p-20 text-center border-t"
+              >
+                <div
+                  class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4"
+                >
+                  <mat-icon
+                    class="icon-size-12 text-primary"
+                    [svgIcon]="'heroicons_outline:archive'"
+                  ></mat-icon>
+                </div>
+                <h3
+                  class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
+                >
+                  No Inventory Found
+                </h3>
+                <p class="text-gray-500 dark:text-gray-400 max-w-sm">
+                  No inventory records are available at the moment.
+                </p>
               </div>
             }
-          } @else {
-            <div
-              class="flex flex-col items-center justify-center p-12 sm:p-20 text-center border-t"
-            >
-              <div
-                class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4"
-              >
-                <mat-icon
-                  class="icon-size-12 text-primary"
-                  [svgIcon]="'heroicons_outline:archive'"
-                ></mat-icon>
-              </div>
-
-              <h3
-                class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
-              >
-                No Inventory Found
-              </h3>
-
-              <p class="text-gray-500 dark:text-gray-400 max-w-sm">
-                No inventory records are available at the moment.
-              </p>
-            </div>
           }
         }
       </div>
 
+      <!-- Paginator Footer Interface -->
       @if (amzInventoryFormInput | async; as amzInventoryList) {
         <div class="overflow-auto">
           <div
@@ -1005,6 +1133,7 @@
               class="flex flex-wrap sm:pr-3 sm:pl-2 items-center font-semibold text-secondary"
             >
               <mat-paginator
+                [ngClass]="{ 'pointer-events-none': isLoading }"
                 [length]="pagination?.length"
                 [pageSize]="pagination?.size"
                 [pageSizeOptions]="[5, 10, 25, 100]"
@@ -1014,12 +1143,14 @@
               ></mat-paginator>
             </div>
             @if (marketplaceData) {
-              <span class="items-center p-2 text-red-600 italic font-semibold"
-                >Please enter the product price in
+              <span
+                class="items-center p-2 text-red-600 italic font-semibold text-xs sm:text-sm"
+              >
+                Please enter the product price in
                 {{ marketplaceData.currencyCode }}({{
                   marketplaceData.currency
-                }}) to ensure consistency with the selected marketplace.</span
-              >
+                }}) to ensure consistency with the selected marketplace.
+              </span>
             }
           </div>
         </div>

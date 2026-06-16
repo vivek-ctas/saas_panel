@@ -66,7 +66,7 @@
           </div>
         </div>
         <div class="flex-1 overflow-auto pb-20">
-          <!-- Header -->
+          <!-- Header Matrix -->
           <div
             class="banned-asin-grid z-10 sticky top-0 grid min-w-[420px] gap-2 py-2 px-1 md:px-2 shadow text-md font-semibold text-secondary bg-gray-50 dark:bg-black dark:bg-opacity-5"
             matSort
@@ -78,76 +78,129 @@
             <div [mat-sort-header]="'createdAt'">Created At</div>
             <div>Action</div>
           </div>
-          <!-- Rows -->
-          @if (asin_list | async; as asin_list) {
-            @if (asin_list.length > 0) {
-              @for (list of asin_list; track list.asin || $index) {
+
+          <!-- SKELETON LOADER STATE (10 Rows) -->
+          @if (isLoading) {
+            @for (item of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track $index) {
+              <div
+                class="banned-asin-grid grid min-w-[420px] items-center gap-2 py-3 px-1 md:px-2 border-b animate-pulse"
+              >
+                <!-- Banned ASIN Badge Mask -->
+                <div>
+                  <div
+                    class="h-7 bg-gray-200 dark:bg-gray-700 rounded w-28 my-1 mx-auto"
+                  ></div>
+                </div>
+
+                <!-- Comment String Mask -->
                 <div
-                  class="banned-asin-grid grid min-w-[420px] items-center gap-2 py-1 px-1 md:px-2 border-b"
-                >
-                  <!-- isbn -->
-                  <div class="truncate">
+                  class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-5/6"
+                ></div>
+
+                <!-- Created At Date Mask -->
+                <div
+                  class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-20"
+                ></div>
+
+                <!-- Actions Box Control Mask -->
+                <div class="flex items-center gap-2">
+                  @if (isSuperAdmin || permission?.update) {
                     <div
-                      class="truncate cursor-pointer text-center text-md font-semibold bg-gray-200 py-0.5 my-2"
-                    >
-                      {{ list.asin || "-" }}
-                      <button
-                        [cdkCopyToClipboard]="list.asin"
-                        class="text-secondary text-md font-serif"
+                      class="w-6 h-6 bg-gray-200 dark:bg-gray-700 rounded-full ml-1.5"
+                    ></div>
+                  }
+                  @if (isSuperAdmin || permission?.delete) {
+                    <div
+                      class="w-6 h-6 bg-gray-200 dark:bg-gray-700 rounded-full ml-1.5"
+                    ></div>
+                  }
+                </div>
+              </div>
+            }
+          } @else {
+            <!-- ACTUAL DATA STATE -->
+            @if (asin_list | async; as asin_list) {
+              @if (asin_list.length > 0) {
+                @for (list of asin_list; track list.asin || $index) {
+                  <div
+                    class="banned-asin-grid grid min-w-[420px] items-center gap-2 py-1 px-1 md:px-2 border-b"
+                  >
+                    <!-- isbn -->
+                    <div class="truncate">
+                      <div
+                        class="truncate cursor-pointer text-center text-md font-semibold bg-gray-200 py-0.5 my-2"
                       >
-                        <mat-icon
-                          svgIcon="mat_outline:content_copy"
-                          class="icon-size-3 mr-0.5"
+                        {{ list.asin || "-" }}
+                        <button
+                          [cdkCopyToClipboard]="list.asin"
+                          class="text-secondary text-md font-serif"
                         >
-                        </mat-icon>
-                      </button>
+                          <mat-icon
+                            svgIcon="mat_outline:content_copy"
+                            class="icon-size-3 mr-0.5"
+                          >
+                          </mat-icon>
+                        </button>
+                      </div>
+                    </div>
+                    <!-- Name -->
+                    <div class="truncate" [matTooltip]="list.comment">
+                      {{ list.comment || "-" }}
+                    </div>
+                    <div
+                      class="text-sm font-semibold"
+                      [matTooltip]="list.createdAt | date: 'dd/MM/yyyy HH:mm'"
+                    >
+                      {{ list.createdAt | date: "dd/MM/yyyy HH:mm" }}
+                    </div>
+                    <div class="flex items-start">
+                      @if (isSuperAdmin || permission?.update) {
+                        <button (click)="addUpdateAsin(list._id)">
+                          <mat-icon
+                            class="ml-1.5 icon-size-4 text-green-500"
+                            svgIcon="feather:edit"
+                            title="Edit"
+                          ></mat-icon>
+                        </button>
+                      }
+                      @if (isSuperAdmin || permission?.delete) {
+                        <button (click)="deleteAsin(list._id)">
+                          <span class="inline-flex items-center">
+                            <mat-icon
+                              class="ml-1.5 icon-size-4 text-red-400"
+                              [svgIcon]="'heroicons_solid:trash'"
+                              title="Delete"
+                            ></mat-icon>
+                          </span>
+                        </button>
+                      }
                     </div>
                   </div>
-                  <!-- Name -->
-                  <div class="truncate" [matTooltip]="list.comment">
-                    {{ list.comment || "-" }}
-                  </div>
+                }
+              } @else {
+                <!-- Fallback Empty State View UI -->
+                <div
+                  class="flex flex-col items-center justify-center p-12 sm:p-20 text-center border-t"
+                >
                   <div
-                    class="text-sm font-semibold"
-                    [matTooltip]="list.createdAt | date: 'dd/MM/yyyy HH:mm'"
+                    class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4"
                   >
-                    {{ list.createdAt | date: "dd/MM/yyyy HH:mm" }}
+                    <mat-icon
+                      class="icon-size-12 text-primary"
+                      [svgIcon]="'heroicons_outline:ban'"
+                    ></mat-icon>
                   </div>
-                  <div class="flex items-start">
-                    @if (isSuperAdmin || permission?.update) {
-                      <button (click)="addUpdateAsin(list._id)">
-                        <mat-icon
-                          class="ml-1.5 icon-size-4 text-green-500"
-                          svgIcon="feather:edit"
-                          title="Edit"
-                        ></mat-icon>
-                      </button>
-                    }
-                    @if (isSuperAdmin || permission?.delete) {
-                      <button (click)="deleteAsin(list._id)">
-                        <span class="inline-flex items-center">
-                          <mat-icon
-                            class="ml-1.5 icon-size-4 text-red-400"
-                            [svgIcon]="'heroicons_solid:trash'"
-                            title="Delete"
-                          ></mat-icon>
-                        </span>
-                      </button>
-                    }
-                  </div>
+                  <h3
+                    class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
+                  >
+                    There are no banned ASINs!
+                  </h3>
+                  <p class="text-gray-500 dark:text-gray-400 max-w-sm">
+                    Any restriction restrictions configured within the workspace
+                    database catalog display here.
+                  </p>
                 </div>
               }
-            } @else {
-              <div
-                class="p-8 sm:p-16 border-t text-4xl font-semibold tracking-tight text-center"
-              >
-                @if (isLoading) {
-                  <span> Please wait... </span>
-                }
-                @if (!isLoading) {
-                  <span> There are no asin! </span>
-                }
-              </div>
             }
           }
         </div>
@@ -222,6 +275,7 @@
           </div>
         </div>
         <div class="flex-1 overflow-auto pb-20">
+          <!-- Header Matrix -->
           <div
             class="banned-keyword-grid z-10 sticky top-0 grid min-w-[420px] gap-2 py-2 px-1 md:px-2 shadow text-md font-semibold text-secondary bg-gray-50 dark:bg-black dark:bg-opacity-5"
             matSort
@@ -233,59 +287,113 @@
             <div [mat-sort-header]="'createdAt'">Created At</div>
             <div>Action</div>
           </div>
-          @if (keyword_list | async; as keywords) {
-            @if (keywords.length > 0) {
-              @for (keyword of keywords; track keyword.keyword || $index) {
+
+          <!-- SKELETON LOADER STATE (10 Rows) -->
+          @if (isLoading) {
+            @for (item of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track $index) {
+              <div
+                class="banned-keyword-grid grid min-w-[420px] items-center gap-2 py-3 px-1 md:px-2 border-b animate-pulse"
+              >
+                <!-- Keyword Field Mask -->
                 <div
-                  class="banned-keyword-grid grid min-w-[420px] items-center gap-2 py-1 px-1 md:px-2 border-b"
-                >
-                  <div class="truncate" [matTooltip]="keyword.keyword">
-                    {{ keyword.keyword }}
-                  </div>
-                  <div class="truncate" [matTooltip]="keyword.comment">
-                    {{ keyword.comment }}
-                  </div>
+                  class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4"
+                ></div>
+
+                <!-- Comment Field Mask -->
+                <div
+                  class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-5/6"
+                ></div>
+
+                <!-- Created At Date Mask -->
+                <div
+                  class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-20"
+                ></div>
+
+                <!-- Actions Control Mask -->
+                <div class="flex items-center gap-2">
+                  @if (isSuperAdmin || permission?.update) {
+                    <div
+                      class="w-6 h-6 bg-gray-200 dark:bg-gray-700 rounded-full ml-1.5"
+                    ></div>
+                  }
+                  @if (isSuperAdmin || permission?.delete) {
+                    <div
+                      class="w-6 h-6 bg-gray-200 dark:bg-gray-700 rounded-full ml-1.5"
+                    ></div>
+                  }
+                </div>
+              </div>
+            }
+          } @else {
+            <!-- ACTUAL DATA STATE -->
+            @if (keyword_list | async; as keywords) {
+              @if (keywords.length > 0) {
+                @for (keyword of keywords; track keyword.keyword || $index) {
                   <div
-                    class="text-sm font-semibold"
-                    [matTooltip]="keyword.createdAt | date: 'dd/MM/yyyy HH:mm'"
+                    class="banned-keyword-grid grid min-w-[420px] items-center gap-2 py-1 px-1 md:px-2 border-b"
                   >
-                    {{ keyword.createdAt | date: "dd/MM/yyyy HH:mm" }}
-                  </div>
-                  <div class="flex">
-                    @if (isSuperAdmin || permission?.update) {
-                      <button (click)="addUpdateKeyword(keyword._id)">
-                        <mat-icon
-                          class="ml-1.5 icon-size-4 text-green-600"
-                          svgIcon="feather:edit"
-                          title="Edit"
-                        ></mat-icon>
-                      </button>
-                    }
-                    @if (isSuperAdmin || permission?.delete) {
-                      <button (click)="deleteKeyword(keyword._id)">
-                        <span class="inline-flex items-center">
+                    <div class="truncate" [matTooltip]="keyword.keyword">
+                      {{ keyword.keyword }}
+                    </div>
+                    <div class="truncate" [matTooltip]="keyword.comment">
+                      {{ keyword.comment }}
+                    </div>
+                    <div
+                      class="text-sm font-semibold"
+                      [matTooltip]="
+                        keyword.createdAt | date: 'dd/MM/yyyy HH:mm'
+                      "
+                    >
+                      {{ keyword.createdAt | date: "dd/MM/yyyy HH:mm" }}
+                    </div>
+                    <div class="flex">
+                      @if (isSuperAdmin || permission?.update) {
+                        <button (click)="addUpdateKeyword(keyword._id)">
                           <mat-icon
-                            class="ml-1.5 icon-size-4 text-red-400"
-                            [svgIcon]="'heroicons_solid:trash'"
-                            title="Delete"
+                            class="ml-1.5 icon-size-4 text-green-600"
+                            svgIcon="feather:edit"
+                            title="Edit"
                           ></mat-icon>
-                        </span>
-                      </button>
-                    }
+                        </button>
+                      }
+                      @if (isSuperAdmin || permission?.delete) {
+                        <button (click)="deleteKeyword(keyword._id)">
+                          <span class="inline-flex items-center">
+                            <mat-icon
+                              class="ml-1.5 icon-size-4 text-red-400"
+                              [svgIcon]="'heroicons_solid:trash'"
+                              title="Delete"
+                            ></mat-icon>
+                          </span>
+                        </button>
+                      }
+                    </div>
                   </div>
+                }
+              } @else {
+                <!-- Fallback Empty State View UI -->
+                <div
+                  class="flex flex-col items-center justify-center p-12 sm:p-20 text-center border-t"
+                >
+                  <div
+                    class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4"
+                  >
+                    <mat-icon
+                      class="icon-size-12 text-primary"
+                      [svgIcon]="'heroicons_outline:tag'"
+                    ></mat-icon>
+                  </div>
+                  <h3
+                    class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
+                  >
+                    There are no keywords!
+                  </h3>
+                  <p class="text-gray-500 dark:text-gray-400 max-w-sm">
+                    Any restriction strings configured within the workspace
+                    database engine will display here.
+                  </p>
                 </div>
               }
-            } @else {
-              <div
-                class="p-8 sm:p-16 text-4xl font-semibold tracking-tight text-center"
-              >
-                @if (isLoading) {
-                  <span> Please wait... </span>
-                }
-                @if (!isLoading) {
-                  <span> There are no keywords! </span>
-                }
-              </div>
             }
           }
         </div>

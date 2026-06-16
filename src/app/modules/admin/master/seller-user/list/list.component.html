@@ -96,6 +96,7 @@
           <div
             class="divide-y divide-gray-200 dark:divide-gray-700 bg-white dark:bg-gray-800 seller-list-content"
           >
+            <!-- Table Header -->
             <div
               class="py-1 px-1 sm:px-6 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 dark:border-gray-700 seller-list-header"
               [ngClass]="{
@@ -122,200 +123,269 @@
                 }
               }
             </div>
-            @if (
-              (isSuperAdmin || rolePermission?.view) &&
-                (sellerFormInput | async);
-              as sellers
-            ) {
-              @if (sellers.length) {
-                @for (
-                  contact of sellers;
-                  track trackByFn(i, contact);
-                  let i = $index
-                ) {
-                  <div
-                    class="seller-list-row bg-white border-b dark:bg-gray-800 px-1 py-1"
-                    [ngClass]="{
-                      'hover:bg-primary/5 dark:hover:bg-primary/10':
-                        !selectedSeller || selectedSeller._id !== contact._id,
-                      'bg-primary/10 dark:bg-primary/20':
-                        selectedSeller && selectedSeller._id === contact._id,
-                      'seller-no-update-control': !(
-                        isSuperAdmin || rolePermission?.update
-                      ),
 
-                      'seller-grid': isSuperAdmin || rolePermission?.update,
-                    }"
-                  >
-                    <div class="z-20 flex items-center">
-                      <div
-                        class="flex flex-0 items-center justify-center w-8 h-8 rounded-full overflow-hidden"
-                      >
-                        @if (contact.avatar) {
-                          <img
-                            class="object-cover w-full h-full"
-                            [src]="imgPath + contact.avatar"
-                            alt="User avatar"
-                          />
-                        } @else {
-                          @if (contact.profileImgUrl) {
+            <!-- SKELETON LOADER STATE (10 Rows) -->
+            @if ((isSuperAdmin || rolePermission?.view) && isLoading) {
+              @for (item of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track $index) {
+                <div
+                  class="seller-list-row bg-white border-b dark:bg-gray-800 px-1 py-3 animate-pulse"
+                  [ngClass]="{
+                    'seller-no-update-control': !(
+                      isSuperAdmin || rolePermission?.update
+                    ),
+                    'seller-grid': isSuperAdmin || rolePermission?.update,
+                  }"
+                >
+                  <!-- Name & Avatar Block Mask -->
+                  <div class="flex items-center">
+                    <div
+                      class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex-shrink-0"
+                    ></div>
+                    <div
+                      class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-28 ml-4"
+                    ></div>
+                  </div>
+
+                  <!-- Email Column Mask -->
+                  <div
+                    class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-44 my-auto"
+                  ></div>
+
+                  <!-- Contact No Column Mask -->
+                  <div
+                    class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-32 my-auto"
+                  ></div>
+
+                  <!-- Role Badge Column Mask -->
+                  <div class="flex items-center">
+                    <div
+                      class="h-6 bg-gray-200 dark:bg-gray-700 rounded-full w-20"
+                    ></div>
+                  </div>
+
+                  <!-- Actions Controls Box Mask -->
+                  <div>
+                    @if (isSuperAdmin || rolePermission?.update) {
+                      <div class="flex justify-start items-center gap-2">
+                        <!-- Toggle Switch Control Mask -->
+                        <div
+                          class="w-9 h-5 bg-gray-200 dark:bg-gray-700 rounded-full mt-2 sm:mt-0 sm:ml-auto"
+                        ></div>
+                        <!-- Edit Button Control Mask -->
+                        <div
+                          class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full"
+                        ></div>
+                        @if (isSuperAdmin || rolePermission?.delete) {
+                          <!-- Delete Button Control Mask -->
+                          <div
+                            class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full"
+                          ></div>
+                        }
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+            } @else {
+              <!-- ACTUAL DATA STATE -->
+              @if (
+                (isSuperAdmin || rolePermission?.view) &&
+                  (sellerFormInput | async);
+                as sellers
+              ) {
+                @if (sellers.length) {
+                  @for (
+                    contact of sellers;
+                    track trackByFn(i, contact);
+                    let i = $index
+                  ) {
+                    <div
+                      class="seller-list-row bg-white border-b dark:bg-gray-800 px-1 py-1"
+                      [ngClass]="{
+                        'hover:bg-primary/5 dark:hover:bg-primary/10':
+                          !selectedSeller || selectedSeller._id !== contact._id,
+                        'bg-primary/10 dark:bg-primary/20':
+                          selectedSeller && selectedSeller._id === contact._id,
+                        'seller-no-update-control': !(
+                          isSuperAdmin || rolePermission?.update
+                        ),
+
+                        'seller-grid': isSuperAdmin || rolePermission?.update,
+                      }"
+                    >
+                      <div class="z-20 flex items-center">
+                        <div
+                          class="flex flex-0 items-center justify-center w-8 h-8 rounded-full overflow-hidden"
+                        >
+                          @if (contact.avatar) {
                             <img
                               class="object-cover w-full h-full"
-                              [src]="contact.profileImgUrl"
+                              [src]="imgPath + contact.avatar"
                               alt="User avatar"
                             />
                           } @else {
-                            <div
-                              class="seller-avatar-placeholder w-full h-full flex items-center justify-center rounded-full bg-primary text-white text-xs font-bold uppercase"
-                            >
-                              {{
-                                getInitials(
-                                  contact.first_name,
-                                  contact.last_name
-                                )
-                              }}
-                            </div>
+                            @if (contact.profileImgUrl) {
+                              <img
+                                class="object-cover w-full h-full"
+                                [src]="contact.profileImgUrl"
+                                alt="User avatar"
+                              />
+                            } @else {
+                              <div
+                                class="seller-avatar-placeholder w-full h-full flex items-center justify-center rounded-full bg-primary text-white text-xs font-bold uppercase"
+                              >
+                                {{
+                                  getInitials(
+                                    contact.first_name,
+                                    contact.last_name
+                                  )
+                                }}
+                              </div>
+                            }
                           }
+                        </div>
+                        <div
+                          class="min-w-0 ml-4 cursor-pointer truncate"
+                          [routerLink]="['./', contact._id]"
+                        >
+                          <div
+                            class="font-medium leading-5 truncate"
+                            [matTooltip]="
+                              contact.first_name +
+                              '
+                    ' +
+                              contact.last_name
+                            "
+                          >
+                            {{
+                              contact.first_name +
+                                "
+                    " +
+                                contact.last_name
+                            }}
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center"
+                      >
+                        <span
+                          class="!max-w-[80%] truncate"
+                          [matTooltip]="contact?.email"
+                          >{{ contact?.email || "" }}
+                        </span>
+                        @if (contact?.email) {
+                          <button [cdkCopyToClipboard]="contact?.email || ''">
+                            <mat-icon
+                              svgIcon="mat_outline:content_copy"
+                              class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors"
+                            >
+                            </mat-icon>
+                          </button>
                         }
                       </div>
                       <div
-                        class="min-w-0 ml-4 cursor-pointer truncate"
-                        [routerLink]="['./', contact._id]"
+                        class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center space-x-1"
                       >
-                        <div
-                          class="font-medium leading-5 truncate"
-                          [matTooltip]="
-                            contact.first_name +
-                            '
-                    ' +
-                            contact.last_name
-                          "
-                        >
-                          {{
-                            contact.first_name +
-                              "
-                    " +
-                              contact.last_name
-                          }}
-                        </div>
-                      </div>
-                    </div>
-                    <div
-                      class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center"
-                    >
-                      <span
-                        class="!max-w-[80%] truncate"
-                        [matTooltip]="contact?.email"
-                        >{{ contact?.email || "" }}
-                      </span>
-                      @if (contact?.email) {
-                        <button [cdkCopyToClipboard]="contact?.email || ''">
-                          <mat-icon
-                            svgIcon="mat_outline:content_copy"
-                            class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors"
-                          >
-                          </mat-icon>
-                        </button>
-                      }
-                    </div>
-                    <div
-                      class="leading-5 truncate text-gray-800 font-semibold flex justify-start items-center space-x-1"
-                    >
-                      <span
-                        class="!max-w-[80%] truncate"
-                        [matTooltip]="contact?.contact_no"
-                        >{{ contact?.contact_no || "" }}
-                      </span>
-                      @if (contact?.contact_no) {
-                        <button
-                          [cdkCopyToClipboard]="contact?.contact_no || ''"
-                        >
-                          <mat-icon
-                            svgIcon="mat_outline:content_copy"
-                            class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors"
-                          >
-                          </mat-icon>
-                        </button>
-                      }
-                    </div>
-                    <div
-                      class="flex justify-start items-center"
-                      [matTooltip]="contact.roleName || contact.role"
-                    >
-                      @if (contact?.roleName || contact?.role) {
                         <span
-                          class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary"
-                        >
-                          {{ contact.roleName || contact.role }}
+                          class="!max-w-[80%] truncate"
+                          [matTooltip]="contact?.contact_no"
+                          >{{ contact?.contact_no || "" }}
                         </span>
-                      }
-                      @if (!contact?.roleName && !contact?.role) {
-                        <span class="text-sm text-gray-400">-</span>
-                      }
-                    </div>
-                    <div>
-                      @if (isSuperAdmin || rolePermission?.update) {
-                        <div class="flex justify-start items-center gap-1">
-                          <mat-slide-toggle
-                            class="mt-2 sm:mt-0 sm:ml-auto"
-                            [color]="'primary'"
-                            [checked]="getStatus(contact.status)"
-                            (change)="toggleSellerStatus(contact, $event)"
-                          >
-                          </mat-slide-toggle>
-
+                        @if (contact?.contact_no) {
                           <button
-                            mat-icon-button
-                            class="text-blue-500 hover:text-blue-600 hover:bg-blue-50 transition-all"
-                            (click)="openEditSellerUser(contact._id)"
-                            matTooltip="Edit user"
+                            [cdkCopyToClipboard]="contact?.contact_no || ''"
                           >
                             <mat-icon
-                              class="icon-size-5 text-blue-500 hover:text-blue-600"
-                              [svgIcon]="'heroicons_outline:pencil'"
-                            ></mat-icon>
+                              svgIcon="mat_outline:content_copy"
+                              class="icon-size-3 ml-0.5 text-gray-400 hover:text-primary transition-colors"
+                            >
+                            </mat-icon>
                           </button>
-                          @if (isSuperAdmin || rolePermission?.delete) {
+                        }
+                      </div>
+                      <div
+                        class="flex justify-start items-center"
+                        [matTooltip]="contact.roleName || contact.role"
+                      >
+                        @if (contact?.roleName || contact?.role) {
+                          <span
+                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary"
+                          >
+                            {{ contact.roleName || contact.role }}
+                          </span>
+                        }
+                        @if (!contact?.roleName && !contact?.role) {
+                          <span class="text-sm text-gray-400">-</span>
+                        }
+                      </div>
+                      <div>
+                        @if (isSuperAdmin || rolePermission?.update) {
+                          <div class="flex justify-start items-center gap-1">
+                            <mat-slide-toggle
+                              class="mt-2 sm:mt-0 sm:ml-auto"
+                              [color]="'primary'"
+                              [checked]="getStatus(contact.status)"
+                              (change)="toggleSellerStatus(contact, $event)"
+                            >
+                            </mat-slide-toggle>
+
                             <button
                               mat-icon-button
-                              class="text-red-400 hover:text-red-500 hover:bg-red-50 transition-all"
-                              (click)="deleteSellerUser(contact._id)"
-                              matTooltip="Delete user"
+                              class="text-blue-500 hover:text-blue-600 hover:bg-blue-50 transition-all"
+                              (click)="openEditSellerUser(contact._id)"
+                              matTooltip="Edit user"
                             >
                               <mat-icon
-                                class="icon-size-5 text-red-400 hover:text-red-500"
-                                [svgIcon]="'heroicons_outline:trash'"
+                                class="icon-size-5 text-blue-500 hover:text-blue-600"
+                                [svgIcon]="'heroicons_outline:pencil'"
                               ></mat-icon>
                             </button>
-                          }
-                        </div>
-                      }
+                            @if (isSuperAdmin || rolePermission?.delete) {
+                              <button
+                                mat-icon-button
+                                class="text-red-400 hover:text-red-500 hover:bg-red-50 transition-all"
+                                (click)="deleteSellerUser(contact._id)"
+                                matTooltip="Delete user"
+                              >
+                                <mat-icon
+                                  class="icon-size-5 text-red-400 hover:text-red-500"
+                                  [svgIcon]="'heroicons_outline:trash'"
+                                ></mat-icon>
+                              </button>
+                            }
+                          </div>
+                        }
+                      </div>
                     </div>
+                  }
+                } @else {
+                  <div
+                    class="flex flex-col items-center justify-center p-12 sm:p-20 text-center"
+                  >
+                    <div
+                      class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4"
+                    >
+                      <mat-icon
+                        class="icon-size-12 text-primary"
+                        [svgIcon]="'heroicons_outline:users'"
+                      ></mat-icon>
+                    </div>
+                    <h3
+                      class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
+                    >
+                      No seller users found
+                    </h3>
+                    <p class="text-gray-500 dark:text-gray-400 max-w-sm">
+                      Get started by adding your first seller user to the
+                      system.
+                    </p>
                   </div>
                 }
-              } @else {
-                <div
-                  class="flex flex-col items-center justify-center p-12 sm:p-20 text-center"
-                >
-                  <div
-                    class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4"
-                  >
-                    <mat-icon
-                      class="icon-size-12 text-primary"
-                      [svgIcon]="'heroicons_outline:users'"
-                    ></mat-icon>
-                  </div>
-                  <h3
-                    class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
-                  >
-                    No seller users found
-                  </h3>
-                  <p class="text-gray-500 dark:text-gray-400 max-w-sm">
-                    Get started by adding your first seller user to the system.
-                  </p>
-                </div>
               }
             }
+
+            <!-- Restricted Permissions Screen UI -->
             @if (!(isSuperAdmin || rolePermission?.view)) {
               <div
                 class="flex flex-col items-center justify-center p-12 sm:p-20 text-center"
@@ -341,8 +411,6 @@
             }
           </div>
         </div>
-
-        <!-- No sellers -->
       </div>
       @if (
         (isSuperAdmin || rolePermission?.view) && (sellerFormInput | async);

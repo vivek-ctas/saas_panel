@@ -98,52 +98,50 @@
       <div
         class="flex flex-col flex-auto grid overflow-auto every-list-mb sm:overflow-y-auto"
       >
-        @if (
-          (isSuperAdmin || permissionGuard?.view) && (roleFormInput | async);
-          as roles
-        ) {
-          @if (roles.length > 0) {
-            <div>
-              <div
-                class="z-10 sticky top-0 grid gap-2 py-2 px-3 md:px-3 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
-                [ngClass]="{
-                  'role-grid': isSuperAdmin || permissionGuard?.update,
-                  'role-restricted':
-                    !(isSuperAdmin || permissionGuard?.update) &&
-                    (isSuperAdmin || permissionGuard?.delete),
-                  'role-no-control':
-                    !(isSuperAdmin || permissionGuard?.update) &&
-                    !(isSuperAdmin || permissionGuard?.delete),
-                }"
-                matSort
-                matSortDisableClear
-              >
-                <div class="flex items-center" [mat-sort-header]="'createdAt'">
-                  Creation Date
-                </div>
-                <div class="flex items-center" [mat-sort-header]="'role_name'">
-                  Role Name
-                </div>
-                <div class="flex items-center">Section List</div>
-                <div class="flex items-center" [mat-sort-header]="'updatedAt'">
-                  Updated Date
-                </div>
-                @if (isSuperAdmin || permissionGuard?.update) {
-                  <div class="flex items-center" [mat-sort-header]="'status'">
-                    Status
-                  </div>
-                }
-                @if (
-                  isSuperAdmin ||
-                  permissionGuard?.update ||
-                  permissionGuard?.delete
-                ) {
-                  <div class="flex items-center">Action</div>
-                }
+        @if (isSuperAdmin || permissionGuard?.view) {
+          <div>
+            <div
+              class="z-10 sticky top-0 grid gap-2 py-2 px-3 md:px-3 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
+              [ngClass]="{
+                'role-grid': isSuperAdmin || permissionGuard?.update,
+                'role-restricted':
+                  !(isSuperAdmin || permissionGuard?.update) &&
+                  (isSuperAdmin || permissionGuard?.delete),
+                'role-no-control':
+                  !(isSuperAdmin || permissionGuard?.update) &&
+                  !(isSuperAdmin || permissionGuard?.delete),
+              }"
+              matSort
+              matSortDisableClear
+            >
+              <div class="flex items-center" [mat-sort-header]="'createdAt'">
+                Creation Date
               </div>
-              @for (type of roles; track trackByFn($index, type)) {
+              <div class="flex items-center" [mat-sort-header]="'role_name'">
+                Role Name
+              </div>
+              <div class="flex items-center">Section List</div>
+              <div class="flex items-center" [mat-sort-header]="'updatedAt'">
+                Updated Date
+              </div>
+              @if (isSuperAdmin || permissionGuard?.update) {
+                <div class="flex items-center" [mat-sort-header]="'status'">
+                  Status
+                </div>
+              }
+              @if (
+                isSuperAdmin ||
+                permissionGuard?.update ||
+                permissionGuard?.delete
+              ) {
+                <div class="flex items-center">Action</div>
+              }
+            </div>
+
+            @if (isLoading) {
+              @for (item of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track $index) {
                 <div
-                  class="grid items-center gap-2 py-1 px-3 md:px-3 border-b"
+                  class="grid items-center gap-2 py-3 px-3 md:px-3 border-b animate-pulse"
                   [ngClass]="{
                     'role-grid': isSuperAdmin || permissionGuard?.update,
                     'role-restricted':
@@ -154,102 +152,175 @@
                       !(isSuperAdmin || permissionGuard?.delete),
                   }"
                 >
-                  <div class="font-semibold text-sm">
-                    {{ type.createdAt | date: "dd-MM-yyyy HH:mm" || "-" }}
-                  </div>
                   <div
-                    class="truncate font-semibold"
-                    [matTooltip]="type.role_name"
-                  >
-                    {{ type.role_name | titlecase }}
+                    class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-28"
+                  ></div>
+
+                  <div
+                    class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-36"
+                  ></div>
+
+                  <div class="flex flex-row flex-wrap gap-2 py-0.5">
+                    <div
+                      class="h-6 bg-gray-200 dark:bg-gray-700 rounded-full w-16"
+                    ></div>
+                    <div
+                      class="h-6 bg-gray-200 dark:bg-gray-700 rounded-full w-20"
+                    ></div>
+                    <div
+                      class="h-6 bg-gray-200 dark:bg-gray-700 rounded-full w-14"
+                    ></div>
                   </div>
-                  <div class="truncate flex flex-row flex-wrap gap-3 py-0.5">
-                    @for (res of type.sections; track res; let j = $index) {
-                      <div class="flex flex-col gap-5">
-                        <div
-                          class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary"
-                        >
-                          {{ res | titlecase }}
-                        </div>
-                      </div>
-                    }
-                  </div>
-                  <div class="font-semibold text-sm">
-                    {{ type.updatedAt | date: "dd-MM-yyyy HH:mm" || "-" }}
-                  </div>
+
+                  <div
+                    class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-28"
+                  ></div>
+
                   @if (isSuperAdmin || permissionGuard?.update) {
                     <div>
-                      <span class="inline-flex items-center">
-                        <mat-slide-toggle
-                          [checked]="type.status === 1"
-                          (change)="toggleRoleStatus(type._id, $event)"
-                          [color]="'primary'"
-                        >
-                        </mat-slide-toggle>
-                      </span>
+                      <div
+                        class="w-9 h-5 bg-gray-200 dark:bg-gray-700 rounded-full"
+                      ></div>
                     </div>
                   }
+
                   @if (
                     isSuperAdmin ||
                     permissionGuard?.update ||
                     permissionGuard?.delete
                   ) {
-                    <div class="flex">
+                    <div class="flex gap-1">
                       @if (isSuperAdmin || permissionGuard?.update) {
-                        <button
-                          type="button"
-                          mat-icon-button
-                          class="hover:bg-primary/10 transition-all"
-                          [routerLink]="['./edit', type._id]"
-                          matTooltip="Edit seller role"
-                        >
-                          <mat-icon
-                            class="icon-size-5"
-                            [svgIcon]="'heroicons_outline:pencil'"
-                          ></mat-icon>
-                        </button>
+                        <div
+                          class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full"
+                        ></div>
                       }
                       @if (isSuperAdmin || permissionGuard?.delete) {
-                        <button
-                          type="button"
-                          mat-icon-button
-                          class="hover:bg-red-50 transition-all"
-                          (click)="deleteSelectedRole(type._id)"
-                          matTooltip="Delete seller role"
-                        >
-                          <mat-icon
-                            class="icon-size-5 text-red-700 hover:text-red-800"
-                            [svgIcon]="'heroicons_outline:trash'"
-                          ></mat-icon>
-                        </button>
+                        <div
+                          class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full"
+                        ></div>
                       }
                     </div>
                   }
                 </div>
               }
-            </div>
-          } @else {
-            <div
-              class="flex flex-col items-center justify-center p-12 sm:p-20 text-center"
-            >
-              <div
-                class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4"
-              >
-                <mat-icon
-                  class="icon-size-12 text-primary"
-                  [svgIcon]="'heroicons_outline:shield-exclamation'"
-                ></mat-icon>
-              </div>
-              <h3
-                class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
-              >
-                No seller roles found
-              </h3>
-              <p class="text-gray-500 dark:text-gray-400 max-w-sm">
-                Get started by adding your first seller role to the system.
-              </p>
-            </div>
-          }
+            } @else {
+              @if (roleFormInput | async; as roles) {
+                @if (roles.length > 0) {
+                  @for (type of roles; track trackByFn($index, type)) {
+                    <div
+                      class="grid items-center gap-2 py-1 px-3 md:px-3 border-b"
+                      [ngClass]="{
+                        'role-grid': isSuperAdmin || permissionGuard?.update,
+                        'role-restricted':
+                          !(isSuperAdmin || permissionGuard?.update) &&
+                          (isSuperAdmin || permissionGuard?.delete),
+                        'role-no-control':
+                          !(isSuperAdmin || permissionGuard?.update) &&
+                          !(isSuperAdmin || permissionGuard?.delete),
+                      }"
+                    >
+                      <div class="font-semibold text-sm">
+                        {{ type.createdAt | date: "dd-MM-yyyy HH:mm" || "-" }}
+                      </div>
+                      <div
+                        class="truncate font-semibold"
+                        [matTooltip]="type.role_name"
+                      >
+                        {{ type.role_name | titlecase }}
+                      </div>
+                      <div
+                        class="truncate flex flex-row flex-wrap gap-3 py-0.5"
+                      >
+                        @for (res of type.sections; track res; let j = $index) {
+                          <div class="flex flex-col gap-5">
+                            <div
+                              class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary"
+                            >
+                              {{ res | titlecase }}
+                            </div>
+                          </div>
+                        }
+                      </div>
+                      <div class="font-semibold text-sm">
+                        {{ type.updatedAt | date: "dd-MM-yyyy HH:mm" || "-" }}
+                      </div>
+                      @if (isSuperAdmin || permissionGuard?.update) {
+                        <div>
+                          <span class="inline-flex items-center">
+                            <mat-slide-toggle
+                              [checked]="type.status === 1"
+                              (change)="toggleRoleStatus(type._id, $event)"
+                              [color]="'primary'"
+                            >
+                            </mat-slide-toggle>
+                          </span>
+                        </div>
+                      }
+                      @if (
+                        isSuperAdmin ||
+                        permissionGuard?.update ||
+                        permissionGuard?.delete
+                      ) {
+                        <div class="flex">
+                          @if (isSuperAdmin || permissionGuard?.update) {
+                            <button
+                              type="button"
+                              mat-icon-button
+                              class="hover:bg-primary/10 transition-all"
+                              [routerLink]="['./edit', type._id]"
+                              matTooltip="Edit seller role"
+                            >
+                              <mat-icon
+                                class="icon-size-5"
+                                [svgIcon]="'heroicons_outline:pencil'"
+                              ></mat-icon>
+                            </button>
+                          }
+                          @if (isSuperAdmin || permissionGuard?.delete) {
+                            <button
+                              type="button"
+                              mat-icon-button
+                              class="hover:bg-red-50 transition-all"
+                              (click)="deleteSelectedRole(type._id)"
+                              matTooltip="Delete seller role"
+                            >
+                              <mat-icon
+                                class="icon-size-5 text-red-700 hover:text-red-800"
+                                [svgIcon]="'heroicons_outline:trash'"
+                              ></mat-icon>
+                            </button>
+                          }
+                        </div>
+                      }
+                    </div>
+                  }
+                } @else {
+                  <div
+                    class="flex flex-col items-center justify-center p-12 sm:p-20 text-center"
+                  >
+                    <div
+                      class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4"
+                    >
+                      <mat-icon
+                        class="icon-size-12 text-primary"
+                        [svgIcon]="'heroicons_outline:shield-exclamation'"
+                      ></mat-icon>
+                    </div>
+                    <h3
+                      class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
+                    >
+                      No seller roles found
+                    </h3>
+                    <p class="text-gray-500 dark:text-gray-400 max-w-sm">
+                      Get started by adding your first seller role to the
+                      system.
+                    </p>
+                  </div>
+                }
+              }
+            }
+          </div>
         }
 
         @if (
