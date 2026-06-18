@@ -61,6 +61,27 @@ export class RoleService {
     search: string = "",
     filterQuery: any = {},
   ): Observable<{ pagination: Pagination; data: Role[] }> {
+    // Helper function to remove empty, null, or undefined keys
+    const cleanObject = (obj: any) => {
+      const cleanObj: any = {};
+      if (obj) {
+        Object.keys(obj).forEach((key) => {
+          const val = obj[key];
+          if (
+            val !== undefined &&
+            val !== null &&
+            val !== "" &&
+            !(Array.isArray(val) && val.length === 0)
+          ) {
+            cleanObj[key] = val;
+          }
+        });
+      }
+      return cleanObj;
+    };
+
+    const cleanFilters = cleanObject(filterQuery);
+
     return this._httpClient
       .get<{ pagination: Pagination; data: Role[] }>(
         environment.apiBaseUrl + "/manage-role",
@@ -70,7 +91,7 @@ export class RoleService {
             limit: size,
             sortBy: `${sort}:${order || "desc"}`,
             search,
-            ...filterQuery,
+            ...cleanFilters, // Safely spreads filtered keys
           },
         },
       )

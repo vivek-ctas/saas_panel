@@ -321,7 +321,7 @@ export class portalListComponent implements OnInit, AfterViewInit, OnDestroy {
 
   refresh(): void {
     this.tmpQry = {};
-    this.protalStatusfromGroup.get("status").setValue(1);
+    this.protalStatusfromGroup.get("status").setValue("");
     this.searchInputControl.setValue(null);
   }
 

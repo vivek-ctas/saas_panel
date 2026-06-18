@@ -189,6 +189,24 @@ export class UserService {
     filterQuery: any = {},
     countBasedFilter = {},
   ): Observable<{ pagination: Pagination; data: User[] }> {
+    // Helper function to remove empty, null, or undefined keys
+    const cleanObject = (obj: any) => {
+      const cleanObj: any = {};
+      if (obj) {
+        Object.keys(obj).forEach((key) => {
+          const val = obj[key];
+          if (val !== undefined && val !== null && val !== "") {
+            cleanObj[key] = val;
+          }
+        });
+      }
+      return cleanObj;
+    };
+
+    // Clean both dynamic filter inputs
+    const cleanFilters = cleanObject(filterQuery);
+    const cleanCountFilters = cleanObject(countBasedFilter);
+
     return this._httpClient
       .get<{ pagination: Pagination; data: User[] }>(
         environment.apiBaseUrl + "/users",
@@ -198,8 +216,8 @@ export class UserService {
             limit: size,
             sortBy: `${sort}:${order || "desc"}`,
             search,
-            ...filterQuery,
-            ...countBasedFilter,
+            ...cleanFilters, // Spreads only keys with actual valid values
+            ...cleanCountFilters, // Spreads only keys with actual valid values
           },
         },
       )
@@ -229,6 +247,29 @@ export class UserService {
     search: string = "",
     filterQuery: any = {},
   ): Observable<{ pagination: Pagination; data: User[] }> {
+    // Helper function to remove empty, null, or undefined keys from parameters
+    const cleanObject = (obj: any) => {
+      const cleanObj: any = {};
+      if (obj) {
+        Object.keys(obj).forEach((key) => {
+          const val = obj[key];
+          // Strip out anything that isn't a valid value
+          if (
+            val !== undefined &&
+            val !== null &&
+            val !== "" &&
+            !(Array.isArray(val) && val.length === 0)
+          ) {
+            cleanObj[key] = val;
+          }
+        });
+      }
+      return cleanObj;
+    };
+
+    // Clean your dynamic filter inputs (handles status, shops, etc.)
+    const cleanFilters = cleanObject(filterQuery);
+
     return this._httpClient
       .get<{ pagination: Pagination; data: User[] }>(
         environment.apiBaseUrl + "/users",
@@ -238,8 +279,8 @@ export class UserService {
             limit: size,
             sortBy: `${sort}:${order || "desc"}`,
             search,
-            isPremisesUser: true,
-            ...filterQuery,
+            isPremisesUser: true, // Kept explicitly true as required
+            ...cleanFilters, // Spreads safely without dirtying url strings
           },
         },
       )

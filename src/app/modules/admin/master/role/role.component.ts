@@ -223,33 +223,32 @@ export class RoleListComponent implements OnInit, OnDestroy, AfterViewInit {
 
   ngAfterViewInit(): void {
     if (this._sort && this._paginator) {
-      // Mark for check
       this._changeDetectorRef.markForCheck();
 
-      // If the user changes the sort order...
       this._sort.sortChange
         .pipe(takeUntil(this._unsubscribeAll))
         .subscribe(() => {
-          // Reset back to the first page
           this._paginator.pageIndex = 0;
         });
 
-      // Get role if sort or page changes
       merge(this._sort.sortChange, this._paginator.page)
         .pipe(
+          takeUntil(this._unsubscribeAll),
           switchMap(() => {
             this.isLoading = true;
+            this._changeDetectorRef.markForCheck(); // Keep spinner updated
             return this._roleService.getRoles(
               this._paginator.pageIndex + 1,
               this._paginator.pageSize,
-              this._sort.active,
-              this._sort.direction,
+              this._sort.active || "createdAt",
+              this._sort.direction || "desc",
               this.tmpQry,
               this.filterQry,
             );
           }),
           map(() => {
             this.isLoading = false;
+            this._changeDetectorRef.markForCheck(); // Render fresh view records
           }),
         )
         .subscribe();
@@ -391,6 +390,6 @@ export class RoleListComponent implements OnInit, OnDestroy, AfterViewInit {
 
   refresh() {
     this.searchInputControl.setValue("");
-    this.roleSearchFromGroup.get("status").setValue(1);
+    this.roleSearchFromGroup.get("status").setValue("");
   }
 }

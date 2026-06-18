@@ -337,7 +337,7 @@ export class PlanListComponent implements OnInit, OnDestroy, AfterViewInit {
 
   refresh(): void {
     this.searchInputControl.setValue("");
-    this.planSearchFromGroup.get("status").setValue(1);
+    this.planSearchFromGroup.get("status").setValue("");
     this.planSearchFromGroup.get("shop").setValue("");
   }
 
