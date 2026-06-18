@@ -85,9 +85,35 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
       trial_days: [14],
       is_custom_plan: [false],
       is_popular: [false],
+      discount: [0, [Validators.min(0), Validators.max(100)]],
+      price_yearly: [{ value: 0, disabled: true }],
+      quarterly_price: [{ value: 0, disabled: true }],
       marketing_features: this.fb.array([]),
       features: this.fb.array([]),
     });
+
+    // Calculate prices when price, discount or interval changes
+    this.planFormGroup
+      .get("price")
+      .valueChanges.pipe(takeUntil(this._unsubscribeAll))
+      .subscribe(() => {
+        this.calculatePrices();
+      });
+
+    this.planFormGroup
+      .get("discount")
+      .valueChanges.pipe(takeUntil(this._unsubscribeAll))
+      .subscribe(() => {
+        this.calculatePrices();
+      });
+
+    this.planFormGroup
+      .get("interval")
+      .valueChanges.pipe(takeUntil(this._unsubscribeAll))
+      .subscribe(() => {
+        this.calculatePrices();
+      });
+
 
     this._planService.currencies$
       .pipe(takeUntil(this._unsubscribeAll))
@@ -238,7 +264,12 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
       trial_days: plan.trial_days,
       is_custom_plan: plan.is_custom_plan,
       is_popular: plan.is_popular,
+      discount: plan.discount || 0,
+      price_yearly: plan.price_yearly || 0,
+      quarterly_price: plan.quarterly_price || 0,
     });
+    this.calculatePrices();
+
 
     if (plan.marketing_features?.length) {
       plan.marketing_features.forEach((feature: string) => {
@@ -282,4 +313,37 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
   get is_popular(): boolean {
     return this.planFormGroup.get("is_popular")?.value as boolean;
   }
+
+  calculatePrices(): void {
+    const price = this.planFormGroup.get("price").value || 0;
+    const discount = this.planFormGroup.get("discount").value || 0;
+    const interval = this.planFormGroup.get("interval").value;
+
+    // Quarterly calculation
+    if (interval === "quarterly" || interval === "both") {
+      const quarterlyBasePrice = price * 3;
+      const quarterlyPrice =
+        quarterlyBasePrice - (quarterlyBasePrice * discount) / 100;
+      this.planFormGroup
+        .get("quarterly_price")
+        .setValue(quarterlyPrice, { emitEvent: false });
+    } else {
+      this.planFormGroup
+        .get("quarterly_price")
+        .setValue(0, { emitEvent: false });
+    }
+
+    // Backward compatibility for Yearly (if still needed)
+    if (interval === "year") {
+      const yearlyBasePrice = price * 12;
+      const priceYearly =
+        yearlyBasePrice - (yearlyBasePrice * discount) / 100;
+      this.planFormGroup
+        .get("price_yearly")
+        .setValue(priceYearly, { emitEvent: false });
+    } else {
+      this.planFormGroup.get("price_yearly").setValue(0, { emitEvent: false });
+    }
+  }
 }
+
