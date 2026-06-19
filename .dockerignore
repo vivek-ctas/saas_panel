@@ -2,5 +2,7 @@ node_modules
 dist
 .git
 .gitignore
-Dockerfile
-docker-compose.yml
+.env
+coverage
+npm-debug.log
+Dockerfile.dev

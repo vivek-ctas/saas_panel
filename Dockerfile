@@ -1,20 +1,33 @@
-FROM node:22-alpine
+FROM node:22-alpine AS builder
 
 WORKDIR /app
 
-# Install Angular CLI globally
-RUN npm install -g @angular/cli@20
-
-# Copy dependency files first (better cache)
 COPY package*.json ./
 
-# Install deps
-RUN npm install --legacy-peer-deps
+RUN npm ci --legacy-peer-deps
 
-
-# Copy project files
 COPY . .
 
+RUN npm run build -- --configuration production
 
-# Run Angular
-CMD ["ng", "serve", "--host", "0.0.0.0", "--poll=2000"]
+FROM httpd:2.4-alpine AS runner
+
+RUN apk add --no-cache wget
+
+COPY --from=builder /app/dist/saas-panel /usr/local/apache2/htdocs/
+COPY deploy/apache/httpd-panel.conf /usr/local/apache2/conf/extra/httpd-vhosts.conf
+
+RUN sed -i \
+    's/#LoadModule rewrite_module/LoadModule rewrite_module/' \
+    /usr/local/apache2/conf/httpd.conf && \
+    sed -i \
+    's/#LoadModule headers_module/LoadModule headers_module/' \
+    /usr/local/apache2/conf/httpd.conf && \
+    sed -i \
+    's/#Include conf\/extra\/httpd-vhosts.conf/Include conf\/extra\/httpd-vhosts.conf/' \
+    /usr/local/apache2/conf/httpd.conf
+
+EXPOSE 80
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -qO- http://127.0.0.1/health || exit 1
