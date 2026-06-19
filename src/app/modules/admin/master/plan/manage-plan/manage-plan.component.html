@@ -27,15 +27,15 @@
 
   <!-- Main -->
   <!-- Enhanced template with complete custom plan implementation -->
-  <div class="flex-auto p-2 sm:p-2 overflow-auto">
-    <div class="max-w-[100%] mx-2 sm:mx-4 lg:mx-10">
+  <div class="flex-auto p-1 sm:p-1 overflow-auto">
+    <div class="max-w-[100%] mx-2 sm:mx-2 lg:mx-10">
       <button
         type="button"
         type="button"
         id="gotoTop"
         style="border: none"
       ></button>
-      <form [formGroup]="planFormGroup" class="flex flex-col gap-6 p-4">
+      <form [formGroup]="planFormGroup" class="flex flex-col gap-6 p-2">
         <!-- ====================================================== -->
         <!-- BASIC DETAILS CARD -->
         <!-- ====================================================== -->
@@ -43,119 +43,100 @@
         <div class="bg-card rounded-2xl shadow border p-6">
           <div class="mb-5">
             <h2 class="text-xl font-semibold">Plan Information</h2>
-
             <p class="text-secondary text-sm">Configure subscription details</p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-            <mat-form-field appearance="outline">
-              <mat-label>Plan Name</mat-label>
-
-              <input matInput formControlName="name" />
-
-              @if (planFormGroup.get("name")?.hasError("required")) {
-                <mat-error>Plan Name is required</mat-error>
-              }
-              @if (planFormGroup.get("name")?.hasError("maxlength")) {
-                <mat-error>Plan Name cannot exceed 20 characters</mat-error>
-              }
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Description</mat-label>
-
-              <textarea rows="3" matInput formControlName="desc"> </textarea>
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Price</mat-label>
-
-              <input type="number" matInput formControlName="price" />
-              @if (planFormGroup.get("price")?.hasError("required")) {
-                <mat-error>Price is required</mat-error>
-              }
-              @if (planFormGroup.get("price")?.hasError("min")) {
-                <mat-error>Price cannot be less than 0</mat-error>
-              }
-              @if (planFormGroup.get("price")?.hasError("pattern")) {
-                <mat-error>Price cannot exceed 10 digits</mat-error>
-              }
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Currency</mat-label>
-
-              <mat-select formControlName="currency">
-                @for (curr of currencyList; track curr) {
-                  <mat-option [value]="curr.code">
-                    {{ curr.code | uppercase }}
-                  </mat-option>
+          <div class="flex flex-col gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-2">
+              <mat-form-field appearance="outline" class="w-full">
+                <mat-label>Plan Name</mat-label>
+                <input matInput formControlName="name" />
+                @if (planFormGroup.get("name")?.hasError("required")) {
+                  <mat-error>Plan Name is required</mat-error>
+                } @else if (planFormGroup.get("name")?.hasError("maxlength")) {
+                  <mat-error>Plan Name cannot exceed 20 characters</mat-error>
                 }
-              </mat-select>
-            </mat-form-field>
+              </mat-form-field>
 
-            <mat-form-field appearance="outline">
-              <mat-label>Interval</mat-label>
+              <mat-form-field appearance="outline" class="w-full">
+                <mat-label>Price</mat-label>
+                <input type="number" matInput formControlName="price" />
+                @if (planFormGroup.get("price")?.hasError("required")) {
+                  <mat-error>Price is required</mat-error>
+                } @else if (planFormGroup.get("price")?.hasError("min")) {
+                  <mat-error>Price cannot be less than 0</mat-error>
+                } @else if (planFormGroup.get("price")?.hasError("pattern")) {
+                  <mat-error>Price cannot exceed 10 digits</mat-error>
+                }
+              </mat-form-field>
 
-              <mat-select formControlName="interval">
-                <!-- <mat-option value="day"> Day </mat-option>
+              <mat-form-field appearance="outline" class="w-full">
+                <mat-label>Currency</mat-label>
+                <mat-select formControlName="currency">
+                  @for (curr of currencyList; track curr) {
+                    <mat-option [value]="curr.code">
+                      {{ curr.code | uppercase }}
+                    </mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
 
-                <mat-option value="week"> Week </mat-option> -->
+              <mat-form-field appearance="outline" class="w-full">
+                <mat-label>Interval</mat-label>
+                <mat-select formControlName="interval">
+                  <mat-option value="month"> Month </mat-option>
+                  <mat-option value="quarterly"> Quarterly </mat-option>
+                  <mat-option value="both"> Both </mat-option>
+                </mat-select>
+              </mat-form-field>
 
-                <mat-option value="month"> Month </mat-option>
-
-                <mat-option value="quarterly"> Quarterly </mat-option>
-
-                <mat-option value="both"> Both </mat-option>
-              </mat-select>
-            </mat-form-field>
+              <mat-form-field appearance="outline" class="w-full">
+                <mat-label>Trial Days</mat-label>
+                <input type="number" matInput formControlName="trial_days" />
+              </mat-form-field>
+            </div>
 
             @if (
               planFormGroup.get("interval").value === "quarterly" ||
               planFormGroup.get("interval").value === "both"
             ) {
-              <mat-form-field appearance="outline">
-                <mat-label>Discount (%)</mat-label>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label>Discount (%)</mat-label>
+                  <input
+                    type="number"
+                    matInput
+                    formControlName="discount"
+                    placeholder="0"
+                  />
+                  @if (planFormGroup.get("discount")?.hasError("min")) {
+                    <mat-error>Discount cannot be less than 0</mat-error>
+                  } @else if (planFormGroup.get("discount")?.hasError("max")) {
+                    <mat-error>Discount cannot be more than 100</mat-error>
+                  }
+                </mat-form-field>
 
-                <input
-                  type="number"
-                  matInput
-                  formControlName="discount"
-                  placeholder="0"
-                />
-
-                <mat-error
-                  *ngIf="planFormGroup.get('discount')?.hasError('min')"
-                >
-                  Discount cannot be less than 0
-                </mat-error>
-                <mat-error
-                  *ngIf="planFormGroup.get('discount')?.hasError('max')"
-                >
-                  Discount cannot be more than 100
-                </mat-error>
-              </mat-form-field>
-
-              <mat-form-field appearance="outline">
-                <mat-label>Quarterly Price</mat-label>
-
-                <input
-                  type="number"
-                  matInput
-                  formControlName="quarterly_price"
-                  readonly
-                />
-              </mat-form-field>
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label>Quarterly Price</mat-label>
+                  <input
+                    type="number"
+                    matInput
+                    formControlName="quarterly_price"
+                    readonly
+                  />
+                </mat-form-field>
+              </div>
             }
 
-            <mat-form-field appearance="outline">
-              <mat-label>Trial Days</mat-label>
-
-              <input type="number" matInput formControlName="trial_days" />
-            </mat-form-field>
+            <div class="w-full">
+              <mat-form-field appearance="outline" class="w-full">
+                <mat-label>Description</mat-label>
+                <textarea rows="3" matInput formControlName="desc"> </textarea>
+              </mat-form-field>
+            </div>
           </div>
 
-          <div class="mt-4">
+          <div class="mt-4 flex flex-row gap-4">
             <mat-checkbox formControlName="is_custom_plan">
               Custom Plan
             </mat-checkbox>
@@ -177,7 +158,7 @@
           <!-- Marketing Features -->
           <div class="bg-card rounded-2xl shadow border p-6">
             <div
-              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5"
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1"
             >
               <div>
                 <h2 class="text-xl font-semibold">Marketing Features</h2>
@@ -200,7 +181,7 @@
 
             <div formArrayName="marketing_features">
               @for (item of marketingFeatures.controls; track $index) {
-                <div class="flex items-start gap-2 mb-3">
+                <div class="flex items-start mb-1">
                   <mat-form-field appearance="outline" class="flex-1">
                     <mat-label> Marketing Feature </mat-label>
 
@@ -227,7 +208,7 @@
           <!-- Feature Usage Limits -->
           <div class="bg-card rounded-2xl shadow border p-6">
             <div
-              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5"
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1"
             >
               <div>
                 <h2 class="text-xl font-semibold">Feature Usage Limits</h2>
@@ -252,9 +233,9 @@
               @for (feature of featureList.controls; track $index) {
                 <div
                   [formGroupName]="$index"
-                  class="border rounded-lg p-3 mb-3"
+                  class="border rounded-lg p-2 mb-2"
                 >
-                  <div class="grid grid-cols-12 gap-3">
+                  <div class="grid grid-cols-12 gap-1">
                     <mat-form-field
                       appearance="outline"
                       class="col-span-12 md:col-span-8"
