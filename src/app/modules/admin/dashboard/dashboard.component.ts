@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from "@angular/core";
 import { DashbordService } from "app/core/dashbord/dashbord.service";
 import { LocalStorageService } from "app/core/local/local-storage.service";
-import { Subject } from "rxjs";
+
 import {
   ApexAxisChartSeries,
   ApexChart,

@@ -21,9 +21,9 @@ import {
 } from "@angular/forms";
 import { MatDialogRef, MatDialog } from "@angular/material/dialog";
 import { MatPaginator } from "@angular/material/paginator";
-import { MatSelectChange } from "@angular/material/select";
+
 import { MatSort } from "@angular/material/sort";
-import { ActivatedRoute, Router } from "@angular/router";
+import { Router } from "@angular/router";
 import { FuseConfirmationService } from "@fuse/services/confirmation";
 import { FuseUtilsService } from "@fuse/services/utils";
 import { AmazonService } from "app/core/amazon/amazon.service";
@@ -61,7 +61,6 @@ import {
 } from "ng-gallery";
 import { Lightbox } from "ng-gallery/lightbox";
 import { getFileType } from "app/shared/common";
-import { SessionStorageService } from "app/core/local/session-storage.service";
 import { UserSessionsService } from "app/core/session/user-sessions.service";
 import { NavigationService } from "app/core/navigation/navigation.service";
 

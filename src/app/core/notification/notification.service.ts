@@ -1,7 +1,6 @@
 import { LocalStorageService } from "./../local/local-storage.service";
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { UserService } from "app/core/user/user.service";
 import { Constants } from "app/shared/constants";
 import { environment } from "environments/environment";
 import { BehaviorSubject, Observable } from "rxjs";

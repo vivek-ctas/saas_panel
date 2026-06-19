@@ -22,16 +22,14 @@ import {
 import { MatDialog, MatDialogRef } from "@angular/material/dialog";
 import { MatPaginator } from "@angular/material/paginator";
 import { MatSort } from "@angular/material/sort";
-import { ActivatedRoute, Router } from "@angular/router";
+import { Router } from "@angular/router";
 import { FuseUtilsService } from "@fuse/services/utils";
 import { Inventory } from "app/core/inventory/inventory.model";
 import { InventoryService } from "app/core/inventory/inventory.service";
-import { LocalStorageService } from "app/core/local/local-storage.service";
 import { Pagination } from "app/core/pagination/pagination.types";
 import { Constants } from "app/shared/constants";
 import { getPageSize } from "app/shared/pagination.util";
 import {
-  BehaviorSubject,
   Observable,
   Subject,
   debounceTime,
@@ -57,7 +55,6 @@ import {
 } from "ng-gallery";
 import { Lightbox } from "ng-gallery/lightbox";
 import { getFileType } from "app/shared/common";
-import { SessionStorageService } from "app/core/local/session-storage.service";
 import { UserSessionsService } from "app/core/session/user-sessions.service";
 import { NavigationService } from "app/core/navigation/navigation.service";
 @Component({

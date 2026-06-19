@@ -6,7 +6,6 @@ import { BehaviorSubject, Observable } from "rxjs";
 import { tap } from "rxjs/operators";
 import { Pagination } from "../pagination/pagination.types";
 import { systemLogModel } from "./system-log.model";
-import { LocalStorageService } from "../local/local-storage.service";
 
 @Injectable({
   providedIn: "root",

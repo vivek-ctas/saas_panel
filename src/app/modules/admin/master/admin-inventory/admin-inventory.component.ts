@@ -18,7 +18,6 @@ import { InventoryService } from "app/core/inventory/inventory.service";
 import { LocalStorageService } from "app/core/local/local-storage.service";
 import { SessionStorageService } from "app/core/local/session-storage.service";
 import { Pagination } from "app/core/pagination/pagination.types";
-import { UserSessionsService } from "app/core/session/user-sessions.service";
 import { UserService } from "app/core/user/user.service";
 import { ClassyService } from "app/layout/layouts/vertical/classy/classy.service";
 import { Constants } from "app/shared/constants";

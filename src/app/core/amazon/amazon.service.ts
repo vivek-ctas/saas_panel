@@ -14,7 +14,7 @@ export class AmazonService {
   private selectedMarketplaceId = new BehaviorSubject<string | null>(
     localStorage.getItem("selectedMarketplaceId"),
   );
-  private marketplaceSubject = new BehaviorSubject<any[]>([]); // ✅ Use BehaviorSubject
+  private marketplaceSubject = new BehaviorSubject<any[]>([]); //  Use BehaviorSubject
   public selectedMarketplaceId$ = this.selectedMarketplaceId.asObservable();
   public marketplace$ = this.marketplaceSubject.asObservable();
 

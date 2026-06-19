@@ -19,7 +19,7 @@ import { NavigationService } from "app/core/navigation/navigation.service";
 import { Pagination } from "app/core/pagination/pagination.types";
 import { UserSessionsService } from "app/core/session/user-sessions.service";
 import { Constants } from "app/shared/constants";
-import { getPageSize } from "app/shared/pagination.util";
+
 import { merge } from "lodash";
 import {
   Observable,

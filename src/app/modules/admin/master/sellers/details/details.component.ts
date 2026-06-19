@@ -3,11 +3,8 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  ElementRef,
   OnDestroy,
   OnInit,
-  TemplateRef,
-  ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
@@ -28,7 +25,6 @@ import { User } from "app/core/user/user.types";
 import { PasswordValidation } from "app/core/helpers/password-validator";
 import { environment } from "environments/environment";
 import { NavigationService } from "app/core/navigation/navigation.service";
-import { PlanService } from "app/core/manage-plan/plan.service";
 import { PortalService } from "app/core/portal/portal.service";
 
 @Component({
@@ -74,7 +70,6 @@ export class SellerDetailsComponent implements OnInit, OnDestroy {
     private _router: Router,
     private _formBuilder: FormBuilder,
     private _navigationService: NavigationService,
-    private _planService: PlanService,
     private _portalService: PortalService,
     private _httpClient: HttpClient,
   ) {}

@@ -3,7 +3,7 @@ import { HttpClient } from "@angular/common/http";
 import { Constants } from "app/shared/constants";
 import { environment } from "environments/environment";
 import { BehaviorSubject, Observable, of, throwError } from "rxjs";
-import { catchError, map, switchMap, take, tap } from "rxjs/operators";
+import { catchError, switchMap, tap } from "rxjs/operators";
 import { Pagination } from "../pagination/pagination.types";
 import { MasterService } from "../master.service";
 import { Inventory } from "./inventory.model";
