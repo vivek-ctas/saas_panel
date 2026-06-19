@@ -64,7 +64,7 @@
                 @if (planFormGroup.get("price")?.hasError("required")) {
                   <mat-error>Price is required</mat-error>
                 } @else if (planFormGroup.get("price")?.hasError("min")) {
-                  <mat-error>Price cannot be less than 0</mat-error>
+                  <mat-error>Price must be greater than 0</mat-error>
                 } @else if (planFormGroup.get("price")?.hasError("pattern")) {
                   <mat-error>Price cannot exceed 10 digits</mat-error>
                 }
@@ -93,6 +93,12 @@
               <mat-form-field appearance="outline" class="w-full">
                 <mat-label>Trial Days</mat-label>
                 <input type="number" matInput formControlName="trial_days" />
+
+                @if (planFormGroup.get("trial_days")?.hasError("required")) {
+                  <mat-error>Trial Days is required</mat-error>
+                } @else if (planFormGroup.get("trial_days")?.hasError("min")) {
+                  <mat-error>Trial Days must be greater than 0</mat-error>
+                }
               </mat-form-field>
             </div>
 
@@ -131,7 +137,18 @@
             <div class="w-full">
               <mat-form-field appearance="outline" class="w-full">
                 <mat-label>Description</mat-label>
-                <textarea rows="3" matInput formControlName="desc"> </textarea>
+                <textarea
+                  rows="3"
+                  matInput
+                  formControlName="desc"
+                  maxlength="300"
+                ></textarea>
+
+                @if (planFormGroup.get("desc")?.hasError("maxlength")) {
+                  <mat-error
+                    >Description cannot exceed 300 characters</mat-error
+                  >
+                }
               </mat-form-field>
             </div>
           </div>
@@ -189,7 +206,20 @@
                       matInput
                       [formControlName]="$index"
                       placeholder="Unlimited Products"
+                      maxlength="100"
                     />
+
+                    @if (
+                      planFormGroup
+                        .get("marketing_features")
+                        ?.get($index.toString())
+                        ?.hasError("maxlength")
+                    ) {
+                      <mat-error
+                        >Marketing Feature cannot exceed 100
+                        characters</mat-error
+                      >
+                    }
                   </mat-form-field>
 
                   <button
@@ -271,7 +301,21 @@
                         type="number"
                         matInput
                         formControlName="usage_count"
+                        min="1"
                       />
+
+                      @if (
+                        featureList
+                          .at($index)
+                          .get("usage_count")
+                          ?.hasError("required")
+                      ) {
+                        <mat-error>Usage Count is required</mat-error>
+                      } @else if (
+                        featureList.at($index).get("usage_count")?.value <= 0
+                      ) {
+                        <mat-error>Must be greater than 0</mat-error>
+                      }
                     </mat-form-field>
 
                     <div

@@ -56,6 +56,45 @@
               [formGroup]="sellerStatusfromGroup"
             >
               <mat-form-field
+                class="fuse-mat-dense fuse-mat-no-subscript min-w-32 -mb-5"
+              >
+                <input
+                  matInput
+                  formControlName="minProduct"
+                  type="number"
+                  min="0"
+                  max="1000000"
+                  [placeholder]="'Min Products'"
+                />
+              </mat-form-field>
+
+              <mat-form-field
+                class="fuse-mat-dense fuse-mat-no-subscript min-w-32 -mb-5"
+              >
+                <input
+                  matInput
+                  formControlName="maxProduct"
+                  type="number"
+                  min="0"
+                  max="1000000"
+                  [placeholder]="'Max Products'"
+                />
+              </mat-form-field>
+
+              <mat-form-field
+                class="fuse-mat-dense fuse-mat-no-subscript min-w-36 -mb-5"
+              >
+                <input
+                  matInput
+                  formControlName="eqProduct"
+                  type="number"
+                  min="0"
+                  max="1000000"
+                  [placeholder]="'Exact Products'"
+                />
+              </mat-form-field>
+
+              <mat-form-field
                 class="fuse-mat-dense fuse-mat-no-subscript min-w-48 -mb-5"
               >
                 <mat-icon
@@ -70,7 +109,7 @@
                   [placeholder]="'Search sellers...'"
                 />
               </mat-form-field>
-              <!-- <mat-form-field
+              <mat-form-field
                 class="fuse-mat-dense fuse-mat-no-subscript min-w-36 -mb-5"
               >
                 <mat-icon
@@ -91,7 +130,7 @@
                     }
                   }
                 </mat-select>
-              </mat-form-field> -->
+              </mat-form-field>
               <mat-form-field
                 class="fuse-mat-dense fuse-mat-no-subscript min-w-32 -mb-5"
               >
@@ -120,18 +159,11 @@
                 svgIcon="mat_outline:refresh"
               ></mat-icon>
             </button>
-            <button
-              type="button"
-              mat-mini-fab
-              (click)="showFilter = !showFilter"
+            <!-- <button type="button" mat-mini-fab (click)="showFilter = !showFilter"
               class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn -mt-1 bg-primary text-white"
-              matTooltip="Toggle filters"
-            >
-              <mat-icon
-                class="icon-size-5"
-                svgIcon="mat_outline:filter_alt"
-              ></mat-icon>
-            </button>
+              matTooltip="Toggle filters">
+              <mat-icon class="icon-size-5" svgIcon="mat_outline:filter_alt"></mat-icon>
+            </button> -->
             @if (canAdd) {
               <button
                 type="button"
