@@ -1,28 +1,28 @@
 .role-grid {
-  grid-template-columns: 140px 150px 130px auto 60px 140px 50px 60px;
+  grid-template-columns: 140px 150px 250px auto 60px 140px 50px 60px;
 
   @screen sm {
-    grid-template-columns: 140px 150px 130px auto 60px 140px 50px 60px;
+    grid-template-columns: 140px 150px 250px auto 60px 140px 50px 60px;
   }
 
   @screen md {
-    grid-template-columns: 140px 150px 130px auto 60px 140px 50px 60px;
+    grid-template-columns: 140px 150px 250px auto 60px 140px 50px 60px;
   }
 
   @screen lg {
-    grid-template-columns: 140px 150px 130px auto 60px 140px 50px 60px;
+    grid-template-columns: 140px 150px 250px auto 60px 140px 50px 60px;
   }
 }
 
 .role-restricted {
-  grid-template-columns: 140px 150px 200px 60px 140px 60px;
+  grid-template-columns: 140px 150px 280px 60px 140px 60px;
 
   @screen sm {
-    grid-template-columns: 140px 150px 200px 60px 140px 60px;
+    grid-template-columns: 140px 150px 280px 60px 140px 60px;
   }
 
   @screen md {
-    grid-template-columns: 140px 150px 200px 60px 140px 60px;
+    grid-template-columns: 140px 150px 280px 60px 140px 60px;
   }
 
   @screen lg {
@@ -31,14 +31,14 @@
 }
 
 .role-no-control {
-  grid-template-columns: 140px 150px 200px 60px 140px;
+  grid-template-columns: 140px 150px 280px 60px 140px;
 
   @screen sm {
-    grid-template-columns: 140px 150px 200px 60px 140px;
+    grid-template-columns: 140px 150px 280px 60px 140px;
   }
 
   @screen md {
-    grid-template-columns: 140px 150px 200px 60px 140px;
+    grid-template-columns: 140px 150px 280px 60px 140px;
   }
 
   @screen lg {
