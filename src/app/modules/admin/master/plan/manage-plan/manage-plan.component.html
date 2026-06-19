@@ -98,15 +98,55 @@
               <mat-label>Interval</mat-label>
 
               <mat-select formControlName="interval">
-                <mat-option value="day"> Day </mat-option>
+                <!-- <mat-option value="day"> Day </mat-option>
 
-                <mat-option value="week"> Week </mat-option>
+                <mat-option value="week"> Week </mat-option> -->
 
                 <mat-option value="month"> Month </mat-option>
 
-                <mat-option value="year"> Year </mat-option>
+                <mat-option value="quarterly"> Quarterly </mat-option>
+
+                <mat-option value="both"> Both </mat-option>
               </mat-select>
             </mat-form-field>
+
+            @if (
+              planFormGroup.get("interval").value === "quarterly" ||
+              planFormGroup.get("interval").value === "both"
+            ) {
+              <mat-form-field appearance="outline">
+                <mat-label>Discount (%)</mat-label>
+
+                <input
+                  type="number"
+                  matInput
+                  formControlName="discount"
+                  placeholder="0"
+                />
+
+                <mat-error
+                  *ngIf="planFormGroup.get('discount')?.hasError('min')"
+                >
+                  Discount cannot be less than 0
+                </mat-error>
+                <mat-error
+                  *ngIf="planFormGroup.get('discount')?.hasError('max')"
+                >
+                  Discount cannot be more than 100
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Quarterly Price</mat-label>
+
+                <input
+                  type="number"
+                  matInput
+                  formControlName="quarterly_price"
+                  readonly
+                />
+              </mat-form-field>
+            }
 
             <mat-form-field appearance="outline">
               <mat-label>Trial Days</mat-label>

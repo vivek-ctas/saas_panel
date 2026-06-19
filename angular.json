@@ -47,6 +47,11 @@
                 "glob": "_redirects",
                 "input": "src",
                 "output": "/"
+              },
+              {
+                "glob": "health.json",
+                "input": "src",
+                "output": "/"
               }
             ],
             "stylePreprocessorOptions": {

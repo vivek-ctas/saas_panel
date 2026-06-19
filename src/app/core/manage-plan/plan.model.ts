@@ -7,6 +7,9 @@ export interface Plan {
   createdAt: string;
   updatedAt: string;
   permissions: { section_name: string; feature_name: string }[];
+  discount: number;
+  price_yearly: number;
+  quarterly_price: number;
 }
 export interface CreatePlan {
   name: string;
@@ -19,6 +22,9 @@ export interface CreatePlan {
   features: FeatureUsage[];
   is_custom_plan: boolean;
   is_popular: boolean;
+  discount: number;
+  price_yearly: number;
+  quarterly_price: number;
 }
 export interface FeatureUsage {
   feature_id: string;
