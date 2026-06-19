@@ -158,7 +158,7 @@
           <!-- Marketing Features -->
           <div class="bg-card rounded-2xl shadow border p-6">
             <div
-              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5"
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1"
             >
               <div>
                 <h2 class="text-xl font-semibold">Marketing Features</h2>
@@ -181,7 +181,7 @@
 
             <div formArrayName="marketing_features">
               @for (item of marketingFeatures.controls; track $index) {
-                <div class="flex items-start gap-2 mb-3">
+                <div class="flex items-start mb-1">
                   <mat-form-field appearance="outline" class="flex-1">
                     <mat-label> Marketing Feature </mat-label>
 
@@ -208,7 +208,7 @@
           <!-- Feature Usage Limits -->
           <div class="bg-card rounded-2xl shadow border p-6">
             <div
-              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5"
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1"
             >
               <div>
                 <h2 class="text-xl font-semibold">Feature Usage Limits</h2>
@@ -233,9 +233,9 @@
               @for (feature of featureList.controls; track $index) {
                 <div
                   [formGroupName]="$index"
-                  class="border rounded-lg p-3 mb-3"
+                  class="border rounded-lg p-2 mb-2"
                 >
-                  <div class="grid grid-cols-12 gap-3">
+                  <div class="grid grid-cols-12 gap-1">
                     <mat-form-field
                       appearance="outline"
                       class="col-span-12 md:col-span-8"
