@@ -191,39 +191,15 @@
                   [placeholder]="'Exact Products'"
                 />
               </mat-form-field>
-              <mat-form-field
-                class="fuse-mat-dense fuse-mat-no-subscript min-w-32"
-              >
-                <input
-                  matInput
-                  formControlName="minOrder"
-                  min="0"
-                  max="1000000"
-                  [placeholder]="'Min Orders'"
-                />
-              </mat-form-field>
-              <mat-form-field
-                class="fuse-mat-dense fuse-mat-no-subscript min-w-32"
-              >
-                <input
-                  matInput
-                  formControlName="maxOrder"
-                  min="0"
-                  max="1000000"
-                  [placeholder]="'Max Orders'"
-                />
-              </mat-form-field>
-              <mat-form-field
-                class="fuse-mat-dense fuse-mat-no-subscript min-w-36"
-              >
-                <input
-                  matInput
-                  formControlName="eqOrder"
-                  min="0"
-                  max="1000000"
-                  [placeholder]="'Exact Orders'"
-                />
-              </mat-form-field>
+              <!-- <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-32">
+              <input matInput formControlName="minOrder" min="0" max="1000000" [placeholder]="'Min Orders'" />
+            </mat-form-field>
+            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-32">
+              <input matInput formControlName="maxOrder" min="0" max="1000000" [placeholder]="'Max Orders'" />
+            </mat-form-field> -->
+              <!-- <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36">
+              <input matInput formControlName="eqOrder" min="0" max="1000000" [placeholder]="'Exact Orders'" />
+            </mat-form-field> -->
             </form>
           </div>
         }
@@ -425,7 +401,7 @@
                               >
                                 <mat-icon
                                   svgIcon="mat_outline:content_copy"
-                                  class="icon-size-4"
+                                  class="icon-size-3"
                                 ></mat-icon>
                               </button>
                             }
@@ -446,29 +422,26 @@
                               >
                                 <mat-icon
                                   svgIcon="mat_outline:content_copy"
-                                  class="icon-size-4"
+                                  class="icon-size-3"
                                 ></mat-icon>
                               </button>
                             }
                           </div>
 
-                          <div class="flex items-center">
-                            <span
-                              class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium"
-                              [ngClass]="{
+                          <!-- <div class="flex items-center">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium" [ngClass]="{
                                 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400':
                                   contact?.order_count < 10,
                                 'bg-primary/10 text-primary dark:bg-primary/20':
                                   contact?.order_count >= 10,
-                              }"
-                            >
-                              {{ contact?.order_count || 0 }}
-                            </span>
-                          </div>
+                              }">
+                      {{ contact?.order_count || 0 }}
+                    </span>
+                  </div> -->
 
                           <div class="flex items-center">
                             <span
-                              class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium"
+                              class="inline-flex items-center px-2.5 py-1 text-xs font-medium"
                               [ngClass]="{
                                 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400':
                                   contact?.product_count < 1,
@@ -576,17 +549,22 @@
                                     >{{ user.email }}</span
                                   >
                                 </div>
+
                                 <div class="flex items-center">
                                   <span
-                                    class="py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400 border border-blue-100 dark:border-blue-900/60"
+                                    class="py-0.5 px-0.5 text-[10px] font-semibold uppercase tracking-wide rounded bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400 border border-blue-100 dark:border-blue-900/60"
                                   >
                                     {{ user.role }}
                                   </span>
                                 </div>
-                                <div class="flex items-center">
+
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                                <div class="items-start">
                                   <button
                                     mat-icon-button
-                                    class="text-gray-500 hover:text-primary hover:bg-primary/10 transition-all"
+                                    class="text-gray-500 hover:text-primary hover:bg-primary/10 transition-all -ml-4"
                                     (click)="openInNewTab(user._id)"
                                     matTooltip="View seller"
                                   >
