@@ -56,6 +56,45 @@
               [formGroup]="sellerStatusfromGroup"
             >
               <mat-form-field
+                class="fuse-mat-dense fuse-mat-no-subscript min-w-32 -mb-5"
+              >
+                <input
+                  matInput
+                  formControlName="minProduct"
+                  type="number"
+                  min="0"
+                  max="1000000"
+                  [placeholder]="'Min Products'"
+                />
+              </mat-form-field>
+
+              <mat-form-field
+                class="fuse-mat-dense fuse-mat-no-subscript min-w-32 -mb-5"
+              >
+                <input
+                  matInput
+                  formControlName="maxProduct"
+                  type="number"
+                  min="0"
+                  max="1000000"
+                  [placeholder]="'Max Products'"
+                />
+              </mat-form-field>
+
+              <mat-form-field
+                class="fuse-mat-dense fuse-mat-no-subscript min-w-36 -mb-5"
+              >
+                <input
+                  matInput
+                  formControlName="eqProduct"
+                  type="number"
+                  min="0"
+                  max="1000000"
+                  [placeholder]="'Exact Products'"
+                />
+              </mat-form-field>
+
+              <mat-form-field
                 class="fuse-mat-dense fuse-mat-no-subscript min-w-48 -mb-5"
               >
                 <mat-icon
@@ -70,7 +109,7 @@
                   [placeholder]="'Search sellers...'"
                 />
               </mat-form-field>
-              <!-- <mat-form-field
+              <mat-form-field
                 class="fuse-mat-dense fuse-mat-no-subscript min-w-36 -mb-5"
               >
                 <mat-icon
@@ -91,7 +130,7 @@
                     }
                   }
                 </mat-select>
-              </mat-form-field> -->
+              </mat-form-field>
               <mat-form-field
                 class="fuse-mat-dense fuse-mat-no-subscript min-w-32 -mb-5"
               >
@@ -120,18 +159,11 @@
                 svgIcon="mat_outline:refresh"
               ></mat-icon>
             </button>
-            <button
-              type="button"
-              mat-mini-fab
-              (click)="showFilter = !showFilter"
+            <!-- <button type="button" mat-mini-fab (click)="showFilter = !showFilter"
               class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn -mt-1 bg-primary text-white"
-              matTooltip="Toggle filters"
-            >
-              <mat-icon
-                class="icon-size-5"
-                svgIcon="mat_outline:filter_alt"
-              ></mat-icon>
-            </button>
+              matTooltip="Toggle filters">
+              <mat-icon class="icon-size-5" svgIcon="mat_outline:filter_alt"></mat-icon>
+            </button> -->
             @if (canAdd) {
               <button
                 type="button"
@@ -191,39 +223,15 @@
                   [placeholder]="'Exact Products'"
                 />
               </mat-form-field>
-              <mat-form-field
-                class="fuse-mat-dense fuse-mat-no-subscript min-w-32"
-              >
-                <input
-                  matInput
-                  formControlName="minOrder"
-                  min="0"
-                  max="1000000"
-                  [placeholder]="'Min Orders'"
-                />
-              </mat-form-field>
-              <mat-form-field
-                class="fuse-mat-dense fuse-mat-no-subscript min-w-32"
-              >
-                <input
-                  matInput
-                  formControlName="maxOrder"
-                  min="0"
-                  max="1000000"
-                  [placeholder]="'Max Orders'"
-                />
-              </mat-form-field>
-              <mat-form-field
-                class="fuse-mat-dense fuse-mat-no-subscript min-w-36"
-              >
-                <input
-                  matInput
-                  formControlName="eqOrder"
-                  min="0"
-                  max="1000000"
-                  [placeholder]="'Exact Orders'"
-                />
-              </mat-form-field>
+              <!-- <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-32">
+              <input matInput formControlName="minOrder" min="0" max="1000000" [placeholder]="'Min Orders'" />
+            </mat-form-field>
+            <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-32">
+              <input matInput formControlName="maxOrder" min="0" max="1000000" [placeholder]="'Max Orders'" />
+            </mat-form-field> -->
+              <!-- <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36">
+              <input matInput formControlName="eqOrder" min="0" max="1000000" [placeholder]="'Exact Orders'" />
+            </mat-form-field> -->
             </form>
           </div>
         }
@@ -425,7 +433,7 @@
                               >
                                 <mat-icon
                                   svgIcon="mat_outline:content_copy"
-                                  class="icon-size-4"
+                                  class="icon-size-3"
                                 ></mat-icon>
                               </button>
                             }
@@ -446,29 +454,26 @@
                               >
                                 <mat-icon
                                   svgIcon="mat_outline:content_copy"
-                                  class="icon-size-4"
+                                  class="icon-size-3"
                                 ></mat-icon>
                               </button>
                             }
                           </div>
 
-                          <div class="flex items-center">
-                            <span
-                              class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium"
-                              [ngClass]="{
+                          <!-- <div class="flex items-center">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium" [ngClass]="{
                                 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400':
                                   contact?.order_count < 10,
                                 'bg-primary/10 text-primary dark:bg-primary/20':
                                   contact?.order_count >= 10,
-                              }"
-                            >
-                              {{ contact?.order_count || 0 }}
-                            </span>
-                          </div>
+                              }">
+                      {{ contact?.order_count || 0 }}
+                    </span>
+                  </div> -->
 
                           <div class="flex items-center">
                             <span
-                              class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium"
+                              class="inline-flex items-center px-2.5 py-1 text-xs font-medium"
                               [ngClass]="{
                                 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400':
                                   contact?.product_count < 1,
@@ -576,17 +581,22 @@
                                     >{{ user.email }}</span
                                   >
                                 </div>
+
                                 <div class="flex items-center">
                                   <span
-                                    class="py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400 border border-blue-100 dark:border-blue-900/60"
+                                    class="py-0.5 px-0.5 text-[10px] font-semibold uppercase tracking-wide rounded bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400 border border-blue-100 dark:border-blue-900/60"
                                   >
                                     {{ user.role }}
                                   </span>
                                 </div>
-                                <div class="flex items-center">
+
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                                <div class="items-start">
                                   <button
                                     mat-icon-button
-                                    class="text-gray-500 hover:text-primary hover:bg-primary/10 transition-all"
+                                    class="text-gray-500 hover:text-primary hover:bg-primary/10 transition-all -ml-4"
                                     (click)="openInNewTab(user._id)"
                                     matTooltip="View seller"
                                   >

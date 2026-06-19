@@ -89,7 +89,7 @@ export class SellersListComponent implements OnInit, OnDestroy, AfterViewInit {
     { key: "Seller", sortBy: "first_name" },
     { key: "Email", sortBy: "email" },
     { key: "Contact", sortBy: "contact_no" },
-    { key: "Orders" },
+    // { key: "Orders" },
     { key: "Products", sortBy: "product_count" },
     { key: "Shops" },
     { key: "Status" },
@@ -219,8 +219,9 @@ export class SellersListComponent implements OnInit, OnDestroy, AfterViewInit {
         takeUntil(this._unsubscribeAll),
         debounceTime(300),
         switchMap((query) => {
+          // Changed from query["shops"].join("|") to query["shops"].join(",")
           if (Array.isArray(query["shops"])) {
-            query["shops"] = query["shops"].join("|");
+            query["shops"] = query["shops"].join(",");
           }
           this.isLoading = true;
           this.countBasedFilter = Object.fromEntries(
@@ -523,6 +524,9 @@ export class SellersListComponent implements OnInit, OnDestroy, AfterViewInit {
     this.sellerStatusfromGroup.get("status").setValue("");
     this.searchInputControl.setValue(null);
     this.sellerStatusfromGroup.get("shops").setValue([]);
+    this.sellerStatusfromGroup.get("minProduct").setValue("");
+    this.sellerStatusfromGroup.get("maxProduct").setValue("");
+    this.sellerStatusfromGroup.get("eqProduct").setValue("");
   }
 
   /**

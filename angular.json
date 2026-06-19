@@ -194,5 +194,10 @@
       "@angular-eslint/schematics"
     ],
     "analytics": false
-  }
+  },
+   "optimization": false,
+  "buildOptimizer": false,
+  "sourceMap": true,
+  "vendorChunk": true,
+  "namedChunks": true
 }
