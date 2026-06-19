@@ -7,7 +7,7 @@ import {
   OnInit,
 } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { ActivatedRoute, Router } from "@angular/router";
+import { ActivatedRoute } from "@angular/router";
 import { fuseAnimations } from "@fuse/animations";
 import { FuseUtilsService } from "@fuse/services/utils";
 import { Observable, Subject, takeUntil } from "rxjs";

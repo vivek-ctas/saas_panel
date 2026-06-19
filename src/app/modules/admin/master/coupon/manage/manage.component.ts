@@ -1,10 +1,7 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
-import { FuseAlertService } from "@fuse/components/alert";
 import { FuseUtilsService } from "@fuse/services/utils";
-import { AlertService } from "app/core/alert/alert.service";
-import { Coupon } from "app/core/coupon/coupon.model";
 import { CouponService } from "app/core/coupon/coupon.service";
 import { PlanService } from "app/core/manage-plan/plan.service";
 import { UserSessionsService } from "app/core/session/user-sessions.service";
@@ -41,8 +38,6 @@ export class CouponManageComponent implements OnInit, OnDestroy {
     private _router: Router,
     private _route: ActivatedRoute,
     private _changeDetectorRef: ChangeDetectorRef,
-    private _fuseAlertService: FuseAlertService,
-    private _alertService: AlertService,
     private _utilService: FuseUtilsService,
   ) {}
 

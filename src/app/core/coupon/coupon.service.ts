@@ -8,7 +8,6 @@ import { Pagination } from "../pagination/pagination.types";
 import {
   Coupon,
   CouponFilters,
-  CouponQueryOptions,
   CouponResponse,
   CouponsListResponse,
   CouponStatsResponse,

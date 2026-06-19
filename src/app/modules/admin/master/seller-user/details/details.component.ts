@@ -7,17 +7,11 @@ import {
   ElementRef,
   OnDestroy,
   OnInit,
-  TemplateRef,
   ViewChild,
   ViewEncapsulation,
 } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators,
-} from "@angular/forms";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { OverlayRef } from "@angular/cdk/overlay";
 import { MatDrawerToggleResult } from "@angular/material/sidenav";
 import { Subject } from "rxjs";

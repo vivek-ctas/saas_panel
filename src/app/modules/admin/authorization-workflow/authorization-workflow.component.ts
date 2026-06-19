@@ -16,12 +16,6 @@ import { environment } from "environments/environment";
 import { AmazonService } from "app/core/amazon/amazon.service";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import { NavigationService } from "app/core/navigation/navigation.service";
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators,
-} from "@angular/forms";
 
 @Component({
   standalone: false,
@@ -64,7 +58,6 @@ export class AuthorizationWorkflowComponent implements OnInit, OnDestroy {
     private sanitizer: DomSanitizer,
     private _confirmationService: FuseConfirmationService,
     private _amazonService: AmazonService,
-    private _formBuilder: FormBuilder,
     private _changeDetectorRef: ChangeDetectorRef,
     private _localService: LocalStorageService,
     private _navigationService: NavigationService,

@@ -6,9 +6,7 @@ import {
   Inject,
   OnDestroy,
   OnInit,
-  QueryList,
   ViewChild,
-  ViewChildren,
   ViewEncapsulation,
 } from "@angular/core";
 import { DOCUMENT } from "@angular/common";
