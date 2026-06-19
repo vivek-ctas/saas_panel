@@ -114,7 +114,6 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
         this.calculatePrices();
       });
 
-
     this._planService.currencies$
       .pipe(takeUntil(this._unsubscribeAll))
       .subscribe((currencies) => {
@@ -270,7 +269,6 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
     });
     this.calculatePrices();
 
-
     if (plan.marketing_features?.length) {
       plan.marketing_features.forEach((feature: string) => {
         this.marketingFeatures.push(this.fb.control(feature));
@@ -336,8 +334,7 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
     // Backward compatibility for Yearly (if still needed)
     if (interval === "year") {
       const yearlyBasePrice = price * 12;
-      const priceYearly =
-        yearlyBasePrice - (yearlyBasePrice * discount) / 100;
+      const priceYearly = yearlyBasePrice - (yearlyBasePrice * discount) / 100;
       this.planFormGroup
         .get("price_yearly")
         .setValue(priceYearly, { emitEvent: false });
@@ -346,4 +343,3 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
     }
   }
 }
-

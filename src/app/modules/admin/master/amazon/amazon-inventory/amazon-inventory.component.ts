@@ -362,7 +362,11 @@ export class AmazonInventoryComponent
             this.tmpQry,
           );
         }),
+        map(() => {
+          this.isLoading = false;
+        }),
       )
+
       .subscribe();
   }
   setProductId = (id: string) => (this.selectedProduct = id);

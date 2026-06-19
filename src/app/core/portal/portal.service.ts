@@ -47,6 +47,17 @@ export class PortalService {
     search: string = "",
     filterQuery: any = {},
   ): Observable<{ pagination: Pagination; data: Portal[] }> {
+    // Create a clean filter object by removing empty/undefined keys
+    const cleanFilters: any = {};
+    if (filterQuery) {
+      Object.keys(filterQuery).forEach((key) => {
+        const val = filterQuery[key];
+        if (val !== undefined && val !== null && val !== "") {
+          cleanFilters[key] = val;
+        }
+      });
+    }
+
     return this._httpClient
       .get<{ pagination: Pagination; data: Portal[] }>(
         environment.apiBaseUrl + "/portal/get-all-portal-list",
@@ -56,7 +67,7 @@ export class PortalService {
             limit: size,
             sortBy: `${sort}:${order || "desc"}`,
             search,
-            ...filterQuery,
+            ...cleanFilters, // Spread the cleaned filter instead
           },
         },
       )

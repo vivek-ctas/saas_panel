@@ -327,7 +327,7 @@ export class TagListComponent implements OnInit, AfterViewInit, OnDestroy {
 
   refresh(): void {
     this.tmpQry = {};
-    this.tagStatusfromGroup.get("status").setValue(3);
+    this.tagStatusfromGroup.get("status").setValue("");
     this.searchInputControl.setValue(null);
   }
 

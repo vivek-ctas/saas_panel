@@ -75,6 +75,27 @@ export class PlanService {
     search: string = "",
     filterQuery: any = {},
   ): Observable<{ pagination: Pagination; data: Plan[] }> {
+    // Helper function to scrub out empty string, null, or undefined keys
+    const cleanObject = (obj: any) => {
+      const cleanObj: any = {};
+      if (obj) {
+        Object.keys(obj).forEach((key) => {
+          const val = obj[key];
+          if (
+            val !== undefined &&
+            val !== null &&
+            val !== "" &&
+            !(Array.isArray(val) && val.length === 0)
+          ) {
+            cleanObj[key] = val;
+          }
+        });
+      }
+      return cleanObj;
+    };
+
+    const cleanFilters = cleanObject(filterQuery);
+
     return this._httpClient
       .get<{ pagination: Pagination; data: Plan[] }>(
         environment.apiBaseUrl + "/manage-plan",
@@ -84,7 +105,7 @@ export class PlanService {
             limit: size,
             sortBy: `${sort}:${order || "desc"}`,
             search,
-            ...filterQuery,
+            ...cleanFilters, // Safely spreads filtered keys without sending bad parameters
           },
         },
       )

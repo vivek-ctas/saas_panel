@@ -63,7 +63,7 @@
               matPrefix
             ></mat-icon>
             <mat-select formControlName="status" placeholder="Status">
-              <mat-option [value]="3">All</mat-option>
+              <mat-option [value]="">All</mat-option>
               <mat-option [value]="1">Active</mat-option>
               <mat-option [value]="0">Inactive</mat-option>
             </mat-select>
@@ -102,35 +102,41 @@
 
     <!-- Main -->
     <div class="flex flex-auto overflow-auto mb-4 mt-2">
-      <!-- Role list -->
       <div
         class="flex flex-col flex-auto every-list-mb overflow-auto sm:overflow-y-auto"
       >
-        <!-- SKELETON LOADER STATE (10 Rows) -->
-        @if (isLoading) {
-          <div class="grid overflow-auto-y">
-            <!-- Replicated Header Matrix for Layout Matching -->
-            <div
-              class="z-10 sticky top-0 grid gap-2 py-2 px-3 md:px-3 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
-              [ngClass]="{
-                'role-grid': isSuperAdmin || canUpdate,
-                'role-restricted': !isSuperAdmin && !canUpdate && canDelete,
-                'role-no-control': !isSuperAdmin && !canUpdate && !canDelete,
-              }"
-            >
-              <div>Creation Date</div>
-              <div>Role Name</div>
-              <div>Section List</div>
-              <div>Updated Date</div>
-              @if (isSuperAdmin || canUpdate) {
-                <div>Status</div>
-              }
-              @if (isSuperAdmin || canUpdate || canDelete) {
-                <div>Action</div>
-              }
+        <div class="grid overflow-auto-y">
+          <div
+            class="z-10 sticky top-0 grid gap-2 py-2 px-3 md:px-3 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
+            [ngClass]="{
+              'role-grid': isSuperAdmin || canUpdate,
+              'role-restricted': !isSuperAdmin && !canUpdate && canDelete,
+              'role-no-control': !isSuperAdmin && !canUpdate && !canDelete,
+            }"
+            matSort
+            matSortDisableClear
+          >
+            <div class="flex items-center" [mat-sort-header]="'createdAt'">
+              Creation Date
             </div>
+            <div class="flex items-center" [mat-sort-header]="'role_name'">
+              Role Name
+            </div>
+            <div class="flex items-center">Section List</div>
+            <div class="flex items-center" [mat-sort-header]="'updatedAt'">
+              Updated Date
+            </div>
+            @if (isSuperAdmin || canUpdate) {
+              <div class="flex items-center" [mat-sort-header]="'status'">
+                Status
+              </div>
+            }
+            @if (isSuperAdmin || canUpdate || canDelete) {
+              <div class="flex items-center">Action</div>
+            }
+          </div>
 
-            <!-- 10 Shimmer Rows -->
+          @if (isLoading) {
             @for (item of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track $index) {
               <div
                 class="grid items-center gap-2 py-3 px-3 md:px-3 border-b animate-pulse"
@@ -140,17 +146,12 @@
                   'role-no-control': !isSuperAdmin && !canUpdate && !canDelete,
                 }"
               >
-                <!-- Creation Date Skeleton -->
                 <div
                   class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-28"
                 ></div>
-
-                <!-- Role Name Skeleton -->
                 <div
                   class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-32"
                 ></div>
-
-                <!-- Section Tags Skeleton -->
                 <div class="flex flex-row flex-wrap gap-2 py-0.5">
                   <div
                     class="h-6 bg-gray-200 dark:bg-gray-700 rounded-full w-16"
@@ -159,20 +160,14 @@
                     class="h-6 bg-gray-200 dark:bg-gray-700 rounded-full w-20"
                   ></div>
                 </div>
-
-                <!-- Updated Date Skeleton -->
                 <div
                   class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-28"
                 ></div>
-
-                <!-- Toggle Switch Skeleton -->
                 @if (isSuperAdmin || canUpdate) {
                   <div
                     class="w-9 h-5 bg-gray-200 dark:bg-gray-700 rounded-full"
                   ></div>
                 }
-
-                <!-- Action Buttons Skeleton -->
                 @if (isSuperAdmin || canUpdate || canDelete) {
                   <div class="flex gap-2">
                     @if (isSuperAdmin || canUpdate) {
@@ -189,53 +184,9 @@
                 }
               </div>
             }
-          </div>
-        } @else {
-          <!-- ACTUAL DATA STATE -->
-          @if (roleFormInput | async; as roles) {
-            @if (roles.length > 0) {
-              <div class="grid overflow-auto-y">
-                <!-- Header -->
-                <div
-                  class="z-10 sticky top-0 grid gap-2 py-2 px-3 md:px-3 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
-                  [ngClass]="{
-                    'role-grid': isSuperAdmin || canUpdate,
-                    'role-restricted': !isSuperAdmin && !canUpdate && canDelete,
-                    'role-no-control':
-                      !isSuperAdmin && !canUpdate && !canDelete,
-                  }"
-                  matSort
-                  matSortDisableClear
-                >
-                  <div
-                    class="flex items-center"
-                    [mat-sort-header]="'createdAt'"
-                  >
-                    Creation Date
-                  </div>
-                  <div
-                    class="flex items-center"
-                    [mat-sort-header]="'role_name'"
-                  >
-                    Role Name
-                  </div>
-                  <div class="flex items-center">Section List</div>
-                  <div
-                    class="flex items-center"
-                    [mat-sort-header]="'updatedAt'"
-                  >
-                    Updated Date
-                  </div>
-                  @if (isSuperAdmin || canUpdate) {
-                    <div class="flex items-center" [mat-sort-header]="'status'">
-                      Status
-                    </div>
-                  }
-                  @if (isSuperAdmin || canUpdate || canDelete) {
-                    <div class="flex items-center">Action</div>
-                  }
-                </div>
-                <!-- Rows -->
+          } @else {
+            @if (roleFormInput | async; as roles) {
+              @if (roles.length > 0) {
                 @for (type of roles; track trackByFn($index, type)) {
                   <div
                     class="grid items-center gap-2 py-1 px-3 md:px-3 border-b"
@@ -247,7 +198,6 @@
                         !isSuperAdmin && !canUpdate && !canDelete,
                     }"
                   >
-                    <!-- Role -->
                     <div class="font-semibold text-sm">
                       {{ type.createdAt | date: "dd-MM-yyyy HH:mm" || "-" }}
                     </div>
@@ -274,18 +224,15 @@
                     @if (isSuperAdmin || canUpdate) {
                       <div>
                         <span class="inline-flex items-center">
-                          @if (isSuperAdmin || canUpdate) {
-                            <mat-slide-toggle
-                              [checked]="type.status === 1 ? true : false"
-                              (change)="toggleRoleStatus(type._id, $event)"
-                              [color]="'primary'"
-                            >
-                            </mat-slide-toggle>
-                          }
+                          <mat-slide-toggle
+                            [checked]="type.status === 1"
+                            (change)="toggleRoleStatus(type._id, $event)"
+                            [color]="'primary'"
+                          >
+                          </mat-slide-toggle>
                         </span>
                       </div>
                     }
-                    <!-- Action button -->
                     @if (isSuperAdmin || canUpdate || canDelete) {
                       <div class="flex">
                         @if (isSuperAdmin || canUpdate) {
@@ -320,63 +267,59 @@
                     }
                   </div>
                 }
-              </div>
-            } @else {
-              <ng-container [ngTemplateOutlet]="noRecord"></ng-container>
+              } @else {
+                <ng-container [ngTemplateOutlet]="noRecord"></ng-container>
+              }
             }
           }
-        }
+        </div>
+      </div>
 
-        <!-- Paginator Footer -->
-        @if (roleFormInput | async; as roles) {
-          @if (roles.length) {
-            <div class="overflow-auto">
+      @if (roleFormInput | async; as roles) {
+        @if (roles.length) {
+          <div class="overflow-auto">
+            <div
+              class="sm:absolute absolute inset-x-0 bottom-0 flex-rowm:inset-x-0 sm:bottom-0 flex flex-col sm:flex-row justify-between border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+            >
               <div
-                class="sm:absolute absolute inset-x-0 bottom-0 flex-rowm:inset-x-0 sm:bottom-0 flex flex-col sm:flex-row justify-between border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                class="flex flex-wrap sm:pr-3 sm:pl-2 items-center font-semibold text-secondary"
               >
-                <div
-                  class="flex flex-wrap sm:pr-3 sm:pl-2 items-center font-semibold text-secondary"
-                >
-                  <mat-paginator
-                    [ngClass]="{
-                      'pointer-events-none': isLoading,
-                    }"
-                    [length]="pagination?.length"
-                    [pageSize]="pagination?.size"
-                    [pageSizeOptions]="[5, 10, 25, 100]"
-                    [pageIndex]="pagination?.page - 1"
-                    [showFirstLastButtons]="true"
-                  ></mat-paginator>
-                </div>
+                <mat-paginator
+                  [ngClass]="{
+                    'pointer-events-none': isLoading,
+                  }"
+                  [length]="pagination?.length"
+                  [pageSize]="pagination?.size"
+                  [pageSizeOptions]="[5, 10, 25, 100]"
+                  [pageIndex]="pagination?.page - 1"
+                  [showFirstLastButtons]="true"
+                ></mat-paginator>
               </div>
             </div>
-          }
-        }
-
-        <!-- Empty State Template -->
-        <ng-template #noRecord>
-          <div
-            class="flex flex-col items-center justify-center p-12 sm:p-20 text-center"
-          >
-            <div
-              class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4"
-            >
-              <mat-icon
-                class="icon-size-12 text-primary"
-                [svgIcon]="'heroicons_outline:shield-exclamation'"
-              ></mat-icon>
-            </div>
-            <h3
-              class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
-            >
-              No roles found
-            </h3>
-            <p class="text-gray-500 dark:text-gray-400 max-w-sm">
-              Get started by adding your first role to the system.
-            </p>
           </div>
-        </ng-template>
-      </div>
+        }
+      }
+
+      <ng-template #noRecord>
+        <div
+          class="flex flex-col items-center justify-center p-12 sm:p-20 text-center"
+        >
+          <div
+            class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4"
+          >
+            <mat-icon
+              class="icon-size-12 text-primary"
+              [svgIcon]="'heroicons_outline:shield-exclamation'"
+            ></mat-icon>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+            No roles found
+          </h3>
+          <p class="text-gray-500 dark:text-gray-400 max-w-sm">
+            Get started by adding your first role to the system.
+          </p>
+        </div>
+      </ng-template>
     </div>
   </div>
 </div>

@@ -458,7 +458,7 @@ export class UserListComponent implements OnInit, OnDestroy, AfterViewInit {
 
   refresh(): void {
     this.tmpQry = {};
-    this.sellerStatusfromGroup.get("status").setValue(1);
+    this.sellerStatusfromGroup.get("status").setValue("");
     this.searchInputControl.setValue(null);
   }
 
