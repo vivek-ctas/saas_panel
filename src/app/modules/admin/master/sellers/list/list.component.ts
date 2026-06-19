@@ -89,7 +89,7 @@ export class SellersListComponent implements OnInit, OnDestroy, AfterViewInit {
     { key: "Seller", sortBy: "first_name" },
     { key: "Email", sortBy: "email" },
     { key: "Contact", sortBy: "contact_no" },
-    { key: "Orders" },
+    // { key: "Orders" },
     { key: "Products", sortBy: "product_count" },
     { key: "Shops" },
     { key: "Status" },
