@@ -26,9 +26,6 @@ export class PlanService {
     null,
   );
   private _plans: BehaviorSubject<Plan[] | null> = new BehaviorSubject(null);
-  private _currencies: BehaviorSubject<Currency[] | null> = new BehaviorSubject(
-    null,
-  );
   private _features = new BehaviorSubject<Feature[] | null>(null);
 
   /**
@@ -38,7 +35,6 @@ export class PlanService {
     private _httpClient: HttpClient,
     private _masterService: MasterService,
   ) {
-    !this._currencies.getValue() && this.getCurrencies().subscribe();
     this.getActiveFeaturesAndSectionsList().subscribe();
   }
   /**
@@ -52,9 +48,7 @@ export class PlanService {
     return this._plans.asObservable();
   }
 
-  get currencies$(): Observable<Currency[]> {
-    return this._currencies.asObservable();
-  }
+
   // Getter for Features
   get features$(): Observable<Feature[] | null> {
     return this._features.asObservable();
@@ -146,20 +140,7 @@ export class PlanService {
       }),
     );
   }
-  getCurrencies(): Observable<ResponseCurrncyObject> {
-    return this._masterService
-      .get("/manage-plan/get-currencies", {}, true)
-      .pipe(
-        switchMap((response: ResponseCurrncyObject) => {
-          if (response.status === 200) {
-            this._currencies.next(response.data);
-            return of(response);
-          } else {
-            return throwError(response);
-          }
-        }),
-      );
-  }
+
 
   /**
    *  Update plan

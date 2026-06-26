@@ -35,6 +35,7 @@ export class NavigationService {
     "amazon.inventory",
     "manage-role",
     "manage-plan",
+    "manage-contact",
     "coupon",
   ];
   userNavAllow = [
@@ -56,6 +57,7 @@ export class NavigationService {
     user: ["manage-user"],
     roles: ["manage-role"],
     plans: ["manage-plan"],
+    contact: ["manage-contact"],
     coupons: ["coupon"],
     "system log": ["system-log"],
   };

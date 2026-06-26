@@ -48,7 +48,9 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
   selectedSection = [];
   planFormInput: Observable<Plan[]>;
   featurList: Observable<Feature[]>;
-  currencyList: Currency[] = [];
+  currencyList: Currency[] = [
+    { code: "usd", currency: "USD" },
+  ];
   featureIds: { [key: string]: string[] } = {};
   featureSearchCtrl: FormControl = new FormControl("");
   filteredFeatures$: Observable<Feature[]>;
@@ -80,9 +82,9 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
           Validators.pattern("^[0-9]{1,10}(\\.[0-9]{1,2})?$"), // Limits whole number up to 10 digits
         ],
       ],
-      currency: ["inr", Validators.required],
+      currency: ["usd", Validators.required],
       interval: ["month", Validators.required],
-      trial_days: [14, [Validators.required, Validators.min(1)]],
+      trial_days: [14, [Validators.required, Validators.min(0)]],
       is_custom_plan: [false],
       is_popular: [false],
       discount: [0, [Validators.min(0), Validators.max(100)]],
@@ -114,13 +116,7 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
         this.calculatePrices();
       });
 
-    this._planService.currencies$
-      .pipe(takeUntil(this._unsubscribeAll))
-      .subscribe((currencies) => {
-        if (currencies) {
-          this.currencyList = currencies;
-        }
-      });
+
     // Setup searchable filtering logic
     this.filteredFeatures$ = combineLatest([
       this.featurList.pipe(startWith([])),
@@ -137,13 +133,7 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
       }),
     );
 
-    this._planService.currencies$
-      .pipe(takeUntil(this._unsubscribeAll))
-      .subscribe((currencies) => {
-        if (currencies) {
-          this.currencyList = currencies;
-        }
-      });
+
 
     if (this._route.snapshot.paramMap.get("id")) {
       this.planId = this._route.snapshot.paramMap.get("id");
