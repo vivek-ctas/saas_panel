@@ -80,6 +80,13 @@ export const defaultNavigation: FuseNavigationItem[] = [
     link: "/master/manage-plan",
   },
   {
+    id: "manage-contact",
+    title: "Contact",
+    type: "basic",
+    icon: "heroicons_solid:mail",
+    link: "/master/contact",
+  },
+  {
     id: "coupon",
     title: "Coupons",
     // subtitle: 'Manage coupons',

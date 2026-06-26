@@ -110,6 +110,12 @@ const routes: Routes = [
         loadChildren: () =>
           import("./coupon/coupon.module").then((m) => m.CouponModule),
       },
+      {
+        path: "contact",
+        canActivate: [PermissionAuthGuard],
+        loadChildren: () =>
+          import("./contact/contact.module").then((m) => m.ContactModule),
+      },
     ],
   },
 ];
@@ -118,4 +124,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class MasterRoutingModule {}
+export class MasterRoutingModule { }

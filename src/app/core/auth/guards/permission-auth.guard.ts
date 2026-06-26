@@ -49,6 +49,8 @@ export class PermissionAuthGuard implements CanActivate {
       return true;
     } else if (this.isSuperAdmin && state.url.includes("/manage-plan")) {
       return true;
+    } else if (this.isSuperAdmin && state.url.includes("/master/contact")) {
+      return true;
     } else {
       this._router.navigate(["/dashboard"]);
       return false;

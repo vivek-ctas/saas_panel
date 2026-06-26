@@ -1,31 +1,18 @@
 <div
-  class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden bg-white dark:bg-gray-800 shadow-sm"
->
+  class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden bg-white dark:bg-gray-800 shadow-sm">
   <!-- Header -->
   <div class="flex flex-col flex-auto overflow-hidden">
     <!-- Header -->
     <div
-      class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-1 sm:px-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm"
-    >
+      class="relative flex flex-col sm:flex-row flex-0 sm:items-center sm:justify-between px-2 py-1 sm:px-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
       <div class="flex items-center gap-3">
-        <div
-          class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center"
-        >
-          <a
-            (click)="$event.preventDefault()"
-            mat-icon-button
-            [matTooltip]="tooltip"
-          >
-            <mat-icon
-              class="icon-size-7 mb-0 mr-1 text-black"
-              [svgIcon]="'heroicons_solid:credit-card'"
-            ></mat-icon>
+        <div class="text-3xl font-extrabold tracking-tight lg:mr-auto flex items-center">
+          <a (click)="$event.preventDefault()" mat-icon-button [matTooltip]="tooltip">
+            <mat-icon class="icon-size-7 mb-0 mr-1 text-black" [svgIcon]="'heroicons_solid:credit-card'"></mat-icon>
           </a>
         </div>
         <div>
-          <h1
-            class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white"
-          >
+          <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
             Plan List
           </h1>
           <!-- <p class="text-sm text-gray-500 dark:text-gray-400">{{pagination?.length | i18nPlural: {'=0' : 'No plans', '=1' : '1 plan', 'other': pagination?.length + ' plans'} }}</p>
@@ -36,32 +23,15 @@
       <!-- Actions -->
       <div class="flex flex-wrap items-center gap-1 mt-3 sm:mt-0">
         <!-- Search -->
-        <mat-form-field
-          class="fuse-mat-dense fuse-mat-no-subscript min-w-56 -mb-5"
-        >
-          <mat-icon
-            class="icon-size-5 text-gray-400"
-            matPrefix
-            [svgIcon]="'heroicons_solid:search'"
-          ></mat-icon>
-          <input
-            matInput
-            [formControl]="searchInputControl"
-            maxlength="50"
-            [autocomplete]="'off'"
-            [placeholder]="'Search plans...'"
-          />
+        <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-56 -mb-5">
+          <mat-icon class="icon-size-5 text-gray-400" matPrefix [svgIcon]="'heroicons_solid:search'"></mat-icon>
+          <input matInput [formControl]="searchInputControl" maxlength="50" [autocomplete]="'off'"
+            [placeholder]="'Search plans...'" />
         </mat-form-field>
         <!-- Status filter -->
         <form [formGroup]="planSearchFromGroup" class="flex-shrink-0">
-          <mat-form-field
-            class="fuse-mat-dense fuse-mat-no-subscript min-w-36 -mb-5"
-          >
-            <mat-icon
-              svgIcon="mat_outline:filter_alt"
-              class="icon-size-5 text-gray-400"
-              matPrefix
-            ></mat-icon>
+          <mat-form-field class="fuse-mat-dense fuse-mat-no-subscript min-w-36 -mb-5">
+            <mat-icon svgIcon="mat_outline:filter_alt" class="icon-size-5 text-gray-400" matPrefix></mat-icon>
             <mat-select formControlName="status" placeholder="Status">
               <mat-option [value]="">All</mat-option>
               <mat-option [value]="1">Active</mat-option>
@@ -71,372 +41,257 @@
         </form>
 
         <!-- Refresh Button -->
-        <button
-          type="button"
-          mat-mini-fab
-          (click)="refresh()"
+        <button type="button" mat-mini-fab (click)="refresh()"
           class="rounded-md min-w-8 min-h-8 w-8 h-8 flex items-center justify-center search-bar-btn bg-primary text-white"
-          matTooltip="Refresh"
-        >
-          <mat-icon
-            class="icon-size-5"
-            svgIcon="mat_outline:refresh"
-          ></mat-icon>
+          matTooltip="Refresh">
+          <mat-icon class="icon-size-5" svgIcon="mat_outline:refresh"></mat-icon>
         </button>
         <!-- Add Plan Button -->
         @if (isSuperAdmin || canAdd) {
-          <button
-            type="button"
-            class="flex items-center gap-2 px-4 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
-            mat-flat-button
-            (click)="addPlan()"
-          >
-            <mat-icon
-              class="icon-size-5"
-              [svgIcon]="'heroicons_outline:plus'"
-            ></mat-icon>
-            <span>Add Plan</span>
-          </button>
+        <button type="button"
+          class="flex items-center gap-2 px-4 bg-primary text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200"
+          mat-flat-button (click)="addPlan()">
+          <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
+          <span>Add Plan</span>
+        </button>
         }
       </div>
     </div>
 
     <!-- Main -->
     <div class="flex flex-auto overflow-auto mb-4" matSort matSortDisableClear>
-      <div
-        class="flex flex-col flex-auto every-list-mb overflow-auto sm:overflow-y-auto"
-      >
+      <div class="flex flex-col flex-auto every-list-mb overflow-auto sm:overflow-y-auto">
         @if (isLoading) {
-          <div class="grid overflow-auto-y">
-            <div
-              class="z-10 sticky top-0 grid gap-2 py-2 px-3 md:px-3 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
-              [ngClass]="{
+        <div class="grid overflow-auto-y">
+          <div
+            class="z-10 sticky top-0 grid gap-2 py-2 px-3 md:px-3 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
+            [ngClass]="{
                 'role-grid': isSuperAdmin || canUpdate,
                 'role-restricted': !isSuperAdmin && !canUpdate && canDelete,
                 'role-no-control': !isSuperAdmin && !canUpdate && !canDelete,
-              }"
-            >
-              <div>Creation Date</div>
-              <div>Plan Name</div>
-              <div>Price</div>
-              <div>Marketing Features</div>
-              <div>Features</div>
-              <div>Updated Date</div>
-              @if (isSuperAdmin || canUpdate) {
-                <div>Status</div>
-              }
-              @if (isSuperAdmin || canUpdate || canDelete) {
-                <div>Action</div>
-              }
-            </div>
+              }">
+            <div>Creation Date</div>
+            <div>Plan Name</div>
+            <div>Price (in cents)</div>
+            <div>Marketing Features</div>
+            <div>Features</div>
+            <div>Updated Date</div>
+            @if (isSuperAdmin || canUpdate) {
+            <div>Status</div>
+            }
+            @if (isSuperAdmin || canUpdate || canDelete) {
+            <div>Action</div>
+            }
+          </div>
 
-            @for (item of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track $index) {
-              <div
-                class="grid items-center gap-2 py-3 px-3 md:px-3 border-b animate-pulse"
-                [ngClass]="{
+          @for (item of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track $index) {
+          <div class="grid items-center gap-2 py-3 px-3 md:px-3 border-b animate-pulse" [ngClass]="{
                   'role-grid': isSuperAdmin || canUpdate,
                   'role-restricted': !isSuperAdmin && !canUpdate && canDelete,
                   'role-no-control': !isSuperAdmin && !canUpdate && !canDelete,
-                }"
-              >
-                <div
-                  class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-28"
-                ></div>
+                }">
+            <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-28"></div>
 
-                <div
-                  class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-20"
-                ></div>
+            <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-20"></div>
 
-                <div class="flex flex-row flex-wrap gap-1 mt-1">
-                  <div
-                    class="h-5 bg-gray-200 dark:bg-gray-700 rounded-full w-16"
-                  ></div>
-                  <div
-                    class="h-5 bg-gray-200 dark:bg-gray-700 rounded-full w-14"
-                  ></div>
-                </div>
+            <div class="flex flex-row flex-wrap gap-1 mt-1">
+              <div class="h-5 bg-gray-200 dark:bg-gray-700 rounded-full w-16"></div>
+              <div class="h-5 bg-gray-200 dark:bg-gray-700 rounded-full w-14"></div>
+            </div>
 
-                <div class="flex items-center">
-                  <div
-                    class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full"
-                  ></div>
-                </div>
+            <div class="flex items-center">
+              <div class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
+            </div>
 
-                <div
-                  class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-28"
-                ></div>
+            <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-28"></div>
 
-                @if (isSuperAdmin || canUpdate) {
-                  <div
-                    class="w-9 h-5 bg-gray-200 dark:bg-gray-700 rounded-full"
-                  ></div>
-                }
+            @if (isSuperAdmin || canUpdate) {
+            <div class="w-9 h-5 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
+            }
 
-                @if (isSuperAdmin || canUpdate || canDelete) {
-                  <div class="flex gap-2">
-                    @if (isSuperAdmin || canUpdate) {
-                      <div
-                        class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full"
-                      ></div>
-                    }
-                    @if (isSuperAdmin || canDelete) {
-                      <div
-                        class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full"
-                      ></div>
-                    }
-                  </div>
-                }
-              </div>
+            @if (isSuperAdmin || canUpdate || canDelete) {
+            <div class="flex gap-2">
+              @if (isSuperAdmin || canUpdate) {
+              <div class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
+              }
+              @if (isSuperAdmin || canDelete) {
+              <div class="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
+              }
+            </div>
             }
           </div>
+          }
+        </div>
         } @else {
-          @if (planFormInput | async; as plans) {
-            @if (plans.length > 0) {
-              <div class="grid overflow-auto-y">
-                <div
-                  class="z-10 sticky top-0 grid gap-2 py-2 px-3 md:px-3 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
-                  [ngClass]="{
+        @if (planFormInput | async; as plans) {
+        @if (plans.length > 0) {
+        <div class="grid overflow-auto-y">
+          <div
+            class="z-10 sticky top-0 grid gap-2 py-2 px-3 md:px-3 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
+            [ngClass]="{
                     'role-grid': isSuperAdmin || canUpdate,
                     'role-restricted': !isSuperAdmin && !canUpdate && canDelete,
                     'role-no-control':
                       !isSuperAdmin && !canUpdate && !canDelete,
-                  }"
-                >
-                  <div
-                    class="flex items-center"
-                    [mat-sort-header]="'createdAt'"
-                  >
-                    Creation Date
-                  </div>
-                  <div class="flex items-center" [mat-sort-header]="'name'">
-                    Plan Name
-                  </div>
-                  <div class="flex items-center">Price</div>
-                  <div class="flex items-center">Marketing Features</div>
+                  }">
+            <div class="flex items-center" [mat-sort-header]="'createdAt'">
+              Creation Date
+            </div>
+            <div class="flex items-center" [mat-sort-header]="'name'">
+              Plan Name
+            </div>
+            <div class="flex items-center">Price (in cents)</div>
+            <div class="flex items-center">Marketing Features</div>
 
-                  <div class="flex items-center">Features</div>
-                  <div
-                    class="flex items-center"
-                    [mat-sort-header]="'updatedAt'"
-                  >
-                    Updated Date
-                  </div>
-                  @if (isSuperAdmin || canUpdate) {
-                    <div class="flex items-center" [mat-sort-header]="'status'">
-                      Status
-                    </div>
-                  }
-                  @if (isSuperAdmin || canUpdate || canDelete) {
-                    <div class="flex items-center">Action</div>
-                  }
-                </div>
-                @for (type of plans; track $index) {
-                  <div
-                    class="grid items-center gap-2 py-1 px-3 md:px-3 border-b"
-                    [ngClass]="{
+            <div class="flex items-center">Features</div>
+            <div class="flex items-center" [mat-sort-header]="'updatedAt'">
+              Updated Date
+            </div>
+            @if (isSuperAdmin || canUpdate) {
+            <div class="flex items-center" [mat-sort-header]="'status'">
+              Status
+            </div>
+            }
+            @if (isSuperAdmin || canUpdate || canDelete) {
+            <div class="flex items-center">Action</div>
+            }
+          </div>
+          @for (type of plans; track $index) {
+          <div class="grid items-center gap-2 py-1 px-3 md:px-3 border-b" [ngClass]="{
                       'role-grid': isSuperAdmin || canUpdate,
                       'role-restricted':
                         !isSuperAdmin && !canUpdate && canDelete,
                       'role-no-control':
                         !isSuperAdmin && !canUpdate && !canDelete,
-                    }"
-                  >
-                    <div class="font-semibold text-sm">
-                      {{ type.createdAt | date: "dd-MM-yyyy HH:mm" || "-" }}
-                    </div>
-                    <div
-                      class="truncate font-semibold"
-                      [matTooltip]="type.name"
-                    >
-                      {{ type.name | titlecase }}
-                    </div>
+                    }">
+            <div class="font-semibold text-sm">
+              {{ type.createdAt | date: "dd-MM-yyyy HH:mm" || "-" }}
+            </div>
+            <div class="truncate font-semibold" [matTooltip]="type.name">
+              {{ type.name | titlecase }}
+            </div>
 
-                    <div class="flex flex-col">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <span
-                          class="text-sm font-bold"
-                          *ngIf="
+            <div class="flex flex-col">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-bold" *ngIf="
                             type.interval === 'month' ||
                             type.interval === 'both'
-                          "
-                        >
-                          {{ type.price }} {{ type.currency | uppercase }}/Month
-                        </span>
+                          ">
+                  {{ type.price }} {{ type.currency | uppercase }}/Month
+                </span>
 
-                        <span
-                          class="text-sm font-bold text-gray-400"
-                          *ngIf="type.interval === 'both'"
-                        >
-                          |
-                        </span>
+                <span class="text-sm font-bold text-gray-400" *ngIf="type.interval === 'both'">
+                  |
+                </span>
 
-                        <span
-                          class="text-sm font-bold"
-                          *ngIf="
+                <span class="text-sm font-bold" *ngIf="
                             type.interval === 'quarterly' ||
                             type.interval === 'both'
-                          "
-                        >
-                          {{ type.quarterly_price }}
-                          {{ type.currency | uppercase }}/Quarter
-                        </span>
-                      </div>
+                          ">
+                  {{ type.quarterly_price }}
+                  {{ type.currency | uppercase }}/Quarter
+                </span>
+              </div>
 
-                      <span
-                        class="text-xs text-secondary"
-                        *ngIf="
+              <span class="text-xs text-secondary" *ngIf="
                           (type.interval === 'quarterly' ||
                             type.interval === 'both') &&
                           type.discount > 0
-                        "
-                      >
-                        ({{ type.discount }}% off)
-                      </span>
+                        ">
+                ({{ type.discount }}% off)
+              </span>
 
-                      <span
-                        class="text-sm font-bold"
-                        *ngIf="type.interval === 'year'"
-                      >
-                        {{ type.price }} {{ type.currency | uppercase }}/Year
-                      </span>
-                    </div>
+              <span class="text-sm font-bold" *ngIf="type.interval === 'year'">
+                {{ type.price }} {{ type.currency | uppercase }}/Year
+              </span>
+            </div>
 
-                    <div
-                      class="flex flex-wrap gap-1 mt-1"
-                      *ngIf="type.marketing_features?.length; else noFeatures"
-                    >
-                      <span
-                        *ngFor="
+            <div class="flex flex-wrap gap-1 mt-1" *ngIf="type.marketing_features?.length; else noFeatures">
+              <span *ngFor="
                           let feature of type.marketing_features | slice: 0 : 2
-                        "
-                        class="px-2 py-0.5 text-xs rounded-full bg-primary/10 text-primary font-medium"
-                      >
-                        {{ feature || "-" }}
-                      </span>
+                        " class="px-2 py-0.5 text-xs rounded-full bg-primary/10 text-primary font-medium">
+                {{ feature || "-" }}
+              </span>
 
-                      <span
-                        *ngIf="type.marketing_features.length > 2"
-                        class="px-2 py-0.5 text-xs rounded-full bg-primary/10 text-primary cursor-pointer"
-                        (click)="openMarketingFeatures(type.marketing_features)"
-                      >
-                        +{{ type.marketing_features.length - 2 }} more
-                      </span>
-                    </div>
+              <span *ngIf="type.marketing_features.length > 2"
+                class="px-2 py-0.5 text-xs rounded-full bg-primary/10 text-primary cursor-pointer"
+                (click)="openMarketingFeatures(type.marketing_features)">
+                +{{ type.marketing_features.length - 2 }} more
+              </span>
+            </div>
 
-                    <ng-template #noFeatures>
-                      <span>-</span>
-                    </ng-template>
-                    <div>
-                      <button
-                        mat-icon-button
-                        class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
-                        (click)="CategoryDialogOpen(type?._id)"
-                        matTooltip="View features"
-                      >
-                        <mat-icon
-                          class="icon-size-5"
-                          [svgIcon]="'heroicons_outline:eye'"
-                        ></mat-icon>
-                      </button>
-                    </div>
-                    <div class="font-semibold text-sm">
-                      {{ type.updatedAt | date: "dd-MM-yyyy HH:mm" || "-" }}
-                    </div>
-                    @if (isSuperAdmin || canUpdate) {
-                      <div>
-                        <span class="inline-flex items-center">
-                          @if (isSuperAdmin || canUpdate) {
-                            <mat-slide-toggle
-                              [checked]="type.status === 1 ? true : false"
-                              (change)="togglePlanStatus(type._id, $event)"
-                              [color]="'primary'"
-                            >
-                            </mat-slide-toggle>
-                          }
-                        </span>
-                      </div>
-                    }
-                    @if (isSuperAdmin || canUpdate || canDelete) {
-                      <div class="flex">
-                        @if (isSuperAdmin || canUpdate) {
-                          <button
-                            type="button"
-                            mat-icon-button
-                            class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
-                            [routerLink]="['./edit', type._id]"
-                            matTooltip="Edit plan"
-                          >
-                            <mat-icon
-                              class="icon-size-5"
-                              [svgIcon]="'heroicons_outline:pencil'"
-                            ></mat-icon>
-                          </button>
-                        }
-                        @if (isSuperAdmin || canDelete) {
-                          <button
-                            type="button"
-                            mat-icon-button
-                            class="hover:text-red-500 hover:bg-red-50 transition-all"
-                            (click)="deleteSelectedPlan(type._id)"
-                            matTooltip="Delete plan"
-                          >
-                            <mat-icon
-                              class="icon-size-5 text-red-700 hover:text-red-800"
-                              [svgIcon]="'heroicons_outline:trash'"
-                            ></mat-icon>
-                          </button>
-                        }
-                      </div>
-                    }
-                  </div>
+            <ng-template #noFeatures>
+              <span>-</span>
+            </ng-template>
+            <div>
+              <button mat-icon-button class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
+                (click)="CategoryDialogOpen(type?._id)" matTooltip="View features">
+                <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:eye'"></mat-icon>
+              </button>
+            </div>
+            <div class="font-semibold text-sm">
+              {{ type.updatedAt | date: "dd-MM-yyyy HH:mm" || "-" }}
+            </div>
+            @if (isSuperAdmin || canUpdate) {
+            <div>
+              <span class="inline-flex items-center">
+                @if (isSuperAdmin || canUpdate) {
+                <mat-slide-toggle [checked]="type.status === 1 ? true : false"
+                  (change)="togglePlanStatus(type._id, $event)" [color]="'primary'">
+                </mat-slide-toggle>
                 }
-              </div>
-            } @else {
-              <ng-container [ngTemplateOutlet]="noRecord"></ng-container>
+              </span>
+            </div>
             }
+            @if (isSuperAdmin || canUpdate || canDelete) {
+            <div class="flex">
+              @if (isSuperAdmin || canUpdate) {
+              <button type="button" mat-icon-button
+                class="text-gray-400 hover:text-primary hover:bg-primary/10 transition-all"
+                [routerLink]="['./edit', type._id]" matTooltip="Edit plan">
+                <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:pencil'"></mat-icon>
+              </button>
+              }
+              @if (isSuperAdmin || canDelete) {
+              <button type="button" mat-icon-button class="hover:text-red-500 hover:bg-red-50 transition-all"
+                (click)="deleteSelectedPlan(type._id)" matTooltip="Delete plan">
+                <mat-icon class="icon-size-5 text-red-700 hover:text-red-800"
+                  [svgIcon]="'heroicons_outline:trash'"></mat-icon>
+              </button>
+              }
+            </div>
+            }
+          </div>
           }
+        </div>
+        } @else {
+        <ng-container [ngTemplateOutlet]="noRecord"></ng-container>
+        }
+        }
         }
 
         @if (planFormInput | async; as plans) {
-          @if (plans.length) {
-            <div class="overflow-auto">
-              <div
-                class="sm:absolute absolute inset-x-0 bottom-0 sm:inset-x-0 sm:bottom-0 flex flex-col sm:flex-row justify-between border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
-              >
-                <div
-                  class="flex flex-wrap sm:pr-3 sm:pl-2 items-center font-semibold text-secondary"
-                >
-                  <mat-paginator
-                    [ngClass]="{
+        @if (plans.length) {
+        <div class="overflow-auto">
+          <div
+            class="sm:absolute absolute inset-x-0 bottom-0 sm:inset-x-0 sm:bottom-0 flex flex-col sm:flex-row justify-between border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent">
+            <div class="flex flex-wrap sm:pr-3 sm:pl-2 items-center font-semibold text-secondary">
+              <mat-paginator [ngClass]="{
                       'pointer-events-none': isLoading,
-                    }"
-                    [length]="pagination?.length"
-                    [pageSize]="pagination?.size"
-                    [pageSizeOptions]="[5, 10, 25, 100]"
-                    [pageIndex]="pagination?.page - 1"
-                    [showFirstLastButtons]="true"
-                  ></mat-paginator>
-                </div>
-              </div>
+                    }" [length]="pagination?.length" [pageSize]="pagination?.size" [pageSizeOptions]="[5, 10, 25, 100]"
+                [pageIndex]="pagination?.page - 1" [showFirstLastButtons]="true"></mat-paginator>
             </div>
-          }
+          </div>
+        </div>
+        }
         }
 
         <ng-template #noRecord>
-          <div
-            class="flex flex-col items-center justify-center p-12 sm:p-20 text-center"
-          >
-            <div
-              class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4"
-            >
-              <mat-icon
-                class="icon-size-12 text-primary"
-                [svgIcon]="'heroicons_outline:credit-card'"
-              ></mat-icon>
+          <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
+            <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+              <mat-icon class="icon-size-12 text-primary" [svgIcon]="'heroicons_outline:credit-card'"></mat-icon>
             </div>
-            <h3
-              class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
-            >
+            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
               No plans found
             </h3>
             <p class="text-gray-500 dark:text-gray-400 max-w-sm">
@@ -445,20 +300,11 @@
           </div>
 
           <ng-template #noRecord>
-            <div
-              class="flex flex-col items-center justify-center p-12 sm:p-20 text-center"
-            >
-              <div
-                class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4"
-              >
-                <mat-icon
-                  class="icon-size-12 text-primary"
-                  [svgIcon]="'heroicons_outline:credit-card'"
-                ></mat-icon>
+            <div class="flex flex-col items-center justify-center p-12 sm:p-20 text-center">
+              <div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                <mat-icon class="icon-size-12 text-primary" [svgIcon]="'heroicons_outline:credit-card'"></mat-icon>
               </div>
-              <h3
-                class="text-xl font-semibold text-gray-900 dark:text-white mb-2"
-              >
+              <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                 No plans found
               </h3>
               <p class="text-gray-500 dark:text-gray-400 max-w-sm">
@@ -470,9 +316,7 @@
       </div>
       <ng-template #featurePopup>
         <div class="w-full">
-          <div
-            class="sticky top-0 z-10 flex items-center justify-between bg-primary text-white px-4 py-3 rounded-t-xl"
-          >
+          <div class="sticky top-0 z-10 flex items-center justify-between bg-primary text-white px-4 py-3 rounded-t-xl">
             <div class="flex items-center gap-2">
               <mat-icon class="text-white"> extension </mat-icon>
 
@@ -483,36 +327,22 @@
               </span>
             </div>
 
-            <button
-              mat-icon-button
-              type="button"
-              (click)="closeDialog()"
-              class="text-white"
-            >
+            <button mat-icon-button type="button" (click)="closeDialog()" class="text-white">
               <mat-icon>close</mat-icon>
             </button>
           </div>
 
           <mat-dialog-content class="p-0">
-            <div
-              *ngIf="selectedFeatures?.length; else noFeatures"
-              class="max-h-[450px] overflow-y-auto"
-            >
-              <div
-                class="sticky top-0 bg-gray-100 border-b px-4 py-2 flex justify-between font-semibold text-sm"
-              >
+            <div *ngIf="selectedFeatures?.length; else noFeatures" class="max-h-[450px] overflow-y-auto">
+              <div class="sticky top-0 bg-gray-100 border-b px-4 py-2 flex justify-between font-semibold text-sm">
                 <span>Feature Name</span>
                 <span>Limit</span>
               </div>
 
-              <div
-                *ngFor="let item of selectedFeatures"
-                class="flex items-center justify-between px-4 py-2 border-b hover:bg-primary/5 transition-all"
-              >
+              <div *ngFor="let item of selectedFeatures"
+                class="flex items-center justify-between px-4 py-2 border-b hover:bg-primary/5 transition-all">
                 <div class="flex items-center gap-3 min-w-0 flex-1">
-                  <div
-                    class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0"
-                  >
+                  <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                     <mat-icon class="text-primary text-base">
                       check_circle
                     </mat-icon>
@@ -542,16 +372,8 @@
             </ng-template>
           </mat-dialog-content>
 
-          <mat-dialog-actions
-            align="end"
-            class="sticky bottom-0 bg-white border-t px-4 py-3"
-          >
-            <button
-              mat-flat-button
-              class="bg-red-700 text-white"
-              type="button"
-              (click)="closeDialog()"
-            >
+          <mat-dialog-actions align="end" class="sticky bottom-0 bg-white border-t px-4 py-3">
+            <button mat-flat-button class="bg-red-700 text-white" type="button" (click)="closeDialog()">
               Close
             </button>
           </mat-dialog-actions>
@@ -559,30 +381,21 @@
       </ng-template>
       <ng-template #marketingFeaturePopup>
         <div class="bg-white rounded-xl overflow-hidden">
-          <div
-            class="flex items-center justify-between bg-primary text-white px-5 py-4"
-          >
+          <div class="flex items-center justify-between bg-primary text-white px-5 py-4">
             <div class="flex items-center gap-2">
               <mat-icon class="text-white"> campaign </mat-icon>
 
               <h2 class="text-lg font-semibold m-0">Marketing Features</h2>
             </div>
 
-            <button
-              mat-icon-button
-              type="button"
-              (click)="closeDialog()"
-              class="text-white"
-            >
+            <button mat-icon-button type="button" (click)="closeDialog()" class="text-white">
               <mat-icon> close </mat-icon>
             </button>
           </div>
 
           <div class="max-h-[450px] overflow-y-auto">
-            <div
-              *ngFor="let feature of marketingFeatures; let i = index"
-              class="flex items-center gap-3 px-5 py-3 border-b last:border-b-0 hover:bg-primary/5 transition-all"
-            >
+            <div *ngFor="let feature of marketingFeatures; let i = index"
+              class="flex items-center gap-3 px-5 py-3 border-b last:border-b-0 hover:bg-primary/5 transition-all">
               <mat-icon class="text-primary text-sm"> check_circle </mat-icon>
 
               <span class="text-sm font-medium text-gray-700">
