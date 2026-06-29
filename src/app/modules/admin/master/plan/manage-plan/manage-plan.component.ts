@@ -206,6 +206,10 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
     }
 
     const payload: CreatePlan = this.planFormGroup.getRawValue();
+    // Always set trial_days to 0 when creating a plan
+    if (!this.planId) {
+      payload.trial_days = 0;
+    }
 
     if (!this.planId) {
       this._planService.addPlan(payload).subscribe({
