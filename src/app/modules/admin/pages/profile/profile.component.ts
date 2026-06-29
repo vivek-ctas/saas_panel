@@ -32,6 +32,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
   imgPath = environment.uploadPath;
   roles: ["a", "b"];
   isSuperAdmin: boolean = true;
+  imageError = false;
   private _unsubscribeAll: Subject<any> = new Subject<any>();
 
   constructor(
@@ -40,7 +41,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
     private _localService: LocalStorageService,
     private _userService: UserService,
     private _utilService: FuseUtilsService,
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     // user profile form
@@ -80,11 +81,20 @@ export class ProfileComponent implements OnInit, OnDestroy {
     const userInfo: any = this._localService.getItem("user");
     this.userProfileFormGroup.patchValue(userInfo);
     this.selectedImage =
-      userInfo.profileImgUrl && userInfo.profileImgUrl.length > 0
-        ? userInfo.profileImgUrl
-        : userInfo.avatar && userInfo.avatar.length > 0
-          ? userInfo.avatar
-          : "";
+      userInfo.profileImgUrl?.length > 0
+        ? (
+          userInfo.profileImgUrl.startsWith('http')
+            ? userInfo.profileImgUrl
+            : this.imgPath + userInfo.profileImgUrl
+        )
+        : userInfo.avatar?.length > 0
+          ? (
+            userInfo.avatar.startsWith('http')
+              ? userInfo.avatar
+              : this.imgPath + 'profile/' + userInfo.avatar
+          )
+          : '';
+    console.log('this.selectedImage: ', this.selectedImage);
     if (userInfo.role_id) {
       this.isSuperAdmin = false;
     }
@@ -129,6 +139,13 @@ export class ProfileComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this._unsubscribeAll))
       .subscribe((data: any) => {
         this.selectedImage = data.picture;
+        // Get existing user from localStorage
+        const user = this._localService.getItem('user');
+        // Update only profileImgUrl
+        user.profileImgUrl = data.profileImgUrl;
+        console.log('data.profileImgUrl: ', data.profileImgUrl);
+        // Save back to localStorage
+        this._localService.setItem('user', user);
         this._changeDetectorRef.markForCheck();
       });
   }
@@ -209,5 +226,14 @@ export class ProfileComponent implements OnInit, OnDestroy {
 
   stopScrollingWheel(e): any {
     return e.target.blur();
+  }
+  getInitials(): string {
+    const first =
+      this.userProfileFormGroup.get('first_name')?.value?.charAt(0) || '';
+
+    const last =
+      this.userProfileFormGroup.get('last_name')?.value?.charAt(0) || '';
+
+    return (first + last).toUpperCase();
   }
 }
