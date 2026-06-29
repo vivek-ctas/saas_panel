@@ -154,6 +154,7 @@ export class DashboardComponent implements OnInit {
   sellerInventoryCount: any;
   sellerInventoryDateWiseCount: any;
   isRouteImpornated: boolean = false;
+  imageError = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -1452,5 +1453,11 @@ export class DashboardComponent implements OnInit {
     }
     // Replace green background color with primary color
     return profileImgUrl.replace(/background=084f08/gi, "background=1e3a8a");
+  }
+
+  getInitials(): string {
+    const first = this.sellerInfo.first_name?.charAt(0) || '';
+    const last = this.sellerInfo.last_name?.charAt(0) || '';
+    return (first + last).toUpperCase();
   }
 }
