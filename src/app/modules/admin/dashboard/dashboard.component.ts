@@ -920,7 +920,7 @@ export class DashboardComponent implements OnInit {
   initForm(): any {
     this.selectedMarketPlace =
       this._localService.getItem("selected-marketplace") ||
-      (this.sellerStores && this.sellerStores.length > 0)
+        (this.sellerStores && this.sellerStores.length > 0)
         ? this.sellerStores[0].marketplace_id
         : "";
     this.form = this.fb.group({
