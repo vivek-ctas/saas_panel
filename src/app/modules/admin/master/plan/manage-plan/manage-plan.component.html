@@ -72,11 +72,11 @@
                 <mat-select formControlName="interval">
                   <mat-option value="month"> Month </mat-option>
                   <mat-option value="quarterly"> Quarterly </mat-option>
-                  <mat-option value="both"> Both </mat-option>
+                  <!-- <mat-option value="both"> Both </mat-option> -->
                 </mat-select>
               </mat-form-field>
 
-              <mat-form-field appearance="outline" class="w-full">
+              <!-- <mat-form-field appearance="outline" class="w-full">
                 <mat-label>Trial Days</mat-label>
                 <input type="number" matInput formControlName="trial_days" />
 
@@ -85,12 +85,11 @@
                 } @else if (planFormGroup.get("trial_days")?.hasError("min")) {
                 <mat-error>Trial Days must be at least 0</mat-error>
                 }
-              </mat-form-field>
+              </mat-form-field> -->
             </div>
 
             @if (
-            planFormGroup.get("interval").value === "quarterly" ||
-            planFormGroup.get("interval").value === "both"
+            planFormGroup.get("interval").value === "quarterly"
             ) {
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <mat-form-field appearance="outline" class="w-full">
