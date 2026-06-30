@@ -1,11 +1,11 @@
-import { Route } from '@angular/router';
-import { ContactListComponent } from './contact.component';
-import { ContactResolver } from './contact.resolver';
+import { Route } from "@angular/router";
+import { ContactListComponent } from "./contact.component";
+import { ContactResolver } from "./contact.resolver";
 
 export const ContactRoutes: Route[] = [
   {
-    path: '',
-    pathMatch: 'full',
+    path: "",
+    pathMatch: "full",
     component: ContactListComponent,
     resolve: {
       contacts: ContactResolver,

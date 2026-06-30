@@ -48,9 +48,7 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
   selectedSection = [];
   planFormInput: Observable<Plan[]>;
   featurList: Observable<Feature[]>;
-  currencyList: Currency[] = [
-    { code: "usd", currency: "USD" },
-  ];
+  currencyList: Currency[] = [{ code: "usd", currency: "USD" }];
   featureIds: { [key: string]: string[] } = {};
   featureSearchCtrl: FormControl = new FormControl("");
   filteredFeatures$: Observable<Feature[]>;
@@ -116,7 +114,6 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
         this.calculatePrices();
       });
 
-
     // Setup searchable filtering logic
     this.filteredFeatures$ = combineLatest([
       this.featurList.pipe(startWith([])),
@@ -132,8 +129,6 @@ export class ManagePlanComponent implements OnInit, OnDestroy {
         );
       }),
     );
-
-
 
     if (this._route.snapshot.paramMap.get("id")) {
       this.planId = this._route.snapshot.paramMap.get("id");

@@ -17,7 +17,7 @@
         <button
           mat-icon-button
           [matTooltip]="'Close'"
-          [routerLink]="['../../']"
+          [routerLink]="['../']"
           (click)="closeDrawer()"
         >
           <mat-icon
@@ -36,27 +36,18 @@
         <!-- Avatar and actions -->
         <div class="flex flex-auto items-end -mt-16">
           <!-- Avatar -->
-          <div
-            class="flex items-center justify-center w-32 h-32 rounded-full overflow-hidden ring-4 ring-bg-card"
-          >
-            @if (seller?.avatar || seller?.profileImgUrl) {
-              <img
-                [src]="
+          <!-- <div class="flex items-center justify-center w-32 h-32 rounded-full overflow-hidden ring-4 ring-bg-card">
+          @if (seller?.avatar || seller?.profileImgUrl) {
+          <img [src]="
                   selectedAvatar ||
                   seller?.profileImgUrl ||
                   imgPath + seller?.avatar
-                "
-                class="w-full h-full object-cover"
-                alt="Avatar"
-              />
-            }
-            @if (!seller?.avatar && !seller?.profileImgUrl) {
-              <mat-icon
-                class="icon-size-12 text-gray-400"
-                svgIcon="heroicons_outline:user"
-              ></mat-icon>
-            }
-          </div>
+                " class="w-full h-full object-cover" alt="Avatar" />
+          }
+          @if (!seller?.avatar && !seller?.profileImgUrl) {
+          <mat-icon class="icon-size-12 text-gray-400" svgIcon="heroicons_outline:user"></mat-icon>
+          }
+        </div> -->
           <!-- Actions -->
           @if (canUpdate) {
             <div class="flex items-center ml-auto mb-1">
@@ -72,7 +63,7 @@
         </div>
 
         <!-- Name -->
-        <div class="mt-3 text-4xl font-bold truncate">
+        <div class="mt-5 text-4xl font-bold truncate">
           {{ seller?.first_name + " " + seller?.last_name }}
         </div>
         <div class="flex flex-col mt-4 pt-6 border-t space-y-8">
@@ -132,7 +123,7 @@
         <button
           mat-icon-button
           [matTooltip]="'Close'"
-          [routerLink]="['../']"
+          [routerLink]="['/master/seller']"
           (click)="closeDrawer()"
         >
           <mat-icon
@@ -148,14 +139,12 @@
       <div class="w-full max-w-3xl">
         <form [formGroup]="sellerForm">
           <!-- Avatar -->
-          @if (!isAdd) {
+          <!-- @if (!isAdd) {
             <div class="flex flex-auto items-end -mt-16">
               <div
                 class="relative flex items-center justify-center w-32 h-32 rounded-full overflow-hidden ring-4 ring-bg-card"
               >
-                <!-- Upload / Remove avatar -->
                 <div class="absolute inset-0 bg-black bg-opacity-50 z-10"></div>
-                <!-- Image/Letter -->
                 @if (seller.avatar) {
                   <img
                     class="object-cover w-full h-full"
@@ -170,7 +159,7 @@
                 }
               </div>
             </div>
-          }
+          } -->
 
           <!-- Name -->
           <div class="mt-3">

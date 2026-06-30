@@ -41,7 +41,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
     private _localService: LocalStorageService,
     private _userService: UserService,
     private _utilService: FuseUtilsService,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     // user profile form
@@ -82,19 +82,15 @@ export class ProfileComponent implements OnInit, OnDestroy {
     this.userProfileFormGroup.patchValue(userInfo);
     this.selectedImage =
       userInfo.profileImgUrl?.length > 0
-        ? (
-          userInfo.profileImgUrl.startsWith('http')
-            ? userInfo.profileImgUrl
-            : this.imgPath + userInfo.profileImgUrl
-        )
+        ? userInfo.profileImgUrl.startsWith("http")
+          ? userInfo.profileImgUrl
+          : this.imgPath + userInfo.profileImgUrl
         : userInfo.avatar?.length > 0
-          ? (
-            userInfo.avatar.startsWith('http')
-              ? userInfo.avatar
-              : this.imgPath + 'profile/' + userInfo.avatar
-          )
-          : '';
-    console.log('this.selectedImage: ', this.selectedImage);
+          ? userInfo.avatar.startsWith("http")
+            ? userInfo.avatar
+            : this.imgPath + "profile/" + userInfo.avatar
+          : "";
+    console.log("this.selectedImage: ", this.selectedImage);
     if (userInfo.role_id) {
       this.isSuperAdmin = false;
     }
@@ -140,12 +136,12 @@ export class ProfileComponent implements OnInit, OnDestroy {
       .subscribe((data: any) => {
         this.selectedImage = data.picture;
         // Get existing user from localStorage
-        const user = this._localService.getItem('user');
+        const user = this._localService.getItem("user");
         // Update only profileImgUrl
         user.profileImgUrl = data.profileImgUrl;
-        console.log('data.profileImgUrl: ', data.profileImgUrl);
+        console.log("data.profileImgUrl: ", data.profileImgUrl);
         // Save back to localStorage
-        this._localService.setItem('user', user);
+        this._localService.setItem("user", user);
         this._changeDetectorRef.markForCheck();
       });
   }
@@ -229,10 +225,10 @@ export class ProfileComponent implements OnInit, OnDestroy {
   }
   getInitials(): string {
     const first =
-      this.userProfileFormGroup.get('first_name')?.value?.charAt(0) || '';
+      this.userProfileFormGroup.get("first_name")?.value?.charAt(0) || "";
 
     const last =
-      this.userProfileFormGroup.get('last_name')?.value?.charAt(0) || '';
+      this.userProfileFormGroup.get("last_name")?.value?.charAt(0) || "";
 
     return (first + last).toUpperCase();
   }

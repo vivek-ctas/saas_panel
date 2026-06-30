@@ -6,19 +6,19 @@ import {
   OnInit,
   TemplateRef,
   ViewChild,
-} from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { Router } from '@angular/router';
-import { FuseAlertService } from '@fuse/components/alert';
-import { AlertService } from 'app/core/alert/alert.service';
-import { Contact, ContactFilter } from 'app/core/manage-contact/contact.model';
-import { ContactService } from 'app/core/manage-contact/contact.service';
-import { NavigationService } from 'app/core/navigation/navigation.service';
-import { Constants } from 'app/shared/constants';
-import { getPageSize } from 'app/shared/pagination.util';
+} from "@angular/core";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { MatDialog } from "@angular/material/dialog";
+import { MatPaginator } from "@angular/material/paginator";
+import { MatSort } from "@angular/material/sort";
+import { Router } from "@angular/router";
+import { FuseAlertService } from "@fuse/components/alert";
+import { AlertService } from "app/core/alert/alert.service";
+import { Contact, ContactFilter } from "app/core/manage-contact/contact.model";
+import { ContactService } from "app/core/manage-contact/contact.service";
+import { NavigationService } from "app/core/navigation/navigation.service";
+import { Constants } from "app/shared/constants";
+import { getPageSize } from "app/shared/pagination.util";
 import {
   Observable,
   Subject,
@@ -27,18 +27,18 @@ import {
   merge,
   switchMap,
   takeUntil,
-} from 'rxjs';
+} from "rxjs";
 
 @Component({
   standalone: false,
-  selector: 'app-contact',
-  templateUrl: './contact.component.html',
-  styleUrls: ['./contact.component.scss'],
+  selector: "app-contact",
+  templateUrl: "./contact.component.html",
+  styleUrls: ["./contact.component.scss"],
 })
 export class ContactListComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild(MatPaginator) private _paginator: MatPaginator;
   @ViewChild(MatSort) private _sort: MatSort;
-  @ViewChild('messagePopup') messagePopup: TemplateRef<any>;
+  @ViewChild("messagePopup") messagePopup: TemplateRef<any>;
 
   isLoading: boolean = false;
   pagination: any;
@@ -47,25 +47,28 @@ export class ContactListComponent implements OnInit, OnDestroy, AfterViewInit {
   contacts: Contact[] = [];
   isSuperAdmin: boolean = false;
   permissionGuard: any = {};
-  tmpQry: string = '';
+  tmpQry: string = "";
   filterQry: ContactFilter = {};
   contactSearchFormGroup: FormGroup;
   selectedContact: Contact | null = null;
   pageLimit: number = Constants.pageLimit;
   pageOptions: number[] = Constants.pageOptions;
-  tooltip = 'Contact Inquiries';
+  tooltip = "Contact Inquiries";
 
   readonly statusMap: Record<number, { label: string; class: string }> = {
-    0: { label: 'New', class: 'bg-blue-100 text-blue-800' },
-    1: { label: 'Read', class: 'bg-yellow-100 text-yellow-800' },
-    2: { label: 'Replied', class: 'bg-green-100 text-green-800' },
+    0: { label: "New", class: "bg-blue-100 text-blue-800" },
+    1: { label: "Read", class: "bg-yellow-100 text-yellow-800" },
+    2: { label: "Replied", class: "bg-green-100 text-green-800" },
   };
 
   readonly inquiryTypeMap: Record<string, { label: string; class: string }> = {
-    sales: { label: 'Sales', class: 'bg-purple-100 text-purple-800' },
-    support: { label: 'Support', class: 'bg-red-100 text-red-800' },
-    partnership: { label: 'Partnership', class: 'bg-indigo-100 text-indigo-800' },
-    general: { label: 'General', class: 'bg-gray-100 text-gray-700' },
+    sales: { label: "Sales", class: "bg-purple-100 text-purple-800" },
+    support: { label: "Support", class: "bg-red-100 text-red-800" },
+    partnership: {
+      label: "Partnership",
+      class: "bg-indigo-100 text-indigo-800",
+    },
+    general: { label: "General", class: "bg-gray-100 text-gray-700" },
   };
 
   private _unsubscribeAll: Subject<any> = new Subject<any>();
@@ -86,7 +89,7 @@ export class ContactListComponent implements OnInit, OnDestroy, AfterViewInit {
     ) {
       this.isSuperAdmin = this._navigationService.isSuperAdmin;
     } else {
-      this._router.navigate(['/404-not-found']);
+      this._router.navigate(["/404-not-found"]);
     }
   }
 
@@ -94,14 +97,10 @@ export class ContactListComponent implements OnInit, OnDestroy, AfterViewInit {
     this._navigationService.userRoleData
       .pipe(takeUntil(this._unsubscribeAll))
       .subscribe((data) => {
-        if (
-          data &&
-          data?.permissions &&
-          Array.isArray(data?.permissions)
-        ) {
+        if (data && data?.permissions && Array.isArray(data?.permissions)) {
           this.permissionGuard =
             data?.permissions.find(
-              (item: any) => item?.section_name === 'Contact',
+              (item: any) => item?.section_name === "Contact",
             ) || {};
         }
       });
@@ -125,8 +124,8 @@ export class ContactListComponent implements OnInit, OnDestroy, AfterViewInit {
 
     // Build search/filter form
     this.contactSearchFormGroup = this._formBuilder.group({
-      status: [''],
-      inquiry_type: [''],
+      status: [""],
+      inquiry_type: [""],
     });
 
     // Search input — debounced
@@ -135,13 +134,13 @@ export class ContactListComponent implements OnInit, OnDestroy, AfterViewInit {
         takeUntil(this._unsubscribeAll),
         debounceTime(300),
         switchMap((query) => {
-          this.tmpQry = (query || '').trim();
+          this.tmpQry = (query || "").trim();
           this.isLoading = true;
           return this._contactService.getContacts(
             1,
             getPageSize(this._paginator),
-            'createdAt',
-            'desc',
+            "createdAt",
+            "desc",
             this.tmpQry,
             this.filterQry,
           );
@@ -163,8 +162,8 @@ export class ContactListComponent implements OnInit, OnDestroy, AfterViewInit {
           return this._contactService.getContacts(
             1,
             getPageSize(this._paginator),
-            'createdAt',
-            'desc',
+            "createdAt",
+            "desc",
             this.tmpQry,
             this.filterQry,
           );
@@ -215,20 +214,20 @@ export class ContactListComponent implements OnInit, OnDestroy, AfterViewInit {
   // ─── Public helpers ────────────────────────────────────────────────────────
 
   refresh(): void {
-    this.searchInputControl.setValue('');
-    this.contactSearchFormGroup.get('status').setValue('');
-    this.contactSearchFormGroup.get('inquiry_type').setValue('');
+    this.searchInputControl.setValue("");
+    this.contactSearchFormGroup.get("status").setValue("");
+    this.contactSearchFormGroup.get("inquiry_type").setValue("");
   }
 
   getContacts(): void {
-    this.tmpQry = this.searchInputControl.value || '';
+    this.tmpQry = this.searchInputControl.value || "";
     this.filterQry = this.contactSearchFormGroup.value || {};
     this._contactService
       .getContacts(
         1,
         getPageSize(this._paginator),
-        'createdAt',
-        'desc',
+        "createdAt",
+        "desc",
         this.tmpQry,
         this.filterQry,
       )
@@ -253,9 +252,9 @@ export class ContactListComponent implements OnInit, OnDestroy, AfterViewInit {
     }
 
     this._matDialog.open(this.messagePopup, {
-      width: '600px',
-      maxWidth: '95vw',
-      panelClass: 'contact-message-dialog',
+      width: "600px",
+      maxWidth: "95vw",
+      panelClass: "contact-message-dialog",
     });
   }
 
@@ -277,29 +276,37 @@ export class ContactListComponent implements OnInit, OnDestroy, AfterViewInit {
       `&to=${encodeURIComponent(contact.email)}` +
       `&su=${encodeURIComponent(subject)}` +
       `&body=${encodeURIComponent(body)}`;
-    // 
-    window.open(gmailUrl, '_blank');
+    //
+    window.open(gmailUrl, "_blank");
     // window.location.href = mailtoUrl;
     if (contact.status !== 2) {
       this.updateStatus(contact, 2, false);
     }
   }
 
-  updateStatus(contact: Contact, status: number, showAlert: boolean = true): void {
+  updateStatus(
+    contact: Contact,
+    status: number,
+    showAlert: boolean = true,
+  ): void {
     this._contactService.updateContactStatus(contact._id, status).subscribe(
       () => {
         contact.status = status as any;
         if (showAlert) {
-          this._alertService.message = 'Contact status updated successfully!';
-          this._fuseAlertService.show('alert_success');
-          setTimeout(() => this._fuseAlertService.dismiss('alert_success'), 2500);
+          this._alertService.message = "Contact status updated successfully!";
+          this._fuseAlertService.show("alert_success");
+          setTimeout(
+            () => this._fuseAlertService.dismiss("alert_success"),
+            2500,
+          );
         }
         this._changeDetectorRef.markForCheck();
       },
       ({ error }) => {
-        this._alertService.message = error?.message || 'Failed to update status.';
-        this._fuseAlertService.show('alert_error');
-        setTimeout(() => this._fuseAlertService.dismiss('alert_error'), 2500);
+        this._alertService.message =
+          error?.message || "Failed to update status.";
+        this._fuseAlertService.show("alert_error");
+        setTimeout(() => this._fuseAlertService.dismiss("alert_error"), 2500);
         this._changeDetectorRef.markForCheck();
       },
     );
@@ -309,8 +316,8 @@ export class ContactListComponent implements OnInit, OnDestroy, AfterViewInit {
 
   get canUpdate(): boolean {
     if (this._navigationService.isSuperAdmin) return true;
-    if (this.permissionGuard && 'update' in this.permissionGuard) {
-      return Boolean(this.permissionGuard['update']);
+    if (this.permissionGuard && "update" in this.permissionGuard) {
+      return Boolean(this.permissionGuard["update"]);
     }
     return true;
   }
