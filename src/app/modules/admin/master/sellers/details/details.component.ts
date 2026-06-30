@@ -254,8 +254,8 @@ export class SellerDetailsComponent implements OnInit, OnDestroy {
    * Close the drawer
    */
   closeDrawer(): Promise<MatDrawerToggleResult> {
-    return this._SellersListComponent.matDrawer.close();
     this.router.navigate(["/master/seller"]);
+    return this._SellersListComponent.matDrawer.close();
   }
 
   /**

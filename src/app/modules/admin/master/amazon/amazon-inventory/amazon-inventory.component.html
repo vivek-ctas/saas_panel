@@ -989,26 +989,17 @@
                         </span>
                       </button>
                       @if (inventory.amz_product_type === "white_label") {
-                        <button
-                          mat-menu-item
-                          class="border border-b-2 text-black"
-                          (click)="
+                        <!-- <button mat-menu-item class="border border-b-2 text-black" (click)="
                             onTemplateGenerate(
                               inventory._id,
                               inventory.product_type
                             )
-                          "
-                        >
-                          <mat-icon
-                            svgIcon="heroicons_solid:plus-circle"
-                            class="text-black cursor-pointer"
-                          ></mat-icon>
-                          <span
-                            class="flex flex-col justify-center item-center"
-                          >
-                            <span> Use this templates </span>
-                          </span>
-                        </button>
+                          ">
+                <mat-icon svgIcon="heroicons_solid:plus-circle" class="text-black cursor-pointer"></mat-icon>
+                <span class="flex flex-col justify-center item-center">
+                  <span> Use this templates </span>
+                </span>
+              </button> -->
                       }
                       <button
                         mat-menu-item
