@@ -48,7 +48,6 @@ export class PlanService {
     return this._plans.asObservable();
   }
 
-
   // Getter for Features
   get features$(): Observable<Feature[] | null> {
     return this._features.asObservable();
@@ -140,7 +139,6 @@ export class PlanService {
       }),
     );
   }
-
 
   /**
    *  Update plan

@@ -1,4 +1,4 @@
-export type InquiryType = 'sales' | 'support' | 'partnership' | 'general';
+export type InquiryType = "sales" | "support" | "partnership" | "general";
 export type ContactStatus = 0 | 1 | 2; // 0 = new, 1 = read, 2 = replied
 
 export interface Contact {
@@ -35,7 +35,7 @@ export interface ContactResponse {
 }
 
 export interface ContactFilter {
-  status?: ContactStatus | '';
-  inquiry_type?: InquiryType | '';
+  status?: ContactStatus | "";
+  inquiry_type?: InquiryType | "";
   search?: string;
 }

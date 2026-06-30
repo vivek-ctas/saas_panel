@@ -1,19 +1,26 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Constants } from 'app/shared/constants';
-import { environment } from 'environments/environment';
-import { BehaviorSubject, Observable, of, throwError, switchMap } from 'rxjs';
-import { tap } from 'rxjs/operators';
-import { Contact, ContactFilter, ContactListResponse, ContactResponse } from './contact.model';
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { Constants } from "app/shared/constants";
+import { environment } from "environments/environment";
+import { BehaviorSubject, Observable, of, throwError, switchMap } from "rxjs";
+import { tap } from "rxjs/operators";
+import {
+  Contact,
+  ContactFilter,
+  ContactListResponse,
+  ContactResponse,
+} from "./contact.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class ContactService {
   pageSize: any = Constants.pageLimit;
 
   // Private
-  private _contacts: BehaviorSubject<Contact[] | null> = new BehaviorSubject(null);
+  private _contacts: BehaviorSubject<Contact[] | null> = new BehaviorSubject(
+    null,
+  );
   private _pagination: BehaviorSubject<any | null> = new BehaviorSubject(null);
 
   /**
@@ -37,9 +44,9 @@ export class ContactService {
   getContacts(
     page: number = 1,
     size: number = this.pageSize,
-    sort: string = 'createdAt',
-    order: 'asc' | 'desc' | '' = 'desc',
-    search: string = '',
+    sort: string = "createdAt",
+    order: "asc" | "desc" | "" = "desc",
+    search: string = "",
     filterQuery: ContactFilter = {},
   ): Observable<ContactListResponse> {
     const cleanObject = (obj: any) => {
@@ -50,7 +57,7 @@ export class ContactService {
           if (
             val !== undefined &&
             val !== null &&
-            val !== '' &&
+            val !== "" &&
             !(Array.isArray(val) && val.length === 0)
           ) {
             cleanObj[key] = val;
@@ -63,11 +70,11 @@ export class ContactService {
     const cleanFilters = cleanObject(filterQuery);
 
     return this._httpClient
-      .get<ContactListResponse>(environment.apiBaseUrl + '/contact', {
+      .get<ContactListResponse>(environment.apiBaseUrl + "/contact", {
         params: {
           page,
           limit: size,
-          sortBy: `${sort}:${order || 'desc'}`,
+          sortBy: `${sort}:${order || "desc"}`,
           search,
           ...cleanFilters,
         },

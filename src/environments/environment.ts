@@ -6,4 +6,3 @@ export const environment = {
   applicationId: "amzn1.sp.solution.36efe264-a431-405e-957c-73b8d6d822e3", //  AMAZON CREDENTIAL
   redirectURI: "http://localhost:4200/dashboard",
 };
-

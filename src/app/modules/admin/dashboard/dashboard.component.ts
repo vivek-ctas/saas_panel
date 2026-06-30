@@ -921,7 +921,7 @@ export class DashboardComponent implements OnInit {
   initForm(): any {
     this.selectedMarketPlace =
       this._localService.getItem("selected-marketplace") ||
-        (this.sellerStores && this.sellerStores.length > 0)
+      (this.sellerStores && this.sellerStores.length > 0)
         ? this.sellerStores[0].marketplace_id
         : "";
     this.form = this.fb.group({
@@ -1456,8 +1456,8 @@ export class DashboardComponent implements OnInit {
   }
 
   getInitials(): string {
-    const first = this.sellerInfo.first_name?.charAt(0) || '';
-    const last = this.sellerInfo.last_name?.charAt(0) || '';
+    const first = this.sellerInfo.first_name?.charAt(0) || "";
+    const last = this.sellerInfo.last_name?.charAt(0) || "";
     return (first + last).toUpperCase();
   }
 }

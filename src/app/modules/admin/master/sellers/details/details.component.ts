@@ -72,6 +72,7 @@ export class SellerDetailsComponent implements OnInit, OnDestroy {
     private _navigationService: NavigationService,
     private _portalService: PortalService,
     private _httpClient: HttpClient,
+    private router: Router,
   ) {}
 
   // -----------------------------------------------------------------------------------------------------
@@ -254,6 +255,7 @@ export class SellerDetailsComponent implements OnInit, OnDestroy {
    */
   closeDrawer(): Promise<MatDrawerToggleResult> {
     return this._SellersListComponent.matDrawer.close();
+    this.router.navigate(["/master/seller"]);
   }
 
   /**
